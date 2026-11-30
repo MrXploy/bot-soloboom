@@ -5,11 +5,10 @@ import requests
 
 app = Flask(__name__)
 
-API_KEY = os.environ.get("RIOT_API_KEY", "")
+# .strip() y .strip('"') limpian espacios o comillas accidentales al pegar en Render
+API_KEY = os.environ.get("RIOT_API_KEY", "").strip().strip('"').strip("'")
 
-# Diccionario principal: { puuid: { datos del participante } }
 PARTICIPANTES_PUUID = {}
-# Índice de búsqueda rápida por cualquier alias (@streamer, streamer, aurea, riot_id)
 ALIAS_A_PUUID = {}
 
 def cargar_participantes():
@@ -32,7 +31,6 @@ def cargar_participantes():
                 "plataforma": plataforma
             }
 
-            # Registrar múltiples formas de buscar al jugador en el chat
             posibles_nombres = [
                 riot_id.lower(),
                 riot_id.split("#")[0].lower(),
@@ -49,15 +47,18 @@ cargar_participantes()
 
 @app.route("/")
 def home():
-    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas cargadas."
+    estado_key = f"SÍ ({len(API_KEY)} chars)" if API_KEY else "NO (Falta configurar RIOT_API_KEY)"
+    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas cargadas. | API Key: {estado_key}"
 
 @app.route("/check")
 def check_partida():
+    if not API_KEY:
+        return "⚠️ Falta configurar RIOT_API_KEY en Render."
+
     query = request.args.get("player", "").strip().lower()
     if not query:
-        return "Uso: !sb6 <@Streamer o RiotID>"
+        return "Uso: escribe el <@Streamer o RiotID> después del comando."
 
-    # Busca con o sin @
     puuid_objetivo = ALIAS_A_PUUID.get(query) or ALIAS_A_PUUID.get(query.lstrip("@"))
     if not puuid_objetivo:
         return f"❌ '{query}' no figura en la lista de participantes #SB6."
@@ -77,6 +78,8 @@ def check_partida():
 
     if res.status_code == 404:
         return f"⚪ @{streamer_objetivo} ({riot_id_objetivo}) NO está en partida ahora."
+    elif res.status_code in (401, 403):
+        return f"⚠️ API Key vencida o inválida (Error {res.status_code} | Largo key: {len(API_KEY)})."
     elif res.status_code != 200:
         return f"⚠️ No se pudo verificar a @{streamer_objetivo} (Error {res.status_code})."
 
