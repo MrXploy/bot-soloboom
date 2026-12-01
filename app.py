@@ -5,11 +5,24 @@ import requests
 
 app = Flask(__name__)
 
-# .strip() y .strip('"') limpian espacios o comillas accidentales al pegar en Render
+# Limpia espacios o comillas accidentales al pegar la clave en Render
 API_KEY = os.environ.get("RIOT_API_KEY", "").strip().strip('"').strip("'")
 
 PARTICIPANTES_PUUID = {}
 ALIAS_A_PUUID = {}
+CAMPEONES = {}
+
+def cargar_campeones():
+    try:
+        versiones = requests.get("https://ddragon.leagueoflegends.com/api/versions.json", timeout=5).json()
+        ultima_version = versiones[0]
+        url_champs = f"https://ddragon.leagueoflegends.com/cdn/{ultima_version}/data/es_MX/champion.json"
+        data = requests.get(url_champs, timeout=5).json().get("data", {})
+        for info in data.values():
+            champ_id = int(info["key"])
+            CAMPEONES[champ_id] = info["name"]
+    except Exception:
+        pass
 
 def cargar_participantes():
     ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "estado_en_vivo_sb6.csv")
@@ -43,19 +56,24 @@ def cargar_participantes():
                 if alias and alias != "@":
                     ALIAS_A_PUUID[alias] = puuid
 
+cargar_campeones()
 cargar_participantes()
 
 @app.route("/")
 def home():
     estado_key = f"SÍ ({len(API_KEY)} chars)" if API_KEY else "NO (Falta configurar RIOT_API_KEY)"
-    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas cargadas. | API Key: {estado_key}"
+    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas y {len(CAMPEONES)} campeones cargados. | API Key: {estado_key}"
 
 @app.route("/check")
 def check_partida():
     if not API_KEY:
         return "⚠️ Falta configurar RIOT_API_KEY en Render."
 
-    query = request.args.get("player", "").strip().lower()
+    raw_query = request.args.get("player", "").strip()
+    if not raw_query:
+        raw_query = request.args.get("channel", "").strip()
+    query = raw_query.lower()
+
     if not query:
         return "Uso: escribe el <@Streamer o RiotID> después del comando."
 
@@ -87,20 +105,25 @@ def check_partida():
     duracion_min = int(data.get("gameLength", 0) // 60)
     participantes_sala = data.get("participants", [])
 
-    equipo_streamer = next((p.get("teamId") for p in participantes_sala if p.get("puuid") == puuid_objetivo), None)
+    jugador_principal = next((p for p in participantes_sala if p.get("puuid") == puuid_objetivo), None)
+    equipo_streamer = jugador_principal.get("teamId") if jugador_principal else None
+    champ_principal_id = jugador_principal.get("championId") if jugador_principal else None
+    champ_principal = CAMPEONES.get(champ_principal_id, "Campeón desconocido")
+
     aliados_sb6, enemigos_sb6 = [], []
 
     for p in participantes_sala:
         p_puuid = p.get("puuid")
         if p_puuid != puuid_objetivo and p_puuid in PARTICIPANTES_PUUID:
             datos_otro = PARTICIPANTES_PUUID[p_puuid]
-            etiqueta = f"@{datos_otro['streamer']} ({datos_otro['riot_id']})"
+            nombre_champ = CAMPEONES.get(p.get("championId"), "?")
+            etiqueta = f"@{datos_otro['streamer']} [{nombre_champ}]"
             if p.get("teamId") == equipo_streamer:
                 aliados_sb6.append(etiqueta)
             else:
                 enemigos_sb6.append(etiqueta)
 
-    respuesta = f"🟢 @{streamer_objetivo} ({riot_id_objetivo}) en partida ({duracion_min} min)."
+    respuesta = f"🟢 @{streamer_objetivo} ({riot_id_objetivo}) jugando {champ_principal} ({duracion_min} min)."
     if not aliados_sb6 and not enemigos_sb6:
         respuesta += " Sin otros participantes #SB6 en la sala."
     else:
