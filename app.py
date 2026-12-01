@@ -125,7 +125,7 @@ def check_partida():
 
     respuesta = f"🟢 @{streamer_objetivo} ({riot_id_objetivo}) jugando {champ_principal} ({duracion_min} min)."
     if not aliados_sb6 and not enemigos_sb6:
-        respuesta += " Sin otros participantes #SB6 en la sala."
+        respuesta += " Sin otros participantes del Soloboom en la sala."
     else:
         partes = []
         if aliados_sb6:
