@@ -12,8 +12,13 @@ API_KEY = os.environ.get("RIOT_API_KEY", "").strip().strip('"').strip("'")
 PARTICIPANTES_PUUID = {}
 ALIAS_A_PUUID = {}
 CAMPEONES = {}
-CACHE_ELO = {}  # {puuid: (texto_elo, timestamp)}
-TIEMPO_CACHE_SEGUNDOS = 900  # 15 minutos
+
+# Cachés independientes
+CACHE_ELO = {}           # {puuid: (texto_elo, timestamp)}
+TIEMPO_CACHE_ELO = 900   # 15 minutos (LEAGUE-V4)
+
+CACHE_PARTIDA = {}           # {puuid: (estado_dict, timestamp)}
+TIEMPO_CACHE_PARTIDA = 120   # 2 minutos (SPECTATOR-V5)
 
 ABREV_TIER = {
     "IRON": "Hierro",
@@ -76,7 +81,7 @@ def obtener_elo_soloq(puuid, plataforma):
     ahora = time.time()
     if puuid in CACHE_ELO:
         elo_guardado, ts = CACHE_ELO[puuid]
-        if ahora - ts < TIEMPO_CACHE_SEGUNDOS:
+        if ahora - ts < TIEMPO_CACHE_ELO:
             return elo_guardado
 
     url = f"https://{plataforma}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
@@ -104,13 +109,37 @@ def obtener_elo_soloq(puuid, plataforma):
 
     return elo_texto
 
+def formatear_respuesta_partida(estado, ahora, ts_guardado):
+    if not estado["en_partida"]:
+        return f"⚪ @{estado['streamer']} ({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
+
+    # Calcula los minutos reales sumando los segundos transcurridos desde que se guardó en caché
+    segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
+    duracion_min = max(0, segundos_totales // 60)
+
+    respuesta = f"🟢 @{estado['streamer']} ({estado['riot_id']} | {estado['elo_principal']}) jugando {estado['champ_principal']} ({duracion_min} min)."
+    if not estado["aliados"] and not estado["enemigos"]:
+        respuesta += " Sin otros participantes #SB6 en la sala."
+    else:
+        partes = []
+        if estado["aliados"]:
+            partes.append(f"Aliados: {', '.join(estado['aliados'])}")
+        if estado["enemigos"]:
+            partes.append(f"En contra: {', '.join(estado['enemigos'])}")
+        respuesta += " | " + " // ".join(partes)
+
+    return respuesta
+
 cargar_campeones()
 cargar_participantes()
 
 @app.route("/")
 def home():
     estado_key = f"SÍ ({len(API_KEY)} chars)" if API_KEY else "NO (Falta configurar RIOT_API_KEY)"
-    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas y {len(CAMPEONES)} campeones cargados. | Cache Elo: {len(CACHE_ELO)} | API Key: {estado_key}"
+    return (
+        f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas y {len(CAMPEONES)} campeones cargados. | "
+        f"Cache Partidas (2m): {len(CACHE_PARTIDA)} | Cache Elo (15m): {len(CACHE_ELO)} | API Key: {estado_key}"
+    )
 
 @app.route("/check")
 def check_partida():
@@ -129,6 +158,15 @@ def check_partida():
     if not puuid_objetivo:
         return f"❌ '{query}' no figura en la lista de participantes #SB6."
 
+    ahora = time.time()
+
+    # 1. Revisar si la partida en vivo está en caché (válido por 2 minutos)
+    if puuid_objetivo in CACHE_PARTIDA:
+        estado_guardado, ts_partida = CACHE_PARTIDA[puuid_objetivo]
+        if ahora - ts_partida < TIEMPO_CACHE_PARTIDA:
+            return formatear_respuesta_partida(estado_guardado, ahora, ts_partida)
+
+    # 2. Si no está en caché o pasaron los 2 minutos, consultar Spectator-V5
     info = PARTICIPANTES_PUUID[puuid_objetivo]
     riot_id_objetivo = info["riot_id"]
     streamer_objetivo = info["streamer"]
@@ -144,14 +182,22 @@ def check_partida():
 
     if res.status_code == 404:
         elo_off = obtener_elo_soloq(puuid_objetivo, plataforma)
-        return f"⚪ @{streamer_objetivo} ({riot_id_objetivo} | {elo_off}) NO está en partida ahora."
+        estado = {
+            "en_partida": False,
+            "streamer": streamer_objetivo,
+            "riot_id": riot_id_objetivo,
+            "elo_principal": elo_off
+        }
+        CACHE_PARTIDA[puuid_objetivo] = (estado, ahora)
+        return formatear_respuesta_partida(estado, ahora, ahora)
+
     elif res.status_code in (401, 403):
         return f"⚠️ API Key vencida o inválida (Error {res.status_code} | Largo key: {len(API_KEY)})."
     elif res.status_code != 200:
         return f"⚠️ No se pudo verificar a @{streamer_objetivo} (Error {res.status_code})."
 
     data = res.json()
-    duracion_min = int(data.get("gameLength", 0) // 60)
+    game_length = int(data.get("gameLength", 0))
     participantes_sala = data.get("participants", [])
 
     jugador_principal = next((p for p in participantes_sala if p.get("puuid") == puuid_objetivo), None)
@@ -174,18 +220,19 @@ def check_partida():
             else:
                 enemigos_sb6.append(etiqueta)
 
-    respuesta = f"🟢 @{streamer_objetivo} ({riot_id_objetivo} | {elo_principal}) jugando {champ_principal}."
-    if not aliados_sb6 and not enemigos_sb6:
-        respuesta += " Sin otros participantes del Soloboom en la sala."
-    else:
-        partes = []
-        if aliados_sb6:
-            partes.append(f"Aliados: {', '.join(aliados_sb6)}")
-        if enemigos_sb6:
-            partes.append(f"En contra: {', '.join(enemigos_sb6)}")
-        respuesta += " | " + " // ".join(partes)
+    estado = {
+        "en_partida": True,
+        "streamer": streamer_objetivo,
+        "riot_id": riot_id_objetivo,
+        "elo_principal": elo_principal,
+        "champ_principal": champ_principal,
+        "game_length": game_length,
+        "aliados": aliados_sb6,
+        "enemigos": enemigos_sb6
+    }
 
-    return respuesta
+    CACHE_PARTIDA[puuid_objetivo] = (estado, ahora)
+    return formatear_respuesta_partida(estado, ahora, ahora)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
