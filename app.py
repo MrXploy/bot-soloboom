@@ -1,5 +1,6 @@
 import csv
 import os
+import time
 from flask import Flask, request
 import requests
 
@@ -11,6 +12,21 @@ API_KEY = os.environ.get("RIOT_API_KEY", "").strip().strip('"').strip("'")
 PARTICIPANTES_PUUID = {}
 ALIAS_A_PUUID = {}
 CAMPEONES = {}
+CACHE_ELO = {}  # {puuid: (texto_elo, timestamp)}
+TIEMPO_CACHE_SEGUNDOS = 900  # 15 minutos
+
+ABREV_TIER = {
+    "IRON": "Hierro",
+    "BRONZE": "Bronce",
+    "SILVER": "Plata",
+    "GOLD": "Oro",
+    "PLATINUM": "Platino",
+    "EMERALD": "Esmeralda",
+    "DIAMOND": "Diamante",
+    "MASTER": "Master",
+    "GRANDMASTER": "GM",
+    "CHALLENGER": "Chall",
+}
 
 def cargar_campeones():
     try:
@@ -56,13 +72,45 @@ def cargar_participantes():
                 if alias and alias != "@":
                     ALIAS_A_PUUID[alias] = puuid
 
+def obtener_elo_soloq(puuid, plataforma):
+    ahora = time.time()
+    if puuid in CACHE_ELO:
+        elo_guardado, ts = CACHE_ELO[puuid]
+        if ahora - ts < TIEMPO_CACHE_SEGUNDOS:
+            return elo_guardado
+
+    url = f"https://{plataforma}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
+    headers = {"X-Riot-Token": API_KEY}
+    elo_texto = "Unranked"
+
+    try:
+        res = requests.get(url, headers=headers, timeout=4)
+        if res.status_code == 200:
+            for entrada in res.json():
+                if entrada.get("queueType") == "RANKED_SOLO_5x5":
+                    tier_raw = entrada.get("tier", "").upper()
+                    tier = ABREV_TIER.get(tier_raw, tier_raw.capitalize())
+                    rank = entrada.get("rank", "")
+                    lp = entrada.get("leaguePoints", 0)
+
+                    if tier_raw in ("MASTER", "GRANDMASTER", "CHALLENGER"):
+                        elo_texto = f"{tier} {lp} LP"
+                    else:
+                        elo_texto = f"{tier} {rank} {lp} LP"
+                    break
+            CACHE_ELO[puuid] = (elo_texto, ahora)
+    except Exception:
+        pass
+
+    return elo_texto
+
 cargar_campeones()
 cargar_participantes()
 
 @app.route("/")
 def home():
     estado_key = f"SÍ ({len(API_KEY)} chars)" if API_KEY else "NO (Falta configurar RIOT_API_KEY)"
-    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas y {len(CAMPEONES)} campeones cargados. | API Key: {estado_key}"
+    return f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas y {len(CAMPEONES)} campeones cargados. | Cache Elo: {len(CACHE_ELO)} | API Key: {estado_key}"
 
 @app.route("/check")
 def check_partida():
@@ -95,7 +143,8 @@ def check_partida():
         return "⚠️ Error conectando con los servidores de Riot."
 
     if res.status_code == 404:
-        return f"⚪ @{streamer_objetivo} ({riot_id_objetivo}) NO está en partida ahora."
+        elo_off = obtener_elo_soloq(puuid_objetivo, plataforma)
+        return f"⚪ @{streamer_objetivo} ({riot_id_objetivo} | {elo_off}) NO está en partida ahora."
     elif res.status_code in (401, 403):
         return f"⚠️ API Key vencida o inválida (Error {res.status_code} | Largo key: {len(API_KEY)})."
     elif res.status_code != 200:
@@ -109,6 +158,7 @@ def check_partida():
     equipo_streamer = jugador_principal.get("teamId") if jugador_principal else None
     champ_principal_id = jugador_principal.get("championId") if jugador_principal else None
     champ_principal = CAMPEONES.get(champ_principal_id, "Campeón desconocido")
+    elo_principal = obtener_elo_soloq(puuid_objetivo, plataforma)
 
     aliados_sb6, enemigos_sb6 = [], []
 
@@ -117,15 +167,16 @@ def check_partida():
         if p_puuid != puuid_objetivo and p_puuid in PARTICIPANTES_PUUID:
             datos_otro = PARTICIPANTES_PUUID[p_puuid]
             nombre_champ = CAMPEONES.get(p.get("championId"), "?")
-            etiqueta = f"@{datos_otro['streamer']} [{nombre_champ}]"
+            elo_otro = obtener_elo_soloq(p_puuid, datos_otro["plataforma"])
+            etiqueta = f"@{datos_otro['streamer']} [{nombre_champ} - {elo_otro}]"
             if p.get("teamId") == equipo_streamer:
                 aliados_sb6.append(etiqueta)
             else:
                 enemigos_sb6.append(etiqueta)
 
-    respuesta = f"🟢 @{streamer_objetivo} ({riot_id_objetivo}) jugando {champ_principal} ({duracion_min} min)."
+    respuesta = f"🟢 @{streamer_objetivo} ({riot_id_objetivo} | {elo_principal}) jugando {champ_principal} ({duracion_min} min)."
     if not aliados_sb6 and not enemigos_sb6:
-        respuesta += " Sin otros participantes del Soloboom en la sala."
+        respuesta += " Sin otros participantes #SB6 en la sala."
     else:
         partes = []
         if aliados_sb6:
