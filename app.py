@@ -119,7 +119,7 @@ def formatear_respuesta_partida(estado, ahora, ts_guardado):
 
     respuesta = f"🟢 @{estado['streamer']} ({estado['riot_id']} | {estado['elo_principal']}) jugando {estado['champ_principal']} ({duracion_min} min)."
     if not estado["aliados"] and not estado["enemigos"]:
-        respuesta += " Sin otros participantes #SB6 en la sala."
+        respuesta += " Sin otros participantes del Soloboom en la sala."
     else:
         partes = []
         if estado["aliados"]:
@@ -156,7 +156,7 @@ def check_partida():
 
     puuid_objetivo = ALIAS_A_PUUID.get(query) or ALIAS_A_PUUID.get(query.lstrip("@"))
     if not puuid_objetivo:
-        return f"❌ '{query}' no figura en la lista de participantes #SB6."
+        return f"❌ '{query}' no figura en la lista de participantes Soloboom."
 
     ahora = time.time()
 
