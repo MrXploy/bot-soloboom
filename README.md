@@ -24,6 +24,6 @@ Herramienta comunitaria pensada para integrar en chats de **Twitch** y **Kick**,
 
 ## 💬 Uso en Chats (Modo Canal)
 
-* **Nightbot (Twitch):**
+* **Nightbot/Botrix (Twitch):**
   ```text
-  !addcom !queue $(urlfetch [https://bot-soloboom.onrender.com/check?player=$(channel](https://bot-soloboom.onrender.com/check?player=$(channel)))
+  !addcom !queue $(urlfetch https://bot-soloboom.onrender.com/check?player=$(channel))
