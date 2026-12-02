@@ -119,7 +119,7 @@ def formatear_respuesta_partida(estado, ahora, ts_guardado):
 
     respuesta = f"🟢 @{estado['streamer']} ({estado['riot_id']} | {estado['elo_principal']}) jugando {estado['champ_principal']} ({duracion_min} min)."
     if not estado["aliados"] and not estado["enemigos"]:
-        respuesta += " Sin otros participantes del Soloboom en la sala."
+        respuesta += " Sin otros participantes #SB6 en la sala."
     else:
         partes = []
         if estado["aliados"]:
@@ -156,7 +156,7 @@ def check_partida():
 
     puuid_objetivo = ALIAS_A_PUUID.get(query) or ALIAS_A_PUUID.get(query.lstrip("@"))
     if not puuid_objetivo:
-        return f"❌ '{query}' no figura en la lista de participantes Soloboom."
+        return f"❌ '{query}' no figura en la lista de participantes #SB6."
 
     ahora = time.time()
 
@@ -200,39 +200,49 @@ def check_partida():
     game_length = int(data.get("gameLength", 0))
     participantes_sala = data.get("participants", [])
 
-    jugador_principal = next((p for p in participantes_sala if p.get("puuid") == puuid_objetivo), None)
-    equipo_streamer = jugador_principal.get("teamId") if jugador_principal else None
-    champ_principal_id = jugador_principal.get("championId") if jugador_principal else None
-    champ_principal = CAMPEONES.get(champ_principal_id, "Campeón desconocido")
-    elo_principal = obtener_elo_soloq(puuid_objetivo, plataforma)
-
-    aliados_sb6, enemigos_sb6 = [], []
-
+    # 3. Recolectar todos los participantes de #SB6 presentes en esta sala (hasta 10)
+    jugadores_sb6_en_sala = []
     for p in participantes_sala:
         p_puuid = p.get("puuid")
-        if p_puuid != puuid_objetivo and p_puuid in PARTICIPANTES_PUUID:
-            datos_otro = PARTICIPANTES_PUUID[p_puuid]
-            nombre_champ = CAMPEONES.get(p.get("championId"), "?")
-            elo_otro = obtener_elo_soloq(p_puuid, datos_otro["plataforma"])
-            etiqueta = f"@{datos_otro['streamer']} [{nombre_champ} - {elo_otro}]"
-            if p.get("teamId") == equipo_streamer:
-                aliados_sb6.append(etiqueta)
-            else:
-                enemigos_sb6.append(etiqueta)
+        if p_puuid in PARTICIPANTES_PUUID:
+            datos_p = PARTICIPANTES_PUUID[p_puuid]
+            nombre_champ = CAMPEONES.get(p.get("championId"), "Campeón desconocido")
+            elo_p = obtener_elo_soloq(p_puuid, datos_p["plataforma"])
+            jugadores_sb6_en_sala.append({
+                "puuid": p_puuid,
+                "team_id": p.get("teamId"),
+                "streamer": datos_p["streamer"],
+                "riot_id": datos_p["riot_id"],
+                "champ": nombre_champ,
+                "elo": elo_p,
+                "etiqueta": f"@{datos_p['streamer']} [{nombre_champ} - {elo_p}]"
+            })
 
-    estado = {
-        "en_partida": True,
-        "streamer": streamer_objetivo,
-        "riot_id": riot_id_objetivo,
-        "elo_principal": elo_principal,
-        "champ_principal": champ_principal,
-        "game_length": game_length,
-        "aliados": aliados_sb6,
-        "enemigos": enemigos_sb6
-    }
+    # 4. Pre-llenar el caché de partida para TODOS los participantes de #SB6 encontrados en la sala
+    for jugador in jugadores_sb6_en_sala:
+        aliados = [
+            otro["etiqueta"] for otro in jugadores_sb6_en_sala
+            if otro["puuid"] != jugador["puuid"] and otro["team_id"] == jugador["team_id"]
+        ]
+        enemigos = [
+            otro["etiqueta"] for otro in jugadores_sb6_en_sala
+            if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]
+        ]
+        estado_jugador = {
+            "en_partida": True,
+            "streamer": jugador["streamer"],
+            "riot_id": jugador["riot_id"],
+            "elo_principal": jugador["elo"],
+            "champ_principal": jugador["champ"],
+            "game_length": game_length,
+            "aliados": aliados,
+            "enemigos": enemigos
+        }
+        CACHE_PARTIDA[jugador["puuid"]] = (estado_jugador, ahora)
 
-    CACHE_PARTIDA[puuid_objetivo] = (estado, ahora)
-    return formatear_respuesta_partida(estado, ahora, ahora)
+    # 5. Devolver la respuesta formateada del jugador consultado originalmente
+    estado_objetivo, ts_obj = CACHE_PARTIDA[puuid_objetivo]
+    return formatear_respuesta_partida(estado_objetivo, ahora, ts_obj)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
