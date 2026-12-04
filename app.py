@@ -104,7 +104,6 @@ def registrar_victoria_h2h(puuid_ganador, puuid_perdedor):
     datos[puuid_ganador] = int(datos.get(puuid_ganador, 0)) + 1
     redis_cmd("SET", clave, json.dumps(datos))
 
-    # Indexar rivalidad en ambos jugadores para consultas rápidas de !historial
     redis_cmd("SADD", f"sb6:rivales:{puuid_ganador}", puuid_perdedor)
     redis_cmd("SADD", f"sb6:rivales:{puuid_perdedor}", puuid_ganador)
 
@@ -115,11 +114,11 @@ def guardar_pendiente_si_hay_rivales(match_id, jugadores_sb6):
         return
     equipos = set(j["team_id"] for j in jugadores_sb6)
     if len(equipos) < 2:
-        return  # Solo están en el mismo equipo, no hay enfrentamiento en contra
+        return
 
     clave_match = f"sb6:match_procesado:{match_id}"
     if redis_cmd("GET", clave_match):
-        return  # Esta partida ya fue procesada o está registrada
+        return
 
     for j in jugadores_sb6:
         payload = json.dumps({
@@ -127,7 +126,6 @@ def guardar_pendiente_si_hay_rivales(match_id, jugadores_sb6):
             "plataforma": j["plataforma"],
             "participantes_sb6": [x["puuid"] for x in jugadores_sb6],
         })
-        # Expira en 6 horas (21600s) por si una partida se cae o nunca termina
         redis_cmd("SET", f"sb6:pendiente:{j['puuid']}", payload, "EX", "21600")
 
 
@@ -147,14 +145,13 @@ def resolver_pendiente_jugador(puuid, match_id_actual=None):
 
     match_id = pendiente.get("match_id")
     if match_id_actual and str(match_id) == str(match_id_actual):
-        return  # Sigue jugando esa misma partida
+        return
 
     plataforma = pendiente.get("plataforma", "la1")
     participantes_sb6 = set(pendiente.get("participantes_sb6", []))
     ruta_continental = PLATAFORMA_A_RUTA.get(plataforma, "americas")
     match_id_completo = f"{plataforma.upper()}_{match_id}"
 
-    # Evitar doble conteo si otro jugador de la misma sala ya la resolvió
     clave_procesado = f"sb6:match_procesado:{match_id}"
     if redis_cmd("GET", clave_procesado):
         for p in participantes_sb6:
@@ -169,7 +166,6 @@ def resolver_pendiente_jugador(puuid, match_id_actual=None):
             duracion = info.get("gameDuration", 0)
             participantes_match = info.get("participants", [])
 
-            # Ignorar remakes (partidas de menos de 5 minutos)
             if duracion >= 300:
                 ganadores_sb6 = []
                 perdedores_sb6 = []
@@ -185,7 +181,6 @@ def resolver_pendiente_jugador(puuid, match_id_actual=None):
                     for per in perdedores_sb6:
                         registrar_victoria_h2h(g, per)
 
-            # Marcar partida como procesada por 7 días y limpiar pendientes
             redis_cmd("SET", clave_procesado, "1", "EX", "604800")
             for p in participantes_sb6:
                 redis_cmd("DEL", f"sb6:pendiente:{p}")
@@ -252,6 +247,14 @@ cargar_participantes()
 
 
 # --- CONSULTAS DE ELO, WR, SESIÓN Y PARTIDA EN VIVO ---
+def formatear_tag_categoria(categoria):
+    if not categoria:
+        return ""
+    if categoria.upper() == "MOD":
+        return "🛡️ MOD SBC "
+    return f"[{categoria}] "
+
+
 def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
     """Mantiene la sesión abierta mientras juegue; se resetea tras 4hs de inactividad."""
     if not UPSTASH_URL or not UPSTASH_TOKEN:
@@ -274,7 +277,6 @@ def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
         dl = max(0, losses_actual - l_ini)
         total_s = dw + dl
 
-        # Renovar el reloj de inactividad por 4hs más (sliding window)
         redis_cmd("EXPIRE", clave, str(INACTIVIDAD_SESION))
 
         if total_s == 0:
@@ -345,7 +347,7 @@ def obtener_datos_soloq(puuid, plataforma):
 
 
 def formatear_respuesta_partida(estado, ahora, ts_guardado):
-    tag_cat = f"[{estado['categoria']}] " if estado.get("categoria") else ""
+    tag_cat = formatear_tag_categoria(estado.get("categoria"))
 
     if not estado["en_partida"]:
         return f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
@@ -368,7 +370,6 @@ def formatear_respuesta_partida(estado, ahora, ts_guardado):
             partes.append(f"Vs: {', '.join(estado['enemigos'])}")
         respuesta += " | " + " // ".join(partes)
 
-    # Seguro anti-corte de Twitch (máx 480 caracteres)
     if len(respuesta) > 480:
         respuesta = respuesta[:477] + "..."
 
@@ -400,7 +401,6 @@ def check_partida():
 
     ahora = time.time()
 
-    # Revisar caché de partida en vivo
     if puuid_objetivo in CACHE_PARTIDA:
         estado_cache, ts_cache = CACHE_PARTIDA[puuid_objetivo]
         if ahora - ts_cache < TIEMPO_CACHE_PARTIDA:
@@ -456,23 +456,22 @@ def check_partida():
                 "elo_corto": soloq["corto"],
             })
 
-    # Registrar pendiente si hay participantes de #SB6 en equipos contrarios
     guardar_pendiente_si_hay_rivales(match_id_actual, jugadores_sb6_en_sala)
 
-    # Poblar caché para todos los participantes de #SB6 que están en esa misma sala
     for jugador in jugadores_sb6_en_sala:
-        aliados = [
-            f"@{otro['streamer']} [{otro['champ']} · {otro['elo_corto']}]"
-            for otro in jugadores_sb6_en_sala
-            if otro["puuid"] != jugador["puuid"] and otro["team_id"] == jugador["team_id"]
-        ]
+        aliados = []
+        for otro in jugadores_sb6_en_sala:
+            if otro["puuid"] != jugador["puuid"] and otro["team_id"] == jugador["team_id"]:
+                prefijo_mod = "🛡️ MOD SBC · " if otro.get("categoria", "").upper() == "MOD" else ""
+                aliados.append(f"@{otro['streamer']} [{prefijo_mod}{otro['champ']} · {otro['elo_corto']}]")
 
         enemigos = []
         for otro in jugadores_sb6_en_sala:
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]:
                 wins_yo, wins_rival = obtener_h2h(jugador["puuid"], otro["puuid"])
                 texto_h2h = f" · H2H {wins_yo}-{wins_rival}" if (wins_yo > 0 or wins_rival > 0) else ""
-                enemigos.append(f"@{otro['streamer']} [{otro['champ']} · {otro['elo_corto']}{texto_h2h}]")
+                prefijo_mod = "🛡️ MOD SBC · " if otro.get("categoria", "").upper() == "MOD" else ""
+                enemigos.append(f"@{otro['streamer']} [{prefijo_mod}{otro['champ']} · {otro['elo_corto']}{texto_h2h}]")
 
         estado_j = {
             "en_partida": True,
@@ -496,13 +495,11 @@ def check_versus():
     p1_raw = request.args.get("p1", "").strip()
     p2_raw = request.args.get("p2", "").strip()
 
-    # Soporta "?p1=enga10 1frqn" o "?p1=enga10 vs 1frqn"
     if not p2_raw and p1_raw:
         partes = [x for x in p1_raw.replace(" vs ", " ").replace(" VS ", " ").split() if x]
         if len(partes) >= 2:
             p1_raw, p2_raw = partes[0], partes[1]
 
-    # Si solo pusieron un rival, compara al dueño del canal contra ese rival
     if not p2_raw and p1_raw:
         canal = request.args.get("channel", "").strip()
         if canal and canal.lower() != p1_raw.lower():
@@ -524,8 +521,8 @@ def check_versus():
 
     info1 = PARTICIPANTES_PUUID[puuid1]
     info2 = PARTICIPANTES_PUUID[puuid2]
-    cat1 = f"[{info1['categoria']}] " if info1.get("categoria") else ""
-    cat2 = f"[{info2['categoria']}] " if info2.get("categoria") else ""
+    cat1 = formatear_tag_categoria(info1.get("categoria"))
+    cat2 = formatear_tag_categoria(info2.get("categoria"))
     wins1, wins2 = obtener_h2h(puuid1, puuid2)
 
     if wins1 == 0 and wins2 == 0:
@@ -552,10 +549,9 @@ def check_historial():
         return f"❌ '{raw_query}' no figura en la lista de participantes #SB6."
 
     info_obj = PARTICIPANTES_PUUID[puuid_obj]
-    cat_obj = f"[{info_obj['categoria']}] " if info_obj.get("categoria") else ""
+    cat_obj = formatear_tag_categoria(info_obj.get("categoria"))
     rivales_puuids = redis_cmd("SMEMBERS", f"sb6:rivales:{puuid_obj}") or []
 
-    # Respaldo automático: si el índice aún no existe, busca claves viejas con SCAN y lo reconstruye
     if not rivales_puuids:
         cursor = "0"
         encontrados = set()
