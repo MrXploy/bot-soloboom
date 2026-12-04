@@ -116,8 +116,8 @@ def guardar_pendiente_si_hay_rivales(match_id, plataforma, jugadores_sb6):
     })
 
     for j in jugadores_sb6:
-        # Expira en 3 horas (10800s) si nunca se vuelve a consultar
-        redis_cmd("SET", f"sb6:pend:{j['puuid']}", payload, "EX", 10800)
+        # Expira en 12 horas  si nunca se vuelve a consultar
+        redis_cmd("SET", f"sb6:pend:{j['puuid']}", payload, "EX", 43200)
 
 def resolver_pendiente_jugador(puuid_jugador, match_id_actual=None):
     """Revisa si el jugador tenía una partida pendiente con rivales SB6 y procesa el ganador."""
