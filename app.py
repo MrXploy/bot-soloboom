@@ -82,7 +82,7 @@ def obtener_h2h(puuid_yo, puuid_rival):
         return 0, 0
 
 def registrar_victoria_h2h(puuid_ganador, puuid_perdedor):
-    """Suma +1 victoria al ganador en el historial contra el perdedor."""
+    """Suma +1 victoria al ganador en el historial contra el perdedor e indexa la rivalidad."""
     p1, p2 = sorted([puuid_ganador, puuid_perdedor])
     clave = f"sb6:h2h:{p1}:{p2}"
     raw = redis_cmd("GET", clave)
@@ -94,6 +94,10 @@ def registrar_victoria_h2h(puuid_ganador, puuid_perdedor):
             pass
     datos[puuid_ganador] = int(datos.get(puuid_ganador, 0)) + 1
     redis_cmd("SET", clave, json.dumps(datos))
+
+    # Indexar rivalidad en ambos jugadores para consultas rápidas de !historial
+    redis_cmd("SADD", f"sb6:rivales:{puuid_ganador}", puuid_perdedor)
+    redis_cmd("SADD", f"sb6:rivales:{puuid_perdedor}", puuid_ganador)
 
 def guardar_pendiente_si_hay_rivales(match_id, plataforma, jugadores_sb6):
     """Si hay participantes en equipos opuestos, guarda el match_id como pendiente."""
@@ -452,6 +456,94 @@ def check_versus():
         return f"⚔️ @{info1['streamer']} vs @{info2['streamer']}: Todavía no registran enfrentamientos en contra en #SB6."
 
     return f"⚔️ Historial #SB6: @{info1['streamer']} ({wins1}) - ({wins2}) @{info2['streamer']}"
+
+@app.route("/historial")
+def check_historial():
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return "⚠️ Upstash no está configurado."
+
+    raw_query = request.args.get("player", "").strip()
+    if not raw_query:
+        raw_query = request.args.get("channel", "").strip()
+    query = raw_query.lower()
+
+    if not query:
+        return "Uso: !historial <@Streamer o RiotID>"
+
+    puuid_obj = ALIAS_A_PUUID.get(query) or ALIAS_A_PUUID.get(query.lstrip("@"))
+    if not puuid_obj:
+        return f"❌ '{raw_query}' no figura en la lista de participantes #SB6."
+
+    info_obj = PARTICIPANTES_PUUID[puuid_obj]
+    rivales_puuids = redis_cmd("SMEMBERS", f"sb6:rivales:{puuid_obj}") or []
+
+    # Respaldo automático: si el índice aún no existe, busca claves viejas con SCAN y lo reconstruye
+    if not rivales_puuids:
+        cursor = "0"
+        encontrados = set()
+        while True:
+            res_scan = redis_cmd("SCAN", cursor, "MATCH", f"sb6:h2h:*{puuid_obj}*", "COUNT", "200")
+            if not res_scan or len(res_scan) < 2:
+                break
+            cursor, claves = res_scan[0], res_scan[1]
+            for c in claves:
+                partes = c.split(":")
+                if len(partes) == 4:
+                    otro = partes[3] if partes[2] == puuid_obj else partes[2]
+                    if otro != puuid_obj:
+                        encontrados.add(otro)
+                        redis_cmd("SADD", f"sb6:rivales:{puuid_obj}", otro)
+            if cursor == "0":
+                break
+        rivales_puuids = list(encontrados)
+
+    if not rivales_puuids:
+        return f"📜 @{info_obj['streamer']} todavía no registra enfrentamientos en contra en #SB6."
+
+    # Traer todos los marcadores H2H en un solo comando MGET
+    claves_h2h = []
+    for r_puuid in rivales_puuids:
+        p1, p2 = sorted([puuid_obj, r_puuid])
+        claves_h2h.append(f"sb6:h2h:{p1}:{p2}")
+
+    resultados_raw = redis_cmd("MGET", *claves_h2h) or []
+
+    lista_rivales = []
+    total_wins = 0
+    total_losses = 0
+
+    for r_puuid, raw in zip(rivales_puuids, resultados_raw):
+        if not raw:
+            continue
+        try:
+            datos = json.loads(raw)
+            w = int(datos.get(puuid_obj, 0))
+            l = int(datos.get(r_puuid, 0))
+            if w == 0 and l == 0:
+                continue
+            total_wins += w
+            total_losses += l
+            nombre_rival = PARTICIPANTES_PUUID.get(r_puuid, {}).get("streamer", "Desconocido")
+            lista_rivales.append((w + l, w, l, nombre_rival))
+        except Exception:
+            continue
+
+    if not lista_rivales:
+        return f"📜 @{info_obj['streamer']} todavía no registra enfrentamientos en contra en #SB6."
+
+    # Ordenar por mayor cantidad de enfrentamientos jugados (y luego por victorias)
+    lista_rivales.sort(key=lambda x: (x[0], x[1]), reverse=True)
+
+    top_n = 8
+    top_str = [f"@{nombre} ({w}-{l})" for _, w, l, nombre in lista_rivales[:top_n]]
+    extra = len(lista_rivales) - top_n
+    sufijo_extra = f" (+{extra} rivales más)" if extra > 0 else ""
+
+    return (
+        f"📜 Historial #SB6 de @{info_obj['streamer']} (Global: {total_wins}V - {total_losses}D): "
+        f"{', '.join(top_str)}{sufijo_extra}"
+    )
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
