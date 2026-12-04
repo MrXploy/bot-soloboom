@@ -413,6 +413,46 @@ def check_partida():
     estado_objetivo, ts_obj = CACHE_PARTIDA[puuid_objetivo]
     return formatear_respuesta_partida(estado_objetivo, ahora, ts_obj)
 
+@app.route("/versus")
+def check_versus():
+    p1_raw = request.args.get("p1", "").strip()
+    p2_raw = request.args.get("p2", "").strip()
+
+    # Si mandan ambos juntos en un solo parámetro (ej: ?q=enga10 1frqn o ?q=enga10 vs 1frqn)
+    if not p2_raw and p1_raw:
+        partes = [x for x in p1_raw.replace(" vs ", " ").replace(" VS ", " ").split() if x]
+        if len(partes) >= 2:
+            p1_raw, p2_raw = partes[0], partes[1]
+
+    # Si solo pusieron un rival en el chat, comparamos al dueño del canal contra ese rival
+    if not p2_raw and p1_raw:
+        canal = request.args.get("channel", "").strip()
+        if canal and canal.lower() != p1_raw.lower():
+            p2_raw = p1_raw
+            p1_raw = canal
+
+    if not p1_raw or not p2_raw:
+        return "Uso: !versus <@Jugador1> <@Jugador2> (o !versus <@Rival> para comparar con el streamer)."
+
+    puuid1 = ALIAS_A_PUUID.get(p1_raw.lower()) or ALIAS_A_PUUID.get(p1_raw.lower().lstrip("@"))
+    puuid2 = ALIAS_A_PUUID.get(p2_raw.lower()) or ALIAS_A_PUUID.get(p2_raw.lower().lstrip("@"))
+
+    if not puuid1:
+        return f"❌ '{p1_raw}' no figura en la lista de participantes #SB6."
+    if not puuid2:
+        return f"❌ '{p2_raw}' no figura en la lista de participantes #SB6."
+    if puuid1 == puuid2:
+        return "⚠️ Tenés que poner dos participantes distintos para comparar el historial."
+
+    info1 = PARTICIPANTES_PUUID[puuid1]
+    info2 = PARTICIPANTES_PUUID[puuid2]
+    wins1, wins2 = obtener_h2h(puuid1, puuid2)
+
+    if wins1 == 0 and wins2 == 0:
+        return f"⚔️ @{info1['streamer']} vs @{info2['streamer']}: Todavía no registran enfrentamientos en contra en #SB6."
+
+    return f"⚔️ Historial #SB6: @{info1['streamer']} ({wins1}) - ({wins2}) @{info2['streamer']}"
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
