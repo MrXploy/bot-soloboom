@@ -1,4 +1,5 @@
 import csv
+import json
 import os
 import time
 from flask import Flask, request
@@ -6,19 +7,33 @@ import requests
 
 app = Flask(__name__)
 
-# Limpia espacios o comillas accidentales al pegar la clave en Render
+# Variables de entorno en Render
 API_KEY = os.environ.get("RIOT_API_KEY", "").strip().strip('"').strip("'")
+UPSTASH_URL = os.environ.get("UPSTASH_REDIS_REST_URL", "").strip().strip('"').strip("'").rstrip("/")
+UPSTASH_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN", "").strip().strip('"').strip("'")
 
 PARTICIPANTES_PUUID = {}
 ALIAS_A_PUUID = {}
 CAMPEONES = {}
 
-# Cachés independientes
+# Cachés en RAM (se mantienen vivas con UptimeRobot)
 CACHE_ELO = {}           # {puuid: (texto_elo, timestamp)}
-TIEMPO_CACHE_ELO = 900   # 15 minutos (LEAGUE-V4)
+TIEMPO_CACHE_ELO = 900   # 15 minutos
 
 CACHE_PARTIDA = {}           # {puuid: (estado_dict, timestamp)}
-TIEMPO_CACHE_PARTIDA = 120   # 2 minutos (SPECTATOR-V5)
+TIEMPO_CACHE_PARTIDA = 120   # 2 minutos
+
+# Mapeo de plataforma a región continental para Match-V5
+PLATAFORMA_A_REGION = {
+    "la1": "americas",
+    "la2": "americas",
+    "br1": "americas",
+    "na1": "americas",
+    "euw1": "europe",
+    "eun1": "europe",
+    "kr": "asia",
+    "jp1": "asia",
+}
 
 ABREV_TIER = {
     "IRON": "Hierro",
@@ -32,6 +47,143 @@ ABREV_TIER = {
     "GRANDMASTER": "GM",
     "CHALLENGER": "Chall",
 }
+
+# --- FUNCIONES DE UPSTASH REDIS (REST API) ---
+
+def redis_cmd(*args):
+    """Ejecuta un comando en Upstash Redis vía HTTP POST."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return None
+    try:
+        res = requests.post(
+            UPSTASH_URL,
+            headers={"Authorization": f"Bearer {UPSTASH_TOKEN}"},
+            json=list(args),
+            timeout=3
+        )
+        if res.status_code == 200:
+            return res.json().get("result")
+    except Exception:
+        pass
+    return None
+
+def obtener_h2h(puuid_yo, puuid_rival):
+    """Devuelve (mis_victorias, sus_victorias) entre dos jugadores."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return 0, 0
+    p1, p2 = sorted([puuid_yo, puuid_rival])
+    raw = redis_cmd("GET", f"sb6:h2h:{p1}:{p2}")
+    if not raw:
+        return 0, 0
+    try:
+        datos = json.loads(raw)
+        return int(datos.get(puuid_yo, 0)), int(datos.get(puuid_rival, 0))
+    except Exception:
+        return 0, 0
+
+def registrar_victoria_h2h(puuid_ganador, puuid_perdedor):
+    """Suma +1 victoria al ganador en el historial contra el perdedor."""
+    p1, p2 = sorted([puuid_ganador, puuid_perdedor])
+    clave = f"sb6:h2h:{p1}:{p2}"
+    raw = redis_cmd("GET", clave)
+    datos = {p1: 0, p2: 0}
+    if raw:
+        try:
+            datos = json.loads(raw)
+        except Exception:
+            pass
+    datos[puuid_ganador] = int(datos.get(puuid_ganador, 0)) + 1
+    redis_cmd("SET", clave, json.dumps(datos))
+
+def guardar_pendiente_si_hay_rivales(match_id, plataforma, jugadores_sb6):
+    """Si hay participantes en equipos opuestos, guarda el match_id como pendiente."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN or len(jugadores_sb6) < 2:
+        return
+
+    equipos = set(j["team_id"] for j in jugadores_sb6)
+    if len(equipos) < 2:
+        return  # Todos están en el mismo equipo, no hay cruce en contra
+
+    # Evitar reescribir si ya fue procesada o ya está registrada
+    ya_procesada = redis_cmd("GET", f"sb6:proc:{match_id}")
+    if ya_procesada:
+        return
+
+    payload = json.dumps({
+        "match_id": match_id,
+        "plataforma": plataforma,
+        "puuids": [j["puuid"] for j in jugadores_sb6]
+    })
+
+    for j in jugadores_sb6:
+        # Expira en 3 horas (10800s) si nunca se vuelve a consultar
+        redis_cmd("SET", f"sb6:pend:{j['puuid']}", payload, "EX", 10800)
+
+def resolver_pendiente_jugador(puuid_jugador, match_id_actual=None):
+    """Revisa si el jugador tenía una partida pendiente con rivales SB6 y procesa el ganador."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return
+
+    clave_pend = f"sb6:pend:{puuid_jugador}"
+    raw = redis_cmd("GET", clave_pend)
+    if not raw:
+        return
+
+    try:
+        pend = json.loads(raw)
+    except Exception:
+        redis_cmd("DEL", clave_pend)
+        return
+
+    match_id = pend.get("match_id")
+    # Si sigue jugando exactamente esa misma partida en vivo, todavía no terminó
+    if match_id_actual and match_id == match_id_actual:
+        return
+
+    # Verificar si otro jugador de esa sala ya procesó este match_id
+    if redis_cmd("GET", f"sb6:proc:{match_id}"):
+        redis_cmd("DEL", clave_pend)
+        return
+
+    plataforma = pend.get("plataforma", "la2")
+    region = PLATAFORMA_A_REGION.get(plataforma, "americas")
+    url = f"https://{region}.api.riotgames.com/lol/match/v5/matches/{match_id}"
+    headers = {"X-Riot-Token": API_KEY}
+
+    try:
+        res = requests.get(url, headers=headers, timeout=5)
+        if res.status_code == 200:
+            info_match = res.json().get("info", {})
+            participantes = info_match.get("participants", [])
+
+            ganadores_sb6 = []
+            perdedores_sb6 = []
+
+            for p in participantes:
+                p_puuid = p.get("puuid")
+                if p_puuid in PARTICIPANTES_PUUID:
+                    if p.get("win") is True:
+                        ganadores_sb6.append(p_puuid)
+                    elif p.get("win") is False:
+                        perdedores_sb6.append(p_puuid)
+
+            # Registrar cada cruce 1v1 entre ganadores y perdedores del torneo en esa partida
+            if ganadores_sb6 and perdedores_sb6:
+                for g in ganadores_sb6:
+                    for per in perdedores_sb6:
+                        registrar_victoria_h2h(g, per)
+
+            # Marcar match como procesado por 7 días y limpiar pendiente
+            redis_cmd("SET", f"sb6:proc:{match_id}", "1", "EX", 604800)
+            redis_cmd("DEL", clave_pend)
+
+        elif res.status_code == 404:
+            # Si pasó mucho tiempo o fue remake sin registro, limpiar pendiente si tiene >2h
+            pass
+    except Exception:
+        pass
+
+# --- CARGA INICIAL ---
 
 def cargar_campeones():
     try:
@@ -113,7 +265,6 @@ def formatear_respuesta_partida(estado, ahora, ts_guardado):
     if not estado["en_partida"]:
         return f"⚪ @{estado['streamer']} ({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
 
-    # Calcula los minutos reales sumando los segundos transcurridos desde que se guardó en caché
     segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
     duracion_min = max(0, segundos_totales // 60)
 
@@ -135,10 +286,12 @@ cargar_participantes()
 
 @app.route("/")
 def home():
-    estado_key = f"SÍ ({len(API_KEY)} chars)" if API_KEY else "NO (Falta configurar RIOT_API_KEY)"
+    estado_key = f"SÍ ({len(API_KEY)} chars)" if API_KEY else "NO"
+    estado_redis = "Conectado" if (UPSTASH_URL and UPSTASH_TOKEN) else "Sin configurar"
     return (
         f"Bot SoloBoom activo. {len(PARTICIPANTES_PUUID)} cuentas y {len(CAMPEONES)} campeones cargados. | "
-        f"Cache Partidas (2m): {len(CACHE_PARTIDA)} | Cache Elo (15m): {len(CACHE_ELO)} | API Key: {estado_key}"
+        f"Cache Partidas (2m): {len(CACHE_PARTIDA)} | Cache Elo (15m): {len(CACHE_ELO)} | "
+        f"Upstash H2H: {estado_redis} | API Key: {estado_key}"
     )
 
 @app.route("/check")
@@ -160,13 +313,13 @@ def check_partida():
 
     ahora = time.time()
 
-    # 1. Revisar si la partida en vivo está en caché (válido por 2 minutos)
+    # 1. Revisar si la partida en vivo está en caché RAM (2 minutos)
     if puuid_objetivo in CACHE_PARTIDA:
         estado_guardado, ts_partida = CACHE_PARTIDA[puuid_objetivo]
         if ahora - ts_partida < TIEMPO_CACHE_PARTIDA:
             return formatear_respuesta_partida(estado_guardado, ahora, ts_partida)
 
-    # 2. Si no está en caché o pasaron los 2 minutos, consultar Spectator-V5
+    # 2. Consultar Spectator-V5
     info = PARTICIPANTES_PUUID[puuid_objetivo]
     riot_id_objetivo = info["riot_id"]
     streamer_objetivo = info["streamer"]
@@ -181,6 +334,9 @@ def check_partida():
         return "⚠️ Error conectando con los servidores de Riot."
 
     if res.status_code == 404:
+        # Como ya no está en partida, resolvemos si tenía un cruce pendiente de registrar
+        resolver_pendiente_jugador(puuid_objetivo, match_id_actual=None)
+
         elo_off = obtener_elo_soloq(puuid_objetivo, plataforma)
         estado = {
             "en_partida": False,
@@ -191,20 +347,26 @@ def check_partida():
         CACHE_PARTIDA[puuid_objetivo] = (estado, ahora)
         return formatear_respuesta_partida(estado, ahora, ahora)
 
+    elif res.status_code == 429:
+        return "⏳ Muchos pedidos juntos en el torneo, intenta de nuevo en unos segundos."
     elif res.status_code in (401, 403):
         return f"⚠️ API Key vencida o inválida (Error {res.status_code} | Largo key: {len(API_KEY)})."
     elif res.status_code != 200:
         return f"⚠️ No se pudo verificar a @{streamer_objetivo} (Error {res.status_code})."
 
     data = res.json()
+    game_id = data.get("gameId")
+    platform_id = data.get("platformId", plataforma.upper())
+    match_id_actual = f"{platform_id}_{game_id}" if game_id else None
     game_length = int(data.get("gameLength", 0))
     participantes_sala = data.get("participants", [])
 
-    # 3. Recolectar todos los participantes de #SB6 presentes en esta sala (hasta 10)
+    # 3. Recolectar participantes de #SB6 en la sala y resolver pendientes anteriores si cambiaron de partida
     jugadores_sb6_en_sala = []
     for p in participantes_sala:
         p_puuid = p.get("puuid")
         if p_puuid in PARTICIPANTES_PUUID:
+            resolver_pendiente_jugador(p_puuid, match_id_actual=match_id_actual)
             datos_p = PARTICIPANTES_PUUID[p_puuid]
             nombre_champ = CAMPEONES.get(p.get("championId"), "Campeón desconocido")
             elo_p = obtener_elo_soloq(p_puuid, datos_p["plataforma"])
@@ -214,20 +376,28 @@ def check_partida():
                 "streamer": datos_p["streamer"],
                 "riot_id": datos_p["riot_id"],
                 "champ": nombre_champ,
-                "elo": elo_p,
-                "etiqueta": f"@{datos_p['streamer']} [{nombre_champ} - {elo_p}]"
+                "elo": elo_p
             })
 
-    # 4. Pre-llenar el caché de partida para TODOS los participantes de #SB6 encontrados en la sala
+    # 4. Si hay rivales de #SB6 en contra, guardar esta partida como pendiente para sumar el resultado al terminar
+    if match_id_actual:
+        guardar_pendiente_si_hay_rivales(match_id_actual, plataforma, jugadores_sb6_en_sala)
+
+    # 5. Pre-llenar el caché de partida para TODOS los participantes de #SB6 en la sala (incluyendo historial H2H contra rivales)
     for jugador in jugadores_sb6_en_sala:
         aliados = [
-            otro["etiqueta"] for otro in jugadores_sb6_en_sala
+            f"@{otro['streamer']} [{otro['champ']} - {otro['elo']}]"
+            for otro in jugadores_sb6_en_sala
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] == jugador["team_id"]
         ]
-        enemigos = [
-            otro["etiqueta"] for otro in jugadores_sb6_en_sala
-            if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]
-        ]
+
+        enemigos = []
+        for otro in jugadores_sb6_en_sala:
+            if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]:
+                wins_yo, wins_rival = obtener_h2h(jugador["puuid"], otro["puuid"])
+                texto_h2h = f" | Historial: {wins_yo}-{wins_rival}" if (wins_yo > 0 or wins_rival > 0) else ""
+                enemigos.append(f"@{otro['streamer']} [{otro['champ']} - {otro['elo']}{texto_h2h}]")
+
         estado_jugador = {
             "en_partida": True,
             "streamer": jugador["streamer"],
@@ -240,7 +410,6 @@ def check_partida():
         }
         CACHE_PARTIDA[jugador["puuid"]] = (estado_jugador, ahora)
 
-    # 5. Devolver la respuesta formateada del jugador consultado originalmente
     estado_objetivo, ts_obj = CACHE_PARTIDA[puuid_objetivo]
     return formatear_respuesta_partida(estado_objetivo, ahora, ts_obj)
 
