@@ -544,6 +544,34 @@ def check_historial():
         f"{', '.join(top_str)}{sufijo_extra}"
     )
 
+@app.route("/test_h2h")
+def test_h2h():
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return "⚠️ Upstash no está configurado."
+
+    ganador_raw = request.args.get("ganador", "").strip()
+    perdedor_raw = request.args.get("perdedor", "").strip()
+
+    if not ganador_raw or not perdedor_raw:
+        return "Uso: /test_h2h?ganador=Xploy_&perdedor=Minmei_"
+
+    p_gan = ALIAS_A_PUUID.get(ganador_raw.lower()) or ALIAS_A_PUUID.get(ganador_raw.lower().lstrip("@"))
+    p_per = ALIAS_A_PUUID.get(perdedor_raw.lower()) or ALIAS_A_PUUID.get(perdedor_raw.lower().lstrip("@"))
+
+    if not p_gan:
+        return f"❌ '{ganador_raw}' no figura en el CSV."
+    if not p_per:
+        return f"❌ '{perdedor_raw}' no figura en el CSV."
+    if p_gan == p_per:
+        return "⚠️ Tienen que ser dos jugadores distintos."
+
+    registrar_victoria_h2h(p_gan, p_per)
+    w_gan, w_per = obtener_h2h(p_gan, p_per)
+
+    n_gan = PARTICIPANTES_PUUID[p_gan]["streamer"]
+    n_per = PARTICIPANTES_PUUID[p_per]["streamer"]
+    return f"✅ Simulado: +1 victoria para @{n_gan} vs @{n_per}. Marcador actual: {w_gan}-{w_per}"
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
