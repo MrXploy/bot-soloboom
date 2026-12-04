@@ -251,7 +251,7 @@ def formatear_tag_categoria(categoria):
     if not categoria:
         return ""
     if categoria.upper() == "MOD":
-        return "👑 MOD SBC👑 "
+        return "👑 MOD SBC "
     return f"[{categoria}] "
 
 
@@ -462,7 +462,7 @@ def check_partida():
         aliados = []
         for otro in jugadores_sb6_en_sala:
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] == jugador["team_id"]:
-                prefijo_mod = "👑 MOD SBC👑 · " if otro.get("categoria", "").upper() == "MOD" else ""
+                prefijo_mod = "👑 MOD SBC · " if otro.get("categoria", "").upper() == "MOD" else ""
                 aliados.append(f"@{otro['streamer']} [{prefijo_mod}{otro['champ']} · {otro['elo_corto']}]")
 
         enemigos = []
@@ -470,7 +470,7 @@ def check_partida():
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]:
                 wins_yo, wins_rival = obtener_h2h(jugador["puuid"], otro["puuid"])
                 texto_h2h = f" · H2H {wins_yo}-{wins_rival}" if (wins_yo > 0 or wins_rival > 0) else ""
-                prefijo_mod = "👑 MOD SBC👑 · " if otro.get("categoria", "").upper() == "MOD" else ""
+                prefijo_mod = "👑 MOD SBC · " if otro.get("categoria", "").upper() == "MOD" else ""
                 enemigos.append(f"@{otro['streamer']} [{prefijo_mod}{otro['champ']} · {otro['elo_corto']}{texto_h2h}]")
 
         estado_j = {
