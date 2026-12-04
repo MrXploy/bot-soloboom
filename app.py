@@ -54,8 +54,9 @@ CAMPEONES = {}            # championId (int) -> nombre del campeón
 CACHE_ELO = {}            # puuid -> (dict_soloq, timestamp)
 CACHE_PARTIDA = {}        # puuid -> (dict_estado, timestamp)
 
-TIEMPO_CACHE_ELO = 900      # 15 minutos
-TIEMPO_CACHE_PARTIDA = 45   # 45 segundos
+TIEMPO_CACHE_ELO = 900       # 15 minutos
+TIEMPO_CACHE_PARTIDA = 45    # 45 segundos
+INACTIVIDAD_SESION = 14400   # 4 horas sin jugar resetean la sesión
 
 
 # --- FUNCIONES DE UPSTASH REDIS (REST API) ---
@@ -190,7 +191,6 @@ def resolver_pendiente_jugador(puuid, match_id_actual=None):
                 redis_cmd("DEL", f"sb6:pendiente:{p}")
 
         elif res.status_code == 404:
-            # Si todavía no impactó en Match-V5 o se cayó, limpiamos si ya pasó mucho tiempo
             pass
     except Exception:
         pass
@@ -251,9 +251,43 @@ cargar_campeones()
 cargar_participantes()
 
 
-# --- CONSULTAS DE ELO, WR Y PARTIDA EN VIVO ---
+# --- CONSULTAS DE ELO, WR, SESIÓN Y PARTIDA EN VIVO ---
+def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
+    """Mantiene la sesión abierta mientras juegue; se resetea tras 4hs de inactividad."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return ""
+
+    clave = f"sb6:sesion:{puuid}"
+    raw = redis_cmd("GET", clave)
+
+    if not raw:
+        snapshot = json.dumps({"w": wins_actual, "l": losses_actual})
+        redis_cmd("SET", clave, snapshot, "EX", str(INACTIVIDAD_SESION))
+        return ""
+
+    try:
+        inicio = json.loads(raw)
+        w_ini = int(inicio.get("w", wins_actual))
+        l_ini = int(inicio.get("l", losses_actual))
+
+        dw = max(0, wins_actual - w_ini)
+        dl = max(0, losses_actual - l_ini)
+        total_s = dw + dl
+
+        # Renovar el reloj de inactividad por 4hs más (sliding window)
+        redis_cmd("EXPIRE", clave, str(INACTIVIDAD_SESION))
+
+        if total_s == 0:
+            return ""
+
+        wr_s = round((dw / total_s) * 100)
+        return f" | Sesión: {dw}V-{dl}D ({wr_s}%)"
+    except Exception:
+        return ""
+
+
 def obtener_datos_soloq(puuid, plataforma):
-    """Devuelve dict con categoria, elo_largo (con WR) y elo_corto (para sala)."""
+    """Devuelve dict con categoria, elo_largo (con WR y sesión) y elo_corto (para sala)."""
     ahora = time.time()
     if puuid in CACHE_ELO:
         datos_guardados, ts = CACHE_ELO[puuid]
@@ -288,12 +322,13 @@ def obtener_datos_soloq(puuid, plataforma):
                     losses = int(entrada.get("losses", 0))
                     total = wins + losses
                     wr_texto = f" · {round((wins / total) * 100)}% WR" if total > 0 else ""
+                    sesion_texto = calcular_sesion_soloq(puuid, wins, losses)
 
                     if tier_raw in ("MASTER", "GRANDMASTER", "CHALLENGER"):
-                        largo = f"{tier} {lp} LP{wr_texto}"
+                        largo = f"{tier} {lp} LP{wr_texto}{sesion_texto}"
                         corto = f"{tier_c} {lp}LP"
                     else:
-                        largo = f"{tier} {rank} {lp} LP{wr_texto}"
+                        largo = f"{tier} {rank} {lp} LP{wr_texto}{sesion_texto}"
                         corto = f"{tier_c}{rank} {lp}LP"
 
                     resultado = {
