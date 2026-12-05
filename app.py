@@ -248,11 +248,22 @@ cargar_participantes()
 
 # --- CONSULTAS DE ELO, WR, SESIÓN Y PARTIDA EN VIVO ---
 def formatear_tag_categoria(categoria):
+    """Tag principal al lado del streamer consultado."""
     if not categoria:
         return ""
     if categoria.upper() == "MOD":
         return "👑 MOD SBC "
-    return f"[{categoria}] "
+    return f"[{categoria.upper()}] "
+
+
+def formatear_tabla_sala(categoria):
+    """Tag de tabla para aliados/enemigos en sala: (HIGH), (MID), (LOW) o (👑 MOD)."""
+    cat = (categoria or "").strip().upper()
+    if not cat:
+        return ""
+    if cat == "MOD":
+        return " (👑 MOD)"
+    return f" ({cat})"
 
 
 def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
@@ -462,16 +473,16 @@ def check_partida():
         aliados = []
         for otro in jugadores_sb6_en_sala:
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] == jugador["team_id"]:
-                prefijo_mod = "👑 MOD SBC · " if otro.get("categoria", "").upper() == "MOD" else ""
-                aliados.append(f"@{otro['streamer']} [{prefijo_mod}{otro['champ']} · {otro['elo_corto']}]")
+                tabla_otro = formatear_tabla_sala(otro.get("categoria"))
+                aliados.append(f"@{otro['streamer']}{tabla_otro} [{otro['champ']} · {otro['elo_corto']}]")
 
         enemigos = []
         for otro in jugadores_sb6_en_sala:
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]:
                 wins_yo, wins_rival = obtener_h2h(jugador["puuid"], otro["puuid"])
                 texto_h2h = f" · H2H {wins_yo}-{wins_rival}" if (wins_yo > 0 or wins_rival > 0) else ""
-                prefijo_mod = "👑 MOD SBC · " if otro.get("categoria", "").upper() == "MOD" else ""
-                enemigos.append(f"@{otro['streamer']} [{prefijo_mod}{otro['champ']} · {otro['elo_corto']}{texto_h2h}]")
+                tabla_otro = formatear_tabla_sala(otro.get("categoria"))
+                enemigos.append(f"@{otro['streamer']}{tabla_otro} [{otro['champ']} · {otro['elo_corto']}{texto_h2h}]")
 
         estado_j = {
             "en_partida": True,
