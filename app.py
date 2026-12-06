@@ -632,9 +632,6 @@ def check_historial():
 
     return respuesta
     
-@app.route("/recap")
-   def recap_page():
-       return app.send_static_file("index.html")
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
