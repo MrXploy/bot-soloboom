@@ -7,6 +7,12 @@ from flask import Flask, request
 
 app = Flask(__name__)
 
+app = Flask(__name__, static_folder="static", static_url_path="")
+
+@app.route("/recap")
+def recap_page():
+    return app.send_static_file("index.html")
+    
 # --- CONFIGURACIÓN Y VARIABLES DE ENTORNO ---
 API_KEY = os.environ.get("RIOT_API_KEY", "").strip()
 UPSTASH_URL = os.environ.get("UPSTASH_REDIS_REST_URL", "").strip().rstrip("/")
