@@ -128,10 +128,15 @@
   <!-- BARRA SUPERIOR DE CONTROLES -->
   <header class="sticky top-0 z-40 bg-sbDark/90 backdrop-blur-md border-b border-sbGold/20">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Marca -->
+      <!-- Marca con Logo SoloBoom -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-sbGold/15 border border-sbGold/40 flex items-center justify-center text-sbGold font-display font-extrabold text-lg">
-          SB
+        <div class="w-10 h-10 rounded-lg bg-sbGold/10 border border-sbGold/35 p-1 flex items-center justify-center shrink-0">
+          <img
+            src="./logo-soloboom.png"
+            alt="SoloBoom VI"
+            onerror="this.outerHTML='<span class=\'text-sbGold font-display font-extrabold text-lg\'>SB</span>'"
+            class="w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(245,196,67,0.4)]"
+          />
         </div>
         <div>
           <div class="flex items-center gap-2">
@@ -146,7 +151,7 @@
         </div>
       </div>
 
-      <!-- Controles de Formato, Logos y Descarga -->
+      <!-- Controles de Formato y Descarga -->
       <div class="flex flex-wrap items-center gap-2">
         <!-- Switch Story / Banner -->
         <div class="inline-flex rounded-lg bg-sbCard p-1 border border-slate-800">
@@ -165,15 +170,6 @@
             <i class="fa-brands fa-x-twitter"></i> Banner X
           </button>
         </div>
-
-        <!-- Botón Personalizar Logos Locales -->
-        <button
-          onclick="toggleLogosModal()"
-          class="px-3 py-2 rounded-lg bg-sbCard hover:bg-surface border border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-          title="Cargar tus archivos de imagen locales (logo SoloBoom, Bonoxs, etc.)"
-        >
-          <i class="fa-solid fa-image text-sbGold"></i> Logos
-        </button>
 
         <!-- Botón Descargar PNG -->
         <button
@@ -233,7 +229,6 @@
               SOLOBOOM
             </span>
 
-            <!-- Emblema central limpio -->
             <div
               id="sb-emblem-container"
               class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0"
@@ -360,21 +355,42 @@
               </div>
             </div>
 
-            <!-- COLUMNA B: RIVALIDADES INTERNAS #SB6 + HITO DEL EVENTO -->
+            <!-- COLUMNA B: CRUCES Y DÚO DEL EVENTO (#SB6) + HITO -->
             <div class="space-y-3">
-              <!-- Rivalidades H2H -->
+              <!-- Cruces H2H y Mejor Compañero -->
               <div>
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-swords text-sbGold"></i> Rivalidades del Evento (#SB6)
+                    <i class="fa-solid fa-swords text-sbGold"></i> Cruces y Dúo (#SB6)
                   </span>
                   <span id="stat-sb6-record" class="text-[10px] font-bold text-sbGold">
                     H2H Global: 0V - 0D
                   </span>
                 </div>
 
+                <!-- Mejor Compañero / Dúo del Evento -->
+                <div class="bg-surface/90 border border-hextech/35 rounded-xl p-2.5 mb-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-hextech block">
+                      🤝 Mejor Compañero / Dúo
+                    </span>
+                    <span id="duo-partner-name" class="font-display font-bold text-sm sm:text-base text-white truncate block">
+                      SIN DÚO
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span id="duo-partner-games" class="text-[10px] text-slate-400 font-semibold"></span>
+                    <span
+                      id="duo-partner-score"
+                      class="px-2 py-1 rounded-md bg-hextech/15 text-hextech font-display font-extrabold text-sm"
+                    >
+                      0-0
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Víctima Favorita y Némesis -->
                 <div class="grid grid-cols-2 gap-2.5">
-                  <!-- Mayor Víctima -->
                   <div class="bg-surface/90 border border-emeraldWin/30 rounded-xl p-2.5 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <span class="text-[9px] font-bold uppercase tracking-wider text-emeraldWin block">
@@ -392,7 +408,6 @@
                     </span>
                   </div>
 
-                  <!-- Némesis -->
                   <div class="bg-surface/90 border border-crimsonLoss/30 rounded-xl p-2.5 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <span class="text-[9px] font-bold uppercase tracking-wider text-crimsonLoss block">
@@ -493,89 +508,10 @@
     </section>
   </main>
 
-  <!-- MODAL PARA CARGAR LOGOS LOCALES -->
-  <div
-    id="logos-modal"
-    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-  >
-    <div class="bg-sbCard border border-sbGold/40 rounded-2xl max-w-md w-full p-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
-          <i class="fa-solid fa-images text-sbGold"></i> Personalizar Logos de la Tarjeta
-        </h2>
-        <button onclick="toggleLogosModal()" class="text-slate-400 hover:text-white">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-300 mt-3 mb-4 leading-relaxed">
-        Si tenés tus archivos locales (<code class="text-sbGold">bonoxs.webp</code>, logo transparente de SoloBoom, etc.), cargalos acá para incrustarlos en la tarjeta antes de descargar el PNG:
-      </p>
-
-      <div class="space-y-3 text-xs">
-        <div>
-          <label class="block font-semibold text-slate-200 mb-1">Emblema Central SB VI (PNG transparente)</label>
-          <input
-            type="file"
-            accept="image/*"
-            onchange="applyCustomLogo(event, 'emblem')"
-            class="w-full text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sbGold/20 file:text-sbGold file:font-semibold hover:file:bg-sbGold/30"
-          />
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-200 mb-1">Sponsor Principal Aurea.gg (PNG / WebP)</label>
-          <input
-            type="file"
-            accept="image/*"
-            onchange="applyCustomLogo(event, 'aurea')"
-            class="w-full text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sbGold/25 file:text-sbGold file:font-semibold hover:file:bg-sbGold/35"
-          />
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-200 mb-1">Logo Sponsor BONOXS (bonoxs.webp / PNG)</label>
-          <input
-            type="file"
-            accept="image/*"
-            onchange="applyCustomLogo(event, 'bonoxs')"
-            class="w-full text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-bonoxsNeon/20 file:text-bonoxsNeon file:font-semibold hover:file:bg-bonoxsNeon/30"
-          />
-        </div>
-
-        <div>
-          <label class="block font-semibold text-slate-200 mb-1">Logo Sponsor Red Bull (PNG transparente)</label>
-          <input
-            type="file"
-            accept="image/*"
-            onchange="applyCustomLogo(event, 'redbull')"
-            class="w-full text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rose-500/20 file:text-rose-400 file:font-semibold hover:file:bg-rose-500/30"
-          />
-        </div>
-      </div>
-
-      <div class="mt-5 pt-3 border-t border-slate-800 flex justify-between">
-        <button
-          onclick="resetCustomAssets()"
-          class="px-3 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white transition"
-        >
-          Restaurar originales
-        </button>
-        <button
-          onclick="toggleLogosModal()"
-          class="px-4 py-1.5 rounded-lg bg-sbGold text-sbDark font-bold text-xs"
-        >
-          Listo
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- LÓGICA Y CONEXIÓN A /static/recap_data.json -->
   <script>
     const DDRAGON_VERSION = "14.23.1";
 
-    // Respaldo mínimo solo si no se encuentra recap_data.json
     const FALLBACK_PLAYERS = [
       {
         streamer: "ENGA10",
@@ -589,7 +525,9 @@
         wr: 58.5,
         kda: 3.42,
         hours: 78,
+        maxStreak: 7,
         h2hTotal: "19V - 11D",
+        duo: { name: "NALNPIR", score: "8-3", games: 11 },
         victim: { name: "1FRQN", score: "5-1" },
         nemesis: { name: "MINMEI_", score: "1-4" },
         highlight: "Participante oficial de SoloBoom VI (#SB6)",
@@ -613,7 +551,6 @@
       const losses = Number(raw.losses || 0);
       const wr = raw.wr !== undefined ? Number(raw.wr).toFixed(1) : (games > 0 ? ((wins / games) * 100).toFixed(1) : "0.0");
 
-      // Arquetipo dinámico según stats o categoría
       let archetype = raw.archetype;
       if (!archetype) {
         if (cat === "MOD") archetype = "GUARDIÁN DEL TORNEO";
@@ -624,9 +561,10 @@
         else archetype = `COMPETIDOR ${cat}`;
       }
 
-      // Extrae racha si aparece en highlight (ej: "Racha máxima de 7 victorias...")
-      let streakBadge = raw.max_streak || "";
-      if (!streakBadge && raw.highlight) {
+      let streakBadge = "";
+      if (raw.maxStreak && Number(raw.maxStreak) > 0) {
+        streakBadge = `Racha: ${raw.maxStreak}V`;
+      } else if (raw.highlight) {
         const m = raw.highlight.match(/Racha máxima de (\d+)/i);
         if (m) streakBadge = `Racha: ${m[1]}V`;
       }
@@ -647,6 +585,7 @@
         hours: Number(raw.hours || 0),
         streak_label: streakBadge || `${raw.region || "LAS"} · #SB6`,
         sb6_h2h: raw.h2hTotal || raw.sb6_h2h || "0V - 0D",
+        duo: raw.duo || { name: "SIN DÚO", score: "0-0", games: 0 },
         victim: raw.victim || { name: "SIN CRUZAR", score: "0-0" },
         nemesis: raw.nemesis || { name: "SIN CRUZAR", score: "0-0" },
         highlight: raw.highlight || "Participante oficial de SoloBoom VI (#SB6)",
@@ -665,7 +604,6 @@
             const list = Array.isArray(json) ? json : (json.players || []);
             if (list.length > 0) {
               PLAYERS_DATA = list.map(normalizePlayer);
-              console.log(`✅ Cargados ${PLAYERS_DATA.length} participantes desde ${url}`);
               return;
             }
           }
@@ -673,7 +611,6 @@
           console.warn(`No se pudo cargar ${url}:`, err);
         }
       }
-      console.warn("⚠️ Usando datos de respaldo locales.");
       PLAYERS_DATA = FALLBACK_PLAYERS.map(normalizePlayer);
     }
 
@@ -780,8 +717,12 @@
         });
       }
 
-      // Rivalidades #SB6
+      // Mejor Compañero / Dúo + Rivalidades #SB6
       document.getElementById("stat-sb6-record").textContent = `H2H Global: ${player.sb6_h2h}`;
+      document.getElementById("duo-partner-name").textContent = (player.duo?.name || "SIN DÚO").toUpperCase();
+      document.getElementById("duo-partner-games").textContent = player.duo?.games > 0 ? `${player.duo.games}P` : "";
+      document.getElementById("duo-partner-score").textContent = player.duo?.score || "0-0";
+
       document.getElementById("rival-victim-name").textContent = (player.victim?.name || "SIN CRUZAR").toUpperCase();
       document.getElementById("rival-victim-score").textContent = player.victim?.score || "0-0";
       document.getElementById("rival-nemesis-name").textContent = (player.nemesis?.name || "SIN CRUZAR").toUpperCase();
@@ -883,7 +824,7 @@
       }
     }
 
-    // Pills rápidas (muestra el jugador actual + los 5 con más partidas del torneo)
+    // Pills rápidas
     function renderQuickPills() {
       const container = document.getElementById("quick-pills");
       const topByGames = [...PLAYERS_DATA]
@@ -942,74 +883,6 @@
       }
     }
 
-    // Modal y carga de logos locales personalizados
-    function toggleLogosModal() {
-      document.getElementById("logos-modal").classList.toggle("hidden");
-    }
-
-    function applyCustomLogo(event, slot) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const dataUrl = e.target.result;
-        if (slot === "emblem") {
-          const emblemImg = document.getElementById("sb-emblem-img");
-          emblemImg.style.display = "block";
-          emblemImg.src = dataUrl;
-        } else if (slot === "aurea") {
-          document.getElementById("sponsor-slot-aurea").innerHTML = `
-            <img src="${dataUrl}" alt="Aurea.gg" class="h-7 sm:h-8 max-w-[130px] object-contain" />
-          `;
-        } else if (slot === "bonoxs") {
-          document.getElementById("sponsor-slot-bonoxs").innerHTML = `
-            <img src="${dataUrl}" alt="BONOXS" class="max-h-5 sm:max-h-6 max-w-[86px] sm:max-w-[98px] w-auto object-contain" />
-          `;
-        } else if (slot === "redbull") {
-          document.getElementById("sponsor-slot-redbull").innerHTML = `
-            <img src="${dataUrl}" alt="Red Bull" class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[94px] w-auto object-contain" />
-          `;
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetCustomAssets() {
-      const emblemImg = document.getElementById("sb-emblem-img");
-      emblemImg.style.display = "block";
-      emblemImg.src = "./logo-soloboom.png";
-
-      document.getElementById("sponsor-slot-redbull").innerHTML = `
-        <img
-          src="./redbull.png"
-          alt="Red Bull"
-          onerror="this.outerHTML='<svg class=\'h-8 sm:h-9 w-auto\' viewBox=\'0 0 120 44\' fill=\'none\'><circle cx=\'60\' cy=\'18\' r=\'11\' fill=\'#F5C443\'/><path d=\'M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M51 17l6 3-4 4-5-3 3-4z\' fill=\'#E11D48\'/><path d=\'M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M69 17l-6 3 4 4 5-3-3-4z\' fill=\'#E11D48\'/><text x=\'60\' y=\'40\' text-anchor=\'middle\' fill=\'#E11D48\' font-family=\'Inter, sans-serif\' font-weight=\'900\' font-size=\'11.5\' letter-spacing=\'0.5\'>Red Bull</text></svg>'"
-          class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[94px] w-auto object-contain"
-        />
-      `;
-
-      document.getElementById("sponsor-slot-aurea").innerHTML = `
-        <div class="flex items-center gap-1.5">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L2 22h5.2l4.8-10.2L16.8 22H22L12 2zm0 11.5L9.2 19h5.6L12 13.5z" />
-          </svg>
-          <span class="font-display font-extrabold text-xl sm:text-2xl text-sbGold tracking-tight leading-none">
-            Aurea.gg
-          </span>
-        </div>
-      `;
-
-      document.getElementById("sponsor-slot-bonoxs").innerHTML = `
-        <img
-          src="./bonoxs.webp"
-          alt="BONOXS"
-          onerror="this.outerHTML='<svg class=\'w-full max-w-[86px] sm:max-w-[98px] h-auto\' viewBox=\'0 0 210 42\' fill=\'none\'><text x=\'105\' y=\'31\' text-anchor=\'middle\' fill=\'#EEFF00\' font-family=\'Rajdhani, sans-serif\' font-weight=\'800\' font-size=\'33\' letter-spacing=\'3\'>BONOXS</text></svg>'"
-          class="max-h-5 sm:max-h-6 max-w-[86px] sm:max-w-[98px] w-auto object-contain"
-        />
-      `;
-    }
-
     // Inicializar al cargar
     window.addEventListener("DOMContentLoaded", async () => {
       await loadRecapData();
@@ -1024,7 +897,6 @@
         }
       }
 
-      // Arranca mostrando por defecto a ENGA10 si está en la lista, o al jugador con más partidas
       const defaultPlayer =
         PLAYERS_DATA.find((p) => p.streamer === "ENGA10") ||
         [...PLAYERS_DATA].sort((a, b) => b.games - a.games)[0];
