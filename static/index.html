@@ -196,7 +196,7 @@
         <input
           id="search-input"
           type="text"
-          placeholder="Buscá tu nombre de Streamer o Riot ID (ej: ENGA10, NALNPIR, 1FRQN)..."
+          placeholder="Buscá tu nombre de Streamer o Riot ID entre los 569 participantes..."
           autocomplete="off"
           class="w-full pl-11 pr-4 py-3 rounded-xl bg-sbCard border border-slate-700/80 focus:border-sbGold focus:ring-2 focus:ring-sbGold/20 outline-none text-sm text-white placeholder-slate-400 transition"
         />
@@ -233,7 +233,7 @@
               SOLOBOOM
             </span>
 
-            <!-- Emblema central limpio (usa ./logo-soloboom.png si existe en la carpeta o logo custom) -->
+            <!-- Emblema central limpio -->
             <div
               id="sb-emblem-container"
               class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0"
@@ -257,7 +257,6 @@
         <div class="relative z-10 mx-4 sm:mx-5 mb-4 rounded-xl bg-sbCard/95 border border-sbGold/75 shadow-xl overflow-hidden">
           <!-- Franja superior con identificación del jugador -->
           <div class="px-4 pt-3.5 pb-3 border-b border-sbGold/30 relative">
-            <!-- Muesca dorada decorativa estilo identidad SB VI -->
             <div class="absolute right-0 bottom-0 w-28 h-1 bg-sbGold"></div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -269,12 +268,12 @@
                 HIGH ELO
               </span>
 
-              <!-- Arquetipo / Título meme -->
+              <!-- Arquetipo / Título -->
               <span
                 id="card-archetype"
                 class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-hextech/15 text-hextech border border-hextech/30"
               >
-                <i class="fa-solid fa-bolt"></i> EL INSOMNE
+                <i class="fa-solid fa-bolt"></i> COMPETIDOR #SB6
               </span>
             </div>
 
@@ -285,14 +284,14 @@
                   id="card-streamer"
                   class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-wide truncate leading-none"
                 >
-                  ENGA10
+                  CARGANDO...
                 </h1>
                 <p id="card-riotid" class="text-xs text-slate-400 font-medium mt-1 truncate">
-                  Enga#SB6 · <span class="text-white font-semibold">LAS</span>
+                  — · <span class="text-white font-semibold">LAS</span>
                 </p>
               </div>
 
-              <!-- Rango Final + Icono de Liga + Variación LP -->
+              <!-- Rango Final + Icono de Liga -->
               <div class="flex items-center gap-2.5 bg-surface border border-sbGold/30 rounded-lg px-2.5 py-1.5 shrink-0">
                 <img
                   id="card-elo-icon"
@@ -305,17 +304,17 @@
                 <div class="text-right">
                   <span class="block text-[9px] uppercase tracking-wider text-slate-400 font-bold">Cierre SoloQ</span>
                   <span id="card-elo" class="font-display font-bold text-base sm:text-lg text-white leading-tight block">
-                    Master 340 LP
+                    —
                   </span>
                   <span id="card-lp-delta" class="text-[10px] font-bold text-emeraldWin">
-                    +285 LP en evento
+                    SoloBoom VI
                   </span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CUERPO ADAPTATIVO (Cambia entre 1 columna en Story y 2 columnas en Banner X) -->
+          <!-- CUERPO ADAPTATIVO -->
           <div id="card-body-grid" class="p-4 space-y-4">
             <!-- COLUMNA A: MÉTRICAS HERO + TOP 3 CAMPEONES -->
             <div class="space-y-4">
@@ -324,25 +323,25 @@
                 <div class="bg-surface/90 border border-slate-800 rounded-xl p-2.5 text-center">
                   <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Partidas</span>
                   <span id="stat-games" class="font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight">
-                    142
+                    0
                   </span>
-                  <span id="stat-wl" class="block text-[10px] text-slate-300 font-medium">83V - 59D</span>
+                  <span id="stat-wl" class="block text-[10px] text-slate-300 font-medium">0V - 0D</span>
                 </div>
 
                 <div class="bg-surface/90 border border-slate-800 rounded-xl p-2.5 text-center">
                   <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Winrate</span>
                   <span id="stat-wr" class="font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight">
-                    58.5%
+                    0.0%
                   </span>
-                  <span id="stat-kda" class="block text-[10px] text-slate-300 font-medium">3.42 KDA</span>
+                  <span id="stat-kda" class="block text-[10px] text-slate-300 font-medium">0.00 KDA</span>
                 </div>
 
                 <div class="bg-surface/90 border border-slate-800 rounded-xl p-2.5 text-center">
                   <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Vicio Total</span>
                   <span id="stat-hours" class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
-                    78h
+                    0h
                   </span>
-                  <span id="stat-streak" class="block text-[10px] text-hextech font-medium">Racha: 7V</span>
+                  <span id="stat-streak" class="block text-[10px] text-hextech font-medium">#SB6</span>
                 </div>
               </div>
 
@@ -352,7 +351,7 @@
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                     <i class="fa-solid fa-crown text-sbGold"></i> Campeones más jugados
                   </span>
-                  <span class="text-[10px] text-slate-400">21 días de torneo</span>
+                  <span class="text-[10px] text-slate-400">SoloQ #SB6</span>
                 </div>
 
                 <div id="top-champions-list" class="grid grid-cols-3 gap-2.5">
@@ -370,7 +369,7 @@
                     <i class="fa-solid fa-swords text-sbGold"></i> Rivalidades del Evento (#SB6)
                   </span>
                   <span id="stat-sb6-record" class="text-[10px] font-bold text-sbGold">
-                    H2H Global: 19V - 11D
+                    H2H Global: 0V - 0D
                   </span>
                 </div>
 
@@ -382,14 +381,14 @@
                         🎯 Víctima Fav.
                       </span>
                       <span id="rival-victim-name" class="font-display font-bold text-sm sm:text-base text-white truncate block">
-                        1FRQN
+                        SIN CRUZAR
                       </span>
                     </div>
                     <span
                       id="rival-victim-score"
                       class="px-2 py-1 rounded-md bg-emeraldWin/15 text-emeraldWin font-display font-extrabold text-sm shrink-0"
                     >
-                      5-1
+                      0-0
                     </span>
                   </div>
 
@@ -400,14 +399,14 @@
                         💀 Tu Némesis
                       </span>
                       <span id="rival-nemesis-name" class="font-display font-bold text-sm sm:text-base text-white truncate block">
-                        MINMEI_
+                        SIN CRUZAR
                       </span>
                     </div>
                     <span
                       id="rival-nemesis-score"
                       class="px-2 py-1 rounded-md bg-crimsonLoss/15 text-crimsonLoss font-display font-extrabold text-sm shrink-0"
                     >
-                      1-4
+                      0-0
                     </span>
                   </div>
                 </div>
@@ -418,7 +417,7 @@
                 <div class="flex items-start sm:items-center gap-2 min-w-0">
                   <span class="text-base leading-none mt-0.5 sm:mt-0 shrink-0">🔥</span>
                   <p id="card-highlight" class="text-xs text-slate-200 leading-snug break-words">
-                    Mejor partida: <strong class="text-sbGold">19/2/11</strong> con Lee Sin (31m)
+                    Participante oficial de SoloBoom VI (#SB6)
                   </p>
                 </div>
                 <span class="text-[10px] font-mono text-slate-400 shrink-0">#SB6</span>
@@ -436,10 +435,11 @@
             </div>
           </div>
         </div>
+
         <!-- 3. FRANJA INFERIOR OFICIAL DE SPONSORS (Red Bull · Aurea.gg · BONOXS) -->
         <div class="relative z-10 bg-sbDark/95 border-t border-sbGold/35 px-4 sm:px-6 pt-5 pb-4">
           <div class="flex items-center justify-between gap-2 sm:gap-4">
-            <!-- Sponsor Izquierda: Red Bull (carga ./redbull.png con fallback SVG) -->
+            <!-- Sponsor Izquierda: Red Bull -->
             <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
               <div id="sponsor-slot-redbull" class="w-full h-full flex items-center justify-center">
                 <img
@@ -471,15 +471,7 @@
               </div>
             </div>
 
-            <!-- Sponsor Derecha: BONOXS (caja de ancho fijo idéntico a Red Bull) -->
-            <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
-              <div id="sponsor-slot-bonoxs" class="w-full h-full flex items-center justify-center">
-                <svg class="w-full max-w-[86px] sm:max-w-[98px] h-auto" viewBox="0 0 210 42" fill="none">
-                  <text
-                    x="105"
-                    y="31"
-                    text-anchor="middle"
-            <!-- Sponsor Derecha: BONOXS (carga ./bonoxs.webp con fallback SVG) -->
+            <!-- Sponsor Derecha: BONOXS -->
             <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
               <div id="sponsor-slot-bonoxs" class="w-full h-full flex items-center justify-center">
                 <img
@@ -579,142 +571,115 @@
     </div>
   </div>
 
-  <!-- LÓGICA Y BASE DE DATOS DE JUGADORES -->
+  <!-- LÓGICA Y CONEXIÓN A /static/recap_data.json -->
   <script>
     const DDRAGON_VERSION = "14.23.1";
 
-    // =========================================================================
-    // BASE DE DATOS DE PARTICIPANTES (#SB6)
-    // Podés reemplazar este array con el JSON generado por tu script de Python
-    // =========================================================================
-    const PLAYERS_DATA = [
+    // Respaldo mínimo solo si no se encuentra recap_data.json
+    const FALLBACK_PLAYERS = [
       {
-        streamer: "enga10",
-        riot_id: "Enga#SB6",
+        streamer: "ENGA10",
+        riotId: "Enga#SB6",
         region: "LAS",
-        categoria: "HIGH",
+        category: "HIGH",
         elo: "Master 340 LP",
-        lp_delta: "+285 LP en evento",
-        archetype: "VERDUGO DE HIGH ELO",
         games: 142,
         wins: 83,
         losses: 59,
-        kda: "3.42",
+        wr: 58.5,
+        kda: 3.42,
         hours: 78,
-        max_streak: "7V",
-        sb6_h2h: "19V - 11D",
-        victim: { name: "1frqn", score: "5-1" },
-        nemesis: { name: "Minmei_", score: "1-4" },
-        highlight: "Mejor partida: 19/2/11 con Lee Sin (31m)",
-        top_champions: [
+        h2hTotal: "19V - 11D",
+        victim: { name: "1FRQN", score: "5-1" },
+        nemesis: { name: "MINMEI_", score: "1-4" },
+        highlight: "Participante oficial de SoloBoom VI (#SB6)",
+        topChamps: [
           { id: "LeeSin", name: "Lee Sin", games: 46, wr: 63 },
           { id: "Viego", name: "Viego", games: 31, wr: 58 },
           { id: "Nidalee", name: "Nidalee", games: 22, wr: 54 },
         ],
       },
-      {
-        streamer: "nalnpir",
-        riot_id: "NALNPIR#LAS",
-        region: "LAS",
-        categoria: "MOD",
-        elo: "Challenger 980 LP",
-        lp_delta: "+410 LP en evento",
-        archetype: "GUARDIÁN DEL TORNEO",
-        games: 168,
-        wins: 104,
-        losses: 64,
-        kda: "4.15",
-        hours: 92,
-        max_streak: "11V",
-        sb6_h2h: "24V - 9D",
-        victim: { name: "enga10", score: "4-1" },
-        nemesis: { name: "Kray", score: "2-3" },
-        highlight: "Racha invicta de 11 partidas seguidas en Challenger",
-        top_champions: [
-          { id: "Sylas", name: "Sylas", games: 52, wr: 67 },
-          { id: "Akali", name: "Akali", games: 38, wr: 61 },
-          { id: "Yone", name: "Yone", games: 27, wr: 59 },
-        ],
-      },
-      {
-        streamer: "1frqn",
-        riot_id: "1frqn#LAS",
-        region: "LAS",
-        categoria: "HIGH",
-        elo: "Master 290 LP",
-        lp_delta: "+210 LP en evento",
-        archetype: "EL INSOMNE DE LAS",
-        games: 189,
-        wins: 102,
-        losses: 87,
-        kda: "3.18",
-        hours: 104,
-        max_streak: "8V",
-        sb6_h2h: "16V - 15D",
-        victim: { name: "thewarsor_", score: "4-0" },
-        nemesis: { name: "enga10", score: "1-5" },
-        highlight: "42 partidas jugadas después de las 03:00 AM",
-        top_champions: [
-          { id: "Jinx", name: "Jinx", games: 64, wr: 59 },
-          { id: "Kaisa", name: "Kai'Sa", games: 49, wr: 53 },
-          { id: "Ezreal", name: "Ezreal", games: 34, wr: 50 },
-        ],
-      },
-      {
-        streamer: "thewarsor_",
-        riot_id: "Warsor#SB6",
-        region: "LAS",
-        categoria: "MID",
-        elo: "Diamante I 80 LP",
-        lp_delta: "+340 LP en evento",
-        archetype: "REY DEL REMONTADÓN",
-        games: 124,
-        wins: 69,
-        losses: 55,
-        kda: "2.95",
-        hours: 68,
-        max_streak: "6V",
-        sb6_h2h: "12V - 10D",
-        victim: { name: "Hexed", score: "3-0" },
-        nemesis: { name: "1frqn", score: "0-4" },
-        highlight: "Subió de Esmeralda II a Diamante I durante #SB6",
-        top_champions: [
-          { id: "Ahri", name: "Ahri", games: 51, wr: 61 },
-          { id: "Orianna", name: "Orianna", games: 33, wr: 55 },
-          { id: "Syndra", name: "Syndra", games: 20, wr: 50 },
-        ],
-      },
-      {
-        streamer: "Minmei_",
-        riot_id: "Minmei#SB6",
-        region: "LAS",
-        categoria: "LOW",
-        elo: "Esmeralda II 45 LP",
-        lp_delta: "+390 LP en evento",
-        archetype: "MVP DE LA TABLA LOW",
-        games: 115,
-        wins: 68,
-        losses: 47,
-        kda: "4.60",
-        hours: 62,
-        max_streak: "9V",
-        sb6_h2h: "14V - 6D",
-        victim: { name: "enga10", score: "4-1" },
-        nemesis: { name: "nalnpir", score: "0-2" },
-        highlight: "Mayor promedio de visión y asistencias de la tabla Low",
-        top_champions: [
-          { id: "Lulu", name: "Lulu", games: 48, wr: 65 },
-          { id: "Nami", name: "Nami", games: 32, wr: 59 },
-          { id: "Milio", name: "Milio", games: 19, wr: 58 },
-        ],
-      },
     ];
 
-    let currentPlayer = PLAYERS_DATA[0];
+    let PLAYERS_DATA = [];
+    let currentPlayer = null;
     let currentMode = "story";
+
+    // Normaliza los campos del JSON generado por Python
+    function normalizePlayer(raw) {
+      const cat = (raw.category || raw.categoria || "HIGH").toUpperCase();
+      const games = Number(raw.games || 0);
+      const wins = Number(raw.wins || 0);
+      const losses = Number(raw.losses || 0);
+      const wr = raw.wr !== undefined ? Number(raw.wr).toFixed(1) : (games > 0 ? ((wins / games) * 100).toFixed(1) : "0.0");
+
+      // Arquetipo dinámico según stats o categoría
+      let archetype = raw.archetype;
+      if (!archetype) {
+        if (cat === "MOD") archetype = "GUARDIÁN DEL TORNEO";
+        else if ((raw.highlight || "").includes("OTP")) archetype = "MAESTRO OTP";
+        else if ((raw.highlight || "").includes("madrugada")) archetype = "EL INSOMNE DE #SB6";
+        else if ((raw.highlight || "").includes("Racha")) archetype = "IMPARABLE EN SOLOQ";
+        else if (games >= 150) archetype = "VICIOSO OFICIAL";
+        else archetype = `COMPETIDOR ${cat}`;
+      }
+
+      // Extrae racha si aparece en highlight (ej: "Racha máxima de 7 victorias...")
+      let streakBadge = raw.max_streak || "";
+      if (!streakBadge && raw.highlight) {
+        const m = raw.highlight.match(/Racha máxima de (\d+)/i);
+        if (m) streakBadge = `Racha: ${m[1]}V`;
+      }
+
+      return {
+        streamer: (raw.streamer || "JUGADOR").toUpperCase(),
+        riot_id: raw.riotId || raw.riot_id || "Sin Riot ID",
+        region: (raw.region || "LAS").toUpperCase(),
+        categoria: cat,
+        elo: raw.elo || "Unranked",
+        lp_delta: raw.lp_delta || `${games} partidas en #SB6`,
+        archetype: archetype,
+        games: games,
+        wins: wins,
+        losses: losses,
+        wr: wr,
+        kda: Number(raw.kda || 0).toFixed(2),
+        hours: Number(raw.hours || 0),
+        streak_label: streakBadge || `${raw.region || "LAS"} · #SB6`,
+        sb6_h2h: raw.h2hTotal || raw.sb6_h2h || "0V - 0D",
+        victim: raw.victim || { name: "SIN CRUZAR", score: "0-0" },
+        nemesis: raw.nemesis || { name: "SIN CRUZAR", score: "0-0" },
+        highlight: raw.highlight || "Participante oficial de SoloBoom VI (#SB6)",
+        top_champions: raw.topChamps || raw.top_champions || [],
+      };
+    }
+
+    // Carga los 569 jugadores desde /static/recap_data.json
+    async function loadRecapData() {
+      const urls = ["/static/recap_data.json", "./recap_data.json"];
+      for (const url of urls) {
+        try {
+          const res = await fetch(`${url}?v=${Date.now()}`);
+          if (res.ok) {
+            const json = await res.json();
+            const list = Array.isArray(json) ? json : (json.players || []);
+            if (list.length > 0) {
+              PLAYERS_DATA = list.map(normalizePlayer);
+              console.log(`✅ Cargados ${PLAYERS_DATA.length} participantes desde ${url}`);
+              return;
+            }
+          }
+        } catch (err) {
+          console.warn(`No se pudo cargar ${url}:`, err);
+        }
+      }
+      console.warn("⚠️ Usando datos de respaldo locales.");
+      PLAYERS_DATA = FALLBACK_PLAYERS.map(normalizePlayer);
+    }
 
     // Renderizar tarjeta de jugador
     function renderPlayerCard(player) {
+      if (!player) return;
       currentPlayer = player;
       const card = document.getElementById("recap-card");
       card.classList.remove("animate-card");
@@ -734,12 +699,12 @@
           "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-display font-extrabold tracking-wider uppercase bg-sbGold/15 text-sbGold border border-sbGold/40";
       }
 
-      // Identidad (Streamer en mayúsculas sin @)
-      document.getElementById("card-archetype").innerHTML = `<i class="fa-solid fa-bolt"></i> ${player.archetype || "COMPETIDOR #SB6"}`;
-      document.getElementById("card-streamer").textContent = (player.streamer || "").toUpperCase();
-      document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region || "LAS"}</span>`;
-      document.getElementById("card-elo").textContent = player.elo || "Unranked";
-      document.getElementById("card-lp-delta").textContent = player.lp_delta || "";
+      // Identidad
+      document.getElementById("card-archetype").innerHTML = `<i class="fa-solid fa-bolt"></i> ${player.archetype}`;
+      document.getElementById("card-streamer").textContent = player.streamer;
+      document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region}</span>`;
+      document.getElementById("card-elo").textContent = player.elo;
+      document.getElementById("card-lp-delta").textContent = player.lp_delta;
 
       // Icono oficial del Elo
       const eloIconEl = document.getElementById("card-elo-icon");
@@ -773,59 +738,58 @@
       }
 
       // Stats Hero
-      const wr = player.games > 0 ? ((player.wins / player.games) * 100).toFixed(1) : "0.0";
       document.getElementById("stat-games").textContent = player.games;
       document.getElementById("stat-wl").textContent = `${player.wins}V - ${player.losses}D`;
-      document.getElementById("stat-wr").textContent = `${wr}%`;
+      document.getElementById("stat-wr").textContent = `${player.wr}%`;
       document.getElementById("stat-kda").textContent = `${player.kda} KDA`;
       document.getElementById("stat-hours").textContent = `${player.hours}h`;
-      document.getElementById("stat-streak").textContent = `Racha: ${player.max_streak}`;
+      document.getElementById("stat-streak").textContent = player.streak_label;
 
       // Top 3 Campeones
       const champsContainer = document.getElementById("top-champions-list");
       champsContainer.innerHTML = "";
-      (player.top_champions || []).slice(0, 3).forEach((champ, idx) => {
-        const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champ.id}.png`;
-        const borderAccent = idx === 0 ? "border-sbGold/60" : "border-slate-800";
-        champsContainer.innerHTML += `
-          <div class="bg-surface/95 border ${borderAccent} rounded-xl p-2 text-center flex flex-col items-center">
-            <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-b from-sbGold to-amber-700 mb-1.5">
-              <img
-                src="${iconUrl}"
-                alt="${champ.name}"
-                crossorigin="anonymous"
-                onerror="this.src='https://placehold.co/64x64/131720/F5C443?text=${champ.name[0]}'"
-                class="w-full h-full rounded-full object-cover"
-              />
-              <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-sbDark border border-sbGold text-[10px] font-display font-extrabold text-sbGold flex items-center justify-center">
-                #${idx + 1}
-              </span>
+      const topChamps = (player.top_champions || []).slice(0, 3);
+      if (topChamps.length === 0) {
+        champsContainer.innerHTML = `<div class="col-span-3 text-center text-xs text-slate-400 py-4 bg-surface/50 rounded-xl border border-slate-800">Sin partidas rankeds registradas en #SB6</div>`;
+      } else {
+        topChamps.forEach((champ, idx) => {
+          const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champ.id}.png`;
+          const borderAccent = idx === 0 ? "border-sbGold/60" : "border-slate-800";
+          champsContainer.innerHTML += `
+            <div class="bg-surface/95 border ${borderAccent} rounded-xl p-2 text-center flex flex-col items-center">
+              <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-b from-sbGold to-amber-700 mb-1.5">
+                <img
+                  src="${iconUrl}"
+                  alt="${champ.name}"
+                  crossorigin="anonymous"
+                  onerror="this.src='https://placehold.co/64x64/131720/F5C443?text=${(champ.name || "?")[0]}'"
+                  class="w-full h-full rounded-full object-cover"
+                />
+                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-sbDark border border-sbGold text-[10px] font-display font-extrabold text-sbGold flex items-center justify-center">
+                  #${idx + 1}
+                </span>
+              </div>
+              <span class="font-display font-bold text-xs sm:text-sm text-white truncate w-full">${champ.name}</span>
+              <div class="flex items-center justify-center gap-1.5 text-[10px] mt-0.5">
+                <span class="text-slate-400 font-semibold">${champ.games}P</span>
+                <span class="text-slate-600">·</span>
+                <span class="text-emeraldWin font-bold">${champ.wr}%</span>
+              </div>
             </div>
-            <span class="font-display font-bold text-xs sm:text-sm text-white truncate w-full">${champ.name}</span>
-            <div class="flex items-center justify-center gap-1.5 text-[10px] mt-0.5">
-              <span class="text-slate-400 font-semibold">${champ.games}P</span>
-              <span class="text-slate-600">·</span>
-              <span class="text-emeraldWin font-bold">${champ.wr}%</span>
-            </div>
-          </div>
-        `;
-      });
+          `;
+        });
+      }
 
-      // Rivalidades #SB6 (en mayúsculas sin @)
-      document.getElementById("stat-sb6-record").textContent = `H2H Global: ${player.sb6_h2h || "0V - 0D"}`;
-      document.getElementById("rival-victim-name").textContent = player.victim?.name
-        ? player.victim.name.toUpperCase()
-        : "SIN DATOS";
+      // Rivalidades #SB6
+      document.getElementById("stat-sb6-record").textContent = `H2H Global: ${player.sb6_h2h}`;
+      document.getElementById("rival-victim-name").textContent = (player.victim?.name || "SIN CRUZAR").toUpperCase();
       document.getElementById("rival-victim-score").textContent = player.victim?.score || "0-0";
-      document.getElementById("rival-nemesis-name").textContent = player.nemesis?.name
-        ? player.nemesis.name.toUpperCase()
-        : "SIN DATOS";
+      document.getElementById("rival-nemesis-name").textContent = (player.nemesis?.name || "SIN CRUZAR").toUpperCase();
       document.getElementById("rival-nemesis-score").textContent = player.nemesis?.score || "0-0";
 
       // Hito destacado
-      document.getElementById("card-highlight").textContent = player.highlight || "Participante oficial de SoloBoom VI";
+      document.getElementById("card-highlight").textContent = player.highlight;
 
-      // Actualizar pills activas
       renderQuickPills();
     }
 
@@ -858,7 +822,7 @@
       }
     }
 
-    // Buscador con autocompletado
+    // Buscador con autocompletado entre los 569 participantes
     const searchInput = document.getElementById("search-input");
     const searchDropdown = document.getElementById("search-dropdown");
 
@@ -874,7 +838,7 @@
           p.streamer.toLowerCase().includes(q) ||
           p.riot_id.toLowerCase().includes(q) ||
           (p.categoria || "").toLowerCase().includes(q)
-      ).slice(0, 8);
+      ).slice(0, 10);
 
       if (matches.length === 0) {
         searchDropdown.innerHTML = `<div class="px-4 py-3 text-xs text-slate-400">No se encontró ningún participante con "${searchInput.value}"</div>`;
@@ -884,16 +848,17 @@
 
       searchDropdown.innerHTML = matches
         .map((p) => {
-          const tag = p.categoria.toUpperCase() === "MOD" ? "👑 MOD SBC" : `${p.categoria.toUpperCase()} ELO`;
+          const tag = p.categoria === "MOD" ? "👑 MOD SBC" : `${p.categoria} ELO`;
+          const safeStreamer = p.streamer.replace(/'/g, "\\'");
           return `
             <button
               type="button"
-              onclick="selectPlayerByStreamer('${p.streamer}')"
+              onclick="selectPlayerByStreamer('${safeStreamer}')"
               class="w-full px-4 py-2.5 text-left hover:bg-surface flex items-center justify-between border-b border-slate-800/60 last:border-0 transition"
             >
               <div>
-                <span class="font-bold text-sm text-white">${p.streamer.toUpperCase()}</span>
-                <span class="text-xs text-slate-400 ml-2">${p.riot_id}</span>
+                <span class="font-bold text-sm text-white">${p.streamer}</span>
+                <span class="text-xs text-slate-400 ml-2">${p.riot_id} · ${p.games}P</span>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sbGold/15 text-sbGold">${tag}</span>
             </button>
@@ -918,21 +883,30 @@
       }
     }
 
-    // Pills rápidas de ejemplo
+    // Pills rápidas (muestra el jugador actual + los 5 con más partidas del torneo)
     function renderQuickPills() {
       const container = document.getElementById("quick-pills");
-      container.innerHTML = PLAYERS_DATA.map((p) => {
-        const isActive = p.streamer === currentPlayer.streamer;
-        const isMod = (p.categoria || "").toUpperCase() === "MOD";
+      const topByGames = [...PLAYERS_DATA]
+        .sort((a, b) => b.games - a.games)
+        .slice(0, 5);
+
+      const featured = currentPlayer && !topByGames.some((p) => p.streamer === currentPlayer.streamer)
+        ? [currentPlayer, ...topByGames.slice(0, 4)]
+        : topByGames;
+
+      container.innerHTML = featured.map((p) => {
+        const isActive = currentPlayer && p.streamer === currentPlayer.streamer;
+        const isMod = p.categoria === "MOD";
+        const safeStreamer = p.streamer.replace(/'/g, "\\'");
         const activeClass = isActive
           ? "bg-sbGold text-sbDark border-sbGold font-bold"
           : "bg-sbCard text-slate-300 border-slate-800 hover:border-sbGold/50";
         return `
           <button
-            onclick="selectPlayerByStreamer('${p.streamer}')"
+            onclick="selectPlayerByStreamer('${safeStreamer}')"
             class="px-3 py-1 rounded-full text-xs border transition ${activeClass}"
           >
-            ${isMod ? "👑 " : ""}${p.streamer.toUpperCase()}
+            ${isMod ? "👑 " : ""}${p.streamer}
           </button>
         `;
       }).join("");
@@ -957,7 +931,7 @@
         });
 
         const link = document.createElement("a");
-        link.download = `SoloBoomVI-Recap-${currentPlayer.streamer.toUpperCase()}.png`;
+        link.download = `SoloBoomVI-Recap-${currentPlayer.streamer}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       } catch (err) {
@@ -1037,7 +1011,9 @@
     }
 
     // Inicializar al cargar
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadRecapData();
+
       const urlParams = new URLSearchParams(window.location.search);
       const paramPlayer = urlParams.get("player");
       if (paramPlayer) {
@@ -1047,7 +1023,12 @@
           return;
         }
       }
-      renderPlayerCard(PLAYERS_DATA[0]);
+
+      // Arranca mostrando por defecto a ENGA10 si está en la lista, o al jugador con más partidas
+      const defaultPlayer =
+        PLAYERS_DATA.find((p) => p.streamer === "ENGA10") ||
+        [...PLAYERS_DATA].sort((a, b) => b.games - a.games)[0];
+      renderPlayerCard(defaultPlayer);
     });
   </script>
 </body>
