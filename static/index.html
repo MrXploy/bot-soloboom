@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <!-- Font Awesome Icons (UI externa) -->
+  <!-- Font Awesome Icons -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -47,9 +47,6 @@
     };
   </script>
 
-  <!-- html-to-image para exportar tarjeta PNG en alta resolución sin desfases -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
-
   <style>
     body {
       background-color: #07090e;
@@ -60,7 +57,6 @@
       min-height: 100vh;
     }
 
-    /* Fondo Hextech oscuro de la tarjeta exportable */
     .sb-card-bg {
       background:
         radial-gradient(circle at 50% 0%, rgba(245, 196, 67, 0.2), transparent 55%),
@@ -71,7 +67,6 @@
       overflow: hidden;
     }
 
-    /* Líneas laterales Hextech decorativas */
     .sb-card-bg::before {
       content: "";
       position: absolute;
@@ -83,7 +78,6 @@
       pointer-events: none;
     }
 
-    /* Modos de relación de aspecto (Story 9:16 vs Banner Twitter 16:9) */
     .mode-story {
       width: 100%;
       max-width: 460px;
@@ -94,7 +88,6 @@
       max-width: 780px;
     }
 
-    /* Animación suave al cambiar de jugador o vista */
     @keyframes cardPop {
       0% {
         opacity: 0.4;
@@ -110,7 +103,6 @@
       animation: cardPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Scrollbar sutil */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -153,7 +145,6 @@
 
       <!-- Pestañas de Vista (Jugador vs Global) + Controles de Exportación -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Switch Vista: Jugador / Stats Globales -->
         <div class="inline-flex rounded-lg bg-sbCard p-1 border border-slate-700/80">
           <button
             id="tab-view-player"
@@ -171,7 +162,6 @@
           </button>
         </div>
 
-        <!-- Switch Story / Banner (Solo visible en vista Jugador) -->
         <div id="player-format-switch" class="inline-flex rounded-lg bg-sbCard p-1 border border-slate-800">
           <button
             id="btn-mode-story"
@@ -189,7 +179,6 @@
           </button>
         </div>
 
-        <!-- Botón Descargar PNG -->
         <button
           id="btn-download"
           onclick="downloadActivePNG()"
@@ -207,29 +196,25 @@
     <!-- VISTA 1: RECAP INDIVIDUAL POR JUGADOR                     -->
     <!-- ========================================================= -->
     <div id="view-player">
-      <!-- BUSCADOR DE PARTICIPANTES Y SELECTOR RÁPIDO -->
       <section class="max-w-2xl mx-auto mb-7">
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
           <input
             id="search-input"
             type="text"
-            placeholder="Buscá tu nombre de Streamer o Riot ID entre los 569 participantes..."
+            placeholder="Buscá tu nombre de Streamer o Riot ID entre los participantes..."
             autocomplete="off"
             class="w-full pl-11 pr-4 py-3 rounded-xl bg-sbCard border border-slate-700/80 focus:border-sbGold focus:ring-2 focus:ring-sbGold/20 outline-none text-sm text-white placeholder-slate-400 transition"
           />
-          <!-- Lista desplegable de resultados -->
           <div
             id="search-dropdown"
             class="hidden absolute left-0 right-0 mt-1.5 bg-sbCard border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-30 max-h-64 overflow-y-auto"
           ></div>
         </div>
 
-        <!-- Pills de acceso rápido -->
         <div id="quick-pills" class="flex flex-wrap items-center justify-center gap-2 mt-3"></div>
       </section>
 
-      <!-- ÁREA DE PREVISUALIZACIÓN DE LA TARJETA DE JUGADOR -->
       <section class="flex flex-col items-center justify-center">
         <div
           id="recap-card"
@@ -244,7 +229,6 @@
               </span>
             </div>
 
-            <!-- Título SOLOBOOM [LOGO] VI -->
             <div class="flex items-center justify-center gap-3 sm:gap-4 mt-0.5">
               <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white drop-shadow shrink-0">
                 SOLOBOOM
@@ -267,12 +251,10 @@
 
           <!-- 2. MÓDULO CENTRAL CON BORDE DORADO -->
           <div class="relative z-10 mx-4 sm:mx-5 mb-4 rounded-xl bg-sbCard/95 border border-sbGold/75 shadow-xl overflow-hidden">
-            <!-- Franja superior con identificación del jugador -->
             <div class="px-4 pt-3.5 pb-3 border-b border-sbGold/30 relative">
               <div class="absolute right-0 bottom-0 w-28 h-1 bg-sbGold"></div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <!-- Badge de División / MOD -->
                 <span
                   id="card-division-badge"
                   class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-display font-extrabold tracking-wider uppercase bg-sbGold/15 text-sbGold border border-sbGold/40"
@@ -280,7 +262,6 @@
                   HIGH ELO
                 </span>
 
-                <!-- Arquetipo / Título -->
                 <span
                   id="card-archetype"
                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-hextech/15 text-hextech border border-hextech/30"
@@ -289,7 +270,6 @@
                 </span>
               </div>
 
-              <!-- Nombre del Streamer en Mayúsculas + Riot ID + Emblema Elo -->
               <div class="flex items-end justify-between gap-3">
                 <div class="min-w-0">
                   <h1
@@ -303,7 +283,6 @@
                   </p>
                 </div>
 
-                <!-- Rango Final + Icono de Liga -->
                 <div class="flex items-center gap-2.5 bg-surface border border-sbGold/30 rounded-lg px-2.5 py-1.5 shrink-0">
                   <img
                     id="card-elo-icon"
@@ -326,11 +305,8 @@
               </div>
             </div>
 
-            <!-- CUERPO ADAPTATIVO -->
             <div id="card-body-grid" class="p-4 space-y-4">
-              <!-- COLUMNA A: MÉTRICAS HERO + TOP 3 CAMPEONES -->
               <div class="space-y-4">
-                <!-- 3 Métricas Hero -->
                 <div class="grid grid-cols-3 gap-2.5">
                   <div class="bg-surface/90 border border-slate-800 rounded-xl p-2.5 text-center">
                     <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Partidas</span>
@@ -357,25 +333,18 @@
                   </div>
                 </div>
 
-                <!-- Top 3 Campeones más jugados -->
                 <div>
                   <div class="flex items-center justify-between mb-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                      </svg>
-                      Campeones más jugados
+                      <i class="fa-solid fa-crown text-sbGold"></i> Campeones más jugados
                     </span>
                     <span class="text-[10px] text-slate-400">SoloQ #SB6</span>
                   </div>
 
-                  <div id="top-champions-list" class="grid grid-cols-3 gap-2.5">
-                    <!-- Renderizado dinámico por JS -->
-                  </div>
+                  <div id="top-champions-list" class="grid grid-cols-3 gap-2.5"></div>
                 </div>
               </div>
 
-              <!-- COLUMNA B: CRUCES Y DÚO DEL EVENTO (#SB6) + HITO -->
               <div class="space-y-3">
                 <div>
                   <div class="flex items-center justify-between mb-2">
@@ -387,7 +356,6 @@
                     </span>
                   </div>
 
-                  <!-- Mejor Compañero / Dúo del Evento -->
                   <div class="bg-surface/90 border border-hextech/35 rounded-xl p-2.5 mb-2.5 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <span class="text-[9px] font-bold uppercase tracking-wider text-hextech block">
@@ -408,7 +376,6 @@
                     </div>
                   </div>
 
-                  <!-- Víctima Favorita y Némesis -->
                   <div class="grid grid-cols-2 gap-2.5">
                     <div class="bg-surface/90 border border-emeraldWin/30 rounded-xl p-2.5 flex items-center justify-between gap-2">
                       <div class="min-w-0">
@@ -446,7 +413,6 @@
                   </div>
                 </div>
 
-                <!-- Hito destacado del jugador -->
                 <div class="bg-gradient-to-r from-sbGold/10 via-surface to-hextech/10 border border-sbGold/25 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2.5">
                   <div class="flex items-start sm:items-center gap-2 min-w-0">
                     <span class="text-base leading-none mt-0.5 sm:mt-0 shrink-0">🔥</span>
@@ -459,7 +425,6 @@
               </div>
             </div>
 
-            <!-- Firma Aurea.gg dentro del módulo central -->
             <div class="bg-sbDark/90 border-t border-slate-800/80 py-2 px-4 flex items-center justify-center">
               <div class="flex items-center gap-1.5">
                 <svg class="w-4 h-4 text-sbGold" viewBox="0 0 24 24" fill="currentColor">
@@ -511,7 +476,7 @@
         </div>
 
         <p class="text-xs text-slate-400 mt-4 text-center max-w-md">
-          La imagen se exporta en alta resolución (<span class="text-slate-200 font-semibold">2x PNG</span>) lista para subir directo a Twitter/X, Instagram Stories o Discord.
+          Renderizado gráfico nativo en <span class="text-slate-200 font-semibold">alta resolución (1080×1620 Story / 1600×900 Banner X)</span> sin desfases.
         </p>
       </section>
     </div>
@@ -525,7 +490,6 @@
           id="global-recap-card"
           class="sb-card-bg w-full max-w-4xl rounded-2xl border-2 border-sbGold/75 shadow-[0_0_50px_rgba(245,196,67,0.16)] animate-card"
         >
-          <!-- Cabecera Global -->
           <div class="relative z-10 pt-6 pb-4 px-6 text-center">
             <div class="inline-flex items-center gap-2 mb-1">
               <span class="w-1.5 h-4 bg-sbGold rounded-sm inline-block"></span>
@@ -550,13 +514,11 @@
               </span>
             </div>
             <p id="global-subtitle" class="text-xs text-slate-300 mt-1.5">
-              Resumen acumulado de los <span class="text-sbGold font-bold">569 participantes</span> · #SB6
+              Resumen acumulado de los <span class="text-sbGold font-bold">568 participantes</span> · #SB6
             </p>
           </div>
 
-          <!-- Módulo Central Global -->
           <div class="relative z-10 mx-4 sm:mx-6 mb-5 rounded-xl bg-sbCard/95 border border-sbGold/75 shadow-xl overflow-hidden p-4 sm:p-6 space-y-6">
-            <!-- 4 KPIs Principales del Torneo -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="bg-surface/95 border border-slate-800 rounded-xl p-3.5 text-center">
                 <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Partidas Totales</span>
@@ -591,42 +553,29 @@
               </div>
             </div>
 
-            <!-- Top 5 Campeones más jugados del Torneo -->
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                  <svg class="w-4 h-4 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                  </svg>
-                  Top 5 Campeones Más Jugados de #SB6
+                  <i class="fa-solid fa-crown text-sbGold"></i> Top 5 Campeones Más Jugados de #SB6
                 </span>
                 <span class="text-[11px] text-slate-400">Partidas y Winrate Global</span>
               </div>
 
-              <div id="g-top-champs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                <!-- Renderizado dinámico -->
-              </div>
+              <div id="g-top-champs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
             </div>
 
-            <!-- Hall of Fame / Récords del Torneo -->
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                  <svg class="w-4 h-4 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-                  </svg>
-                  Hall of Fame · Récords del Evento
+                  <i class="fa-solid fa-medal text-sbGold"></i> Hall of Fame · Récords del Evento
                 </span>
                 <span class="text-[11px] text-slate-400">Hacé clic en un jugador para ver su ficha</span>
               </div>
 
-              <div id="g-records-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                <!-- Renderizado dinámico -->
-              </div>
+              <div id="g-records-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
           </div>
 
-          <!-- Franja Sponsors Global -->
           <div class="relative z-10 bg-sbDark/95 border-t border-sbGold/35 px-4 sm:px-6 pt-5 pb-4">
             <div class="flex items-center justify-between gap-2 sm:gap-4">
               <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
@@ -669,7 +618,7 @@
     </div>
   </main>
 
-  <!-- LÓGICA Y CONEXIÓN A /static/recap_data.json + /static/torneo_stats.json -->
+  <!-- LÓGICA DE DATOS + RENDERIZADO NATIVO EN CANVAS 2D -->
   <script>
     let DDRAGON_VERSION = "16.23.1";
 
@@ -690,26 +639,26 @@
     const FALLBACK_PLAYERS = [
       {
         streamer: "ENGA10",
-        riotId: "Enga#SB6",
-        region: "LAS",
+        riotId: "MERCADO PUNGA#SB6",
+        region: "BR1",
         category: "HIGH",
-        elo: "Master 340 LP",
-        games: 142,
-        wins: 83,
-        losses: 59,
-        wr: 58.5,
-        kda: 3.42,
-        hours: 78,
-        maxStreak: 7,
-        h2hTotal: "19V - 11D",
-        duo: { name: "NALNPIR", score: "8-3", games: 11 },
-        victim: { name: "1FRQN", score: "5-1" },
-        nemesis: { name: "MINMEI_", score: "1-4" },
-        highlight: "Participante oficial de SoloBoom VI (#SB6)",
+        elo: "Master · 1485 LP",
+        games: 143,
+        wins: 111,
+        losses: 32,
+        wr: 77.6,
+        kda: 5.38,
+        hours: 61,
+        maxStreak: 18,
+        h2hTotal: "17V - 5D",
+        duo: { name: "HYOGA", score: "4-1", games: 5 },
+        victim: { name: "RENNNPARK", score: "4-1" },
+        nemesis: { name: "STRENSH", score: "0-1" },
+        highlight: "Racha máxima de 18 victorias consecutivas en el reto",
         topChamps: [
-          { id: "LeeSin", name: "Lee Sin", games: 46, wr: 63 },
-          { id: "Viego", name: "Viego", games: 31, wr: 58 },
-          { id: "Nidalee", name: "Nidalee", games: 22, wr: 54 },
+          { id: "Aurora", name: "Aurora", games: 33, wr: 88 },
+          { id: "Zoe", name: "Zoe", games: 27, wr: 81 },
+          { id: "Sylas", name: "Sylas", games: 23, wr: 83 },
         ],
       },
     ];
@@ -737,15 +686,12 @@
         else archetype = `COMPETIDOR ${cat}`;
       }
 
-      let streakBadge = "";
       let maxStreakNum = Number(raw.maxStreak || raw.max_streak || 0);
       if (!maxStreakNum && raw.highlight) {
         const m = raw.highlight.match(/(\d+)\s*victorias\s*consecutivas|Racha(?:\s*m[aá]xima)?\s*(?:de|:)?\s*(\d+)/i);
         if (m) maxStreakNum = Number(m[1] || m[2]);
       }
-      if (maxStreakNum > 0) {
-        streakBadge = `Racha: ${maxStreakNum}V`;
-      }
+      const streakBadge = maxStreakNum > 0 ? `Racha: ${maxStreakNum}V` : `${raw.region || "LAS"} · #SB6`;
 
       return {
         streamer: (raw.streamer || "JUGADOR").toUpperCase(),
@@ -762,7 +708,7 @@
         kda: Number(raw.kda || 0).toFixed(2),
         hours: Number(raw.hours || 0),
         maxStreak: maxStreakNum,
-        streak_label: streakBadge || `${raw.region || "LAS"} · #SB6`,
+        streak_label: streakBadge,
         sb6_h2h: raw.h2hTotal || raw.sb6_h2h || "0V - 0D",
         duo: raw.duo || { name: "SIN DÚO", score: "0-0", games: 0 },
         victim: raw.victim || { name: "SIN CRUZAR", score: "0-0" },
@@ -928,7 +874,6 @@
       document.getElementById("g-stat-hours").textContent = `${fmt(g.totalHours)}h`;
       document.getElementById("g-stat-h2h").textContent = fmt(g.totalH2H);
 
-      // Top 5 Campeones Globales
       const champsBox = document.getElementById("g-top-champs");
       champsBox.innerHTML = (g.topChamps || [])
         .slice(0, 5)
@@ -960,7 +905,6 @@
         })
         .join("");
 
-      // Hall of Fame / Récords
       const rec = g.records || {};
       const cards = [
         {
@@ -1035,11 +979,7 @@
                 </span>
                 <span class="text-xs text-slate-300 font-medium block mt-0.5">${c.sub}</span>
               </div>
-              ${
-                hasPlayer
-                  ? `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>`
-                  : ""
-              }
+              ${hasPlayer ? `<i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500"></i>` : ""}
             </div>
           `;
         })
@@ -1052,6 +992,32 @@
         setMainTab("player");
         renderPlayerCard(found);
       }
+    }
+
+    function getEloSlug(eloStr) {
+      const s = (eloStr || "").toLowerCase();
+      const tierMap = [
+        ["challenger", "challenger"],
+        ["grandmaster", "grandmaster"],
+        ["gm", "grandmaster"],
+        ["master", "master"],
+        ["diamante", "diamond"],
+        ["diamond", "diamond"],
+        ["esmeralda", "emerald"],
+        ["emerald", "emerald"],
+        ["platino", "platinum"],
+        ["platinum", "platinum"],
+        ["oro", "gold"],
+        ["gold", "gold"],
+        ["plata", "silver"],
+        ["silver", "silver"],
+        ["bronce", "bronze"],
+        ["bronze", "bronze"],
+        ["hierro", "iron"],
+        ["iron", "iron"],
+      ];
+      const match = tierMap.find(([key]) => s.includes(key));
+      return match ? match[1] : null;
     }
 
     function renderPlayerCard(player) {
@@ -1081,31 +1047,10 @@
       document.getElementById("card-lp-delta").textContent = player.lp_delta;
 
       const eloIconEl = document.getElementById("card-elo-icon");
-      const eloStr = (player.elo || "").toLowerCase();
-      const tierMap = [
-        ["challenger", "challenger"],
-        ["grandmaster", "grandmaster"],
-        ["gm", "grandmaster"],
-        ["master", "master"],
-        ["diamante", "diamond"],
-        ["diamond", "diamond"],
-        ["esmeralda", "emerald"],
-        ["emerald", "emerald"],
-        ["platino", "platinum"],
-        ["platinum", "platinum"],
-        ["oro", "gold"],
-        ["gold", "gold"],
-        ["plata", "silver"],
-        ["silver", "silver"],
-        ["bronce", "bronze"],
-        ["bronze", "bronze"],
-        ["hierro", "iron"],
-        ["iron", "iron"],
-      ];
-      const matchedTier = tierMap.find(([key]) => eloStr.includes(key));
-      if (matchedTier) {
+      const slug = getEloSlug(player.elo);
+      if (slug) {
         eloIconEl.style.display = "block";
-        eloIconEl.src = `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/${matchedTier[1]}.png`;
+        eloIconEl.src = `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/${slug}.png`;
       } else {
         eloIconEl.style.display = "none";
       }
@@ -1282,18 +1227,824 @@
       }).join("");
     }
 
-    // Exportar tarjeta activa (Jugador o Global) como PNG 2x pixel-perfect
+    // =========================================================================
+    // MOTOR DE EXPORTACIÓN NATIVA EN <CANVAS> 2D (100% PIXEL-PERFECT)
+    // =========================================================================
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function fillRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle = null, lineWidth = 1.5) {
+      roundRectPath(ctx, x, y, w, h, r);
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        ctx.lineWidth = lineWidth;
+        ctx.strokeStyle = strokeStyle;
+        ctx.stroke();
+      }
+    }
+
+    function fitText(ctx, text, maxWidth) {
+      const str = String(text || "");
+      if (ctx.measureText(str).width <= maxWidth) return str;
+      let trimmed = str;
+      while (trimmed.length > 1 && ctx.measureText(trimmed + "…").width > maxWidth) {
+        trimmed = trimmed.slice(0, -1);
+      }
+      return trimmed + "…";
+    }
+
+    function wrapLines(ctx, text, maxWidth, maxLines = 2) {
+      const words = String(text || "").split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          line = test;
+        } else {
+          if (line) lines.push(line);
+          line = word;
+          if (lines.length === maxLines) break;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      if (lines.length === maxLines && words.join(" ") !== lines.join(" ")) {
+        lines[maxLines - 1] = fitText(ctx, lines[maxLines - 1], maxWidth);
+      }
+      return lines;
+    }
+
+    function drawContainImage(ctx, img, cx, cy, maxW, maxH) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return false;
+      const ratio = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+      const w = img.naturalWidth * ratio;
+      const h = img.naturalHeight * ratio;
+      ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+      return true;
+    }
+
+    function drawAureaMark(ctx, cx, cy, size, fontSize) {
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.font = `800 ${fontSize}px Rajdhani, sans-serif`;
+      const label = "Aurea.gg";
+      const textW = ctx.measureText(label).width;
+      const gap = size * 0.35;
+      const totalW = size + gap + textW;
+      const startX = cx - totalW / 2;
+
+      // Triángulo estilizado Aurea
+      ctx.fillStyle = "#F5C443";
+      ctx.beginPath();
+      ctx.moveTo(startX + size * 0.5, cy - size * 0.48);
+      ctx.lineTo(startX + size, cy + size * 0.48);
+      ctx.lineTo(startX + size * 0.74, cy + size * 0.48);
+      ctx.lineTo(startX + size * 0.5, cy - size * 0.02);
+      ctx.lineTo(startX + size * 0.26, cy + size * 0.48);
+      ctx.lineTo(startX, cy + size * 0.48);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillText(label, startX + size + gap, cy + 2);
+      ctx.restore();
+    }
+
+    function drawCardBackdrop(ctx, W, H) {
+      // Fondo degradado Hextech oscuro
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#0B0F17");
+      bg.addColorStop(0.55, "#101521");
+      bg.addColorStop(1, "#090C12");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Resplandores radiales
+      const gTop = ctx.createRadialGradient(W * 0.5, 0, 10, W * 0.5, 0, W * 0.65);
+      gTop.addColorStop(0, "rgba(245, 196, 67, 0.22)");
+      gTop.addColorStop(1, "rgba(245, 196, 67, 0)");
+      ctx.fillStyle = gTop;
+      ctx.fillRect(0, 0, W, H);
+
+      const gLeft = ctx.createRadialGradient(0, H * 0.45, 10, 0, H * 0.45, W * 0.55);
+      gLeft.addColorStop(0, "rgba(0, 212, 255, 0.13)");
+      gLeft.addColorStop(1, "rgba(0, 212, 255, 0)");
+      ctx.fillStyle = gLeft;
+      ctx.fillRect(0, 0, W, H);
+
+      const gRight = ctx.createRadialGradient(W, H * 0.45, 10, W, H * 0.45, W * 0.55);
+      gRight.addColorStop(0, "rgba(245, 196, 67, 0.13)");
+      gRight.addColorStop(1, "rgba(245, 196, 67, 0)");
+      ctx.fillStyle = gRight;
+      ctx.fillRect(0, 0, W, H);
+
+      // Borde exterior dorado
+      fillRoundRect(ctx, 14, 14, W - 28, H - 28, 34, null, "rgba(245, 196, 67, 0.78)", 3);
+    }
+
+    function drawHeroTitle(ctx, W, topY, subtitleLeft, subtitleRight, logoImg, titleSize = 72) {
+      ctx.save();
+      ctx.textBaseline = "middle";
+
+      // Subtítulo superior con barra dorada
+      ctx.font = "700 22px Rajdhani, sans-serif";
+      const subFull = `${subtitleLeft} ${subtitleRight}`;
+      const subW = ctx.measureText(subFull).width;
+      const barW = 7;
+      const gap = 14;
+      const startSubX = (W - (barW + gap + subW)) / 2;
+
+      fillRoundRect(ctx, startSubX, topY - 12, barW, 24, 3, "#F5C443");
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(subtitleLeft, startSubX + barW + gap, topY);
+      const leftW = ctx.measureText(subtitleLeft + " ").width;
+      ctx.fillStyle = "#F5C443";
+      ctx.fillText(subtitleRight, startSubX + barW + gap + leftW, topY);
+
+      // SOLOBOOM [LOGO] VI
+      const titleY = topY + 58;
+      ctx.font = `800 ${titleSize}px Rajdhani, sans-serif`;
+      const w1 = ctx.measureText("SOLOBOOM").width;
+      const w2 = ctx.measureText("VI").width;
+      const logoSize = logoImg ? titleSize * 1.15 : 0;
+      const itemGap = 20;
+      const totalTitleW = w1 + (logoSize ? logoSize + itemGap * 2 : itemGap) + w2;
+      let curX = (W - totalTitleW) / 2;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("SOLOBOOM", curX, titleY);
+      curX += w1 + itemGap;
+
+      if (logoImg) {
+        drawContainImage(ctx, logoImg, curX + logoSize / 2, titleY - 4, logoSize, logoSize);
+        curX += logoSize + itemGap;
+      }
+
+      ctx.fillStyle = "#F5C443";
+      ctx.fillText("VI", curX, titleY);
+      ctx.restore();
+    }
+
+    function drawSponsorsFooter(ctx, W, H, footerH, assets) {
+      const topY = H - footerH;
+      ctx.fillStyle = "rgba(11, 14, 20, 0.96)";
+      ctx.fillRect(16, topY, W - 32, footerH - 16);
+
+      ctx.strokeStyle = "rgba(245, 196, 67, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(16, topY);
+      ctx.lineTo(W - 16, topY);
+      ctx.stroke();
+
+      const centerY = topY + footerH / 2 + 4;
+      const leftCenterX = W * 0.19;
+      const rightCenterX = W * 0.81;
+
+      // Red Bull (izquierda)
+      if (!drawContainImage(ctx, assets.redbull, leftCenterX, centerY, 175, 72)) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "900 28px Inter, sans-serif";
+        ctx.fillStyle = "#E11D48";
+        ctx.fillText("Red Bull", leftCenterX, centerY);
+        ctx.restore();
+      }
+
+      // Presentado por Aurea.gg (centro)
+      const boxW = 290;
+      const boxH = 74;
+      fillRoundRect(
+        ctx,
+        W / 2 - boxW / 2,
+        centerY - boxH / 2 + 4,
+        boxW,
+        boxH,
+        18,
+        "rgba(245, 196, 67, 0.11)",
+        "rgba(245, 196, 67, 0.5)",
+        2
+      );
+      fillRoundRect(ctx, W / 2 - 96, centerY - boxH / 2 - 9, 192, 24, 6, "#0B0E14");
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 14px Inter, sans-serif";
+      ctx.fillStyle = "#F5C443";
+      ctx.fillText("PRESENTADO POR", W / 2, centerY - boxH / 2 + 3);
+      ctx.restore();
+      drawAureaMark(ctx, W / 2, centerY + 6, 30, 38);
+
+      // BONOXS (derecha)
+      if (!drawContainImage(ctx, assets.bonoxs, rightCenterX, centerY, 185, 52)) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "800 38px Rajdhani, sans-serif";
+        ctx.fillStyle = "#EEFF00";
+        ctx.fillText("BONOXS", rightCenterX, centerY);
+        ctx.restore();
+      }
+    }
+
+    function drawCircularChamp(ctx, img, name, games, wr, cx, cy, radius, isFirst) {
+      // Aro dorado
+      const ringGrad = ctx.createLinearGradient(cx, cy - radius, cx, cy + radius);
+      ringGrad.addColorStop(0, isFirst ? "#F5C443" : "#64748B");
+      ringGrad.addColorStop(1, isFirst ? "#B45309" : "#334155");
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 4, 0, Math.PI * 2);
+      ctx.fillStyle = ringGrad;
+      ctx.fill();
+
+      // Retrato circular
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+      if (img && img.naturalWidth) {
+        ctx.drawImage(img, cx - radius, cy - radius, radius * 2, radius * 2);
+      } else {
+        ctx.fillStyle = "#131720";
+        ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+        ctx.fillStyle = "#F5C443";
+        ctx.font = `800 ${Math.round(radius * 0.9)}px Rajdhani, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText((name || "?")[0].toUpperCase(), cx, cy);
+      }
+      ctx.restore();
+
+      // Badge #1 / #2 / #3
+      const bx = cx + radius * 0.72;
+      const by = cy + radius * 0.72;
+      ctx.beginPath();
+      ctx.arc(bx, by, 17, 0, Math.PI * 2);
+      ctx.fillStyle = "#0B0E14";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#F5C443";
+      ctx.stroke();
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 15px Rajdhani, sans-serif";
+      ctx.fillStyle = "#F5C443";
+      ctx.fillText(`#${isFirst === true ? 1 : isFirst}`, bx, by + 1);
+      ctx.restore();
+    }
+
+    async function renderPlayerCanvas(player, mode, assets) {
+      const isBanner = mode === "banner";
+      const W = isBanner ? 1600 : 1080;
+      const H = isBanner ? 900 : 1620;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      drawCardBackdrop(ctx, W, H);
+
+      const topChamps = (player.top_champions || []).slice(0, 3);
+      const slug = getEloSlug(player.elo);
+      const [eloImg, ...champImgs] = await Promise.all([
+        slug ? loadImageSafe(`https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/${slug}.png`) : Promise.resolve(null),
+        ...topChamps.map((c) => loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id}.png`)),
+      ]);
+
+      const footerH = isBanner ? 132 : 168;
+      drawHeroTitle(ctx, W, isBanner ? 44 : 60, "RECAP", "JUGADORES", assets.soloboom, isBanner ? 62 : 76);
+
+      // Marco interior principal
+      const boxX = isBanner ? 54 : 56;
+      const boxY = isBanner ? 148 : 196;
+      const boxW = W - boxX * 2;
+      const boxH = H - footerH - boxY - (isBanner ? 24 : 34);
+      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.96)", "rgba(245, 196, 67, 0.72)", 2.5);
+
+      const pad = isBanner ? 32 : 38;
+      const innerX = boxX + pad;
+      const innerW = boxW - pad * 2;
+
+      // Badges superiores (División + Arquetipo)
+      const badgeY = boxY + (isBanner ? 24 : 30);
+      const isMod = player.categoria === "MOD";
+      const divLabel = isMod ? "👑 MOD SBC" : `${player.categoria} ELO`;
+      ctx.font = "800 20px Rajdhani, sans-serif";
+      const divW = ctx.measureText(divLabel).width + 36;
+      fillRoundRect(
+        ctx,
+        innerX,
+        badgeY,
+        divW,
+        38,
+        10,
+        isMod ? "rgba(251, 191, 36, 0.24)" : "rgba(245, 196, 67, 0.16)",
+        "rgba(245, 196, 67, 0.55)",
+        1.5
+      );
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = isMod ? "#FDE68A" : "#F5C443";
+      ctx.fillText(divLabel, innerX + divW / 2, badgeY + 20);
+
+      const archLabel = `⚡ ${player.archetype}`;
+      ctx.font = "700 19px Inter, sans-serif";
+      const archW = ctx.measureText(archLabel).width + 34;
+      fillRoundRect(ctx, innerX + innerW - archW, badgeY, archW, 38, 10, "rgba(0, 212, 255, 0.14)", "rgba(0, 212, 255, 0.4)", 1.5);
+      ctx.fillStyle = "#00D4FF";
+      ctx.fillText(archLabel, innerX + innerW - archW / 2, badgeY + 20);
+      ctx.restore();
+
+      // Fila Identidad + Cierre SoloQ
+      const idY = badgeY + (isBanner ? 58 : 68);
+      const eloBoxW = isBanner ? 390 : 380;
+      const eloBoxH = isBanner ? 102 : 114;
+      const eloBoxX = innerX + innerW - eloBoxW;
+      fillRoundRect(ctx, eloBoxX, idY, eloBoxW, eloBoxH, 16, "#191F2C", "rgba(245, 196, 67, 0.35)", 1.5);
+
+      if (eloImg) {
+        drawContainImage(ctx, eloImg, eloBoxX + 56, idY + eloBoxH / 2, 78, 78);
+      }
+
+      ctx.save();
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      const textRightX = eloBoxX + eloBoxW - 22;
+      ctx.font = "700 15px Inter, sans-serif";
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText("CIERRE SOLOQ", textRightX, idY + 24);
+
+      ctx.font = "800 30px Rajdhani, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(fitText(ctx, player.elo, eloBoxW - 125), textRightX, idY + 57);
+
+      ctx.font = "700 16px Inter, sans-serif";
+      ctx.fillStyle = "#10B981";
+      ctx.fillText(player.lp_delta, textRightX, idY + 88);
+
+      // Nombre Streamer + Riot ID
+      ctx.textAlign = "left";
+      ctx.font = `800 ${isBanner ? 60 : 66}px Rajdhani, sans-serif`;
+      ctx.fillStyle = "#FFFFFF";
+      const maxNameW = innerW - eloBoxW - 28;
+      ctx.fillText(fitText(ctx, player.streamer, maxNameW), innerX, idY + 42);
+
+      ctx.font = "600 21px Inter, sans-serif";
+      ctx.fillStyle = "#94A3B8";
+      const riotText = `${player.riot_id} · ${player.region}`;
+      ctx.fillText(fitText(ctx, riotText, maxNameW), innerX, idY + 86);
+      ctx.restore();
+
+      // Línea divisoria con acento dorado derecho
+      const divLineY = idY + eloBoxH + (isBanner ? 18 : 26);
+      ctx.strokeStyle = "rgba(245, 196, 67, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(boxX, divLineY);
+      ctx.lineTo(boxX + boxW, divLineY);
+      ctx.stroke();
+      ctx.fillStyle = "#F5C443";
+      ctx.fillRect(boxX + boxW - 180, divLineY - 3, 180, 6);
+
+      // Áreas de contenido (1 columna en Story, 2 columnas en Banner X)
+      const contentTop = divLineY + (isBanner ? 22 : 28);
+      const aureaBarH = 54;
+      const contentBottom = boxY + boxH - aureaBarH;
+      const leftX = innerX;
+      const leftW = isBanner ? (innerW - 34) * 0.51 : innerW;
+      const rightX = isBanner ? leftX + leftW + 34 : innerX;
+      const rightW = isBanner ? innerW - leftW - 34 : innerW;
+
+      // 3 KPIs (Partidas / Winrate / Vicio)
+      const kpiH = isBanner ? 124 : 144;
+      const kpiGap = 16;
+      const kpiW = (leftW - kpiGap * 2) / 3;
+      const kpis = [
+        { label: "PARTIDAS", val: String(player.games), sub: `${player.wins}V - ${player.losses}D`, color: "#F5C443", subColor: "#CBD5E1" },
+        { label: "WINRATE", val: `${player.wr}%`, sub: `${player.kda} KDA`, color: "#10B981", subColor: "#CBD5E1" },
+        { label: "VICIO TOTAL", val: `${player.hours}h`, sub: player.streak_label, color: "#FFFFFF", subColor: "#00D4FF" },
+      ];
+
+      kpis.forEach((k, i) => {
+        const kx = leftX + i * (kpiW + kpiGap);
+        fillRoundRect(ctx, kx, contentTop, kpiW, kpiH, 18, "#191F2C", "#1E293B", 1.5);
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "700 16px Inter, sans-serif";
+        ctx.fillStyle = "#94A3B8";
+        ctx.fillText(k.label, kx + kpiW / 2, contentTop + 26);
+
+        ctx.font = `800 ${isBanner ? 48 : 56}px Rajdhani, sans-serif`;
+        ctx.fillStyle = k.color;
+        ctx.fillText(k.val, kx + kpiW / 2, contentTop + kpiH * 0.54);
+
+        ctx.font = "600 17px Inter, sans-serif";
+        ctx.fillStyle = k.subColor;
+        ctx.fillText(fitText(ctx, k.sub, kpiW - 16), kx + kpiW / 2, contentTop + kpiH - 22);
+        ctx.restore();
+      });
+
+      // Top 3 Campeones
+      const champsTitleY = contentTop + kpiH + (isBanner ? 26 : 36);
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "700 19px Inter, sans-serif";
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fillText("👑 CAMPEONES MÁS JUGADOS", leftX, champsTitleY);
+      ctx.textAlign = "right";
+      ctx.font = "600 16px Inter, sans-serif";
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText("SoloQ #SB6", leftX + leftW, champsTitleY);
+      ctx.restore();
+
+      const champsBoxY = champsTitleY + 20;
+      const champsBoxH = isBanner ? contentBottom - champsBoxY - 14 : 230;
+      const cW = (leftW - kpiGap * 2) / 3;
+
+      if (topChamps.length === 0) {
+        fillRoundRect(ctx, leftX, champsBoxY, leftW, champsBoxH, 18, "rgba(25, 31, 44, 0.6)", "#1E293B", 1.5);
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "600 20px Inter, sans-serif";
+        ctx.fillStyle = "#94A3B8";
+        ctx.fillText("Sin partidas rankeds registradas en #SB6", leftX + leftW / 2, champsBoxY + champsBoxH / 2);
+        ctx.restore();
+      } else {
+        for (let i = 0; i < 3; i++) {
+          const cxCard = leftX + i * (cW + kpiGap);
+          const c = topChamps[i];
+          fillRoundRect(
+            ctx,
+            cxCard,
+            champsBoxY,
+            cW,
+            champsBoxH,
+            18,
+            "#191F2C",
+            i === 0 && c ? "rgba(245, 196, 67, 0.55)" : "#1E293B",
+            1.5
+          );
+          if (!c) continue;
+          const r = isBanner ? 42 : 52;
+          const imgCy = champsBoxY + (isBanner ? 62 : 76);
+          drawCircularChamp(ctx, champImgs[i], c.name, c.games, c.wr, cxCard + cW / 2, imgCy, r, i === 0 ? true : i + 1);
+
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = `700 ${isBanner ? 22 : 25}px Rajdhani, sans-serif`;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(fitText(ctx, c.name, cW - 18), cxCard + cW / 2, champsBoxY + champsBoxH - (isBanner ? 48 : 56));
+
+          ctx.font = "700 17px Inter, sans-serif";
+          ctx.fillStyle = "#94A3B8";
+          const subStr = `${c.games}P · ${c.wr}%`;
+          ctx.fillText(subStr, cxCard + cW / 2, champsBoxY + champsBoxH - (isBanner ? 22 : 26));
+          ctx.restore();
+        }
+      }
+
+      // Columna B: Cruces H2H, Dúo y Highlight
+      const h2hTitleY = isBanner ? contentTop + 12 : champsBoxY + champsBoxH + 38;
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "700 19px Inter, sans-serif";
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fillText("⚔️ CRUCES Y DÚO (#SB6)", rightX, h2hTitleY);
+      ctx.textAlign = "right";
+      ctx.font = "700 17px Inter, sans-serif";
+      ctx.fillStyle = "#F5C443";
+      ctx.fillText(`H2H Global: ${player.sb6_h2h}`, rightX + rightW, h2hTitleY);
+      ctx.restore();
+
+      // Mejor Compañero / Dúo
+      const duoY = h2hTitleY + 22;
+      const duoH = isBanner ? 94 : 104;
+      fillRoundRect(ctx, rightX, duoY, rightW, duoH, 18, "#191F2C", "rgba(0, 212, 255, 0.38)", 1.5);
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "700 15px Inter, sans-serif";
+      ctx.fillStyle = "#00D4FF";
+      ctx.fillText("🤝 MEJOR COMPAÑERO / DÚO", rightX + 20, duoY + 28);
+
+      ctx.font = "800 30px Rajdhani, sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(fitText(ctx, (player.duo?.name || "SIN DÚO").toUpperCase(), rightW - 175), rightX + 20, duoY + 66);
+
+      const duoScore = player.duo?.score || "0-0";
+      ctx.font = "800 24px Rajdhani, sans-serif";
+      const dsW = Math.max(72, ctx.measureText(duoScore).width + 26);
+      fillRoundRect(ctx, rightX + rightW - dsW - 18, duoY + duoH / 2 - 21, dsW, 42, 10, "rgba(0, 212, 255, 0.16)");
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00D4FF";
+      ctx.fillText(duoScore, rightX + rightW - 18 - dsW / 2, duoY + duoH / 2 + 1);
+
+      if (player.duo?.games > 0) {
+        ctx.textAlign = "right";
+        ctx.font = "600 16px Inter, sans-serif";
+        ctx.fillStyle = "#94A3B8";
+        ctx.fillText(`${player.duo.games}P`, rightX + rightW - dsW - 30, duoY + duoH / 2 + 1);
+      }
+      ctx.restore();
+
+      // Víctima Favorita y Némesis
+      const rivalY = duoY + duoH + 16;
+      const rivalH = isBanner ? 96 : 106;
+      const rW = (rightW - 16) / 2;
+
+      const rivals = [
+        {
+          x: rightX,
+          label: "🎯 VÍCTIMA FAV.",
+          name: (player.victim?.name || "SIN CRUZAR").toUpperCase(),
+          score: player.victim?.score || "0-0",
+          color: "#10B981",
+          bg: "rgba(16, 185, 129, 0.16)",
+          border: "rgba(16, 185, 129, 0.35)",
+        },
+        {
+          x: rightX + rW + 16,
+          label: "💀 TU NÉMESIS",
+          name: (player.nemesis?.name || "SIN CRUZAR").toUpperCase(),
+          score: player.nemesis?.score || "0-0",
+          color: "#F43F5E",
+          bg: "rgba(244, 63, 94, 0.16)",
+          border: "rgba(244, 63, 94, 0.35)",
+        },
+      ];
+
+      rivals.forEach((rv) => {
+        fillRoundRect(ctx, rv.x, rivalY, rW, rivalH, 18, "#191F2C", rv.border, 1.5);
+        ctx.save();
+        ctx.textBaseline = "middle";
+        ctx.font = "800 22px Rajdhani, sans-serif";
+        const scW = Math.max(64, ctx.measureText(rv.score).width + 22);
+        fillRoundRect(ctx, rv.x + rW - scW - 14, rivalY + rivalH / 2 - 20, scW, 40, 10, rv.bg);
+        ctx.textAlign = "center";
+        ctx.fillStyle = rv.color;
+        ctx.fillText(rv.score, rv.x + rW - 14 - scW / 2, rivalY + rivalH / 2 + 1);
+
+        ctx.textAlign = "left";
+        ctx.font = "700 14px Inter, sans-serif";
+        ctx.fillStyle = rv.color;
+        ctx.fillText(rv.label, rv.x + 16, rivalY + 28);
+
+        ctx.font = "800 26px Rajdhani, sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(fitText(ctx, rv.name, rW - scW - 36), rv.x + 16, rivalY + 66);
+        ctx.restore();
+      });
+
+      // Hito / Highlight
+      const highY = rivalY + rivalH + 16;
+      const highH = Math.max(76, contentBottom - highY - 14);
+      const highGrad = ctx.createLinearGradient(rightX, highY, rightX + rightW, highY);
+      highGrad.addColorStop(0, "rgba(245, 196, 67, 0.13)");
+      highGrad.addColorStop(0.5, "#191F2C");
+      highGrad.addColorStop(1, "rgba(0, 212, 255, 0.12)");
+      fillRoundRect(ctx, rightX, highY, rightW, highH, 18, highGrad, "rgba(245, 196, 67, 0.32)", 1.5);
+
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "26px Inter, sans-serif";
+      ctx.fillText("🔥", rightX + 18, highY + highH / 2);
+
+      ctx.font = "600 19px Inter, sans-serif";
+      ctx.fillStyle = "#F1F5F9";
+      const lines = wrapLines(ctx, player.highlight, rightW - 135, 2);
+      if (lines.length === 1) {
+        ctx.fillText(lines[0], rightX + 56, highY + highH / 2);
+      } else {
+        ctx.fillText(lines[0], rightX + 56, highY + highH / 2 - 13);
+        ctx.fillText(lines[1], rightX + 56, highY + highH / 2 + 14);
+      }
+
+      ctx.textAlign = "right";
+      ctx.font = "700 16px monospace";
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText("#SB6", rightX + rightW - 18, highY + highH / 2);
+      ctx.restore();
+
+      // Barra Aurea.gg dentro del módulo central
+      ctx.fillStyle = "rgba(11, 14, 20, 0.92)";
+      ctx.fillRect(boxX + 2, contentBottom, boxW - 4, aureaBarH - 2);
+      ctx.strokeStyle = "rgba(30, 41, 59, 0.9)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(boxX + 2, contentBottom);
+      ctx.lineTo(boxX + boxW - 2, contentBottom);
+      ctx.stroke();
+      drawAureaMark(ctx, W / 2, contentBottom + aureaBarH / 2, 22, 26);
+
+      // Footer Sponsors
+      drawSponsorsFooter(ctx, W, H, footerH, assets);
+      return canvas;
+    }
+
+    async function renderGlobalCanvas(g, assets) {
+      const W = 1500;
+      const H = 1280;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      drawCardBackdrop(ctx, W, H);
+
+      const topChamps = (g.topChamps || []).slice(0, 5);
+      const champImgs = await Promise.all(
+        topChamps.map((c) => loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id}.png`))
+      );
+
+      const fmt = (n) => Number(n || 0).toLocaleString("es-AR");
+      drawHeroTitle(ctx, W, 52, "ESTADÍSTICAS", "GLOBALES DEL TORNEO", assets.soloboom, 74);
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "600 21px Inter, sans-serif";
+      ctx.fillStyle = "#CBD5E1";
+      ctx.fillText(`Resumen acumulado de los ${fmt(g.totalPlayers)} participantes · #SB6`, W / 2, 166);
+      ctx.restore();
+
+      const footerH = 156;
+      const boxX = 56;
+      const boxY = 204;
+      const boxW = W - boxX * 2;
+      const boxH = H - footerH - boxY - 28;
+      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.96)", "rgba(245, 196, 67, 0.72)", 2.5);
+
+      const pad = 36;
+      const innerX = boxX + pad;
+      const innerW = boxW - pad * 2;
+
+      // 4 KPIs Principales
+      const kpiY = boxY + 32;
+      const kpiH = 148;
+      const kpiGap = 20;
+      const kpiW = (innerW - kpiGap * 3) / 4;
+      const kpis = [
+        {
+          label: "PARTIDAS TOTALES",
+          val: fmt(g.uniqueMatches || g.totalParticipations),
+          sub: g.uniqueMatches && g.totalParticipations !== g.uniqueMatches ? `${fmt(g.totalParticipations)} participaciones` : "Partidas SoloQ",
+          color: "#F5C443",
+        },
+        { label: "WR GLOBAL SB6", val: `${g.globalWinrate}%`, sub: "Promedio participantes", color: "#10B981" },
+        { label: "VICIO ACUMULADO", val: `${fmt(g.totalHours)}h`, sub: "Horas de SoloQ", color: "#FFFFFF" },
+        { label: "CRUCES H2H", val: fmt(g.totalH2H), sub: "Duelos entre streamers", color: "#00D4FF" },
+      ];
+
+      kpis.forEach((k, i) => {
+        const kx = innerX + i * (kpiW + kpiGap);
+        fillRoundRect(ctx, kx, kpiY, kpiW, kpiH, 18, "#191F2C", "#1E293B", 1.5);
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "700 16px Inter, sans-serif";
+        ctx.fillStyle = "#94A3B8";
+        ctx.fillText(k.label, kx + kpiW / 2, kpiY + 28);
+
+        ctx.font = "800 56px Rajdhani, sans-serif";
+        ctx.fillStyle = k.color;
+        ctx.fillText(k.val, kx + kpiW / 2, kpiY + 80);
+
+        ctx.font = "600 16px Inter, sans-serif";
+        ctx.fillStyle = "#94A3B8";
+        ctx.fillText(k.sub, kx + kpiW / 2, kpiY + 124);
+        ctx.restore();
+      });
+
+      // Top 5 Campeones del Torneo
+      const cTitleY = kpiY + kpiH + 40;
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "700 21px Inter, sans-serif";
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fillText("👑 TOP 5 CAMPEONES MÁS JUGADOS DE #SB6", innerX, cTitleY);
+      ctx.textAlign = "right";
+      ctx.font = "600 17px Inter, sans-serif";
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText("Partidas y Winrate Global", innerX + innerW, cTitleY);
+      ctx.restore();
+
+      const cBoxY = cTitleY + 24;
+      const cBoxH = 216;
+      const cW = (innerW - kpiGap * 4) / 5;
+      topChamps.forEach((c, i) => {
+        const cx = innerX + i * (cW + kpiGap);
+        fillRoundRect(ctx, cx, cBoxY, cW, cBoxH, 18, "#191F2C", i === 0 ? "rgba(245, 196, 67, 0.65)" : "#1E293B", 1.5);
+        drawCircularChamp(ctx, champImgs[i], c.name, c.games, c.wr, cx + cW / 2, cBoxY + 72, 48, i === 0 ? true : i + 1);
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "700 25px Rajdhani, sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(fitText(ctx, c.name, cW - 20), cx + cW / 2, cBoxY + 152);
+
+        ctx.font = "700 17px Inter, sans-serif";
+        ctx.fillStyle = "#CBD5E1";
+        ctx.fillText(`${fmt(c.games)}P · ${c.wr}%`, cx + cW / 2, cBoxY + 184);
+        ctx.restore();
+      });
+
+      // Hall of Fame / Récords del Evento
+      const rTitleY = cBoxY + cBoxH + 40;
+      ctx.save();
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "700 21px Inter, sans-serif";
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fillText("🏅 HALL OF FAME · RÉCORDS DEL EVENTO", innerX, rTitleY);
+      ctx.restore();
+
+      const rec = g.records || {};
+      const recordList = [
+        { icon: "👑", label: "MAYOR ELO DEL TORNEO", title: rec.highestElo?.streamer || "—", sub: rec.highestElo?.value || "Unranked", border: "rgba(245, 196, 67, 0.45)", color: "#F5C443" },
+        { icon: "🔥", label: "RACHA MÁS LARGA", title: rec.longestStreak?.streamer || "—", sub: rec.longestStreak?.value || "0V", border: "rgba(16, 185, 129, 0.45)", color: "#10B981" },
+        { icon: "🎮", label: "MÁS PARTIDAS JUGADAS", title: rec.mostGames?.streamer || "—", sub: rec.mostGames?.value || "0 partidas", border: "rgba(0, 212, 255, 0.45)", color: "#00D4FF" },
+        { icon: "🦉", label: "EL MÁS NOCTURNO", title: rec.nightOwl?.streamer || "—", sub: rec.nightOwl?.value || "02:00 - 06:00 AM", border: "rgba(192, 132, 252, 0.45)", color: "#D8B4FE" },
+        { icon: "🤝", label: "DÚO MÁS FRECUENTE", title: rec.topDuo?.pair || "—", sub: rec.topDuo?.value || "0 partidas juntos", border: "rgba(0, 212, 255, 0.45)", color: "#00D4FF" },
+        ...(rec.topRivalry
+          ? [{ icon: "⚔️", label: "CLÁSICO MÁS JUGADO", title: rec.topRivalry.pair, sub: rec.topRivalry.value, border: "rgba(244, 63, 94, 0.45)", color: "#F43F5E" }]
+          : []),
+      ];
+
+      const rGridY = rTitleY + 24;
+      const rCellW = (innerW - kpiGap * 2) / 3;
+      const rCellH = 122;
+
+      recordList.forEach((item, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const rx = innerX + col * (rCellW + kpiGap);
+        const ry = rGridY + row * (rCellH + 18);
+
+        fillRoundRect(ctx, rx, ry, rCellW, rCellH, 18, "#191F2C", item.border, 1.5);
+        ctx.save();
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.font = "700 15px Inter, sans-serif";
+        ctx.fillStyle = item.color;
+        ctx.fillText(`${item.icon} ${item.label}`, rx + 20, ry + 28);
+
+        ctx.font = "800 30px Rajdhani, sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(fitText(ctx, item.title, rCellW - 40), rx + 20, ry + 64);
+
+        ctx.font = "600 17px Inter, sans-serif";
+        ctx.fillStyle = "#CBD5E1";
+        ctx.fillText(fitText(ctx, item.sub, rCellW - 40), rx + 20, ry + 98);
+        ctx.restore();
+      });
+
+      drawSponsorsFooter(ctx, W, H, footerH, assets);
+      return canvas;
+    }
+
     async function downloadActivePNG() {
       const btn = document.getElementById("btn-download");
-      const targetId = currentMainTab === "global" ? "global-recap-card" : "recap-card";
       const fileName =
         currentMainTab === "global"
           ? "SoloBoomVI-Stats-Globales-SB6.png"
           : `SoloBoomVI-Recap-${currentPlayer.streamer}.png`;
 
-      const card = document.getElementById(targetId);
       const originalHTML = btn.innerHTML;
-
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generando PNG...`;
 
@@ -1302,22 +2053,24 @@
           await document.fonts.ready;
         }
 
-        const dataUrl = await htmlToImage.toPng(card, {
-          pixelRatio: 2,
-          backgroundColor: "#0B0E14",
-          cacheBust: true,
-          style: {
-            transform: "none",
-            animation: "none",
-          },
-        });
+        const [soloboom, redbull, bonoxs] = await Promise.all([
+          loadImageSafe("./logo-soloboom.png"),
+          loadImageSafe("./redbull.png"),
+          loadImageSafe("./bonoxs.webp"),
+        ]);
+        const assets = { soloboom, redbull, bonoxs };
+
+        const canvas =
+          currentMainTab === "global"
+            ? await renderGlobalCanvas(GLOBAL_STATS, assets)
+            : await renderPlayerCanvas(currentPlayer, currentMode, assets);
 
         const link = document.createElement("a");
         link.download = fileName;
-        link.href = dataUrl;
+        link.href = canvas.toDataURL("image/png");
         link.click();
       } catch (err) {
-        console.error("Error exportando PNG:", err);
+        console.error("Error exportando PNG en Canvas:", err);
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHTML;
