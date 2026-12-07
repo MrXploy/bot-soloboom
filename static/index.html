@@ -1284,6 +1284,7 @@
     }
 
     // Exportar tarjeta activa (Jugador o Global) como PNG 2x
+   // Exportar tarjeta activa (Jugador o Global) como PNG 2x sin recortes ni desfases
     async function downloadActivePNG() {
       const btn = document.getElementById("btn-download");
       const targetId = currentMainTab === "global" ? "global-recap-card" : "recap-card";
@@ -1299,12 +1300,47 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generando PNG...`;
 
       try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
         const canvas = await html2canvas(card, {
           scale: 2,
           useCORS: true,
           allowTaint: false,
           backgroundColor: "#0B0E14",
           logging: false,
+          onclone: (clonedDoc) => {
+            const clonedCard = clonedDoc.getElementById(targetId);
+            if (!clonedCard) return;
+
+            // 1. Evita que html2canvas recorte la mitad inferior de textos con truncate / leading-none
+            clonedCard.querySelectorAll(".truncate, h1, p, span").forEach((el) => {
+              const style = window.getComputedStyle(el);
+              if (style.overflow === "hidden" || el.classList.contains("truncate")) {
+                el.style.overflow = "visible";
+                el.style.textOverflow = "clip";
+              }
+              if (el.classList.contains("leading-none") || el.classList.contains("leading-tight")) {
+                el.style.lineHeight = "1.2";
+              }
+            });
+
+            // 2. Corrige el desplazamiento vertical de SVGs e iconos FontAwesome por el reset de Tailwind
+            clonedCard.querySelectorAll("svg, i").forEach((icon) => {
+              icon.style.display = "inline-block";
+              icon.style.verticalAlign = "middle";
+            });
+
+            // 3. Mantiene alineados en una misma fila el nombre y la caja de Elo en modo Banner X
+            const headerRow = clonedCard.querySelector("#card-streamer")?.parentElement?.parentElement;
+            if (headerRow) {
+              headerRow.style.display = "flex";
+              headerRow.style.flexWrap = "nowrap";
+              headerRow.style.alignItems = "center";
+              headerRow.style.justifyContent = "space-between";
+            }
+          },
         });
 
         const link = document.createElement("a");
