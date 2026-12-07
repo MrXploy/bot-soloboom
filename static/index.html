@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <!-- Font Awesome Icons -->
+  <!-- Font Awesome Icons (UI externa) -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -245,31 +245,27 @@
             </div>
 
             <!-- Título SOLOBOOM [LOGO] VI -->
-            <div class="flex items-center justify-center gap-2.5 sm:gap-3 mt-0.5">
-              <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white drop-shadow">
+            <div class="flex items-center justify-center gap-3 sm:gap-4 mt-0.5">
+              <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white drop-shadow shrink-0">
                 SOLOBOOM
               </span>
 
-              <div
-                id="sb-emblem-container"
-                class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0"
-              >
-                <img
-                  id="sb-emblem-img"
-                  src="./logo-soloboom.png"
-                  alt="Logo SoloBoom VI"
-                  onerror="this.style.display='none'"
-                  class="w-full h-full object-contain drop-shadow-[0_2px_10px_rgba(245,196,67,0.45)]"
-                />
-              </div>
+              <img
+                id="sb-emblem-img"
+                src="./logo-soloboom.png"
+                alt="Logo SoloBoom VI"
+                onerror="this.style.display='none'"
+                style="width: 52px; height: 52px;"
+                class="object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(245,196,67,0.45)]"
+              />
 
-              <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-sbGold drop-shadow">
+              <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-sbGold drop-shadow shrink-0">
                 VI
               </span>
             </div>
           </div>
 
-          <!-- 2. MÓDULO CENTRAL CON BORDE DORADO Y MUESCA DIAGONAL -->
+          <!-- 2. MÓDULO CENTRAL CON BORDE DORADO -->
           <div class="relative z-10 mx-4 sm:mx-5 mb-4 rounded-xl bg-sbCard/95 border border-sbGold/75 shadow-xl overflow-hidden">
             <!-- Franja superior con identificación del jugador -->
             <div class="px-4 pt-3.5 pb-3 border-b border-sbGold/30 relative">
@@ -289,7 +285,7 @@
                   id="card-archetype"
                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-hextech/15 text-hextech border border-hextech/30"
                 >
-                  <i class="fa-solid fa-bolt"></i> COMPETIDOR #SB6
+                  ⚡ COMPETIDOR #SB6
                 </span>
               </div>
 
@@ -365,7 +361,10 @@
                 <div>
                   <div class="flex items-center justify-between mb-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                      <i class="fa-solid fa-crown text-sbGold"></i> Campeones más jugados
+                      <svg class="w-3.5 h-3.5 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                      </svg>
+                      Campeones más jugados
                     </span>
                     <span class="text-[10px] text-slate-400">SoloQ #SB6</span>
                   </div>
@@ -381,7 +380,7 @@
                 <div>
                   <div class="flex items-center justify-between mb-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                      <i class="fa-solid fa-swords text-sbGold"></i> Cruces y Dúo (#SB6)
+                      ⚔️ Cruces y Dúo (#SB6)
                     </span>
                     <span id="stat-sb6-record" class="text-[10px] font-bold text-sbGold">
                       H2H Global: 0V - 0D
@@ -535,19 +534,18 @@
               </span>
             </div>
 
-            <div class="flex items-center justify-center gap-3 mt-1">
-              <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white drop-shadow">
+            <div class="flex items-center justify-center gap-3 sm:gap-4 mt-1">
+              <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white drop-shadow shrink-0">
                 SOLOBOOM
               </span>
-              <div class="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
-                <img
-                  src="./logo-soloboom.png"
-                  alt="Logo SoloBoom VI"
-                  onerror="this.style.display='none'"
-                  class="w-full h-full object-contain drop-shadow-[0_2px_10px_rgba(245,196,67,0.45)]"
-                />
-              </div>
-              <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-sbGold drop-shadow">
+              <img
+                src="./logo-soloboom.png"
+                alt="Logo SoloBoom VI"
+                onerror="this.style.display='none'"
+                style="width: 56px; height: 56px;"
+                class="object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(245,196,67,0.45)]"
+              />
+              <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-sbGold drop-shadow shrink-0">
                 VI
               </span>
             </div>
@@ -597,7 +595,10 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                  <i class="fa-solid fa-crown text-sbGold"></i> Top 5 Campeones Más Jugados de #SB6
+                  <svg class="w-4 h-4 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                  </svg>
+                  Top 5 Campeones Más Jugados de #SB6
                 </span>
                 <span class="text-[11px] text-slate-400">Partidas y Winrate Global</span>
               </div>
@@ -611,7 +612,10 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                  <i class="fa-solid fa-medal text-sbGold"></i> Hall of Fame · Récords del Evento
+                  <svg class="w-4 h-4 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                  </svg>
+                  Hall of Fame · Récords del Evento
                 </span>
                 <span class="text-[11px] text-slate-400">Hacé clic en un jugador para ver su ficha</span>
               </div>
@@ -667,7 +671,6 @@
 
   <!-- LÓGICA Y CONEXIÓN A /static/recap_data.json + /static/torneo_stats.json -->
   <script>
-    // Versión actualizada de fallback + autodetección del parche activo en Riot Data Dragon
     let DDRAGON_VERSION = "16.23.1";
 
     async function fetchLatestDDragonVersion() {
@@ -789,7 +792,6 @@
       PLAYERS_DATA = FALLBACK_PLAYERS.map(normalizePlayer);
     }
 
-    // Carga torneo_stats.json o lo calcula automáticamente desde PLAYERS_DATA si aún no existe el archivo
     async function loadGlobalStats() {
       const urls = ["/static/torneo_stats.json", "./torneo_stats.json"];
       for (const url of urls) {
@@ -804,21 +806,18 @@
         }
       }
 
-      // Cálculo de respaldo directo desde los 569 jugadores de recap_data.json
       const totalPlayers = PLAYERS_DATA.length;
       const totalParticipations = PLAYERS_DATA.reduce((acc, p) => acc + p.games, 0);
       const totalWins = PLAYERS_DATA.reduce((acc, p) => acc + p.wins, 0);
       const totalHours = PLAYERS_DATA.reduce((acc, p) => acc + p.hours, 0);
       const globalWinrate = totalParticipations > 0 ? ((totalWins / totalParticipations) * 100).toFixed(1) : "0.0";
 
-      // Sumar H2H totales (dividido 2 para cruces únicos aproximados)
       let h2hSum = 0;
       PLAYERS_DATA.forEach((p) => {
         const m = (p.sb6_h2h || "").match(/(\d+)V\s*-\s*(\d+)D/i);
         if (m) h2hSum += Number(m[1]) + Number(m[2]);
       });
 
-      // Agregar campeones desde top_champions
       const champMap = {};
       PLAYERS_DATA.forEach((p) => {
         (p.top_champions || []).forEach((c) => {
@@ -854,7 +853,6 @@
       const topGames = [...PLAYERS_DATA].sort((a, b) => b.games - a.games)[0] || {};
       const topDuoPlayer = [...PLAYERS_DATA].sort((a, b) => (b.duo?.games || 0) - (a.duo?.games || 0))[0] || {};
 
-      // Buscar mayor cantidad de partidas nocturnas desde el highlight
       let bestNightPlayer = { streamer: "—", nightCount: 0 };
       PLAYERS_DATA.forEach((p) => {
         const m = (p.highlight || "").match(/(\d+)\s*partidas jugadas de madrugada/i);
@@ -887,7 +885,6 @@
       };
     }
 
-    // Cambiar entre pestaña Jugador y pestaña Global #SB6
     function setMainTab(tab) {
       currentMainTab = tab;
       const viewPlayer = document.getElementById("view-player");
@@ -968,7 +965,7 @@
       const cards = [
         {
           icon: "👑",
-          label: "Mayor Elo del Torneo",
+          label: "Mayor Elo",
           title: rec.highestElo?.streamer || "—",
           sub: rec.highestElo?.value || "Unranked",
           accent: "border-sbGold/40 text-sbGold",
@@ -1027,18 +1024,22 @@
           return `
             <div
               ${hasPlayer ? `onclick="openPlayerFromGlobal('${safeName}')"` : ""}
-              class="bg-surface/95 border ${c.accent.split(" ")[0]} rounded-xl p-3.5 flex items-center justify-between gap-3 ${hasPlayer ? "cursor-pointer hover:bg-surface transition" : ""}"
+              class="bg-surface/95 border ${c.accent.split(" ")[0]} rounded-xl p-3.5 flex items-center justify-between gap-2.5 ${hasPlayer ? "cursor-pointer hover:bg-surface transition" : ""}"
             >
               <div class="min-w-0">
-                <span class="text-[10px] font-bold uppercase tracking-wider ${c.accent.split(" ")[1]} block">
+                <span class="text-[10px] font-bold uppercase tracking-wider ${c.accent.split(" ")[1]} block leading-tight mb-1">
                   ${c.icon} ${c.label}
                 </span>
-                <span class="font-display font-extrabold text-lg text-white truncate block mt-0.5">
+                <span class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block break-words">
                   ${c.title}
                 </span>
-                <span class="text-xs text-slate-300 font-medium block">${c.sub}</span>
+                <span class="text-xs text-slate-300 font-medium block mt-0.5">${c.sub}</span>
               </div>
-              ${hasPlayer ? `<i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500"></i>` : ""}
+              ${
+                hasPlayer
+                  ? `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>`
+                  : ""
+              }
             </div>
           `;
         })
@@ -1053,7 +1054,6 @@
       }
     }
 
-    // Renderizar tarjeta individual de jugador
     function renderPlayerCard(player) {
       if (!player) return;
       currentPlayer = player;
@@ -1074,7 +1074,7 @@
           "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-display font-extrabold tracking-wider uppercase bg-sbGold/15 text-sbGold border border-sbGold/40";
       }
 
-      document.getElementById("card-archetype").innerHTML = `<i class="fa-solid fa-bolt"></i> ${player.archetype}`;
+      document.getElementById("card-archetype").innerHTML = `⚡ ${player.archetype}`;
       document.getElementById("card-streamer").textContent = player.streamer;
       document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region}</span>`;
       document.getElementById("card-elo").textContent = player.elo;
@@ -1117,7 +1117,6 @@
       document.getElementById("stat-hours").textContent = `${player.hours}h`;
       document.getElementById("stat-streak").textContent = player.streak_label;
 
-      // Top 3 Campeones con la última versión de Data Dragon
       const champsContainer = document.getElementById("top-champions-list");
       champsContainer.innerHTML = "";
       const topChamps = (player.top_champions || []).slice(0, 3);
