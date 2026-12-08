@@ -1547,7 +1547,27 @@
 
     function getGlobalRecordCards(g) {
       const rec = g.records || {};
+
+      // Calculamos el récord de maratón diaria desde PLAYERS_DATA para completar la 3.ª columna (15 tarjetas = 5x3 exacto)
+      const topDaily = [...PLAYERS_DATA].sort((a, b) => Number(b.maxDailyHours || 0) - Number(a.maxDailyHours || 0))[0];
+      const dailyCard =
+        topDaily && Number(topDaily.maxDailyHours || 0) > 0
+          ? {
+              icon: "🔋",
+              label: "Maratón en un Día",
+              title: topDaily.streamer,
+              sub: `${topDaily.maxDailyHours}h jugadas en 24h`,
+              accent: "border-hextech/40 text-hextech",
+              canvasBorder: "rgba(0, 212, 255, 0.45)",
+              canvasColor: "#00D4FF",
+              clickable: topDaily.streamer,
+            }
+          : null;
+
+      // Ordenado por filas de 3 columnas temáticas:
+      // Col 1 (Dorado: Gloria/Victorias) | Col 2 (Rojo: Combate/Caos) | Col 3 (Azul: Grindeo/Tiempo)
       return [
+        // FILA 1
         rec.highestElo && {
           icon: "👑",
           label: "Mayor Elo del Torneo",
@@ -1558,15 +1578,15 @@
           canvasColor: "#F5C443",
           clickable: rec.highestElo.streamer,
         },
-        rec.longestStreak && {
-          icon: "🔥",
-          label: "Racha Más Larga",
-          title: rec.longestStreak.streamer,
-          sub: rec.longestStreak.value,
-          accent: "border-emeraldWin/40 text-emeraldWin",
-          canvasBorder: "rgba(16, 185, 129, 0.45)",
-          canvasColor: "#10B981",
-          clickable: rec.longestStreak.streamer,
+        rec.mostKills && {
+          icon: "🗡️",
+          label: "El Más Asesino",
+          title: rec.mostKills.streamer,
+          sub: rec.mostKills.value,
+          accent: "border-crimsonLoss/40 text-crimsonLoss",
+          canvasBorder: "rgba(244, 63, 94, 0.45)",
+          canvasColor: "#F43F5E",
+          clickable: rec.mostKills.streamer,
         },
         rec.mostGames && {
           icon: "🎮",
@@ -1578,25 +1598,17 @@
           canvasColor: "#00D4FF",
           clickable: rec.mostGames.streamer,
         },
-        rec.mostKills && {
-          icon: "🗡️",
-          label: "El Más Asesino",
-          title: rec.mostKills.streamer,
-          sub: rec.mostKills.value,
-          accent: "border-emeraldWin/40 text-emeraldWin",
-          canvasBorder: "rgba(16, 185, 129, 0.45)",
-          canvasColor: "#10B981",
-          clickable: rec.mostKills.streamer,
-        },
-        rec.immortal && rec.immortal.streamer !== "—" && {
-          icon: "🛡️",
-          label: "El Inmortal (Min. 20P)",
-          title: rec.immortal.streamer,
-          sub: rec.immortal.value,
-          accent: "border-hextech/40 text-hextech",
-          canvasBorder: "rgba(0, 212, 255, 0.45)",
-          canvasColor: "#00D4FF",
-          clickable: rec.immortal.streamer,
+
+        // FILA 2
+        rec.longestStreak && {
+          icon: "🔥",
+          label: "Racha Más Larga",
+          title: rec.longestStreak.streamer,
+          sub: rec.longestStreak.value,
+          accent: "border-sbGold/40 text-sbGold",
+          canvasBorder: "rgba(245, 196, 67, 0.45)",
+          canvasColor: "#F5C443",
+          clickable: rec.longestStreak.streamer,
         },
         rec.mostDeaths && {
           icon: "💀",
@@ -1608,6 +1620,9 @@
           canvasColor: "#F43F5E",
           clickable: rec.mostDeaths.streamer,
         },
+        dailyCard,
+
+        // FILA 3
         rec.h2hKing && rec.h2hKing.streamer !== "—" && {
           icon: "👹",
           label: "El Terror de #SB6",
@@ -1618,34 +1633,36 @@
           canvasColor: "#F5C443",
           clickable: rec.h2hKing.streamer,
         },
+        rec.immortal && rec.immortal.streamer !== "—" && {
+          icon: "🛡️",
+          label: "El Inmortal (Min. 20P)",
+          title: rec.immortal.streamer,
+          sub: rec.immortal.value,
+          accent: "border-crimsonLoss/40 text-crimsonLoss",
+          canvasBorder: "rgba(244, 63, 94, 0.45)",
+          canvasColor: "#F43F5E",
+          clickable: rec.immortal.streamer,
+        },
         rec.nightOwl && {
           icon: "🦉",
           label: "El Más Nocturno",
           title: rec.nightOwl.streamer,
           sub: rec.nightOwl.value,
-          accent: "border-purple-400/40 text-purple-300",
-          canvasBorder: "rgba(192, 132, 252, 0.45)",
-          canvasColor: "#D8B4FE",
+          accent: "border-hextech/40 text-hextech",
+          canvasBorder: "rgba(0, 212, 255, 0.45)",
+          canvasColor: "#00D4FF",
           clickable: rec.nightOwl.streamer,
         },
-        rec.longestMatch && rec.longestMatch.streamer !== "—" && {
-          icon: "⏳",
-          label: "Partida Más Eterna",
-          title: rec.longestMatch.streamer,
-          sub: rec.longestMatch.value,
-          accent: "border-amber-400/40 text-amber-300",
-          canvasBorder: "rgba(251, 191, 36, 0.45)",
-          canvasColor: "#FCD34D",
-          clickable: rec.longestMatch.streamer,
-        },
+
+        // FILA 4
         rec.fastestStomp && rec.fastestStomp.streamer !== "—" && {
           icon: "⚡",
           label: "Stomp Más Rápido",
           title: rec.fastestStomp.streamer,
           sub: rec.fastestStomp.value,
-          accent: "border-emeraldWin/40 text-emeraldWin",
-          canvasBorder: "rgba(16, 185, 129, 0.45)",
-          canvasColor: "#10B981",
+          accent: "border-sbGold/40 text-sbGold",
+          canvasBorder: "rgba(245, 196, 67, 0.45)",
+          canvasColor: "#F5C443",
           clickable: rec.fastestStomp.streamer,
         },
         rec.topRivalry && {
@@ -1658,24 +1675,26 @@
           canvasColor: "#F43F5E",
           clickable: (rec.topRivalry.pair || "").split("vs")[0]?.trim(),
         },
-        rec.topDuo && {
-          icon: "🤝",
-          label: "Dúo Más Frecuente",
-          title: rec.topDuo.pair,
-          sub: rec.topDuo.value,
+        rec.longestMatch && rec.longestMatch.streamer !== "—" && {
+          icon: "⏳",
+          label: "Partida Más Eterna",
+          title: rec.longestMatch.streamer,
+          sub: rec.longestMatch.value,
           accent: "border-hextech/40 text-hextech",
           canvasBorder: "rgba(0, 212, 255, 0.45)",
           canvasColor: "#00D4FF",
-          clickable: (rec.topDuo.pair || "").split("+")[0]?.trim(),
+          clickable: rec.longestMatch.streamer,
         },
+
+        // FILA 5
         rec.bestWinrateDuo && {
           icon: "🚀",
           label: "Dúo Imparable (Min. 5P)",
           title: rec.bestWinrateDuo.pair,
           sub: rec.bestWinrateDuo.value,
-          accent: "border-emeraldWin/40 text-emeraldWin",
-          canvasBorder: "rgba(16, 185, 129, 0.45)",
-          canvasColor: "#10B981",
+          accent: "border-sbGold/40 text-sbGold",
+          canvasBorder: "rgba(245, 196, 67, 0.45)",
+          canvasColor: "#F5C443",
           clickable: (rec.bestWinrateDuo.pair || "").split("+")[0]?.trim(),
         },
         rec.cursedDuo && {
@@ -1688,9 +1707,19 @@
           canvasColor: "#F43F5E",
           clickable: (rec.cursedDuo.pair || "").split("+")[0]?.trim(),
         },
+        rec.topDuo && {
+          icon: "🤝",
+          label: "Dúo Más Frecuente",
+          title: rec.topDuo.pair,
+          sub: rec.topDuo.value,
+          accent: "border-hextech/40 text-hextech",
+          canvasBorder: "rgba(0, 212, 255, 0.45)",
+          canvasColor: "#00D4FF",
+          clickable: (rec.topDuo.pair || "").split("+")[0]?.trim(),
+        },
       ].filter(Boolean);
     }
-
+    
     function renderGlobalStats() {
       if (!GLOBAL_STATS) return;
       const g = GLOBAL_STATS;
