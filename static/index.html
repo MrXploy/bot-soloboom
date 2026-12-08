@@ -101,16 +101,60 @@
       }
     }
 
-    @keyframes stageUnlock {
+    /* Animaciones estilo Cofre Hextech al destrabar etapas */
+    @keyframes hextechReveal {
       0% {
         opacity: 0;
-        transform: translateY(10px) scale(0.97);
-        filter: brightness(1.4);
+        transform: scale(0.92) translateY(8px);
+        filter: brightness(2.1) contrast(1.15);
+      }
+      45% {
+        opacity: 1;
+        transform: scale(1.022) translateY(-1px);
+        filter: brightness(1.35);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: scale(1) translateY(0);
         filter: brightness(1);
+      }
+    }
+
+    @keyframes hextechSweep {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateX(240%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shockwaveRing {
+      0% {
+        transform: translate(-50%, -50%) scale(0.25);
+        opacity: 0.95;
+        border-width: 4px;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.8);
+        opacity: 0;
+        border-width: 1px;
+      }
+    }
+
+    @keyframes sparkBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+        opacity: 0;
       }
     }
 
@@ -128,11 +172,61 @@
     }
 
     .animate-unlock {
-      animation: stageUnlock 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: hextechReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .pulse-unlock-btn {
       animation: pulseBorder 2.2s infinite;
+    }
+
+    /* Capa de efectos visuales Hextech sobre el bloque destrabado */
+    .hextech-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      z-index: 30;
+    }
+
+    .hextech-sweep-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.12) 30%,
+        var(--beam-color, rgba(245, 196, 67, 0.55)) 50%,
+        rgba(255, 255, 255, 0.12) 70%,
+        transparent 100%
+      );
+      animation: hextechSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hextech-shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 110px;
+      height: 110px;
+      border-radius: 9999px;
+      border: 3px solid var(--ring-color, #f5c443);
+      box-shadow: 0 0 24px var(--ring-color, #f5c443), inset 0 0 14px var(--ring-color, #f5c443);
+      animation: shockwaveRing 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hextech-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--spark-color, #f5c443);
+      box-shadow: 0 0 8px var(--spark-color, #f5c443);
+      animation: sparkBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Bloques ocultos antes de revelar */
@@ -195,7 +289,7 @@
         </div>
       </div>
 
-      <!-- Pestañas de Vista (Jugador vs Global) + Controles de Exportación -->
+      <!-- Pestañas de Vista (Jugador vs Global) + Mute + Controles de Exportación -->
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-lg bg-sbCard p-1 border border-slate-700/80">
           <button
@@ -231,6 +325,17 @@
           </button>
         </div>
 
+        <!-- BOTÓN DE SILENCIAR EFECTOS DE SONIDO -->
+        <button
+          id="btn-mute-audio"
+          onclick="toggleAudioMute()"
+          class="px-3 py-2 rounded-lg bg-sbCard hover:bg-surface border border-slate-700/80 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5"
+          title="Activar o silenciar efectos de sonido"
+        >
+          <i id="icon-mute-audio" class="fa-solid fa-volume-high text-sbGold"></i>
+          <span id="label-mute-audio" class="hidden sm:inline">Sonido</span>
+        </button>
+
         <button
           id="btn-download"
           onclick="downloadActivePNG()"
@@ -249,7 +354,7 @@
     <!-- VISTA 1: RECAP INDIVIDUAL POR JUGADOR                     -->
     <!-- ========================================================= -->
     <div id="view-player">
-      <!-- BARRA DE BÚSQUEDA (SIEMPRE VISIBLE Y LIMPIA SIN EJEMPLOS) -->
+      <!-- BARRA DE BÚSQUEDA -->
       <section id="search-section" class="max-w-2xl mx-auto mb-6 transition-all duration-300">
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-sbGold text-sm"></i>
@@ -333,7 +438,7 @@
           <div class="flex items-center gap-2">
             <button
               id="btn-reset-reveal"
-              onclick="setRevealStage(0)"
+              onclick="setRevealStage(0, false)"
               class="hidden px-2.5 py-1 rounded-lg bg-surface hover:bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-semibold transition flex items-center gap-1"
               title="Volver a ocultar para abrir de nuevo"
             >
@@ -384,7 +489,7 @@
 
           <!-- 2. MÓDULO CENTRAL CON BORDE DORADO -->
           <div class="relative z-10 mx-4 sm:mx-5 mb-4 rounded-xl bg-sbCard/95 border border-sbGold/75 shadow-xl overflow-hidden">
-            <!-- ENCABEZADO DEL JUGADOR (SIEMPRE VISIBLE + BOTÓN PRINCIPAL DE DESBLOQUEO DEBAJO DEL NOMBRE) -->
+            <!-- ENCABEZADO DEL JUGADOR -->
             <div class="px-4 pt-3.5 pb-3.5 border-b border-sbGold/30 relative">
               <div class="absolute right-0 bottom-0 w-28 h-1 bg-sbGold"></div>
 
@@ -446,7 +551,7 @@
                   class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sbGold via-amber-300 to-sbGold hover:brightness-110 text-sbDark font-display font-extrabold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-2 transition pulse-unlock-btn cursor-pointer"
                 >
                   <i class="fa-solid fa-lock-open"></i>
-                  <span id="btn-next-stage-label">Tocá acá para revelar tus Partidas y Winrate (1/3)</span>
+                  <span id="btn-next-stage-label">Tocá acá para revelar Partidas y Winrate (1/3)</span>
                   <i class="fa-solid fa-chevron-down text-xs"></i>
                 </button>
               </div>
@@ -454,11 +559,10 @@
 
             <!-- CUERPO ADAPTATIVO CON 3 ETAPAS DESPLEGABLES -->
             <div id="card-body-grid" class="p-4 space-y-3.5">
-              <!-- COLUMNA A: ETAPA 1 (KPIs + MEJOR PARTIDA + MADRUGADA) + ETAPA 2 (TOP 3 CAMPEONES) -->
+              <!-- COLUMNA A: ETAPA 1 + ETAPA 2 -->
               <div class="space-y-3">
                 <!-- ETAPA 1: PARTIDAS, WINRATE, VICIO, MEJOR PARTIDA Y MADRUGADA -->
                 <div id="stage-1-wrapper" class="relative rounded-xl">
-                  <!-- Overlay bloqueado clicable -->
                   <button
                     id="stage-1-overlay"
                     type="button"
@@ -503,7 +607,6 @@
                       </div>
                     </div>
 
-                    <!-- Micro-fila: Mejor Partida + Pool / Madrugada -->
                     <div class="grid grid-cols-2 gap-2.5">
                       <div class="bg-surface/85 border border-sbGold/25 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
                         <div class="min-w-0">
@@ -766,7 +869,6 @@
           </div>
 
           <div class="relative z-10 mx-4 sm:mx-6 mb-5 rounded-xl bg-sbCard/95 border border-sbGold/75 shadow-xl overflow-hidden p-4 sm:p-6 space-y-6">
-            <!-- 5 KPIs Principales del Torneo -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               <div class="bg-surface/95 border border-slate-800 rounded-xl p-3 text-center">
                 <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Partidas Totales</span>
@@ -809,7 +911,6 @@
               </div>
             </div>
 
-            <!-- Franja de Masacre Global & Pool del Evento -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-sbDark/80 border border-slate-800/90 rounded-xl p-3">
               <div class="text-center border-r border-slate-800/80 pr-2">
                 <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">🩸 Kills Totales</span>
@@ -829,7 +930,6 @@
               </div>
             </div>
 
-            <!-- Top 5 Campeones -->
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
@@ -841,7 +941,6 @@
               <div id="g-top-champs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
             </div>
 
-            <!-- Hall of Fame -->
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
@@ -896,9 +995,123 @@
     </div>
   </main>
 
-  <!-- LÓGICA DE DATOS + REVELADO PROGRESIVO + RENDERIZADO NATIVO EN CANVAS 2D -->
+  <!-- LÓGICA DE DATOS + SONIDOS LOL + ANIMACIONES HEXTECH + CANVAS 2D -->
   <script>
     let DDRAGON_VERSION = "16.23.1";
+
+    // =========================================================================
+    // MOTOR DE EFECTOS DE SONIDO LOL (stage1.ogg, stage2.ogg, stage3.ogg) + MUTE
+    // =========================================================================
+    const SFX_VOLUMES = { 1: 0.45, 2: 0.48, 3: 0.54 };
+    const SFX_PLAYERS = {};
+    let isAudioMuted = localStorage.getItem("sb6_recap_muted") === "true";
+
+    function initStageAudios() {
+      [1, 2, 3].forEach((stageNum) => {
+        const audio = new Audio();
+        audio.preload = "auto";
+        audio.volume = SFX_VOLUMES[stageNum];
+        // Intenta cargar desde /static/stageX.ogg y si falla cae a ./stageX.ogg
+        audio.src = `/static/stage${stageNum}.ogg`;
+        audio.onerror = () => {
+          if (!audio.dataset.fallbackTried) {
+            audio.dataset.fallbackTried = "true";
+            audio.src = `./stage${stageNum}.ogg`;
+          }
+        };
+        SFX_PLAYERS[stageNum] = audio;
+      });
+      updateMuteButtonUI();
+    }
+
+    function playStageSound(stageNum) {
+      if (isAudioMuted) return;
+      const audio = SFX_PLAYERS[stageNum];
+      if (!audio) return;
+      try {
+        // Pausa los otros para que no se pisen si el usuario hace clic muy rápido
+        Object.values(SFX_PLAYERS).forEach((a) => {
+          if (a !== audio) {
+            a.pause();
+            a.currentTime = 0;
+          }
+        });
+        audio.currentTime = 0;
+        audio.volume = SFX_VOLUMES[stageNum] || 0.48;
+        audio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function toggleAudioMute() {
+      isAudioMuted = !isAudioMuted;
+      localStorage.setItem("sb6_recap_muted", String(isAudioMuted));
+      if (isAudioMuted) {
+        Object.values(SFX_PLAYERS).forEach((a) => {
+          a.pause();
+          a.currentTime = 0;
+        });
+      }
+      updateMuteButtonUI();
+    }
+
+    function updateMuteButtonUI() {
+      const btn = document.getElementById("btn-mute-audio");
+      const icon = document.getElementById("icon-mute-audio");
+      const label = document.getElementById("label-mute-audio");
+      if (!btn || !icon) return;
+
+      if (isAudioMuted) {
+        icon.className = "fa-solid fa-volume-xmark text-crimsonLoss";
+        btn.classList.add("border-crimsonLoss/40", "text-slate-400");
+        btn.classList.remove("text-slate-200");
+        if (label) label.textContent = "Muteado";
+      } else {
+        icon.className = "fa-solid fa-volume-high text-sbGold";
+        btn.classList.remove("border-crimsonLoss/40", "text-slate-400");
+        btn.classList.add("text-slate-200");
+        if (label) label.textContent = "Sonido";
+      }
+    }
+
+    // Destello + anillo de choque + chispas estilo Cofre Hextech en cada bloque
+    function triggerHextechBurst(wrapperEl, stageNum) {
+      if (!wrapperEl) return;
+      const oldFx = wrapperEl.querySelector(".hextech-fx-layer");
+      if (oldFx) oldFx.remove();
+
+      const palette = {
+        1: { beam: "rgba(245, 196, 67, 0.6)", ring: "#F5C443", spark: "#FDE68A", sparksCount: 10 },
+        2: { beam: "rgba(0, 212, 255, 0.6)", ring: "#00D4FF", spark: "#7DD3FC", sparksCount: 12 },
+        3: { beam: "rgba(16, 185, 129, 0.65)", ring: "#F5C443", spark: "#34D399", sparksCount: 18 },
+      }[stageNum] || { beam: "rgba(245, 196, 67, 0.55)", ring: "#F5C443", spark: "#F5C443", sparksCount: 10 };
+
+      const fxLayer = document.createElement("div");
+      fxLayer.className = "hextech-fx-layer";
+
+      const beam = document.createElement("div");
+      beam.className = "hextech-sweep-beam";
+      beam.style.setProperty("--beam-color", palette.beam);
+      fxLayer.appendChild(beam);
+
+      const ring = document.createElement("div");
+      ring.className = "hextech-shockwave";
+      ring.style.setProperty("--ring-color", palette.ring);
+      fxLayer.appendChild(ring);
+
+      for (let i = 0; i < palette.sparksCount; i++) {
+        const spark = document.createElement("div");
+        spark.className = "hextech-spark";
+        const angle = (Math.PI * 2 * i) / palette.sparksCount + (Math.random() - 0.5) * 0.35;
+        const dist = 55 + Math.random() * 85;
+        spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+        spark.style.setProperty("--spark-color", i % 2 === 0 ? palette.spark : "#F5C443");
+        fxLayer.appendChild(spark);
+      }
+
+      wrapperEl.appendChild(fxLayer);
+      setTimeout(() => fxLayer.remove(), 750);
+    }
 
     async function fetchLatestDDragonVersion() {
       try {
@@ -953,7 +1166,7 @@
     let currentPlayer = null;
     let currentMode = "story";
     let currentMainTab = "player";
-    let revealStage = 0; // 0 = solo encabezado, 1 = KPIs, 2 = Mains, 3 = Cruces y Logros
+    let revealStage = 0;
 
     function normalizePlayer(raw) {
       const cat = (raw.category || raw.categoria || "HIGH").toUpperCase();
@@ -1191,13 +1404,14 @@
     }
 
     // =========================================================================
-    // CONTROL DE REVELADO PROGRESIVO (0 -> 1 -> 2 -> 3)
+    // CONTROL DE REVELADO PROGRESIVO + ANIMACIÓN Y SONIDO POR ETAPA
     // =========================================================================
-    function setRevealStage(stage) {
+    function setRevealStage(stage, playFx = true) {
       const prevStage = revealStage;
       revealStage = Math.max(0, Math.min(3, stage));
 
       for (let i = 1; i <= 3; i++) {
+        const wrapper = document.getElementById(`stage-${i}-wrapper`);
         const overlay = document.getElementById(`stage-${i}-overlay`);
         const content = document.getElementById(`stage-${i}-content`);
         if (!overlay || !content) continue;
@@ -1205,10 +1419,11 @@
         if (revealStage >= i) {
           overlay.classList.add("hidden");
           content.classList.remove("stage-locked-content");
-          if (prevStage < i) {
+          if (prevStage < i && playFx) {
             content.classList.remove("animate-unlock");
             void content.offsetWidth;
             content.classList.add("animate-unlock");
+            triggerHextechBurst(wrapper, i);
           }
         } else {
           overlay.classList.remove("hidden");
@@ -1217,7 +1432,10 @@
         }
       }
 
-      // Actualizar dots y contador
+      if (playFx && revealStage > prevStage) {
+        playStageSound(revealStage);
+      }
+
       const dots = document.getElementById("reveal-dots").children;
       for (let i = 0; i < 3; i++) {
         dots[i].className = i < revealStage
@@ -1226,7 +1444,6 @@
       }
       document.getElementById("reveal-counter-text").textContent = `${revealStage} / 3`;
 
-      // Botones superiores
       const btnReset = document.getElementById("btn-reset-reveal");
       const btnAll = document.getElementById("btn-reveal-all");
       if (revealStage > 0) {
@@ -1241,7 +1458,6 @@
         btnAll.classList.remove("hidden");
       }
 
-      // Botón principal debajo del nombre
       const mainBar = document.getElementById("main-unlock-bar");
       const nextLabel = document.getElementById("btn-next-stage-label");
 
@@ -1261,18 +1477,18 @@
 
     function advanceRevealStage() {
       if (revealStage < 3) {
-        setRevealStage(revealStage + 1);
+        setRevealStage(revealStage + 1, true);
       }
     }
 
     function unlockUpTo(targetStage) {
       if (revealStage < targetStage) {
-        setRevealStage(targetStage);
+        setRevealStage(targetStage, true);
       }
     }
 
     function revealAllStages() {
-      setRevealStage(3);
+      setRevealStage(3, true);
     }
 
     function getGlobalRecordCards(g) {
@@ -1541,7 +1757,6 @@
       if (!player) return;
       currentPlayer = player;
 
-      // Mostrar sección de tarjeta y ocultar estado vacío
       document.getElementById("empty-search-state").classList.add("hidden");
       const cardSection = document.getElementById("player-card-section");
       cardSection.classList.remove("hidden");
@@ -1549,8 +1764,7 @@
       document.getElementById("player-format-switch").classList.remove("hidden");
       updateDownloadButtonState();
 
-      // Reiniciar etapas interactivas (0 = todo oculto debajo del nombre para ir destrabando)
-      setRevealStage(startUnlocked ? 3 : 0);
+      setRevealStage(startUnlocked ? 3 : 0, false);
 
       const card = document.getElementById("recap-card");
       card.classList.remove("animate-card");
@@ -1681,7 +1895,7 @@
     }
 
     // =========================================================================
-    // BARRA DE BÚSQUEDA (SIN EJEMPLOS DE JUGADORES)
+    // BARRA DE BÚSQUEDA
     // =========================================================================
     const searchInput = document.getElementById("search-input");
     const searchDropdown = document.getElementById("search-dropdown");
@@ -2678,8 +2892,9 @@
       }
     }
 
-    // Inicializar al cargar: arranca con la barra de búsqueda limpia (sin jugador ejemplo)
+    // Inicializar al cargar
     window.addEventListener("DOMContentLoaded", async () => {
+      initStageAudios();
       await fetchLatestDDragonVersion();
       await loadRecapData();
       await loadGlobalStats();
