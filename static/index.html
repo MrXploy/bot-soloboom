@@ -400,7 +400,7 @@
                 <div id="stage-1-content" class="stage-locked-content space-y-2.5">
                   <!-- 3 KPIs principales -->
                   <div class="grid grid-cols-3 gap-2">
-                    <div class="bg-surface border border-slate-800 rounded-xl p-2.5 text-center">
+                    <div class="bg-surface border border-sbGold/40 rounded-xl p-2.5 text-center">
                       <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Partidas</span>
                       <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5">
                         0
@@ -408,7 +408,7 @@
                       <span id="stat-wl" class="block text-[11px] font-semibold text-slate-300">0V - 0D</span>
                     </div>
 
-                    <div class="bg-surface border border-slate-800 rounded-xl p-2.5 text-center">
+                    <div class="bg-surface border border-emeraldWin/40 rounded-xl p-2.5 text-center">
                       <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Winrate</span>
                       <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5">
                         0%
@@ -416,7 +416,7 @@
                       <span id="stat-kda" class="block text-[11px] font-semibold text-slate-300">0.00 KDA</span>
                     </div>
 
-                    <div class="bg-surface border border-slate-800 rounded-xl p-2.5 text-center">
+                    <div class="bg-surface border border-hextech/40 rounded-xl p-2.5 text-center">
                       <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Vicio Total</span>
                       <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5">
                         0h
@@ -908,6 +908,7 @@
         timeSlots: { madrugada: 24, manana: 12, tarde: 45, noche: 62 },
         bestGame: { kda: "21/2/9", champ: "Aurora", win: true },
         hours: 61,
+        maxDailyHours: 10.5,
         maxStreak: 18,
         h2hTotal: "17V - 5D",
         duo: { name: "HYOGA", score: "4-1", games: 5 },
@@ -930,7 +931,7 @@
     let revealStage = 0; // 0 = solo encabezado, 1 = KPIs, 2 = Mains, 3 = Cruces y Logros
 
     // =========================================================================
-    // PERFIL HORARIO DINÁMICO POR JUGADOR (reemplaza el bloque fijo de Madrugada)
+    // PERFIL HORARIO DINÁMICO POR JUGADOR
     // =========================================================================
     function getDynamicTimeProfile(player) {
       const slots = player.timeSlots || {};
@@ -1024,7 +1025,6 @@
         if (m) maxStreakNum = Number(m[1] || m[2]);
       }
 
-      // Jerarquía de títulos + fallback "DESEMPLEADO DE TIEMPO COMPLETO"
       let archetype = raw.archetype;
       let highlightText = raw.highlight || "Participante oficial de SoloBoom VI (#SB6)";
       const hasCoolHighlight =
@@ -1210,7 +1210,7 @@
           mostDeaths: { streamer: topDeaths.streamer || "—", value: `${(topDeaths.totalDeaths || 0).toLocaleString("es-AR")} muertes` },
           nightOwl: {
             streamer: bestNightPlayer.streamer,
-            value: bestNightPlayer.nightCount > 0 ? `${bestNightPlayer.nightCount} partidas (02-06 AM)` : "Ver torneo_stats.json",
+            value: bestNightPlayer.nightCount > 0 ? `${bestNightPlayer.nightCount} partidas (00-06 AM)` : "Ver torneo_stats.json",
           },
           topDuo: {
             pair: topDuoPlayer.duo?.games > 0 ? `${topDuoPlayer.streamer} + ${topDuoPlayer.duo.name}` : "—",
@@ -1719,7 +1719,7 @@
         },
       ].filter(Boolean);
     }
-    
+
     function renderGlobalStats() {
       if (!GLOBAL_STATS) return;
       const g = GLOBAL_STATS;
@@ -1938,7 +1938,6 @@
       document.getElementById("stat-best-game").textContent = bg.kda || "0/0/0";
       document.getElementById("stat-best-champ").textContent = bg.champ || "—";
 
-      // Bloque dinámico según la franja horaria más jugada de cada jugador
       const timeProfile = getDynamicTimeProfile(player);
       const timeBox = document.getElementById("card-timeslot-box");
       const timeTitleEl = document.getElementById("stat-timeslot-title");
@@ -2043,7 +2042,7 @@
     }
 
     // =========================================================================
-    // BARRA DE BÚSQUEDA (SIN EJEMPLOS DE JUGADORES)
+    // BARRA DE BÚSQUEDA
     // =========================================================================
     const searchInput = document.getElementById("search-input");
     const searchDropdown = document.getElementById("search-dropdown");
@@ -2306,15 +2305,21 @@
 
     function drawSponsorsFooter(ctx, W, H, footerH, assets) {
       const topY = H - footerH;
+
+      ctx.save();
+      roundRectPath(ctx, 15.5, 15.5, W - 31, H - 31, 32.5);
+      ctx.clip();
+
       ctx.fillStyle = "rgba(11, 14, 20, 0.96)";
-      ctx.fillRect(16, topY, W - 32, footerH - 16);
+      ctx.fillRect(14, topY, W - 28, footerH - 14);
 
       ctx.strokeStyle = "rgba(245, 196, 67, 0.35)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(16, topY);
-      ctx.lineTo(W - 16, topY);
+      ctx.moveTo(14, topY);
+      ctx.lineTo(W - 14, topY);
       ctx.stroke();
+      ctx.restore();
 
       const centerY = topY + footerH / 2 + 2;
       const leftCenterX = W * 0.19;
@@ -2414,7 +2419,7 @@
     async function renderPlayerCanvas(player, mode, assets) {
       const isBanner = mode === "banner";
       const W = isBanner ? 1600 : 1080;
-      const H = isBanner ? 960 : 1620;
+      const H = isBanner ? 920 : 1580;
       const canvas = document.createElement("canvas");
       canvas.width = W;
       canvas.height = H;
@@ -2528,8 +2533,7 @@
       ctx.fillRect(boxX + boxW - 180, divLineY - 3, 180, 6);
 
       const contentTop = divLineY + (isBanner ? 16 : 22);
-      const aureaBarH = 48;
-      const contentBottom = boxY + boxH - aureaBarH;
+      const contentBottom = boxY + boxH - (isBanner ? 16 : 22);
       const leftX = innerX;
       const leftW = isBanner ? (innerW - 30) * 0.50 : innerW;
       const rightX = isBanner ? leftX + leftW + 30 : innerX;
@@ -2539,14 +2543,14 @@
       const kpiGap = 14;
       const kpiW = (leftW - kpiGap * 2) / 3;
       const kpis = [
-        { label: "PARTIDAS", val: String(player.games), sub: `${player.wins}V - ${player.losses}D`, color: "#F5C443", subColor: "#CBD5E1" },
-        { label: "WINRATE", val: `${player.wr}%`, sub: `${player.kda} KDA`, color: "#10B981", subColor: "#CBD5E1" },
-        { label: "VICIO TOTAL", val: `${player.hours}h`, sub: player.streak_label, color: "#FFFFFF", subColor: "#00D4FF" },
+        { label: "PARTIDAS", val: String(player.games), sub: `${player.wins}V - ${player.losses}D`, color: "#F5C443", subColor: "#CBD5E1", border: "rgba(245, 196, 67, 0.42)" },
+        { label: "WINRATE", val: `${player.wr}%`, sub: `${player.kda} KDA`, color: "#10B981", subColor: "#CBD5E1", border: "rgba(16, 185, 129, 0.42)" },
+        { label: "VICIO TOTAL", val: `${player.hours}h`, sub: player.streak_label, color: "#FFFFFF", subColor: "#00D4FF", border: "rgba(0, 212, 255, 0.42)" },
       ];
 
       kpis.forEach((k, i) => {
         const kx = leftX + i * (kpiW + kpiGap);
-        fillRoundRect(ctx, kx, contentTop, kpiW, kpiH, 16, "#191F2C", "#1E293B", 1.5);
+        fillRoundRect(ctx, kx, contentTop, kpiW, kpiH, 16, "#191F2C", k.border, 1.5);
         ctx.save();
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -2590,7 +2594,6 @@
       ctx.fillText(fitText(ctx, bg.kda || "0/0/0", microW - cbW - 34), leftX + 14, microY + (isBanner ? 51 : 57));
       ctx.restore();
 
-      // Bloque horario dinámico en Canvas 2D
       const timeProfile = getDynamicTimeProfile(player);
       const rightMicroX = leftX + microW + kpiGap;
       fillRoundRect(ctx, rightMicroX, microY, microW, microH, 15, "rgba(25, 31, 44, 0.9)", timeProfile.canvasBorder, 1.5);
@@ -2632,7 +2635,7 @@
       ctx.restore();
 
       const champsBoxY = champsTitleY + 18;
-      const champsBoxH = isBanner ? contentBottom - champsBoxY - 14 : 202;
+      const champsBoxH = isBanner ? contentBottom - champsBoxY : 202;
       const cW = (leftW - kpiGap * 2) / 3;
 
       if (topChamps.length === 0) {
@@ -2771,7 +2774,7 @@
       });
 
       const highY = rivalY + rivalH + (isBanner ? 16 : 18);
-      const highH = isBanner ? Math.max(74, contentBottom - highY - 14) : 78;
+      const highH = isBanner ? Math.max(74, contentBottom - highY) : 82;
       const highGrad = ctx.createLinearGradient(rightX, highY, rightX + rightW, highY);
       highGrad.addColorStop(0, "rgba(245, 196, 67, 0.13)");
       highGrad.addColorStop(0.5, "#191F2C");
@@ -2799,16 +2802,6 @@
       ctx.fillStyle = "#94A3B8";
       ctx.fillText("#SB6", rightX + rightW - 16, highY + highH / 2);
       ctx.restore();
-
-      ctx.fillStyle = "rgba(11, 14, 20, 0.92)";
-      ctx.fillRect(boxX + 2, contentBottom, boxW - 4, aureaBarH - 2);
-      ctx.strokeStyle = "rgba(30, 41, 59, 0.9)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(boxX + 2, contentBottom);
-      ctx.lineTo(boxX + boxW - 2, contentBottom);
-      ctx.stroke();
-      drawAureaMark(ctx, W / 2, contentBottom + aureaBarH / 2, 20, 24);
 
       drawSponsorsFooter(ctx, W, H, footerH, assets);
       return canvas;
