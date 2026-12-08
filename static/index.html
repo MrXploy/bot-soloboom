@@ -903,6 +903,7 @@
         totalDeaths: 512,
         totalAssists: 771,
         uniqueChamps: 18,
+        kp: 64.8,
         nightGames: 24,
         nightWr: 62.5,
         timeSlots: { madrugada: 24, manana: 12, tarde: 45, noche: 62 },
@@ -910,6 +911,10 @@
         hours: 61,
         maxDailyHours: 10.5,
         maxStreak: 18,
+        maxLossStreak: 3,
+        currentStreak: 4,
+        recentForm: ["W", "W", "L", "W", "W", "W", "L", "W", "W", "W"],
+        recentWr: 80.0,
         h2hTotal: "17V - 5D",
         duo: { name: "HYOGA", score: "4-1", games: 5 },
         victim: { name: "RENNNPARK", score: "4-1" },
@@ -928,11 +933,8 @@
     let currentPlayer = null;
     let currentMode = "story";
     let currentMainTab = "player";
-    let revealStage = 0; // 0 = solo encabezado, 1 = KPIs, 2 = Mains, 3 = Cruces y Logros
+    let revealStage = 0;
 
-    // =========================================================================
-    // PERFIL HORARIO DINÁMICO POR JUGADOR
-    // =========================================================================
     function getDynamicTimeProfile(player) {
       const slots = player.timeSlots || {};
       const profiles = {
@@ -1024,12 +1026,15 @@
         const m = raw.highlight.match(/(\d+)\s*victorias\s*consecutivas|Racha(?:\s*m[aá]xima)?\s*(?:de|:)?\s*(\d+)/i);
         if (m) maxStreakNum = Number(m[1] || m[2]);
       }
+      const maxLossStreakNum = Number(raw.maxLossStreak || raw.max_loss_streak || 0);
+      const currentStreakNum = Number(raw.currentStreak || raw.current_streak || 0);
+      const kpNum = Number(raw.kp || 0);
 
       let archetype = raw.archetype;
       let highlightText = raw.highlight || "Participante oficial de SoloBoom VI (#SB6)";
       const hasCoolHighlight =
         cat === "MOD" ||
-        /OTP|Racha|Invicto|KDA|Verdugo/i.test(highlightText) ||
+        /OTP|Racha|Invicto|KDA|Verdugo|Omnipresente/i.test(highlightText) ||
         maxStreakNum >= 8 ||
         (games >= 25 && wrNum >= 62);
 
@@ -1040,8 +1045,12 @@
           archetype = "MAESTRO OTP";
         } else if (highlightText.includes("madrugada")) {
           archetype = "VAMPIRO NOCTURNO";
-        } else if (highlightText.includes("Racha") || maxStreakNum >= 8) {
+        } else if (maxStreakNum >= 8 || /victorias consecutivas/i.test(highlightText)) {
           archetype = "IMPARABLE EN SOLOQ";
+        } else if (maxLossStreakNum >= 8 && maxStreakNum < 5) {
+          archetype = "GUERRERO INQUEBRANTABLE";
+        } else if (games >= 20 && kpNum >= 63) {
+          archetype = "OMNIPRESENTE DEL MAPA";
         } else if (!hasCoolHighlight && (maxDailyHours >= 14 || hours >= 95 || games >= 135)) {
           archetype = "DESEMPLEADO DE TIEMPO COMPLETO";
           if (!raw.highlight || raw.highlight === "Participante oficial de SoloBoom VI (#SB6)") {
@@ -1056,7 +1065,17 @@
         }
       }
 
-      const streakBadge = maxStreakNum > 0 ? `Racha: ${maxStreakNum}V` : `${raw.region || "LAS"} · #SB6`;
+      let streakBadge = `${raw.region || "LAS"} · #SB6`;
+      if (maxStreakNum > 0 && maxLossStreakNum > 0) {
+        streakBadge = `🔥 ${maxStreakNum}V · 💀 ${maxLossStreakNum}D`;
+      } else if (maxStreakNum > 0) {
+        streakBadge = `🔥 Racha: ${maxStreakNum}V`;
+      } else if (maxLossStreakNum > 0) {
+        streakBadge = `💀 Racha: ${maxLossStreakNum}D`;
+      }
+
+      const kdaFormatted = Number(raw.kda || 0).toFixed(2);
+      const kdaKpLabel = kpNum > 0 ? `${kdaFormatted} KDA · ${kpNum.toFixed(0)}% KP` : `${kdaFormatted} KDA`;
 
       return {
         streamer: (raw.streamer || "JUGADOR").toUpperCase(),
@@ -1069,8 +1088,12 @@
         games: games,
         wins: wins,
         losses: losses,
+        remakes: Number(raw.remakes || 0),
         wr: wr,
-        kda: Number(raw.kda || 0).toFixed(2),
+        kda: kdaFormatted,
+        kp: kpNum,
+        kda_kp_label: kdaKpLabel,
+        avgKda: raw.avgKda || null,
         totalKills: Number(raw.totalKills || 0),
         totalDeaths: Number(raw.totalDeaths || 0),
         totalAssists: Number(raw.totalAssists || 0),
@@ -1079,9 +1102,16 @@
         nightWr: Number(raw.nightWr || 0).toFixed(1),
         timeSlots: raw.timeSlots || { madrugada: 0, manana: 0, tarde: 0, noche: 0 },
         bestGame: raw.bestGame || { kda: "0/0/0", champ: "—", win: false },
+        longestGame: raw.longestGame || null,
+        fastestWin: raw.fastestWin || null,
+        avgDuration: raw.avgDuration || null,
         hours: hours,
         maxDailyHours: maxDailyHours,
         maxStreak: maxStreakNum,
+        maxLossStreak: maxLossStreakNum,
+        currentStreak: currentStreakNum,
+        recentForm: Array.isArray(raw.recentForm) ? raw.recentForm : [],
+        recentWr: Number(raw.recentWr || 0),
         streak_label: streakBadge,
         sb6_h2h: raw.h2hTotal || raw.sb6_h2h || "0V - 0D",
         duo: raw.duo || { name: "SIN DÚO", score: "0-0", games: 0 },
@@ -1170,11 +1200,15 @@
         return idx * 10000 + lp;
       };
 
+      const activos20 = PLAYERS_DATA.filter((p) => p.games >= 20);
       const topElo = [...PLAYERS_DATA].sort((a, b) => tierRankScore(b.elo) - tierRankScore(a.elo))[0] || {};
       const topStreak = [...PLAYERS_DATA].sort((a, b) => b.maxStreak - a.maxStreak)[0] || {};
+      const topLossStreak = [...PLAYERS_DATA].sort((a, b) => b.maxLossStreak - a.maxLossStreak)[0] || {};
       const topGames = [...PLAYERS_DATA].sort((a, b) => b.games - a.games)[0] || {};
       const topKills = [...PLAYERS_DATA].sort((a, b) => b.totalKills - a.totalKills)[0] || {};
       const topDeaths = [...PLAYERS_DATA].sort((a, b) => b.totalDeaths - a.totalDeaths)[0] || {};
+      const topRemakes = [...PLAYERS_DATA].sort((a, b) => b.remakes - a.remakes)[0] || {};
+      const topKp = [...activos20].sort((a, b) => b.kp - a.kp)[0] || {};
       const topDuoPlayer = [...PLAYERS_DATA].sort((a, b) => (b.duo?.games || 0) - (a.duo?.games || 0))[0] || {};
 
       let bestNightPlayer = { streamer: "—", nightCount: 0 };
@@ -1205,6 +1239,9 @@
         records: {
           highestElo: { streamer: topElo.streamer || "—", value: topElo.elo || "Unranked" },
           longestStreak: { streamer: topStreak.streamer || "—", value: `${topStreak.maxStreak || 0}V seguidas` },
+          longestLossStreak: topLossStreak.maxLossStreak > 0 ? { streamer: topLossStreak.streamer, value: `${topLossStreak.maxLossStreak}D seguidas` } : null,
+          highestKp: topKp.kp > 0 ? { streamer: topKp.streamer, value: `${topKp.kp.toFixed(1)}% KP (${topKp.games}P)` } : null,
+          remakeMagnet: topRemakes.remakes > 0 ? { streamer: topRemakes.streamer, value: `${topRemakes.remakes} remakes` } : null,
           mostGames: { streamer: topGames.streamer || "—", value: `${topGames.games || 0} partidas` },
           mostKills: { streamer: topKills.streamer || "—", value: `${(topKills.totalKills || 0).toLocaleString("es-AR")} kills` },
           mostDeaths: { streamer: topDeaths.streamer || "—", value: `${(topDeaths.totalDeaths || 0).toLocaleString("es-AR")} muertes` },
@@ -1397,9 +1434,6 @@
       updateDownloadButtonState();
     }
 
-    // =========================================================================
-    // SISTEMA DE SONIDOS POR ETAPA (stage1.ogg, stage2.ogg, stage3.ogg)
-    // =========================================================================
     let soundMuted = false;
     const STAGE_AUDIO_CACHE = {};
 
@@ -1459,9 +1493,6 @@
       tryPlay(0);
     }
 
-    // =========================================================================
-    // CONTROL DE REVELADO PROGRESIVO (0 -> 1 -> 2 -> 3)
-    // =========================================================================
     function setRevealStage(stage) {
       const prevStage = revealStage;
       revealStage = Math.max(0, Math.min(3, stage));
@@ -1548,7 +1579,6 @@
     function getGlobalRecordCards(g) {
       const rec = g.records || {};
 
-      // Calculamos el récord de maratón diaria desde PLAYERS_DATA para completar la 3.ª columna (15 tarjetas = 5x3 exacto)
       const topDaily = [...PLAYERS_DATA].sort((a, b) => Number(b.maxDailyHours || 0) - Number(a.maxDailyHours || 0))[0];
       const dailyCard =
         topDaily && Number(topDaily.maxDailyHours || 0) > 0
@@ -1564,8 +1594,6 @@
             }
           : null;
 
-      // Ordenado por filas de 3 columnas temáticas:
-      // Col 1 (Dorado: Gloria/Victorias) | Col 2 (Rojo: Combate/Caos) | Col 3 (Azul: Grindeo/Tiempo)
       return [
         // FILA 1
         rec.highestElo && {
@@ -1717,6 +1745,38 @@
           canvasColor: "#00D4FF",
           clickable: (rec.topDuo.pair || "").split("+")[0]?.trim(),
         },
+
+        // FILA 6
+        rec.highestKp && rec.highestKp.streamer !== "—" && {
+          icon: "🎯",
+          label: "Mayor Participación (Min. 20P)",
+          title: rec.highestKp.streamer,
+          sub: rec.highestKp.value,
+          accent: "border-sbGold/40 text-sbGold",
+          canvasBorder: "rgba(245, 196, 67, 0.45)",
+          canvasColor: "#F5C443",
+          clickable: rec.highestKp.streamer,
+        },
+        rec.longestLossStreak && rec.longestLossStreak.streamer !== "—" && {
+          icon: "📉",
+          label: "Peor Racha de Derrotas",
+          title: rec.longestLossStreak.streamer,
+          sub: rec.longestLossStreak.value,
+          accent: "border-crimsonLoss/40 text-crimsonLoss",
+          canvasBorder: "rgba(244, 63, 94, 0.45)",
+          canvasColor: "#F43F5E",
+          clickable: rec.longestLossStreak.streamer,
+        },
+        rec.remakeMagnet && rec.remakeMagnet.streamer !== "—" && {
+          icon: "🔄",
+          label: "Imán de Remakes",
+          title: rec.remakeMagnet.streamer,
+          sub: rec.remakeMagnet.value,
+          accent: "border-hextech/40 text-hextech",
+          canvasBorder: "rgba(0, 212, 255, 0.45)",
+          canvasColor: "#00D4FF",
+          clickable: rec.remakeMagnet.streamer,
+        },
       ].filter(Boolean);
     }
 
@@ -1735,6 +1795,10 @@
           : "Partidas SoloQ";
       document.getElementById("g-stat-wr").textContent = `${g.globalWinrate}%`;
       document.getElementById("g-stat-hours").textContent = `${fmt(g.totalHours)}h`;
+      const hoursSubEl = document.getElementById("g-stat-hours")?.nextElementSibling;
+      if (hoursSubEl) {
+        hoursSubEl.textContent = g.avgMatchDuration ? `Prom: ${g.avgMatchDuration}` : "Horas de SoloQ";
+      }
       document.getElementById("g-stat-h2h").textContent = fmt(g.totalH2H);
 
       const defeatedVal = g.uniqueDefeated ?? g.uniqueVerdugos ?? 0;
@@ -1930,7 +1994,7 @@
       document.getElementById("stat-games").textContent = player.games;
       document.getElementById("stat-wl").textContent = `${player.wins}V - ${player.losses}D`;
       document.getElementById("stat-wr").textContent = `${player.wr}%`;
-      document.getElementById("stat-kda").textContent = `${player.kda} KDA`;
+      document.getElementById("stat-kda").textContent = player.kda_kp_label;
       document.getElementById("stat-hours").textContent = `${player.hours}h`;
       document.getElementById("stat-streak").textContent = player.streak_label;
 
@@ -2041,9 +2105,6 @@
       }
     }
 
-    // =========================================================================
-    // BARRA DE BÚSQUEDA
-    // =========================================================================
     const searchInput = document.getElementById("search-input");
     const searchDropdown = document.getElementById("search-dropdown");
     const btnClearSearch = document.getElementById("btn-clear-search");
@@ -2128,9 +2189,6 @@
       }
     }
 
-    // =========================================================================
-    // MOTOR DE EXPORTACIÓN NATIVA EN <CANVAS> 2D (100% PIXEL-PERFECT)
-    // =========================================================================
     function loadImageSafe(src) {
       return new Promise((resolve) => {
         if (!src) return resolve(null);
@@ -2544,7 +2602,7 @@
       const kpiW = (leftW - kpiGap * 2) / 3;
       const kpis = [
         { label: "PARTIDAS", val: String(player.games), sub: `${player.wins}V - ${player.losses}D`, color: "#F5C443", subColor: "#CBD5E1", border: "rgba(245, 196, 67, 0.42)" },
-        { label: "WINRATE", val: `${player.wr}%`, sub: `${player.kda} KDA`, color: "#10B981", subColor: "#CBD5E1", border: "rgba(16, 185, 129, 0.42)" },
+        { label: "WINRATE", val: `${player.wr}%`, sub: player.kda_kp_label, color: "#10B981", subColor: "#CBD5E1", border: "rgba(16, 185, 129, 0.42)" },
         { label: "VICIO TOTAL", val: `${player.hours}h`, sub: player.streak_label, color: "#FFFFFF", subColor: "#00D4FF", border: "rgba(0, 212, 255, 0.42)" },
       ];
 
@@ -2874,7 +2932,7 @@
           labelColor: "#94A3B8",
         },
         { label: "WR GLOBAL SB6", val: `${g.globalWinrate}%`, sub: "Promedio participantes", color: "#10B981", border: "#1E293B", labelColor: "#94A3B8" },
-        { label: "VICIO ACUMULADO", val: `${fmt(g.totalHours)}h`, sub: "Horas de SoloQ", color: "#FFFFFF", border: "#1E293B", labelColor: "#94A3B8" },
+        { label: "VICIO ACUMULADO", val: `${fmt(g.totalHours)}h`, sub: g.avgMatchDuration ? `Prom: ${g.avgMatchDuration}` : "Horas de SoloQ", color: "#FFFFFF", border: "#1E293B", labelColor: "#94A3B8" },
         { label: "CRUCES H2H", val: fmt(g.totalH2H), sub: "Duelos entre streamers", color: "#00D4FF", border: "#1E293B", labelColor: "#94A3B8" },
         { label: "RIVALES DERROTADOS", val: fmt(defeatedVal), sub: "Players únicos vencidos", color: "#FFFFFF", border: "rgba(244, 63, 94, 0.42)", labelColor: "#F43F5E" },
       ];
