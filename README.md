@@ -70,4 +70,3 @@ Herramienta comunitaria pensada para **Twitch**, **Kick** y la comunidad de **So
 * `index_2.html` — Interfaz principal del Recap, vistas globales, ranking de horas y motor de exportación a PNG.
 * `recap_data.json` — Datos individuales procesados por participante.
 * `torneo_stats.json` — Estadísticas globales acumuladas, franjas horarias y récords del Hall of Fame.
-* Generador Python — Script encargado de consultar la API de Riot Games en horario oficial del torneo (`GMT-3`) y actualizar ambos JSON automáticamente.
