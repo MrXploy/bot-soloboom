@@ -46,10 +46,6 @@
     body {
       background-color: #0B0E14;
       color: #F8FAFC;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(245, 196, 67, 0.12), transparent 55%),
-        radial-gradient(circle at 12% 30%, rgba(0, 212, 255, 0.08), transparent 45%),
-        radial-gradient(circle at 88% 30%, rgba(245, 196, 67, 0.08), transparent 45%);
     }
 
     .font-display {
@@ -321,8 +317,18 @@
           id="recap-card"
           class="mode-story bg-sbCard border-2 border-sbGold/75 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden relative"
         >
+          <!-- Marca de agua con logo SoloBoom a muy baja opacidad -->
+          <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
+            <img
+              src="./logo-soloboom.png"
+              alt=""
+              onerror="this.style.display='none'"
+              class="w-72 sm:w-96 max-w-[75%] object-contain opacity-[0.045]"
+            />
+          </div>
+
           <!-- Encabezado de Identidad (Siempre visible) -->
-          <div class="p-4 sm:p-5 bg-gradient-to-b from-surface/90 to-sbCard border-b border-sbGold/30 relative">
+          <div class="p-4 sm:p-5 bg-gradient-to-b from-surface/85 to-sbCard/85 border-b border-sbGold/30 relative z-10">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span
                 id="card-division-badge"
@@ -354,22 +360,22 @@
                 </div>
               </div>
 
-              <!-- Caja de Elo -->
-              <div class="shrink-0 bg-surface border border-sbGold/45 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-inner">
+              <!-- Caja de Elo Agrandada -->
+              <div class="shrink-0 bg-surface/95 border border-sbGold/55 rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-inner">
                 <img
                   id="card-elo-icon"
                   src=""
                   alt="Elo"
                   crossorigin="anonymous"
                   onerror="this.style.display='none'"
-                  class="w-11 h-11 object-contain"
+                  class="w-14 h-14 sm:w-16 sm:h-16 object-contain"
                 />
                 <div class="text-right">
-                  <span class="block text-[9px] font-extrabold uppercase tracking-wider text-sbGold">Cierre SoloQ</span>
-                  <span id="card-elo" class="block font-display font-extrabold text-lg sm:text-xl text-white leading-tight">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sbGold">Cierre SoloQ</span>
+                  <span id="card-elo" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-none my-0.5">
                     Master
                   </span>
-                  <span id="card-lp-delta" class="block text-[10px] font-semibold text-emeraldWin">
+                  <span id="card-lp-delta" class="block text-[11px] font-semibold text-emeraldWin">
                     0 partidas en #SB6
                   </span>
                 </div>
@@ -378,7 +384,7 @@
           </div>
 
           <!-- CUERPO DE LA TARJETA (3 ETAPAS DE REVELADO) -->
-          <div id="card-body-grid" class="p-4 space-y-3.5">
+          <div id="card-body-grid" class="p-4 space-y-3.5 relative z-10">
             <!-- COLUMNA / BLOQUE IZQUIERDO: ETAPA 1 + ETAPA 2 -->
             <div class="space-y-3.5">
               <!-- ETAPA 1: KPIs Y MÉTRICAS DE RENDIMIENTO -->
@@ -400,7 +406,7 @@
                 <div id="stage-1-content" class="stage-locked-content space-y-2.5">
                   <!-- 3 KPIs principales -->
                   <div class="grid grid-cols-3 gap-2">
-                    <div class="bg-surface border border-sbGold/40 rounded-xl p-2.5 text-center">
+                    <div class="bg-surface/95 border border-sbGold/40 rounded-xl p-2.5 text-center">
                       <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Partidas</span>
                       <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5">
                         0
@@ -408,7 +414,7 @@
                       <span id="stat-wl" class="block text-[11px] font-semibold text-slate-300">0V - 0D</span>
                     </div>
 
-                    <div class="bg-surface border border-emeraldWin/40 rounded-xl p-2.5 text-center">
+                    <div class="bg-surface/95 border border-emeraldWin/40 rounded-xl p-2.5 text-center">
                       <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Winrate</span>
                       <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5">
                         0%
@@ -416,18 +422,18 @@
                       <span id="stat-kda" class="block text-[11px] font-semibold text-slate-300">0.00 KDA</span>
                     </div>
 
-                    <div class="bg-surface border border-hextech/40 rounded-xl p-2.5 text-center">
+                    <div class="bg-surface/95 border border-hextech/40 rounded-xl p-2.5 text-center">
                       <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Vicio Total</span>
                       <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5">
                         0h
                       </span>
-                      <span id="stat-streak" class="block text-[11px] font-semibold text-hextech truncate">Racha: 0V</span>
+                      <span id="stat-streak" class="block text-[11px] font-semibold text-hextech truncate">🔥 0V · 💀 0D</span>
                     </div>
                   </div>
 
                   <!-- 2 Micro-tarjetas: Mejor Partida + Franja Horaria Dinámica -->
                   <div class="grid grid-cols-2 gap-2">
-                    <div class="bg-surface/85 border border-sbGold/25 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
+                    <div class="bg-surface/90 border border-sbGold/25 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
                       <div class="min-w-0">
                         <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold block">⭐ Mejor Partida</span>
                         <span id="stat-best-game" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block">
@@ -444,7 +450,7 @@
 
                     <div
                       id="card-timeslot-box"
-                      class="bg-surface/85 border border-purple-400/25 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5"
+                      class="bg-surface/90 border border-purple-400/25 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5"
                     >
                       <div class="min-w-0">
                         <span
@@ -453,7 +459,7 @@
                         >
                           🦉 VAMPIRO NOCTURNO
                         </span>
-                        <span id="stat-night-wr" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block">
+                        <span id="stat-night-wr" class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block whitespace-nowrap">
                           0P · 00-06H
                         </span>
                       </div>
@@ -525,7 +531,7 @@
                 </div>
 
                 <!-- Dúo -->
-                <div class="bg-surface border border-hextech/35 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                <div class="bg-surface/95 border border-hextech/35 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <span class="block text-[10px] font-bold uppercase tracking-wider text-hextech">
                       🤝 Mejor Compañero / Dúo
@@ -547,7 +553,7 @@
 
                 <!-- Víctima y Némesis -->
                 <div class="grid grid-cols-2 gap-2">
-                  <div class="bg-surface border border-emeraldWin/35 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
+                  <div class="bg-surface/95 border border-emeraldWin/35 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
                     <div class="min-w-0">
                       <span class="block text-[9px] font-bold uppercase tracking-wider text-emeraldWin">🎯 Víctima Fav.</span>
                       <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-lg text-white truncate">
@@ -562,7 +568,7 @@
                     </span>
                   </div>
 
-                  <div class="bg-surface border border-crimsonLoss/35 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
+                  <div class="bg-surface/95 border border-crimsonLoss/35 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5">
                     <div class="min-w-0">
                       <span class="block text-[9px] font-bold uppercase tracking-wider text-crimsonLoss">💀 Tu Némesis</span>
                       <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-lg text-white truncate">
@@ -578,22 +584,37 @@
                   </div>
                 </div>
 
-                <!-- Highlight / Logro -->
-                <div class="bg-gradient-to-r from-sbGold/15 via-surface to-hextech/10 border border-sbGold/35 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                <!-- Highlight / Logro y Rachas (Mismo fondo sólido, borde dorado) -->
+                <div class="bg-surface/95 border border-sbGold/55 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
                     <span class="text-base shrink-0">🏆</span>
                     <p id="card-highlight" class="text-xs font-semibold text-slate-100 leading-snug">
                       Participante oficial de SoloBoom VI (#SB6)
                     </p>
                   </div>
-                  <span class="text-[10px] font-mono font-bold text-slate-400 shrink-0">#SB6</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span
+                      id="card-win-streak-pill"
+                      title="Racha máxima de victorias"
+                      class="px-2 py-0.5 rounded-md bg-emeraldWin/15 border border-emeraldWin/35 text-emeraldWin font-display font-extrabold text-xs"
+                    >
+                      🔥 0V
+                    </span>
+                    <span
+                      id="card-loss-streak-pill"
+                      title="Racha máxima de derrotas"
+                      class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 border border-crimsonLoss/35 text-crimsonLoss font-display font-extrabold text-xs"
+                    >
+                      💀 0D
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Footer de Sponsors dentro de la tarjeta -->
-          <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-3">
+          <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-3 relative z-10">
             <div class="flex items-center justify-between gap-2">
               <div class="w-[82px] sm:w-[96px] h-10 flex items-center justify-center shrink-0">
                 <img
@@ -638,8 +659,17 @@
     <!-- VISTA 2: ESTADÍSTICAS GLOBALES DEL TORNEO                           -->
     <!-- =================================================================== -->
     <div id="view-global" class="hidden">
-      <section class="bg-sbCard border-2 border-sbGold/70 rounded-3xl shadow-2xl overflow-hidden">
-        <div class="p-5 sm:p-7 border-b border-sbGold/30 bg-gradient-to-b from-surface/90 to-sbCard text-center">
+      <section class="bg-sbCard border-2 border-sbGold/70 rounded-3xl shadow-2xl overflow-hidden relative">
+        <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
+          <img
+            src="./logo-soloboom.png"
+            alt=""
+            onerror="this.style.display='none'"
+            class="w-96 max-w-[65%] object-contain opacity-[0.04]"
+          />
+        </div>
+
+        <div class="p-5 sm:p-7 border-b border-sbGold/30 bg-gradient-to-b from-surface/85 to-sbCard/85 text-center relative z-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sbGold/15 border border-sbGold/40 text-sbGold text-xs font-bold mb-2">
             <i class="fa-solid fa-earth-americas"></i>
             <span>PANORAMA GLOBAL · SOLOBOOM VI</span>
@@ -652,7 +682,7 @@
           </p>
         </div>
 
-        <div class="p-4 sm:p-6 space-y-6">
+        <div class="p-4 sm:p-6 space-y-6 relative z-10">
           <!-- KPIs Globales -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             <div class="bg-surface border border-slate-800 rounded-xl p-3.5 text-center">
@@ -739,7 +769,7 @@
         </div>
 
         <!-- Footer Sponsors -->
-        <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-4">
+        <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-4 relative z-10">
           <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
             <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
               <img
@@ -783,8 +813,17 @@
     <!-- VISTA 3: RANKING DE HORAS JUGADAS                                   -->
     <!-- =================================================================== -->
     <div id="view-hours" class="hidden">
-      <section class="bg-sbCard border-2 border-sbGold/70 rounded-3xl shadow-2xl overflow-hidden">
-        <div class="p-5 sm:p-7 border-b border-sbGold/30 bg-gradient-to-b from-surface/90 to-sbCard text-center">
+      <section class="bg-sbCard border-2 border-sbGold/70 rounded-3xl shadow-2xl overflow-hidden relative">
+        <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
+          <img
+            src="./logo-soloboom.png"
+            alt=""
+            onerror="this.style.display='none'"
+            class="w-96 max-w-[65%] object-contain opacity-[0.04]"
+          />
+        </div>
+
+        <div class="p-5 sm:p-7 border-b border-sbGold/30 bg-gradient-to-b from-surface/85 to-sbCard/85 text-center relative z-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hextech/15 border border-hextech/40 text-hextech text-xs font-bold mb-2">
             <i class="fa-solid fa-clock"></i>
             <span>TABLA DE VICIO · SOLOBOOM VI</span>
@@ -797,7 +836,7 @@
           </p>
         </div>
 
-        <div class="p-4 sm:p-6 space-y-5">
+        <div class="p-4 sm:p-6 space-y-5 relative z-10">
           <!-- Filtros + Buscador interno -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center bg-surface p-1 rounded-lg border border-slate-800 gap-1">
@@ -828,7 +867,7 @@
         </div>
 
         <!-- Footer Sponsors -->
-        <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-4">
+        <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-4 relative z-10">
           <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
             <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
               <img
@@ -1045,7 +1084,7 @@
           archetype = "MAESTRO OTP";
         } else if (highlightText.includes("madrugada")) {
           archetype = "VAMPIRO NOCTURNO";
-        } else if (maxStreakNum >= 8 || /victorias consecutivas/i.test(highlightText)) {
+        } else if (maxStreakNum >= 8) {
           archetype = "IMPARABLE EN SOLOQ";
         } else if (maxLossStreakNum >= 8 && maxStreakNum < 5) {
           archetype = "GUERRERO INQUEBRANTABLE";
@@ -1065,14 +1104,7 @@
         }
       }
 
-      let streakBadge = `${raw.region || "LAS"} · #SB6`;
-      if (maxStreakNum > 0 && maxLossStreakNum > 0) {
-        streakBadge = `🔥 ${maxStreakNum}V · 💀 ${maxLossStreakNum}D`;
-      } else if (maxStreakNum > 0) {
-        streakBadge = `🔥 Racha: ${maxStreakNum}V`;
-      } else if (maxLossStreakNum > 0) {
-        streakBadge = `💀 Racha: ${maxLossStreakNum}D`;
-      }
+      const streakBadge = `🔥 ${maxStreakNum}V · 💀 ${maxLossStreakNum}D`;
 
       const kdaFormatted = Number(raw.kda || 0).toFixed(2);
       const kdaKpLabel = kpNum > 0 ? `${kdaFormatted} KDA · ${kpNum.toFixed(0)}% KP` : `${kdaFormatted} KDA`;
@@ -2008,7 +2040,7 @@
       const nightEl = document.getElementById("stat-night-wr");
 
       if (timeBox && timeTitleEl) {
-        timeBox.className = `bg-surface/85 border ${timeProfile.borderClass} rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5`;
+        timeBox.className = `bg-surface/90 border ${timeProfile.borderClass} rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5`;
         timeTitleEl.className = `text-[9px] font-bold uppercase tracking-wider ${timeProfile.textClass} truncate block`;
         timeTitleEl.textContent = timeProfile.title;
       }
@@ -2075,6 +2107,10 @@
       document.getElementById("rival-nemesis-score").textContent = player.nemesis?.score || "0-0";
 
       document.getElementById("card-highlight").textContent = player.highlight;
+      const winPill = document.getElementById("card-win-streak-pill");
+      const lossPill = document.getElementById("card-loss-streak-pill");
+      if (winPill) winPill.textContent = `🔥 ${player.maxStreak || 0}V`;
+      if (lossPill) lossPill.textContent = `💀 ${player.maxLossStreak || 0}D`;
     }
 
     function setCardMode(mode) {
@@ -2087,7 +2123,7 @@
       if (mode === "banner") {
         card.classList.remove("mode-story");
         card.classList.add("mode-banner");
-        bodyGrid.className = "p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center";
+        bodyGrid.className = "p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10";
 
         btnBanner.className =
           "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
@@ -2096,7 +2132,7 @@
       } else {
         card.classList.remove("mode-banner");
         card.classList.add("mode-story");
-        bodyGrid.className = "p-4 space-y-3.5";
+        bodyGrid.className = "p-4 space-y-3.5 relative z-10";
 
         btnStory.className =
           "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
@@ -2290,31 +2326,17 @@
       ctx.restore();
     }
 
-    function drawCardBackdrop(ctx, W, H) {
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, "#0B0F17");
-      bg.addColorStop(0.55, "#101521");
-      bg.addColorStop(1, "#090C12");
-      ctx.fillStyle = bg;
+    function drawCardBackdrop(ctx, W, H, logoImg = null) {
+      ctx.fillStyle = "#0B0E14";
       ctx.fillRect(0, 0, W, H);
 
-      const gTop = ctx.createRadialGradient(W * 0.5, 0, 10, W * 0.5, 0, W * 0.65);
-      gTop.addColorStop(0, "rgba(245, 196, 67, 0.22)");
-      gTop.addColorStop(1, "rgba(245, 196, 67, 0)");
-      ctx.fillStyle = gTop;
-      ctx.fillRect(0, 0, W, H);
-
-      const gLeft = ctx.createRadialGradient(0, H * 0.45, 10, 0, H * 0.45, W * 0.55);
-      gLeft.addColorStop(0, "rgba(0, 212, 255, 0.13)");
-      gLeft.addColorStop(1, "rgba(0, 212, 255, 0)");
-      ctx.fillStyle = gLeft;
-      ctx.fillRect(0, 0, W, H);
-
-      const gRight = ctx.createRadialGradient(W, H * 0.45, 10, W, H * 0.45, W * 0.55);
-      gRight.addColorStop(0, "rgba(245, 196, 67, 0.13)");
-      gRight.addColorStop(1, "rgba(245, 196, 67, 0)");
-      ctx.fillStyle = gRight;
-      ctx.fillRect(0, 0, W, H);
+      if (logoImg && logoImg.naturalWidth) {
+        ctx.save();
+        ctx.globalAlpha = 0.055;
+        const wmSize = Math.min(W, H) * 0.62;
+        drawContainImage(ctx, logoImg, W / 2, H / 2, wmSize, wmSize);
+        ctx.restore();
+      }
 
       fillRoundRect(ctx, 14, 14, W - 28, H - 28, 34, null, "rgba(245, 196, 67, 0.78)", 3);
     }
@@ -2483,7 +2505,7 @@
       canvas.height = H;
       const ctx = canvas.getContext("2d");
 
-      drawCardBackdrop(ctx, W, H);
+      drawCardBackdrop(ctx, W, H, assets.soloboom);
 
       const topChamps = (player.top_champions || []).slice(0, 3);
       const slug = getEloSlug(player.elo);
@@ -2499,7 +2521,17 @@
       const boxY = isBanner ? 122 : 180;
       const boxW = W - boxX * 2;
       const boxH = H - footerH - boxY - (isBanner ? 20 : 26);
-      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.96)", "rgba(245, 196, 67, 0.72)", 2.5);
+      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.90)", "rgba(245, 196, 67, 0.72)", 2.5);
+
+      if (assets.soloboom && assets.soloboom.naturalWidth) {
+        ctx.save();
+        roundRectPath(ctx, boxX, boxY, boxW, boxH, 26);
+        ctx.clip();
+        ctx.globalAlpha = 0.05;
+        const innerWmSize = Math.min(boxW, boxH) * 0.68;
+        drawContainImage(ctx, assets.soloboom, boxX + boxW / 2, boxY + boxH / 2, innerWmSize, innerWmSize);
+        ctx.restore();
+      }
 
       const pad = isBanner ? 28 : 34;
       const innerX = boxX + pad;
@@ -2533,47 +2565,47 @@
       ctx.fillText("SOLOBOOM VI · #SB6", innerX + innerW, badgeY + 18);
       ctx.restore();
 
-      const idY = badgeY + (isBanner ? 44 : 50);
-      const eloBoxW = isBanner ? 480 : 470;
-      const eloBoxH = isBanner ? 104 : 118;
+      const idY = badgeY + (isBanner ? 42 : 48);
+      const eloBoxW = isBanner ? 530 : 510;
+      const eloBoxH = isBanner ? 116 : 130;
       const eloBoxX = innerX + innerW - eloBoxW;
-      fillRoundRect(ctx, eloBoxX, idY, eloBoxW, eloBoxH, 18, "#191F2C", "rgba(245, 196, 67, 0.5)", 2);
+      fillRoundRect(ctx, eloBoxX, idY, eloBoxW, eloBoxH, 18, "#191F2C", "rgba(245, 196, 67, 0.6)", 2);
 
       if (eloImg) {
-        drawContainImage(ctx, eloImg, eloBoxX + 58, idY + eloBoxH / 2, 88, 88);
+        drawContainImage(ctx, eloImg, eloBoxX + 66, idY + eloBoxH / 2, 106, 106);
       }
 
       ctx.save();
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       const textRightX = eloBoxX + eloBoxW - 22;
-      ctx.font = "800 14px Inter, sans-serif";
+      ctx.font = "800 15px Inter, sans-serif";
       ctx.fillStyle = "#F5C443";
       ctx.fillText("CIERRE SOLOQ", textRightX, idY + 24);
 
-      ctx.font = "800 36px Rajdhani, sans-serif";
+      ctx.font = `800 ${isBanner ? 44 : 46}px Rajdhani, sans-serif`;
       ctx.fillStyle = "#FFFFFF";
-      ctx.fillText(fitText(ctx, player.elo, eloBoxW - 130), textRightX, idY + 60);
+      ctx.fillText(fitText(ctx, player.elo, eloBoxW - 145), textRightX, idY + 66);
 
-      ctx.font = "700 16px Inter, sans-serif";
+      ctx.font = "700 17px Inter, sans-serif";
       ctx.fillStyle = "#10B981";
-      ctx.fillText(player.lp_delta, textRightX, idY + 94);
+      ctx.fillText(player.lp_delta, textRightX, idY + 104);
 
       ctx.textAlign = "left";
       ctx.font = `800 ${isBanner ? 58 : 66}px Rajdhani, sans-serif`;
       ctx.fillStyle = "#FFFFFF";
       const maxNameW = innerW - eloBoxW - 24;
-      ctx.fillText(fitText(ctx, player.streamer, maxNameW), innerX, idY + 30);
+      ctx.fillText(fitText(ctx, player.streamer, maxNameW), innerX, idY + 32);
 
       ctx.font = "600 19px Inter, sans-serif";
       ctx.fillStyle = "#94A3B8";
       const riotText = `${player.riot_id} · ${player.region}`;
-      ctx.fillText(fitText(ctx, riotText, maxNameW), innerX, idY + 66);
+      ctx.fillText(fitText(ctx, riotText, maxNameW), innerX, idY + 68);
 
       const archLabel = `⚡ ${player.archetype}`;
       ctx.font = "700 16px Inter, sans-serif";
       const archW = Math.min(maxNameW, ctx.measureText(archLabel).width + 26);
-      const archY = idY + 86;
+      const archY = idY + 90;
       fillRoundRect(ctx, innerX, archY, archW, 30, 8, "rgba(0, 212, 255, 0.14)", "rgba(0, 212, 255, 0.4)", 1.5);
       ctx.textAlign = "center";
       ctx.fillStyle = "#00D4FF";
@@ -2670,9 +2702,9 @@
       ctx.font = "700 13px Inter, sans-serif";
       ctx.fillStyle = timeProfile.canvasColor;
       ctx.fillText(fitText(ctx, timeProfile.title, microW - pbW - 28), rightMicroX + 14, microY + (isBanner ? 23 : 26));
-      ctx.font = `800 ${isBanner ? 23 : 26}px Rajdhani, sans-serif`;
+      ctx.font = `800 ${isBanner ? 22 : 25}px Rajdhani, sans-serif`;
       ctx.fillStyle = "#FFFFFF";
-      ctx.fillText(fitText(ctx, timeProfile.statsText, microW - pbW - 34), rightMicroX + 14, microY + (isBanner ? 51 : 57));
+      ctx.fillText(fitText(ctx, timeProfile.statsText, microW - pbW - 30), rightMicroX + 14, microY + (isBanner ? 51 : 57));
       ctx.restore();
 
       const champsTitleY = microY + microH + (isBanner ? 22 : 28);
@@ -2693,7 +2725,7 @@
       ctx.restore();
 
       const champsBoxY = champsTitleY + 18;
-      const champsBoxH = isBanner ? contentBottom - champsBoxY : 202;
+      const champsBoxH = isBanner ? contentBottom - champsBoxY : 196;
       const cW = (leftW - kpiGap * 2) / 3;
 
       if (topChamps.length === 0) {
@@ -2721,8 +2753,8 @@
             1.5
           );
           if (!c) continue;
-          const r = isBanner ? 40 : 45;
-          const imgCy = champsBoxY + (isBanner ? 62 : 66);
+          const r = isBanner ? 38 : 44;
+          const imgCy = champsBoxY + (isBanner ? 58 : 64);
           drawCircularChamp(ctx, champImgs[i], c.name, cxCard + cW / 2, imgCy, r, i + 1);
 
           ctx.save();
@@ -2730,16 +2762,16 @@
           ctx.textBaseline = "middle";
           ctx.font = "800 24px Rajdhani, sans-serif";
           ctx.fillStyle = "#FFFFFF";
-          ctx.fillText(fitText(ctx, c.name, cW - 16), cxCard + cW / 2, imgCy + r + (isBanner ? 28 : 30));
+          ctx.fillText(fitText(ctx, c.name, cW - 16), cxCard + cW / 2, imgCy + r + (isBanner ? 26 : 29));
 
           ctx.font = "700 16px Inter, sans-serif";
           ctx.fillStyle = "#CBD5E1";
-          ctx.fillText(`${c.games}P · ${c.wr}%`, cxCard + cW / 2, imgCy + r + (isBanner ? 54 : 58));
+          ctx.fillText(`${c.games}P · ${c.wr}%`, cxCard + cW / 2, imgCy + r + (isBanner ? 50 : 56));
           ctx.restore();
         }
       }
 
-      const h2hTitleY = isBanner ? contentTop + 10 : champsBoxY + champsBoxH + 30;
+      const h2hTitleY = isBanner ? contentTop + 10 : champsBoxY + champsBoxH + 28;
       ctx.save();
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
@@ -2753,18 +2785,18 @@
       ctx.restore();
 
       const duoY = h2hTitleY + 18;
-      const duoH = isBanner ? 112 : 124;
+      const duoH = isBanner ? 110 : 122;
       fillRoundRect(ctx, rightX, duoY, rightW, duoH, 16, "#191F2C", "rgba(0, 212, 255, 0.42)", 1.5);
       ctx.save();
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       ctx.font = "700 15px Inter, sans-serif";
       ctx.fillStyle = "#00D4FF";
-      ctx.fillText("🤝 MEJOR COMPAÑERO / DÚO", rightX + 20, duoY + (isBanner ? 31 : 34));
+      ctx.fillText("🤝 MEJOR COMPAÑERO / DÚO", rightX + 20, duoY + (isBanner ? 30 : 33));
 
       ctx.font = `800 ${isBanner ? 34 : 38}px Rajdhani, sans-serif`;
       ctx.fillStyle = "#FFFFFF";
-      ctx.fillText(fitText(ctx, (player.duo?.name || "SIN DÚO").toUpperCase(), rightW - 210), rightX + 20, duoY + (isBanner ? 74 : 82));
+      ctx.fillText(fitText(ctx, (player.duo?.name || "SIN DÚO").toUpperCase(), rightW - 210), rightX + 20, duoY + (isBanner ? 72 : 80));
 
       const duoScore = player.duo?.score || "0-0";
       ctx.font = `800 ${isBanner ? 28 : 30}px Rajdhani, sans-serif`;
@@ -2783,8 +2815,8 @@
       }
       ctx.restore();
 
-      const rivalY = duoY + duoH + (isBanner ? 16 : 18);
-      const rivalH = isBanner ? 114 : 126;
+      const rivalY = duoY + duoH + (isBanner ? 14 : 18);
+      const rivalH = isBanner ? 112 : 124;
       const rW = (rightW - 16) / 2;
 
       const rivals = [
@@ -2823,42 +2855,54 @@
         ctx.textAlign = "left";
         ctx.font = "700 14px Inter, sans-serif";
         ctx.fillStyle = rv.color;
-        ctx.fillText(rv.label, rv.x + 16, rivalY + (isBanner ? 32 : 35));
+        ctx.fillText(rv.label, rv.x + 16, rivalY + (isBanner ? 31 : 34));
 
         ctx.font = `800 ${isBanner ? 28 : 33}px Rajdhani, sans-serif`;
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillText(fitText(ctx, rv.name, rW - scW - 38), rv.x + 16, rivalY + (isBanner ? 76 : 84));
+        ctx.fillText(fitText(ctx, rv.name, rW - scW - 38), rv.x + 16, rivalY + (isBanner ? 74 : 82));
         ctx.restore();
       });
 
-      const highY = rivalY + rivalH + (isBanner ? 16 : 18);
-      const highH = isBanner ? Math.max(74, contentBottom - highY) : 82;
-      const highGrad = ctx.createLinearGradient(rightX, highY, rightX + rightW, highY);
-      highGrad.addColorStop(0, "rgba(245, 196, 67, 0.13)");
-      highGrad.addColorStop(0.5, "#191F2C");
-      highGrad.addColorStop(1, "rgba(0, 212, 255, 0.12)");
-      fillRoundRect(ctx, rightX, highY, rightW, highH, 15, highGrad, "rgba(245, 196, 67, 0.32)", 1.5);
+      // Highlight / Logro y Rachas (Mismo fondo sólido #191F2C + borde dorado)
+      const highY = rivalY + rivalH + (isBanner ? 14 : 18);
+      const highH = isBanner ? Math.max(72, contentBottom - highY) : 82;
+      fillRoundRect(ctx, rightX, highY, rightW, highH, 15, "#191F2C", "rgba(245, 196, 67, 0.58)", 1.5);
 
       ctx.save();
       ctx.textBaseline = "middle";
+
+      const winStr = `🔥 ${player.maxStreak || 0}V`;
+      const lossStr = `💀 ${player.maxLossStreak || 0}D`;
+      ctx.font = "800 18px Rajdhani, sans-serif";
+      const wPillW = Math.max(66, ctx.measureText(winStr).width + 20);
+      const lPillW = Math.max(66, ctx.measureText(lossStr).width + 20);
+      const pillH = 34;
+      const lPillX = rightX + rightW - lPillW - 14;
+      const wPillX = lPillX - wPillW - 8;
+
+      fillRoundRect(ctx, wPillX, highY + highH / 2 - pillH / 2, wPillW, pillH, 9, "rgba(16, 185, 129, 0.16)", "rgba(16, 185, 129, 0.4)", 1);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#10B981";
+      ctx.fillText(winStr, wPillX + wPillW / 2, highY + highH / 2 + 1);
+
+      fillRoundRect(ctx, lPillX, highY + highH / 2 - pillH / 2, lPillW, pillH, 9, "rgba(244, 63, 94, 0.16)", "rgba(244, 63, 94, 0.4)", 1);
+      ctx.fillStyle = "#F43F5E";
+      ctx.fillText(lossStr, lPillX + lPillW / 2, highY + highH / 2 + 1);
+
       ctx.textAlign = "left";
-      ctx.font = "25px Inter, sans-serif";
+      ctx.font = "24px Inter, sans-serif";
       ctx.fillText("🏆", rightX + 16, highY + highH / 2);
 
-      ctx.font = "600 18px Inter, sans-serif";
+      ctx.font = "600 17px Inter, sans-serif";
       ctx.fillStyle = "#F1F5F9";
-      const lines = wrapLines(ctx, player.highlight, rightW - 130, 2);
+      const maxHighTextW = wPillX - (rightX + 52) - 12;
+      const lines = wrapLines(ctx, player.highlight, maxHighTextW, 2);
       if (lines.length === 1) {
         ctx.fillText(lines[0], rightX + 52, highY + highH / 2);
       } else {
         ctx.fillText(lines[0], rightX + 52, highY + highH / 2 - 12);
         ctx.fillText(lines[1], rightX + 52, highY + highH / 2 + 13);
       }
-
-      ctx.textAlign = "right";
-      ctx.font = "700 15px monospace";
-      ctx.fillStyle = "#94A3B8";
-      ctx.fillText("#SB6", rightX + rightW - 16, highY + highH / 2);
       ctx.restore();
 
       drawSponsorsFooter(ctx, W, H, footerH, assets);
@@ -2895,7 +2939,7 @@
       canvas.height = H;
       const ctx = canvas.getContext("2d");
 
-      drawCardBackdrop(ctx, W, H);
+      drawCardBackdrop(ctx, W, H, assets.soloboom);
 
       const topChamps = (g.topChamps || []).slice(0, 5);
       const champImgs = await Promise.all(
@@ -2914,7 +2958,7 @@
       ctx.restore();
 
       const boxW = W - boxX * 2;
-      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.96)", "rgba(245, 196, 67, 0.72)", 2.5);
+      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.90)", "rgba(245, 196, 67, 0.72)", 2.5);
 
       const innerX = boxX + pad;
       const innerW = boxW - pad * 2;
@@ -3064,7 +3108,7 @@
       canvas.height = H;
       const ctx = canvas.getContext("2d");
 
-      drawCardBackdrop(ctx, W, H);
+      drawCardBackdrop(ctx, W, H, assets.soloboom);
       const footerH = 148;
       drawHeroTitle(ctx, W, 50, "RANKING DE", "HORAS JUGADAS", assets.soloboom, 68);
 
@@ -3078,7 +3122,7 @@
       const boxY = 186;
       const boxW = W - boxX * 2;
       const boxH = H - footerH - boxY - 24;
-      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.96)", "rgba(245, 196, 67, 0.72)", 2.5);
+      fillRoundRect(ctx, boxX, boxY, boxW, boxH, 26, "rgba(19, 23, 32, 0.90)", "rgba(245, 196, 67, 0.72)", 2.5);
 
       const rowStartY = boxY + 34;
       const rowH = 104;
