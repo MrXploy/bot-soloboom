@@ -1217,8 +1217,8 @@
           title: "Omnipresente del Mapa",
           desc: "Impacto total: mantuvo un Kill Participation (KP) de 68% o más a lo largo de 40+ partidas."
         },
-        "DESEMPLEADO DE TIEMPO COMPLETO": {
-          title: "Desempleado de Tiempo Completo",
+        "DESEMPLEADO": {
+          title: "Desempleado",
           desc: "Grindeo inhumano: promedió 15+ partidas/día (o 7.5+ h/día) o metió 16+ horas en un solo día."
         },
         "VICIOSO OFICIAL": {
@@ -1379,7 +1379,7 @@
           if (cat === "MOD") {
             archetype = "GUARDIÁN DEL TORNEO";
           } else if (maxDailyHours >= 16 || (games >= 30 && (gamesPerDay >= 15 || hoursPerDay >= 7.5))) {
-            archetype = "DESEMPLEADO DE TIEMPO COMPLETO";
+            archetype = "DESEMPLEADO";
             if (!raw.highlight || raw.highlight === "Participante oficial de SoloBoom VI (#SB6)") {
               highlightText = maxDailyHours >= 16
                 ? `Metió ${maxDailyHours}h de vicio en un solo día sin mirar el reloj`
