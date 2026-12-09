@@ -109,6 +109,50 @@
     .animate-card {
       animation: cardEntrance 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* Tooltip descriptivo para el badge de rol/arquetipo */
+    .archetype-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 0;
+      width: 265px;
+      max-width: min(265px, 78vw);
+      white-space: normal;
+      text-transform: none;
+      letter-spacing: normal;
+      font-weight: 500;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #F8FAFC;
+      background: #0B0E14;
+      border: 1px solid rgba(0, 212, 255, 0.65);
+      border-radius: 10px;
+      padding: 9px 11px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+      z-index: 40;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .archetype-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 18px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: rgba(0, 212, 255, 0.65) transparent transparent transparent;
+    }
+
+    .archetype-badge-wrap:hover .archetype-tooltip,
+    .archetype-badge-wrap:focus .archetype-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sbGold selection:text-sbDark">
@@ -328,7 +372,7 @@
           </div>
 
           <!-- Encabezado de Identidad (Siempre visible) -->
-          <div class="p-4 sm:p-5 bg-gradient-to-b from-surface/85 to-sbCard/85 border-b border-sbGold/30 relative z-10">
+          <div class="p-4 sm:p-5 bg-gradient-to-b from-surface/85 to-sbCard/85 border-b border-sbGold/30 relative z-20">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span
                 id="card-division-badge"
@@ -339,11 +383,11 @@
               <span class="text-[11px] font-mono font-bold text-slate-400">SOLOBOOM VI · #SB6</span>
             </div>
 
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
               <div class="min-w-0 flex-1">
                 <h2
                   id="card-streamer"
-                  class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight truncate leading-none"
+                  class="font-display font-extrabold text-2xl sm:text-[34px] text-white tracking-tight truncate leading-none"
                 >
                   JUGADOR
                 </h2>
@@ -351,31 +395,41 @@
                   Riot ID · <span class="text-white font-semibold">LAS</span>
                 </p>
                 <div class="mt-2.5">
-                  <span
-                    id="card-archetype"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-hextech/10 border border-hextech/35 text-hextech text-[11px] font-bold tracking-wide"
+                  <div
+                    id="card-archetype-wrap"
+                    tabindex="0"
+                    class="archetype-badge-wrap relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-hextech/10 border border-hextech/35 hover:border-hextech text-hextech text-[11px] font-bold tracking-wide whitespace-nowrap cursor-help transition focus:outline-none"
                   >
-                    ⚡ COMPETIDOR
-                  </span>
+                    <span id="card-archetype">⚡ COMPETIDOR</span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-hextech/20 text-[9px] font-extrabold inline-flex items-center justify-center">?</span>
+                    <div class="archetype-tooltip" role="tooltip">
+                      <span id="card-archetype-tooltip-title" class="block text-[10px] font-extrabold uppercase tracking-wider text-hextech mb-0.5">
+                        Competidor #SB6
+                      </span>
+                      <span id="card-archetype-tooltip-desc" class="block text-slate-200">
+                        Participante activo del reto SoloBoom VI.
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <!-- Caja de Elo Agrandada -->
-              <div class="shrink-0 bg-surface/95 border border-sbGold/55 rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-inner">
+              <!-- Caja de Elo Compacta para que no corte el nick en vivo -->
+              <div class="shrink-0 bg-surface/95 border border-sbGold/55 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 flex items-center gap-2 sm:gap-2.5 shadow-inner max-w-full">
                 <img
                   id="card-elo-icon"
                   src=""
                   alt="Elo"
                   crossorigin="anonymous"
                   onerror="this.style.display='none'"
-                  class="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+                  class="w-11 h-11 sm:w-13 sm:h-13 object-contain shrink-0"
                 />
-                <div class="text-right">
+                <div class="text-right min-w-0">
                   <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sbGold">Cierre SoloQ</span>
-                  <span id="card-elo" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-none my-0.5">
+                  <span id="card-elo" class="block font-display font-extrabold text-xl sm:text-[26px] text-white leading-none my-0.5 whitespace-nowrap">
                     Master
                   </span>
-                  <span id="card-lp-delta" class="block text-[11px] font-semibold text-emeraldWin">
+                  <span id="card-lp-delta" class="block text-[11px] font-semibold text-emeraldWin whitespace-nowrap">
                     0 partidas en #SB6
                   </span>
                 </div>
@@ -683,27 +737,27 @@
         </div>
 
         <div class="p-4 sm:p-6 space-y-6 relative z-10">
-          <!-- KPIs Globales -->
+          <!-- KPIs Globales (Con bordes del color correspondiente a cada métrica) -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <div class="bg-surface border border-slate-800 rounded-xl p-3.5 text-center">
+            <div class="bg-surface border border-sbGold/40 rounded-xl p-3.5 text-center">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Partidas Totales</span>
               <span id="g-stat-matches" class="font-display font-extrabold text-3xl text-sbGold block my-1">0</span>
               <span id="g-stat-participations" class="text-[11px] text-slate-400 block">Partidas SoloQ</span>
             </div>
 
-            <div class="bg-surface border border-slate-800 rounded-xl p-3.5 text-center">
+            <div class="bg-surface border border-emeraldWin/40 rounded-xl p-3.5 text-center">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">WR Global SB6</span>
               <span id="g-stat-wr" class="font-display font-extrabold text-3xl text-emeraldWin block my-1">0%</span>
               <span class="text-[11px] text-slate-400 block">Promedio participantes</span>
             </div>
 
-            <div class="bg-surface border border-slate-800 rounded-xl p-3.5 text-center">
+            <div class="bg-surface border border-white/35 rounded-xl p-3.5 text-center">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Vicio Acumulado</span>
               <span id="g-stat-hours" class="font-display font-extrabold text-3xl text-white block my-1">0h</span>
               <span class="text-[11px] text-slate-400 block">Horas de SoloQ</span>
             </div>
 
-            <div class="bg-surface border border-slate-800 rounded-xl p-3.5 text-center">
+            <div class="bg-surface border border-hextech/40 rounded-xl p-3.5 text-center">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Cruces H2H</span>
               <span id="g-stat-h2h" class="font-display font-extrabold text-3xl text-hextech block my-1">0</span>
               <span class="text-[11px] text-slate-400 block">Duelos entre streamers</span>
@@ -973,6 +1027,75 @@
     let currentMode = "story";
     let currentMainTab = "player";
     let revealStage = 0;
+
+    const ARCHETYPE_DESCRIPTIONS = {
+      "GUARDIÁN DEL TORNEO": {
+        title: "Guardián del Torneo",
+        desc: "Moderador oficial de SBC que mantuvo el orden del evento mientras competía en #SB6."
+      },
+      "MAESTRO OTP": {
+        title: "Maestro OTP (One Trick Pony)",
+        desc: "Especialista extremo: concentró la inmensa mayoría de sus partidas del reto en un solo campeón."
+      },
+      "VAMPIRO NOCTURNO": {
+        title: "Vampiro Nocturno",
+        desc: "Búho de SoloQ: gran parte de sus partidas se jugaron de madrugada (00:00 a 06:00 AM)."
+      },
+      "IMPARABLE EN SOLOQ": {
+        title: "Imparable en SoloQ",
+        desc: "Logró una racha dominante de al menos 8 victorias consecutivas durante el torneo."
+      },
+      "GUERRERO INQUEBRANTABLE": {
+        title: "Guerrero Inquebrantable",
+        desc: "Resistió una racha dura de 8 o más derrotas seguidas sin abandonar el reto."
+      },
+      "OMNIPRESENTE DEL MAPA": {
+        title: "Omnipresente del Mapa",
+        desc: "Impacto total: mantuvo un Kill Participation (KP) de 63% o más en 20+ partidas."
+      },
+      "DESEMPLEADO DE TIEMPO COMPLETO": {
+        title: "Desempleado de Tiempo Completo",
+        desc: "Grindeo extremo: metió 14h+ en un solo día, 95h+ totales o 135+ partidas en el reto."
+      },
+      "VICIOSO OFICIAL": {
+        title: "Vicioso Oficial",
+        desc: "Maratón de SoloQ: superó las 150 partidas jugadas durante SoloBoom VI."
+      },
+      "COMPETIDOR HIGH": {
+        title: "Competidor High Elo",
+        desc: "Participante de la división High Elo con desempeño equilibrado en todas sus métricas."
+      },
+      "COMPETIDOR MID": {
+        title: "Competidor Mid Elo",
+        desc: "Participante de la división Mid Elo con desempeño equilibrado en todas sus métricas."
+      },
+      "COMPETIDOR LOW": {
+        title: "Competidor Low Elo",
+        desc: "Participante de la división Low Elo con desempeño equilibrado en todas sus métricas."
+      },
+      "COMPETIDOR MOD": {
+        title: "Competidor Mod",
+        desc: "Integrante del equipo de moderación compitiendo en el reto."
+      }
+    };
+
+    function getArchetypeDescription(archetype) {
+      const key = (archetype || "").trim().toUpperCase();
+      if (ARCHETYPE_DESCRIPTIONS[key]) {
+        return ARCHETYPE_DESCRIPTIONS[key];
+      }
+      if (key.startsWith("COMPETIDOR ")) {
+        const div = key.replace("COMPETIDOR ", "");
+        return {
+          title: `Competidor ${div}`,
+          desc: `Participante de la categoría ${div} en SoloBoom VI (#SB6) con estadísticas balanceadas.`
+        };
+      }
+      return {
+        title: key || "Competidor #SB6",
+        desc: "Título asignado automáticamente según el rendimiento, horario y volumen de partidas en #SB6."
+      };
+    }
 
     function getDynamicTimeProfile(player) {
       const slots = player.timeSlots || {};
@@ -2008,7 +2131,13 @@
           "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-display font-extrabold tracking-wider uppercase bg-sbGold/15 text-sbGold border border-sbGold/40";
       }
 
-      document.getElementById("card-archetype").innerHTML = `⚡ ${player.archetype}`;
+      document.getElementById("card-archetype").textContent = `⚡ ${player.archetype}`;
+      const archInfo = getArchetypeDescription(player.archetype);
+      const archTitleEl = document.getElementById("card-archetype-tooltip-title");
+      const archDescEl = document.getElementById("card-archetype-tooltip-desc");
+      if (archTitleEl) archTitleEl.textContent = archInfo.title;
+      if (archDescEl) archDescEl.textContent = archInfo.desc;
+
       document.getElementById("card-streamer").textContent = player.streamer;
       document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region}</span>`;
       document.getElementById("card-elo").textContent = player.elo;
@@ -2972,12 +3101,12 @@
           val: fmt(g.uniqueMatches || g.totalParticipations),
           sub: g.uniqueMatches && g.totalParticipations !== g.uniqueMatches ? `${fmt(g.totalParticipations)} participaciones` : "Partidas SoloQ",
           color: "#F5C443",
-          border: "#1E293B",
+          border: "rgba(245, 196, 67, 0.42)",
           labelColor: "#94A3B8",
         },
-        { label: "WR GLOBAL SB6", val: `${g.globalWinrate}%`, sub: "Promedio participantes", color: "#10B981", border: "#1E293B", labelColor: "#94A3B8" },
-        { label: "VICIO ACUMULADO", val: `${fmt(g.totalHours)}h`, sub: g.avgMatchDuration ? `Prom: ${g.avgMatchDuration}` : "Horas de SoloQ", color: "#FFFFFF", border: "#1E293B", labelColor: "#94A3B8" },
-        { label: "CRUCES H2H", val: fmt(g.totalH2H), sub: "Duelos entre streamers", color: "#00D4FF", border: "#1E293B", labelColor: "#94A3B8" },
+        { label: "WR GLOBAL SB6", val: `${g.globalWinrate}%`, sub: "Promedio participantes", color: "#10B981", border: "rgba(16, 185, 129, 0.42)", labelColor: "#94A3B8" },
+        { label: "VICIO ACUMULADO", val: `${fmt(g.totalHours)}h`, sub: g.avgMatchDuration ? `Prom: ${g.avgMatchDuration}` : "Horas de SoloQ", color: "#FFFFFF", border: "rgba(255, 255, 255, 0.35)", labelColor: "#94A3B8" },
+        { label: "CRUCES H2H", val: fmt(g.totalH2H), sub: "Duelos entre streamers", color: "#00D4FF", border: "rgba(0, 212, 255, 0.42)", labelColor: "#94A3B8" },
         { label: "RIVALES DERROTADOS", val: fmt(defeatedVal), sub: "Players únicos vencidos", color: "#FFFFFF", border: "rgba(244, 63, 94, 0.42)", labelColor: "#F43F5E" },
       ];
 
