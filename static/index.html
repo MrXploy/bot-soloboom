@@ -52,14 +52,14 @@
       font-family: "Rajdhani", sans-serif;
     }
 
-    /* Modos de visualización de la tarjeta */
-     .mode-story {
-      max-width: 680px;
+    /* Modos de visualización de la tarjeta sincronizados con la proporción real del Canvas (1080px / 1600px) */
+    .mode-story {
+      max-width: 980px;
       width: 100%;
     }
 
     .mode-banner {
-      max-width: 960px;
+      max-width: 1280px;
       width: 100%;
     }
 
@@ -314,7 +314,7 @@
       <!-- Sección de Tarjeta del Jugador -->
       <section id="player-card-section" class="hidden flex-col items-center w-full">
         <!-- Barra de progreso de revelado -->
-        <div class="w-full max-w-[680px] mb-3 flex items-center justify-between gap-2 px-1">
+        <div id="reveal-progress-bar" class="mode-story mb-3 flex items-center justify-between gap-2 px-1">
           <div class="flex items-center gap-2">
             <div id="reveal-dots" class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
@@ -345,7 +345,7 @@
         </div>
 
         <!-- Botón grande para avanzar etapa -->
-        <div id="main-unlock-bar" class="w-full max-w-[680px] mb-4">
+        <div id="main-unlock-bar" class="mode-story mb-4">
           <button
             type="button"
             onclick="advanceRevealStage()"
@@ -398,7 +398,7 @@
                   <div
                     id="card-archetype-wrap"
                     tabindex="0"
-                    class="archetype-badge-wrap relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-hextech/10 border border-hextech/35 hover:border-hextech text-hextech text-[11px] font-bold tracking-wide whitespace-nowrap cursor-help transition focus:outline-none"
+                    class="archetype-badge-wrap relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-hextech/10 border border-hextech/35 hover:border-hextech text-hextech text-xs font-bold tracking-wide whitespace-nowrap cursor-help transition focus:outline-none"
                   >
                     <span id="card-archetype">⚡ ESTRATEGA DE SOLOQ</span>
                     <span class="w-3.5 h-3.5 rounded-full bg-hextech/20 text-[9px] font-extrabold inline-flex items-center justify-center">?</span>
@@ -2279,23 +2279,30 @@
     function setCardMode(mode) {
       currentMode = mode;
       const card = document.getElementById("recap-card");
+      const progressBar = document.getElementById("reveal-progress-bar");
+      const unlockBar = document.getElementById("main-unlock-bar");
       const bodyGrid = document.getElementById("card-body-grid");
       const btnStory = document.getElementById("btn-mode-story");
       const btnBanner = document.getElementById("btn-mode-banner");
+      const syncedEls = [card, progressBar, unlockBar].filter(Boolean);
 
       if (mode === "banner") {
-        card.classList.remove("mode-story");
-        card.classList.add("mode-banner");
-        bodyGrid.className = "p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10";
+        syncedEls.forEach((el) => {
+          el.classList.remove("mode-story");
+          el.classList.add("mode-banner");
+        });
+        bodyGrid.className = "p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10";
 
         btnBanner.className =
           "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
         btnStory.className =
           "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white";
       } else {
-        card.classList.remove("mode-banner");
-        card.classList.add("mode-story");
-        bodyGrid.className = "p-4 space-y-3.5 relative z-10";
+        syncedEls.forEach((el) => {
+          el.classList.remove("mode-banner");
+          el.classList.add("mode-story");
+        });
+        bodyGrid.className = "p-4 sm:p-5 space-y-3.5 relative z-10";
 
         btnStory.className =
           "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
@@ -2729,13 +2736,13 @@
       ctx.restore();
 
       const idY = badgeY + (isBanner ? 42 : 48);
-      const eloBoxW = isBanner ? 530 : 510;
+      const eloBoxW = isBanner ? 490 : 445;
       const eloBoxH = isBanner ? 116 : 130;
       const eloBoxX = innerX + innerW - eloBoxW;
       fillRoundRect(ctx, eloBoxX, idY, eloBoxW, eloBoxH, 18, "#191F2C", "rgba(245, 196, 67, 0.6)", 2);
 
       if (eloImg) {
-        drawContainImage(ctx, eloImg, eloBoxX + 66, idY + eloBoxH / 2, 106, 106);
+        drawContainImage(ctx, eloImg, eloBoxX + 62, idY + eloBoxH / 2, 100, 100);
       }
 
       ctx.save();
@@ -2746,9 +2753,16 @@
       ctx.fillStyle = "#F5C443";
       ctx.fillText("CIERRE SOLOQ", textRightX, idY + 24);
 
-      ctx.font = `800 ${isBanner ? 44 : 46}px Rajdhani, sans-serif`;
+      const eloText = String(player.elo || "UNRANKED").toUpperCase();
+      const maxEloTextW = eloBoxW - 134;
+      let eloFontSize = isBanner ? 44 : 46;
+      ctx.font = `800 ${eloFontSize}px Rajdhani, sans-serif`;
+      while (ctx.measureText(eloText).width > maxEloTextW && eloFontSize > 28) {
+        eloFontSize -= 2;
+        ctx.font = `800 ${eloFontSize}px Rajdhani, sans-serif`;
+      }
       ctx.fillStyle = "#FFFFFF";
-      ctx.fillText(fitText(ctx, player.elo, eloBoxW - 145), textRightX, idY + 66);
+      ctx.fillText(eloText, textRightX, idY + 66);
 
       ctx.font = "700 17px Inter, sans-serif";
       ctx.fillStyle = "#10B981";
@@ -2767,12 +2781,12 @@
 
       const archLabel = `⚡ ${player.archetype}`;
       ctx.font = "700 16px Inter, sans-serif";
-      const archW = Math.min(maxNameW, ctx.measureText(archLabel).width + 26);
-      const archY = idY + 90;
-      fillRoundRect(ctx, innerX, archY, archW, 30, 8, "rgba(0, 212, 255, 0.14)", "rgba(0, 212, 255, 0.4)", 1.5);
+      const archW = Math.min(maxNameW, Math.max(240, ctx.measureText(archLabel).width + 34));
+      const archY = idY + 89;
+      fillRoundRect(ctx, innerX, archY, archW, 32, 9, "rgba(0, 212, 255, 0.14)", "rgba(0, 212, 255, 0.42)", 1.5);
       ctx.textAlign = "center";
       ctx.fillStyle = "#00D4FF";
-      ctx.fillText(fitText(ctx, archLabel, archW - 14), innerX + archW / 2, archY + 16);
+      ctx.fillText(fitText(ctx, archLabel, archW - 18), innerX + archW / 2, archY + 17);
       ctx.restore();
 
       const divLineY = idY + eloBoxH + (isBanner ? 14 : 18);
