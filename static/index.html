@@ -400,11 +400,11 @@
                     tabindex="0"
                     class="archetype-badge-wrap relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-hextech/10 border border-hextech/35 hover:border-hextech text-hextech text-[11px] font-bold tracking-wide whitespace-nowrap cursor-help transition focus:outline-none"
                   >
-                    <span id="card-archetype">⚡ COMPETIDOR</span>
+                    <span id="card-archetype">⚡ ESTRATEGA DE SOLOQ</span>
                     <span class="w-3.5 h-3.5 rounded-full bg-hextech/20 text-[9px] font-extrabold inline-flex items-center justify-center">?</span>
                     <div class="archetype-tooltip" role="tooltip">
                       <span id="card-archetype-tooltip-title" class="block text-[10px] font-extrabold uppercase tracking-wider text-hextech mb-0.5">
-                        Competidor #SB6
+                        Estratega de SoloQ
                       </span>
                       <span id="card-archetype-tooltip-desc" class="block text-slate-200">
                         Participante activo del reto SoloBoom VI.
@@ -737,7 +737,7 @@
         </div>
 
         <div class="p-4 sm:p-6 space-y-6 relative z-10">
-          <!-- KPIs Globales (Con bordes del color correspondiente a cada métrica) -->
+          <!-- KPIs Globales -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             <div class="bg-surface border border-sbGold/40 rounded-xl p-3.5 text-center">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Partidas Totales</span>
@@ -965,6 +965,27 @@
   <!-- LÓGICA DE DATOS + REVELADO PROGRESIVO + RENDERIZADO NATIVO EN CANVAS 2D -->
   <script>
     let DDRAGON_VERSION = "16.23.1";
+    const INICIO_TORNEO_TS = 1796007600;
+    const DURACION_TORNEO_DIAS = 21;
+
+    const REGION_MAP = {
+      LA1: "LAN",
+      LA2: "LAS",
+      BR1: "BR",
+      NA1: "NA",
+      EUW1: "EUW",
+      EUN1: "EUNE",
+      KR: "KR",
+      JP1: "JP",
+      TR1: "TR",
+      RU: "RU",
+      OC1: "OCE",
+    };
+
+    function formatRegion(reg) {
+      const clean = (reg || "LAS").trim().toUpperCase();
+      return REGION_MAP[clean] || clean;
+    }
 
     async function fetchLatestDDragonVersion() {
       try {
@@ -1012,7 +1033,7 @@
         duo: { name: "HYOGA", score: "4-1", games: 5 },
         victim: { name: "RENNNPARK", score: "4-1" },
         nemesis: { name: "STRENSH", score: "0-1" },
-        highlight: "Racha máxima de 18 victorias consecutivas en el reto",
+        highlight: "Racha histórica de 18 victorias consecutivas en #SB6",
         topChamps: [
           { id: "Aurora", name: "Aurora", games: 33, wr: 88 },
           { id: "Zoe", name: "Zoe", games: 27, wr: 81 },
@@ -1035,47 +1056,51 @@
       },
       "MAESTRO OTP": {
         title: "Maestro OTP (One Trick Pony)",
-        desc: "Especialista extremo: concentró la inmensa mayoría de sus partidas del reto en un solo campeón."
+        desc: "Especialista extremo: jugó el 65% o más de sus partidas con un solo campeón (mínimo 30 partidas)."
       },
       "VAMPIRO NOCTURNO": {
         title: "Vampiro Nocturno",
-        desc: "Búho de SoloQ: gran parte de sus partidas se jugaron de madrugada (00:00 a 06:00 AM)."
+        desc: "Búho de SoloQ: metió 40+ partidas de madrugada (00:00 a 06:00 AM) o más del 35% de su torneo en ese horario."
       },
       "IMPARABLE EN SOLOQ": {
         title: "Imparable en SoloQ",
-        desc: "Logró una racha dominante de al menos 8 victorias consecutivas durante el torneo."
+        desc: "Logró una racha histórica de 12 o más victorias consecutivas durante SoloBoom VI."
       },
       "GUERRERO INQUEBRANTABLE": {
         title: "Guerrero Inquebrantable",
-        desc: "Resistió una racha dura de 8 o más derrotas seguidas sin abandonar el reto."
+        desc: "Sobrevivió a una racha maldita de 11 o más derrotas seguidas sin abandonar el reto."
       },
       "OMNIPRESENTE DEL MAPA": {
         title: "Omnipresente del Mapa",
-        desc: "Impacto total: mantuvo un Kill Participation (KP) de 63% o más en 20+ partidas."
+        desc: "Impacto total: mantuvo un Kill Participation (KP) de 68% o más a lo largo de 40+ partidas."
       },
       "DESEMPLEADO DE TIEMPO COMPLETO": {
         title: "Desempleado de Tiempo Completo",
-        desc: "Grindeo extremo: metió 14h+ en un solo día, 95h+ totales o 135+ partidas en el reto."
+        desc: "Grindeo inhumano: promedió 15+ partidas/día (o 7.5+ h/día) o metió 16+ horas en un solo día."
       },
       "VICIOSO OFICIAL": {
         title: "Vicioso Oficial",
-        desc: "Maratón de SoloQ: superó las 150 partidas jugadas durante SoloBoom VI."
+        desc: "Maratón constante: sostuvo un ritmo de 10 o más partidas diarias durante el torneo."
       },
-      "COMPETIDOR HIGH": {
-        title: "Competidor High Elo",
-        desc: "Participante de la división High Elo con desempeño equilibrado en todas sus métricas."
+      "CARREADOR LETAL": {
+        title: "Carreador Letal",
+        desc: "Rendimiento dominante: mantuvo 4.2+ de KDA y 60% o más de Winrate en 40+ partidas."
       },
-      "COMPETIDOR MID": {
-        title: "Competidor Mid Elo",
-        desc: "Participante de la división Mid Elo con desempeño equilibrado en todas sus métricas."
+      "MONTAÑA RUSA": {
+        title: "Montaña Rusa",
+        desc: "Puro cine en SoloQ: combinó una racha de 8+ victorias con una racha de 8+ derrotas seguidas."
       },
-      "COMPETIDOR LOW": {
-        title: "Competidor Low Elo",
-        desc: "Participante de la división Low Elo con desempeño equilibrado en todas sus métricas."
+      "OCÉANO DE CAMPEONES": {
+        title: "Océano de Campeones",
+        desc: "Versatilidad extrema: jugó 35 o más campeones distintos en al menos 50 partidas del reto."
       },
-      "COMPETIDOR MOD": {
-        title: "Competidor Mod",
-        desc: "Integrante del equipo de moderación compitiendo en el reto."
+      "DÚO DINÁMICO": {
+        title: "Dúo Dinámico",
+        desc: "Inseparables: disputó 25 o más partidas haciendo dúo con otro participante de #SB6."
+      },
+      "ESTRATEGA DE SOLOQ": {
+        title: "Estratega de SoloQ",
+        desc: "Competidor sólido de SoloBoom VI (#SB6) con estadísticas equilibradas a lo largo del reto."
       }
     };
 
@@ -1084,15 +1109,8 @@
       if (ARCHETYPE_DESCRIPTIONS[key]) {
         return ARCHETYPE_DESCRIPTIONS[key];
       }
-      if (key.startsWith("COMPETIDOR ")) {
-        const div = key.replace("COMPETIDOR ", "");
-        return {
-          title: `Competidor ${div}`,
-          desc: `Participante de la categoría ${div} en SoloBoom VI (#SB6) con estadísticas balanceadas.`
-        };
-      }
       return {
-        title: key || "Competidor #SB6",
+        title: key || "Estratega de SoloQ",
         desc: "Título asignado automáticamente según el rendimiento, horario y volumen de partidas en #SB6."
       };
     }
@@ -1173,6 +1191,13 @@
       };
     }
 
+    function getElapsedTournamentDays() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (nowSec <= INICIO_TORNEO_TS) return 1;
+      const days = (nowSec - INICIO_TORNEO_TS) / 86400;
+      return Math.max(1, Math.min(DURACION_TORNEO_DIAS, days));
+    }
+
     function normalizePlayer(raw) {
       const cat = (raw.category || raw.categoria || "HIGH").toUpperCase();
       const games = Number(raw.games || 0);
@@ -1182,60 +1207,74 @@
       const maxDailyHours = Number(raw.maxDailyHours || raw.max_daily_hours || 0);
       const wrNum = raw.wr !== undefined ? Number(raw.wr) : (games > 0 ? (wins / games) * 100 : 0);
       const wr = wrNum.toFixed(1);
+      const kdaNum = Number(raw.kda || 0);
+      const uniqueChampsNum = Number(raw.uniqueChamps || (raw.topChamps || []).length);
+      const nightGamesNum = Number(raw.nightGames || 0);
+      const duoGamesNum = Number(raw.duo?.games || 0);
 
       let maxStreakNum = Number(raw.maxStreak || raw.max_streak || 0);
       if (!maxStreakNum && raw.highlight) {
-        const m = raw.highlight.match(/(\d+)\s*victorias\s*consecutivas|Racha(?:\s*m[aá]xima)?\s*(?:de|:)?\s*(\d+)/i);
+        const m = raw.highlight.match(/(\d+)\s*victorias\s*consecutivas|Racha(?:\s*m[aá]xima|\s*hist[oó]rica)?\s*(?:de|:)?\s*(\d+)/i);
         if (m) maxStreakNum = Number(m[1] || m[2]);
       }
       const maxLossStreakNum = Number(raw.maxLossStreak || raw.max_loss_streak || 0);
       const currentStreakNum = Number(raw.currentStreak || raw.current_streak || 0);
       const kpNum = Number(raw.kp || 0);
 
+      const topChampsRaw = raw.topChamps || raw.top_champions || [];
+      const topChampGames = topChampsRaw.length > 0 ? Number(topChampsRaw[0].games || 0) : 0;
+      const topChampShare = games > 0 ? topChampGames / games : 0;
+
+      const elapsedDays = getElapsedTournamentDays();
+      const gamesPerDay = games / elapsedDays;
+      const hoursPerDay = hours / elapsedDays;
+
       let archetype = raw.archetype;
       let highlightText = raw.highlight || "Participante oficial de SoloBoom VI (#SB6)";
-      const hasCoolHighlight =
-        cat === "MOD" ||
-        /OTP|Racha|Invicto|KDA|Verdugo|Omnipresente/i.test(highlightText) ||
-        maxStreakNum >= 8 ||
-        (games >= 25 && wrNum >= 62);
 
       if (!archetype) {
         if (cat === "MOD") {
           archetype = "GUARDIÁN DEL TORNEO";
-        } else if (highlightText.includes("OTP")) {
-          archetype = "MAESTRO OTP";
-        } else if (highlightText.includes("madrugada")) {
-          archetype = "VAMPIRO NOCTURNO";
-        } else if (maxStreakNum >= 8) {
-          archetype = "IMPARABLE EN SOLOQ";
-        } else if (maxLossStreakNum >= 8 && maxStreakNum < 5) {
-          archetype = "GUERRERO INQUEBRANTABLE";
-        } else if (games >= 20 && kpNum >= 63) {
-          archetype = "OMNIPRESENTE DEL MAPA";
-        } else if (!hasCoolHighlight && (maxDailyHours >= 14 || hours >= 95 || games >= 135)) {
+        } else if (maxDailyHours >= 16 || (games >= 30 && (gamesPerDay >= 15 || hoursPerDay >= 7.5))) {
           archetype = "DESEMPLEADO DE TIEMPO COMPLETO";
           if (!raw.highlight || raw.highlight === "Participante oficial de SoloBoom VI (#SB6)") {
-            highlightText = maxDailyHours >= 14
+            highlightText = maxDailyHours >= 16
               ? `Metió ${maxDailyHours}h de vicio en un solo día sin mirar el reloj`
-              : `${hours}h de SoloQ acumuladas como trabajo jornada completa`;
+              : `${games} partidas (${gamesPerDay.toFixed(1)}/día) y ${hours}h acumuladas en #SB6`;
           }
-        } else if (games >= 150) {
+        } else if (games >= 30 && topChampShare >= 0.65) {
+          archetype = "MAESTRO OTP";
+        } else if (maxStreakNum >= 12) {
+          archetype = "IMPARABLE EN SOLOQ";
+        } else if (maxLossStreakNum >= 11 && maxStreakNum < 8) {
+          archetype = "GUERRERO INQUEBRANTABLE";
+        } else if (nightGamesNum >= 40 || (games >= 25 && (nightGamesNum / Math.max(1, games)) >= 0.35)) {
+          archetype = "VAMPIRO NOCTURNO";
+        } else if (games >= 40 && kpNum >= 68) {
+          archetype = "OMNIPRESENTE DEL MAPA";
+        } else if (games >= 20 && gamesPerDay >= 10) {
           archetype = "VICIOSO OFICIAL";
+        } else if (games >= 40 && kdaNum >= 4.2 && wrNum >= 60) {
+          archetype = "CARREADOR LETAL";
+        } else if (maxStreakNum >= 8 && maxLossStreakNum >= 8) {
+          archetype = "MONTAÑA RUSA";
+        } else if (games >= 50 && uniqueChampsNum >= 35) {
+          archetype = "OCÉANO DE CAMPEONES";
+        } else if (duoGamesNum >= 25) {
+          archetype = "DÚO DINÁMICO";
         } else {
-          archetype = `COMPETIDOR ${cat}`;
+          archetype = "ESTRATEGA DE SOLOQ";
         }
       }
 
       const streakBadge = `🔥 ${maxStreakNum}V · 💀 ${maxLossStreakNum}D`;
-
-      const kdaFormatted = Number(raw.kda || 0).toFixed(2);
+      const kdaFormatted = kdaNum.toFixed(2);
       const kdaKpLabel = kpNum > 0 ? `${kdaFormatted} KDA · ${kpNum.toFixed(0)}% KP` : `${kdaFormatted} KDA`;
 
       return {
         streamer: (raw.streamer || "JUGADOR").toUpperCase(),
         riot_id: raw.riotId || raw.riot_id || "Sin Riot ID",
-        region: (raw.region || "LAS").toUpperCase(),
+        region: formatRegion(raw.region || raw.plataforma || "LAS"),
         categoria: cat,
         elo: raw.elo || "Unranked",
         lp_delta: raw.lp_delta || `${games} partidas en #SB6`,
@@ -1252,8 +1291,8 @@
         totalKills: Number(raw.totalKills || 0),
         totalDeaths: Number(raw.totalDeaths || 0),
         totalAssists: Number(raw.totalAssists || 0),
-        uniqueChamps: Number(raw.uniqueChamps || (raw.topChamps || []).length),
-        nightGames: Number(raw.nightGames || 0),
+        uniqueChamps: uniqueChampsNum,
+        nightGames: nightGamesNum,
         nightWr: Number(raw.nightWr || 0).toFixed(1),
         timeSlots: raw.timeSlots || { madrugada: 0, manana: 0, tarde: 0, noche: 0 },
         bestGame: raw.bestGame || { kda: "0/0/0", champ: "—", win: false },
@@ -1273,7 +1312,7 @@
         victim: raw.victim || { name: "SIN CRUZAR", score: "0-0" },
         nemesis: raw.nemesis || { name: "SIN CRUZAR", score: "0-0" },
         highlight: highlightText,
-        top_champions: raw.topChamps || raw.top_champions || [],
+        top_champions: topChampsRaw,
       };
     }
 
@@ -1370,11 +1409,6 @@
       PLAYERS_DATA.forEach((p) => {
         if (p.nightGames > bestNightPlayer.nightCount) {
           bestNightPlayer = { streamer: p.streamer, nightCount: p.nightGames };
-        } else {
-          const m = (p.highlight || "").match(/(\d+)\s*partidas jugadas de madrugada/i);
-          if (m && Number(m[1]) > bestNightPlayer.nightCount) {
-            bestNightPlayer = { streamer: p.streamer, nightCount: Number(m[1]) };
-          }
         }
       });
 
@@ -2992,7 +3026,6 @@
         ctx.restore();
       });
 
-      // Highlight / Logro y Rachas (Mismo fondo sólido #191F2C + borde dorado)
       const highY = rivalY + rivalH + (isBanner ? 14 : 18);
       const highH = isBanner ? Math.max(72, contentBottom - highY) : 82;
       fillRoundRect(ctx, rightX, highY, rightW, highH, 15, "#191F2C", "rgba(245, 196, 67, 0.58)", 1.5);
