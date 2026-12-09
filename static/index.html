@@ -434,10 +434,10 @@
                     <div
                       id="card-archetype-wrap"
                       tabindex="0"
-                      class="archetype-badge-wrap relative inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-hextech/12 border border-hextech/40 hover:border-hextech text-hextech text-[11px] font-bold tracking-wide whitespace-nowrap cursor-help transition focus:outline-none"
+                      class="archetype-badge-wrap relative inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-lg bg-hextech/12 border border-hextech/40 hover:border-hextech text-hextech text-[10.5px] sm:text-[11px] font-bold tracking-wide cursor-help transition focus:outline-none"
                     >
-                      <span id="card-archetype">⚡ ESTRATEGA DE SOLOQ</span>
-                      <span class="w-3.5 h-3.5 rounded-full bg-hextech/20 text-[9px] font-extrabold inline-flex items-center justify-center">?</span>
+                      <span id="card-archetype" class="truncate min-w-0">⚡ ESTRATEGA DE SOLOQ</span>
+                      <span class="w-3.5 h-3.5 rounded-full bg-hextech/20 text-[9px] font-extrabold inline-flex items-center justify-center shrink-0">?</span>
                       <div class="archetype-tooltip" role="tooltip">
                         <span id="card-archetype-tooltip-title" class="block text-[10px] font-extrabold uppercase tracking-wider text-hextech mb-0.5">
                           Estratega de SoloQ
@@ -451,18 +451,18 @@
                 </div>
 
                 <!-- Caja de Elo alineada al estilo Canvas -->
-                <div class="shrink-0 bg-surface border border-sbGold/60 rounded-2xl px-3.5 py-2.5 flex items-center gap-3 shadow-md max-w-full">
+                <div class="shrink-0 bg-surface border border-sbGold/60 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-md max-w-full">
                   <img
                     id="card-elo-icon"
                     src=""
                     alt="Elo"
                     crossorigin="anonymous"
                     onerror="this.style.display='none'"
-                    class="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
+                    class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
                   />
                   <div class="text-right min-w-0">
                     <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sbGold">Cierre SoloQ</span>
-                    <span id="card-elo" class="block font-display font-extrabold text-xl sm:text-[26px] uppercase text-white leading-none my-1 whitespace-nowrap">
+                    <span id="card-elo" class="block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap">
                       MASTER
                     </span>
                     <span id="card-lp-delta" class="block text-[11px] font-semibold text-emeraldWin whitespace-nowrap">
@@ -2214,7 +2214,11 @@
 
       document.getElementById("card-streamer").textContent = player.streamer;
       document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region}</span>`;
-      document.getElementById("card-elo").textContent = player.elo;
+      const eloTextEl = document.getElementById("card-elo");
+      eloTextEl.textContent = player.elo;
+      eloTextEl.className = (player.elo || "").length > 16
+        ? "block font-display font-extrabold text-base sm:text-[19px] uppercase text-white leading-none my-1 whitespace-nowrap"
+        : "block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap";
       document.getElementById("card-lp-delta").textContent = player.lp_delta;
 
       const eloIconEl = document.getElementById("card-elo-icon");
