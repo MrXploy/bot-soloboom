@@ -110,6 +110,27 @@
         animation: cardEntrance 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
+      /* Scrollbar oscuro acorde al tema SoloBoom VI */
+      .sb-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(245, 196, 67, 0.35) rgba(11, 14, 20, 0.65);
+      }
+      .sb-scroll::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .sb-scroll::-webkit-scrollbar-track {
+        background: rgba(11, 14, 20, 0.65);
+        border-radius: 9999px;
+      }
+      .sb-scroll::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.28);
+        border-radius: 9999px;
+      }
+      .sb-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(245, 196, 67, 0.65);
+      }
+
       /* Tooltip descriptivo para el badge de rol/arquetipo */
       .archetype-tooltip {
         visibility: hidden;
@@ -1637,123 +1658,31 @@
       // =========================================================================
       const PLAYER_FULL_STATS_CACHE = {};
 
-      function normalizeStreamerLookupKey(str) {
-        return String(str || "")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toUpperCase()
-          .replace(/[^A-Z0-9]/g, "");
-      }
-
-      let PLAYER_STATS_BUNDLE_PROMISE = null;
-
-      async function loadPlayerStatsBundle() {
-        if (PLAYER_STATS_BUNDLE_PROMISE) return PLAYER_STATS_BUNDLE_PROMISE;
-
-        PLAYER_STATS_BUNDLE_PROMISE = (async () => {
-          const bundleUrls = ["/static/player_stats.json", "./player_stats.json"];
-          for (const url of bundleUrls) {
-            try {
-              const res = await fetch(`${url}?v=${Date.now()}`);
-              if (res.ok) {
-                const raw = await res.json();
-                if (raw && typeof raw === "object") {
-                  const byExact = {};
-                  const byNorm = {};
-                  for (const [k, v] of Object.entries(raw)) {
-                    const keyUpper = String(k || "").trim().toUpperCase();
-                    byExact[keyUpper] = v;
-                    const norm = normalizeStreamerLookupKey(keyUpper);
-                    if (norm && !byNorm[norm]) byNorm[norm] = v;
-                    if (v && typeof v === "object") {
-                      if (v.streamer) {
-                        const sNorm = normalizeStreamerLookupKey(v.streamer);
-                        if (sNorm && !byNorm[sNorm]) byNorm[sNorm] = v;
-                      }
-                      if (v.riotId) {
-                        const rNorm = normalizeStreamerLookupKey(String(v.riotId).split("#")[0]);
-                        if (rNorm && !byNorm[rNorm]) byNorm[rNorm] = v;
-                      }
-                    }
-                  }
-                  return { byExact, byNorm };
-                }
-              }
-            } catch (_) {}
-          }
-          return null;
-        })();
-
-        return PLAYER_STATS_BUNDLE_PROMISE;
-      }
-
       function getPlayerStatsCandidates(player) {
         const rawName = String(player?.streamer || "").trim();
-        const upperRaw = rawName.toUpperCase();
-        const noAccents = rawName
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .trim();
         const slugUpper = getAvatarSlug(rawName);
-        const slugNoAccents = getAvatarSlug(noAccents);
-        const collapsedUnderscores = slugNoAccents.replace(/_+/g, "_").replace(/^_|_$/g, "");
-        const compactAlnum = normalizeStreamerLookupKey(rawName);
-        const riotName = String(player?.riot_id || "").split("#")[0].trim();
-        const riotSlug = getAvatarSlug(riotName);
-
-        const baseNames = [
-          slugUpper,
-          slugNoAccents,
-          collapsedUnderscores,
-          compactAlnum,
-          upperRaw,
-          rawName,
-          riotSlug,
-        ].filter(Boolean);
-
-        const candidates = [];
-        for (const name of [...new Set(baseNames)]) {
-          const encoded = encodeURIComponent(name);
-          const lowerEncoded = encodeURIComponent(name.toLowerCase());
+        const slugLower = slugUpper.toLowerCase();
+        const candidates = [
+          `/static/player_stats/${slugUpper}.json`,
+          `./player_stats/${slugUpper}.json`,
+          `/static/player_stats/${slugLower}.json`,
+          `./player_stats/${slugLower}.json`,
+        ];
+        if (rawName && rawName !== slugUpper) {
           candidates.push(
-            `/static/player_stats/${encoded}.json`,
-            `./player_stats/${encoded}.json`,
-            `/static/player_stats/${lowerEncoded}.json`,
-            `./player_stats/${lowerEncoded}.json`
+            `/static/player_stats/${encodeURIComponent(rawName)}.json`,
+            `./player_stats/${encodeURIComponent(rawName)}.json`
           );
         }
         return [...new Set(candidates)];
       }
 
       async function fetchPlayerFullStats(player) {
-        const rawName = String(player?.streamer || "").trim();
-        const cacheKey = normalizeStreamerLookupKey(rawName) || getAvatarSlug(rawName);
+        const cacheKey = getAvatarSlug(player.streamer);
         if (PLAYER_FULL_STATS_CACHE[cacheKey]) {
           return PLAYER_FULL_STATS_CACHE[cacheKey];
         }
 
-        // 1. Intentar primero desde el archivo maestro player_stats.json (evita problemas de signos/acentos en nombres de archivo)
-        const bundle = await loadPlayerStatsBundle();
-        if (bundle) {
-          const exactHit = bundle.byExact[rawName.toUpperCase()];
-          if (exactHit) {
-            PLAYER_FULL_STATS_CACHE[cacheKey] = exactHit;
-            return exactHit;
-          }
-          const normHit = bundle.byNorm[normalizeStreamerLookupKey(rawName)];
-          if (normHit) {
-            PLAYER_FULL_STATS_CACHE[cacheKey] = normHit;
-            return normHit;
-          }
-          const riotPart = String(player?.riot_id || "").split("#")[0];
-          const riotHit = bundle.byNorm[normalizeStreamerLookupKey(riotPart)];
-          if (riotHit) {
-            PLAYER_FULL_STATS_CACHE[cacheKey] = riotHit;
-            return riotHit;
-          }
-        }
-
-        // 2. Fallback: buscar JSON individual en /static/player_stats/ probando múltiples variantes de nombre/slug
         for (const url of getPlayerStatsCandidates(player)) {
           try {
             const res = await fetch(`${url}?v=${Date.now()}`);
@@ -1848,8 +1777,18 @@
           basePlayer.top_champions ||
           [];
 
-        const h2hList = Array.isArray(raw.h2h) ? raw.h2h : Array.isArray(raw.rivals) ? raw.rivals : [];
-        const duosList = Array.isArray(raw.duos) ? raw.duos : [];
+        const h2hList = Array.isArray(raw.h2h)
+          ? raw.h2h
+          : Array.isArray(raw.social?.h2h)
+          ? raw.social.h2h
+          : Array.isArray(raw.rivals)
+          ? raw.rivals
+          : [];
+        const duosList = Array.isArray(raw.duos)
+          ? raw.duos
+          : Array.isArray(raw.social?.duos)
+          ? raw.social.duos
+          : [];
         const matchesList = Array.isArray(raw.matches) ? raw.matches : Array.isArray(raw.recentMatches) ? raw.recentMatches : [];
 
         const extraBoxes = [
@@ -1913,7 +1852,7 @@
               : ""
           }
 
-          <!-- 3. Tabla Completa de Campeones -->
+          <!-- 3. Tabla Completa de Campeones con Mostrar Más -->
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <h4 class="font-display font-bold text-base text-white tracking-wide">
@@ -1923,53 +1862,78 @@
             </div>
             ${
               champsList.length === 0
-                ? `<div class="bg-surface/60 border border-slate-800 rounded-xl p-4 text-center text-xs text-slate-400">Sin registros de campeones.</div>`
-                : `
-              <div class="bg-sbDark/80 border border-slate-800 rounded-2xl overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400 bg-surface/60">
-                      <th class="py-2.5 px-3">Campeón</th>
-                      <th class="py-2.5 px-3 text-center">Partidas</th>
-                      <th class="py-2.5 px-3 text-center">V / D</th>
-                      <th class="py-2.5 px-3 text-center">Winrate</th>
-                      <th class="py-2.5 px-3 text-right">KDA</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-800/70">
-                    ${[...champsList]
-                      .sort((a, b) => Number(b.games || 0) - Number(a.games || 0))
-                      .map((c) => {
-                        const cGames = Number(c.games || 0);
-                        const cWins = c.wins !== undefined ? Number(c.wins) : Math.round((cGames * Number(c.wr || 0)) / 100);
-                        const cLosses = c.losses !== undefined ? Number(c.losses) : Math.max(0, cGames - cWins);
-                        const cWr = c.wr !== undefined ? Number(c.wr).toFixed(1) : cGames > 0 ? ((cWins / cGames) * 100).toFixed(1) : "0.0";
-                        const cKda = c.kda !== undefined ? Number(c.kda).toFixed(2) : "—";
-                        const wrColor = Number(cWr) >= 55 ? "text-emeraldWin" : Number(cWr) < 45 ? "text-crimsonLoss" : "text-white";
-                        const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id || c.name}.png`;
-                        return `
-                          <tr class="hover:bg-surface/60 transition">
-                            <td class="py-2 px-3 flex items-center gap-2.5">
-                              <img
-                                src="${iconUrl}"
-                                alt="${c.name}"
-                                onerror="this.src='https://placehold.co/40x40/131720/F5C443?text=${(c.name || "?")[0]}'"
-                                class="w-7 h-7 rounded-full object-cover border border-sbGold/40 shrink-0"
-                              />
-                              <span class="font-display font-bold text-sm text-white">${c.name}</span>
-                            </td>
-                            <td class="py-2 px-3 text-center font-bold text-slate-200">${cGames}</td>
-                            <td class="py-2 px-3 text-center text-slate-400">${cWins}V - ${cLosses}D</td>
-                            <td class="py-2 px-3 text-center font-bold ${wrColor}">${cWr}%</td>
-                            <td class="py-2 px-3 text-right font-mono font-semibold text-hextech">${cKda}</td>
-                          </tr>
-                        `;
-                      })
-                      .join("")}
-                  </tbody>
-                </table>
-              </div>
-            `
+                ? `<div class="bg-surface/60 border border-slate-700/80 rounded-xl p-4 text-center text-xs text-slate-400">Sin registros de campeones.</div>`
+                : (() => {
+                    const sortedChamps = [...champsList].sort((a, b) => Number(b.games || 0) - Number(a.games || 0));
+                    const INITIAL_CHAMPS_LIMIT = 6;
+                    const hasMoreChamps = sortedChamps.length > INITIAL_CHAMPS_LIMIT;
+                    return `
+                      <div class="bg-sbDark/85 border border-slate-700/80 rounded-2xl overflow-hidden shadow-inner">
+                        <div class="overflow-x-auto sb-scroll">
+                          <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                              <tr class="border-b border-slate-700/80 text-[10px] uppercase tracking-wider text-slate-400 bg-surface/80">
+                                <th class="py-2.5 px-3.5">Campeón</th>
+                                <th class="py-2.5 px-3 text-center">Partidas</th>
+                                <th class="py-2.5 px-3 text-center">V / D</th>
+                                <th class="py-2.5 px-3 text-center">Winrate</th>
+                                <th class="py-2.5 px-3.5 text-right">KDA</th>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/80">
+                              ${sortedChamps
+                                .map((c, idx) => {
+                                  const cGames = Number(c.games || 0);
+                                  const cWins = c.wins !== undefined ? Number(c.wins) : Math.round((cGames * Number(c.wr || 0)) / 100);
+                                  const cLosses = c.losses !== undefined ? Number(c.losses) : Math.max(0, cGames - cWins);
+                                  const cWr = c.wr !== undefined ? Number(c.wr).toFixed(1) : cGames > 0 ? ((cWins / cGames) * 100).toFixed(1) : "0.0";
+                                  const cKda = c.kda !== undefined ? Number(c.kda).toFixed(2) : "—";
+                                  const wrColor = Number(cWr) >= 55 ? "text-emeraldWin" : Number(cWr) < 45 ? "text-crimsonLoss" : "text-white";
+                                  const champKey = c.id || c.champId || c.name;
+                                  const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champKey}.png`;
+                                  const hiddenCls = idx >= INITIAL_CHAMPS_LIMIT ? "hidden fs-extra-champ-row" : "";
+                                  return `
+                                    <tr class="${hiddenCls} hover:bg-surface/70 transition">
+                                      <td class="py-2.5 px-3.5 flex items-center gap-2.5">
+                                        <img
+                                          src="${iconUrl}"
+                                          alt="${c.name}"
+                                          onerror="this.src='https://placehold.co/40x40/131720/F5C443?text=${(c.name || "?")[0]}'"
+                                          class="w-7 h-7 rounded-full object-cover border border-sbGold/45 shrink-0"
+                                        />
+                                        <span class="font-display font-bold text-sm text-white">${c.name}</span>
+                                      </td>
+                                      <td class="py-2.5 px-3 text-center font-bold text-slate-200">${cGames}</td>
+                                      <td class="py-2.5 px-3 text-center text-slate-400">${cWins}V - ${cLosses}D</td>
+                                      <td class="py-2.5 px-3 text-center font-bold ${wrColor}">${cWr}%</td>
+                                      <td class="py-2.5 px-3.5 text-right font-mono font-semibold text-hextech">${cKda}</td>
+                                    </tr>
+                                  `;
+                                })
+                                .join("")}
+                            </tbody>
+                          </table>
+                        </div>
+                        ${
+                          hasMoreChamps
+                            ? `
+                          <div class="border-t border-slate-800/90 bg-surface/50 p-2 text-center">
+                            <button
+                              type="button"
+                              id="btn-toggle-extra-champs"
+                              onclick="toggleExtraChamps(${sortedChamps.length - INITIAL_CHAMPS_LIMIT})"
+                              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-xl bg-sbCard hover:bg-surface border border-slate-700 hover:border-sbGold/60 text-xs font-bold text-slate-200 hover:text-sbGold transition"
+                            >
+                              <span>Mostrar ${sortedChamps.length - INITIAL_CHAMPS_LIMIT} campeones más</span>
+                              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                          </div>
+                        `
+                            : ""
+                        }
+                      </div>
+                    `;
+                  })()
             }
           </div>
 
@@ -1981,18 +1945,24 @@
               ${
                 duosList.length > 0
                   ? `
-                <div class="bg-sbDark/80 border border-slate-800 rounded-2xl p-3.5">
-                  <h4 class="font-display font-bold text-sm text-hextech uppercase tracking-wider mb-2.5">🤝 Dúos en #SB6</h4>
-                  <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                <div class="bg-sbDark/85 border border-hextech/30 rounded-2xl p-4 shadow-inner">
+                  <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-display font-bold text-sm text-hextech uppercase tracking-wider">🤝 Dúos en #SB6</h4>
+                    <span class="text-[11px] font-semibold text-slate-400">${duosList.length} compañeros</span>
+                  </div>
+                  <div class="space-y-2 max-h-60 overflow-y-auto sb-scroll pr-1.5">
                     ${duosList
-                      .map(
-                        (d) => `
-                      <div class="flex items-center justify-between text-xs bg-surface/80 px-3 py-2 rounded-lg">
-                        <span class="font-bold text-white truncate">${d.name || d.partner}</span>
-                        <span class="font-mono font-bold text-hextech shrink-0">${d.wins ?? 0}V - ${d.losses ?? 0}D (${d.games ?? (d.wins || 0) + (d.losses || 0)}P)</span>
-                      </div>
-                    `
-                      )
+                      .map((d) => {
+                        const dWins = d.wins ?? d.w ?? 0;
+                        const dLosses = d.losses ?? d.l ?? 0;
+                        const dGames = d.games ?? dWins + dLosses;
+                        return `
+                          <div class="flex items-center justify-between text-xs bg-surface/90 border border-slate-700/75 hover:border-hextech/45 px-3 py-2 rounded-xl transition">
+                            <span class="font-bold text-white truncate">${d.name || d.partner}</span>
+                            <span class="font-mono font-bold text-hextech shrink-0">${dWins}V - ${dLosses}D (${dGames}P)</span>
+                          </div>
+                        `;
+                      })
                       .join("")}
                   </div>
                 </div>
@@ -2002,20 +1972,25 @@
               ${
                 h2hList.length > 0
                   ? `
-                <div class="bg-sbDark/80 border border-slate-800 rounded-2xl p-3.5">
-                  <h4 class="font-display font-bold text-sm text-sbGold uppercase tracking-wider mb-2.5">⚔️ Historial vs Otros Streamers</h4>
-                  <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                <div class="bg-sbDark/85 border border-sbGold/30 rounded-2xl p-4 shadow-inner">
+                  <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-display font-bold text-sm text-sbGold uppercase tracking-wider">⚔️ Historial vs Otros Streamers</h4>
+                    <span class="text-[11px] font-semibold text-slate-400">${h2hList.length} rivales</span>
+                  </div>
+                  <div class="space-y-2 max-h-60 overflow-y-auto sb-scroll pr-1.5">
                     ${h2hList
-                      .map(
-                        (r) => `
-                      <div class="flex items-center justify-between text-xs bg-surface/80 px-3 py-2 rounded-lg">
-                        <span class="font-bold text-white truncate">${r.name || r.rival}</span>
-                        <span class="font-mono font-bold ${(r.wins || 0) >= (r.losses || 0) ? "text-emeraldWin" : "text-crimsonLoss"} shrink-0">
-                          ${r.wins ?? 0}V - ${r.losses ?? 0}D
-                        </span>
-                      </div>
-                    `
-                      )
+                      .map((r) => {
+                        const rWins = r.wins ?? r.w ?? 0;
+                        const rLosses = r.losses ?? r.l ?? 0;
+                        return `
+                          <div class="flex items-center justify-between text-xs bg-surface/90 border border-slate-700/75 hover:border-sbGold/45 px-3 py-2 rounded-xl transition">
+                            <span class="font-bold text-white truncate">${r.name || r.rival}</span>
+                            <span class="font-mono font-bold ${rWins >= rLosses ? "text-emeraldWin" : "text-crimsonLoss"} shrink-0">
+                              ${rWins}V - ${rLosses}D
+                            </span>
+                          </div>
+                        `;
+                      })
                       .join("")}
                   </div>
                 </div>
@@ -2032,34 +2007,51 @@
               ? `
             <!-- 5. Historial Reciente -->
             <div>
-              <h4 class="font-display font-bold text-base text-white tracking-wide mb-2.5">
-                🕹️ ÚLTIMAS PARTIDAS (${matchesList.slice(0, 15).length})
-              </h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              <div class="flex items-center justify-between mb-2.5">
+                <h4 class="font-display font-bold text-base text-white tracking-wide">
+                  🕹️ ÚLTIMAS PARTIDAS (${matchesList.slice(0, 15).length})
+                </h4>
+                <span class="text-[11px] text-slate-400">Más recientes primero</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 ${matchesList
                   .slice(0, 15)
                   .map((m) => {
                     const isWin = Boolean(m.win);
-                    const champName = m.champion || m.champ || "—";
-                    const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champName}.png`;
+                    const champName = m.champion || m.champName || m.champ || "—";
+                    const champIconKey = m.champId || m.champion || m.champ || champName;
+                    const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champIconKey}.png`;
+                    const kVal = m.k ?? m.kills ?? 0;
+                    const dVal = m.d ?? m.deaths ?? 0;
+                    const aVal = m.a ?? m.assists ?? 0;
+                    const kdaStr = m.kda || `${kVal}/${dVal}/${aVal}`;
+                    const metaExtra = [m.role, m.dur || m.duration].filter(Boolean).join(" · ");
                     return `
-                      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${
-                        isWin ? "bg-emeraldWin/10 border-emeraldWin/35" : "bg-crimsonLoss/10 border-crimsonLoss/35"
+                      <div class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border transition ${
+                        isWin
+                          ? "bg-emeraldWin/10 border-emeraldWin/40 hover:border-emeraldWin/75"
+                          : "bg-crimsonLoss/10 border-crimsonLoss/40 hover:border-crimsonLoss/75"
                       }">
-                        <div class="flex items-center gap-2 min-w-0">
+                        <div class="flex items-center gap-2.5 min-w-0">
                           <img
                             src="${iconUrl}"
                             alt="${champName}"
                             onerror="this.style.display='none'"
-                            class="w-7 h-7 rounded-full object-cover shrink-0"
+                            class="w-8 h-8 rounded-full object-cover border ${
+                              isWin ? "border-emeraldWin/50" : "border-crimsonLoss/50"
+                            } shrink-0"
                           />
                           <div class="min-w-0">
-                            <span class="font-display font-bold text-sm text-white block truncate">${champName}</span>
-                            <span class="text-[10px] text-slate-400">${m.kda || `${m.kills ?? 0}/${m.deaths ?? 0}/${m.assists ?? 0}`}</span>
+                            <span class="font-display font-bold text-sm text-white block truncate leading-tight">${champName}</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-300 block truncate mt-0.5">
+                              ${kdaStr}${metaExtra ? ` <span class="font-sans font-normal text-[10px] text-slate-400">· ${metaExtra}</span>` : ""}
+                            </span>
                           </div>
                         </div>
-                        <span class="text-[11px] font-display font-extrabold px-2 py-0.5 rounded ${
-                          isWin ? "bg-emeraldWin/20 text-emeraldWin" : "bg-crimsonLoss/20 text-crimsonLoss"
+                        <span class="text-[10px] font-display font-extrabold px-2 py-0.5 rounded border shrink-0 ${
+                          isWin
+                            ? "bg-emeraldWin/20 text-emeraldWin border-emeraldWin/35"
+                            : "bg-crimsonLoss/20 text-crimsonLoss border-crimsonLoss/35"
                         }">
                           ${isWin ? "VICTORIA" : "DERROTA"}
                         </span>
@@ -2073,6 +2065,17 @@
               : ""
           }
         `;
+      }
+
+      function toggleExtraChamps(extraCount) {
+        const rows = document.querySelectorAll(".fs-extra-champ-row");
+        const btn = document.getElementById("btn-toggle-extra-champs");
+        if (!rows.length || !btn) return;
+        const isHidden = rows[0].classList.contains("hidden");
+        rows.forEach((r) => r.classList.toggle("hidden", !isHidden));
+        btn.innerHTML = isHidden
+          ? `<span>Mostrar menos</span><i class="fa-solid fa-chevron-up text-[10px]"></i>`
+          : `<span>Mostrar ${extraCount} campeones más</span><i class="fa-solid fa-chevron-down text-[10px]"></i>`;
       }
 
       let hoursCategoryFilter = "ALL";
