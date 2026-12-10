@@ -1637,31 +1637,123 @@
       // =========================================================================
       const PLAYER_FULL_STATS_CACHE = {};
 
+      function normalizeStreamerLookupKey(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toUpperCase()
+          .replace(/[^A-Z0-9]/g, "");
+      }
+
+      let PLAYER_STATS_BUNDLE_PROMISE = null;
+
+      async function loadPlayerStatsBundle() {
+        if (PLAYER_STATS_BUNDLE_PROMISE) return PLAYER_STATS_BUNDLE_PROMISE;
+
+        PLAYER_STATS_BUNDLE_PROMISE = (async () => {
+          const bundleUrls = ["/static/player_stats.json", "./player_stats.json"];
+          for (const url of bundleUrls) {
+            try {
+              const res = await fetch(`${url}?v=${Date.now()}`);
+              if (res.ok) {
+                const raw = await res.json();
+                if (raw && typeof raw === "object") {
+                  const byExact = {};
+                  const byNorm = {};
+                  for (const [k, v] of Object.entries(raw)) {
+                    const keyUpper = String(k || "").trim().toUpperCase();
+                    byExact[keyUpper] = v;
+                    const norm = normalizeStreamerLookupKey(keyUpper);
+                    if (norm && !byNorm[norm]) byNorm[norm] = v;
+                    if (v && typeof v === "object") {
+                      if (v.streamer) {
+                        const sNorm = normalizeStreamerLookupKey(v.streamer);
+                        if (sNorm && !byNorm[sNorm]) byNorm[sNorm] = v;
+                      }
+                      if (v.riotId) {
+                        const rNorm = normalizeStreamerLookupKey(String(v.riotId).split("#")[0]);
+                        if (rNorm && !byNorm[rNorm]) byNorm[rNorm] = v;
+                      }
+                    }
+                  }
+                  return { byExact, byNorm };
+                }
+              }
+            } catch (_) {}
+          }
+          return null;
+        })();
+
+        return PLAYER_STATS_BUNDLE_PROMISE;
+      }
+
       function getPlayerStatsCandidates(player) {
         const rawName = String(player?.streamer || "").trim();
+        const upperRaw = rawName.toUpperCase();
+        const noAccents = rawName
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
         const slugUpper = getAvatarSlug(rawName);
-        const slugLower = slugUpper.toLowerCase();
-        const candidates = [
-          `/static/player_stats/${slugUpper}.json`,
-          `./player_stats/${slugUpper}.json`,
-          `/static/player_stats/${slugLower}.json`,
-          `./player_stats/${slugLower}.json`,
-        ];
-        if (rawName && rawName !== slugUpper) {
+        const slugNoAccents = getAvatarSlug(noAccents);
+        const collapsedUnderscores = slugNoAccents.replace(/_+/g, "_").replace(/^_|_$/g, "");
+        const compactAlnum = normalizeStreamerLookupKey(rawName);
+        const riotName = String(player?.riot_id || "").split("#")[0].trim();
+        const riotSlug = getAvatarSlug(riotName);
+
+        const baseNames = [
+          slugUpper,
+          slugNoAccents,
+          collapsedUnderscores,
+          compactAlnum,
+          upperRaw,
+          rawName,
+          riotSlug,
+        ].filter(Boolean);
+
+        const candidates = [];
+        for (const name of [...new Set(baseNames)]) {
+          const encoded = encodeURIComponent(name);
+          const lowerEncoded = encodeURIComponent(name.toLowerCase());
           candidates.push(
-            `/static/player_stats/${encodeURIComponent(rawName)}.json`,
-            `./player_stats/${encodeURIComponent(rawName)}.json`
+            `/static/player_stats/${encoded}.json`,
+            `./player_stats/${encoded}.json`,
+            `/static/player_stats/${lowerEncoded}.json`,
+            `./player_stats/${lowerEncoded}.json`
           );
         }
         return [...new Set(candidates)];
       }
 
       async function fetchPlayerFullStats(player) {
-        const cacheKey = getAvatarSlug(player.streamer);
+        const rawName = String(player?.streamer || "").trim();
+        const cacheKey = normalizeStreamerLookupKey(rawName) || getAvatarSlug(rawName);
         if (PLAYER_FULL_STATS_CACHE[cacheKey]) {
           return PLAYER_FULL_STATS_CACHE[cacheKey];
         }
 
+        // 1. Intentar primero desde el archivo maestro player_stats.json (evita problemas de signos/acentos en nombres de archivo)
+        const bundle = await loadPlayerStatsBundle();
+        if (bundle) {
+          const exactHit = bundle.byExact[rawName.toUpperCase()];
+          if (exactHit) {
+            PLAYER_FULL_STATS_CACHE[cacheKey] = exactHit;
+            return exactHit;
+          }
+          const normHit = bundle.byNorm[normalizeStreamerLookupKey(rawName)];
+          if (normHit) {
+            PLAYER_FULL_STATS_CACHE[cacheKey] = normHit;
+            return normHit;
+          }
+          const riotPart = String(player?.riot_id || "").split("#")[0];
+          const riotHit = bundle.byNorm[normalizeStreamerLookupKey(riotPart)];
+          if (riotHit) {
+            PLAYER_FULL_STATS_CACHE[cacheKey] = riotHit;
+            return riotHit;
+          }
+        }
+
+        // 2. Fallback: buscar JSON individual en /static/player_stats/ probando múltiples variantes de nombre/slug
         for (const url of getPlayerStatsCandidates(player)) {
           try {
             const res = await fetch(`${url}?v=${Date.now()}`);
