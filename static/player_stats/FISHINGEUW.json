@@ -1,42 +1,174 @@
 {
   "streamer": "FISHINGEUW",
-  "slug": "FISHINGEUW",
+  "riotId": "Fish and Chips#SB6",
+  "region": "EUW",
+  "category": "HIGH",
+  "elo": "Master · 1067 LP",
+  "games": 192,
+  "wins": 124,
+  "losses": 68,
+  "remakes": 2,
+  "wr": 64.6,
+  "kda": 3.52,
+  "kp": 47.4,
+  "avgKda": {
+    "kills": 9.5,
+    "deaths": 4.3,
+    "assists": 5.7,
+    "label": "9.5 / 4.3 / 5.7"
+  },
+  "economy": {
+    "totalCs": 37269,
+    "avgCs": 194.1,
+    "csPerMin": 7.2,
+    "totalGold": 2487191,
+    "avgGold": 12954,
+    "goldPerMin": 484
+  },
+  "combat": {
+    "totalDmg": 4315060,
+    "avgDmg": 22474,
+    "dpm": 839,
+    "totalDmgTaken": 4020316,
+    "avgDmgTaken": 20939,
+    "totalMitigated": 2723722,
+    "avgMitigated": 14186,
+    "totalHeal": 15359,
+    "totalShield": 19698,
+    "soloKills": 473,
+    "firstBloods": 37,
+    "fbRate": 19.3,
+    "maxSpree": 24,
+    "multikills": {
+      "double": 185,
+      "triple": 27,
+      "quadra": 7,
+      "penta": 2
+    },
+    "skillshotsHit": 1579,
+    "skillshotsDodged": 7016,
+    "outnumberedKills": 319,
+    "timeDeadSec": 26118,
+    "avgTimeDeadSec": 136
+  },
+  "visionAndObjectives": {
+    "totalVision": 4264,
+    "avgVision": 22.2,
+    "vspm": 0.83,
+    "wardsPlaced": 1490,
+    "wardsKilled": 420,
+    "controlWards": 53,
+    "avgControlWards": 0.3,
+    "towers": 377,
+    "plates": 2246,
+    "objDamage": 2927936,
+    "avgObjDamage": 15250,
+    "dragons": 29,
+    "barons": 10
+  },
+  "streaksAndSchedule": {
+    "hours": 86,
+    "avgDuration": "26:47 min",
+    "maxDailyHours": 10.9,
+    "maxStreak": 24,
+    "maxLossStreak": 5,
+    "currentStreak": 1,
+    "recentForm": [
+      "L",
+      "W",
+      "L",
+      "W",
+      "L",
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+    ],
+    "recentWr": 50.0,
+    "nightGames": 10,
+    "nightWr": 40.0,
+    "timeSlots": {
+      "madrugada": 10,
+      "manana": 37,
+      "tarde": 89,
+      "noche": 56
+    }
+  },
+  "roles": [
+    {
+      "role": "MID",
+      "games": 147,
+      "wins": 100,
+      "wr": 68.0,
+      "pct": 76.6,
+      "kda": 4.06
+    },
+    {
+      "role": "TOP",
+      "games": 21,
+      "wins": 15,
+      "wr": 71.4,
+      "pct": 10.9,
+      "kda": 2.81
+    },
+    {
+      "role": "ADC",
+      "games": 10,
+      "wins": 3,
+      "wr": 30.0,
+      "pct": 5.2,
+      "kda": 1.71
+    },
+    {
+      "role": "JGL",
+      "games": 8,
+      "wins": 3,
+      "wr": 37.5,
+      "pct": 4.2,
+      "kda": 2.79
+    },
+    {
+      "role": "SUP",
+      "games": 6,
+      "wins": 3,
+      "wr": 50.0,
+      "pct": 3.1,
+      "kda": 2.08
+    }
+  ],
   "champions": [
     {
       "id": "Fizz",
       "name": "Fizz",
-      "games": 156,
-      "wins": 105,
-      "losses": 51,
-      "wr": 67.3,
-      "kda": 4.11,
-      "avgK": 10.2,
+      "games": 162,
+      "wins": 108,
+      "losses": 54,
+      "wr": 66.7,
+      "kda": 4.06,
+      "avgK": 10.1,
       "avgD": 3.9,
       "avgA": 5.7,
       "csMin": 7.5,
-      "dpm": 877,
+      "dpm": 874,
       "gpm": 500,
-      "avgVis": 20.4,
-      "quadras": 6,
-      "pentas": 2
+      "vspm": 0.77
     },
     {
       "id": "Darius",
       "name": "Darius",
-      "games": 14,
-      "wins": 10,
+      "games": 15,
+      "wins": 11,
       "losses": 4,
-      "wr": 71.4,
-      "kda": 1.94,
-      "avgK": 7.1,
+      "wr": 73.3,
+      "kda": 2.05,
+      "avgK": 7.6,
       "avgD": 5.6,
-      "avgA": 3.8,
-      "csMin": 7.2,
-      "dpm": 719,
-      "gpm": 434,
-      "avgVis": 19.1,
-      "quadras": 1,
-      "pentas": 0
+      "avgA": 3.9,
+      "csMin": 7.3,
+      "dpm": 738,
+      "gpm": 441,
+      "vspm": 0.76
     },
     {
       "id": "Akshan",
@@ -52,9 +184,7 @@
       "csMin": 6.4,
       "dpm": 758,
       "gpm": 430,
-      "avgVis": 15.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.54
     },
     {
       "id": "Nautilus",
@@ -70,9 +200,7 @@
       "csMin": 1.0,
       "dpm": 323,
       "gpm": 299,
-      "avgVis": 63.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.59
     },
     {
       "id": "Zed",
@@ -88,9 +216,7 @@
       "csMin": 7.2,
       "dpm": 769,
       "gpm": 500,
-      "avgVis": 19.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.7
     },
     {
       "id": "Janna",
@@ -106,9 +232,7 @@
       "csMin": 0.6,
       "dpm": 173,
       "gpm": 280,
-      "avgVis": 143.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.4
     },
     {
       "id": "Renekton",
@@ -124,9 +248,7 @@
       "csMin": 7.5,
       "dpm": 692,
       "gpm": 371,
-      "avgVis": 38.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.96
     },
     {
       "id": "Galio",
@@ -142,9 +264,7 @@
       "csMin": 6.4,
       "dpm": 478,
       "gpm": 290,
-      "avgVis": 24.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.95
     },
     {
       "id": "Lucian",
@@ -160,45 +280,59 @@
       "csMin": 6.3,
       "dpm": 1301,
       "gpm": 365,
-      "avgVis": 25.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.87
+    },
+    {
+      "id": "Lulu",
+      "name": "Lulu",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "wr": 0.0,
+      "kda": 1.67,
+      "avgK": 1.0,
+      "avgD": 6.0,
+      "avgA": 9.0,
+      "csMin": 1.1,
+      "dpm": 234,
+      "gpm": 285,
+      "vspm": 2.13
     }
   ],
   "h2h": [
     {
       "name": "DYENN_",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "MESITAS",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "JESUSCPEV",
+      "name": "JESUSEV_",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "SNEITHH",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "NERVER",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -206,696 +340,310 @@
     {
       "name": "DYENN_",
       "games": 2,
-      "wins": 2,
-      "losses": 0,
+      "w": 2,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "PALKIOGRE2",
       "games": 2,
-      "wins": 2,
-      "losses": 0,
+      "w": 2,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "SNEITHH",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "REKTSUR",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "NOTOTAKUU",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "JESUSCPEV",
+      "name": "JESUSEV_",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "TOPETE_LOL",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     }
   ],
-  "riotId": "Fish and Chips#SB6",
-  "region": "EUW",
-  "category": "HIGH",
-  "elo": "Master · 1031 LP",
-  "summary": {
-    "games": 184,
-    "wins": 120,
-    "losses": 64,
-    "remakes": 2,
-    "wr": 65.2,
-    "kda": 3.55,
-    "kp": 47.2,
-    "avgKills": 9.5,
-    "avgDeaths": 4.3,
-    "avgAssists": 5.7,
-    "totalKills": 1753,
-    "totalDeaths": 788,
-    "totalAssists": 1043,
-    "hoursPlayed": 81.9,
-    "avgDuration": "26:42",
-    "maxWinStreak": 24,
-    "maxLossStreak": 5,
-    "currentStreak": 1,
-    "hours": 81.9,
-    "csPerMin": 7.3,
-    "goldPerMin": 485,
-    "dpm": 843,
-    "avgVision": 21.9,
-    "soloKills": 456,
-    "firstBloods": 36,
-    "quadrakills": 7,
-    "pentakills": 2
-  },
-  "perMinute": {
-    "dpm": 843,
-    "gpm": 485,
-    "csMin": 7.3,
-    "visMin": 0.82,
-    "dmgTakenMin": 782
-  },
-  "combatAndMultikills": {
-    "doubles": 176,
-    "triples": 26,
-    "quadras": 7,
-    "pentas": 2,
-    "maxKillingSpree": 24,
-    "firstBloods": 36,
-    "soloKills": 456,
-    "outnumberedKills": 301,
-    "skillshotsHit": 1466,
-    "skillshotsDodged": 6817,
-    "totalDamage": 4140078,
-    "totalDamageTaken": 3841034,
-    "totalMitigated": 2607492,
-    "totalHealed": 14888,
-    "totalShielded": 16532,
-    "timeDeadSeconds": 24805,
-    "timeDeadFormatted": "6h 53m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 21.9,
-    "wardsPlaced": 1409,
-    "wardsKilled": 396,
-    "pinksBought": 49,
-    "avgPinks": 0.3,
-    "towersDestroyed": 362,
-    "platesTaken": 2156,
-    "objectiveDamage": 2804105,
-    "dragons": 29,
-    "barons": 10
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 32,
-      "champ": "Fizz",
-      "kda": "32/3/4",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 58440,
-      "champ": "Fizz",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 329,
-      "csMin": 7.5,
-      "champ": "Fizz",
-      "win": false
-    },
-    "mostVisionGame": {
-      "val": 143,
-      "champ": "Janna",
-      "win": true
-    },
-    "longestGame": {
-      "duration": "43:45",
-      "champ": "Fizz",
-      "win": false
-    },
-    "fastestWin": {
-      "duration": "5:25",
-      "champ": "Fizz"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 9,
-    "uniqueWithWin": 6,
-    "championsWithWinList": [
-      "Fizz",
-      "Darius",
-      "Akshan",
-      "Nautilus",
-      "Zed",
-      "Janna"
-    ],
-    "championsNoWinList": [
-      "Renekton",
-      "Galio",
-      "Lucian"
-    ],
-    "allChampions": [
-      {
-        "id": "Fizz",
-        "name": "Fizz",
-        "games": 156,
-        "wins": 105,
-        "losses": 51,
-        "wr": 67.3,
-        "kda": 4.11,
-        "avgK": 10.2,
-        "avgD": 3.9,
-        "avgA": 5.7,
-        "csMin": 7.5,
-        "dpm": 877,
-        "gpm": 500,
-        "avgVis": 20.4,
-        "quadras": 6,
-        "pentas": 2
-      },
-      {
-        "id": "Darius",
-        "name": "Darius",
-        "games": 14,
-        "wins": 10,
-        "losses": 4,
-        "wr": 71.4,
-        "kda": 1.94,
-        "avgK": 7.1,
-        "avgD": 5.6,
-        "avgA": 3.8,
-        "csMin": 7.2,
-        "dpm": 719,
-        "gpm": 434,
-        "avgVis": 19.1,
-        "quadras": 1,
-        "pentas": 0
-      },
-      {
-        "id": "Akshan",
-        "name": "Akshan",
-        "games": 5,
-        "wins": 1,
-        "losses": 4,
-        "wr": 20.0,
-        "kda": 1.34,
-        "avgK": 7.6,
-        "avgD": 8.8,
-        "avgA": 4.2,
-        "csMin": 6.4,
-        "dpm": 758,
-        "gpm": 430,
-        "avgVis": 15.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nautilus",
-        "name": "Nautilus",
-        "games": 4,
-        "wins": 2,
-        "losses": 2,
-        "wr": 50.0,
-        "kda": 2.48,
-        "avgK": 2.5,
-        "avgD": 5.2,
-        "avgA": 10.5,
-        "csMin": 1.0,
-        "dpm": 323,
-        "gpm": 299,
-        "avgVis": 63.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Zed",
-        "name": "Zed",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 2.14,
-        "avgK": 6.0,
-        "avgD": 7.0,
-        "avgA": 9.0,
-        "csMin": 7.2,
-        "dpm": 769,
-        "gpm": 500,
-        "avgVis": 19.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Janna",
-        "name": "Janna",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 1.44,
-        "avgK": 2.0,
-        "avgD": 9.0,
-        "avgA": 11.0,
-        "csMin": 0.6,
-        "dpm": 173,
-        "gpm": 280,
-        "avgVis": 143.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Renekton",
-        "name": "Renekton",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.67,
-        "avgK": 5.0,
-        "avgD": 9.0,
-        "avgA": 10.0,
-        "csMin": 7.5,
-        "dpm": 692,
-        "gpm": 371,
-        "avgVis": 38.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Galio",
-        "name": "Galio",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.0,
-        "avgK": 1.0,
-        "avgD": 6.0,
-        "avgA": 5.0,
-        "csMin": 6.4,
-        "dpm": 478,
-        "gpm": 290,
-        "avgVis": 24.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Lucian",
-        "name": "Lucian",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.83,
-        "avgK": 4.0,
-        "avgD": 12.0,
-        "avgA": 6.0,
-        "csMin": 6.3,
-        "dpm": 1301,
-        "gpm": 365,
-        "avgVis": 25.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Mid",
-      "games": 142,
-      "pct": 77.2,
-      "wins": 97,
-      "losses": 45,
-      "wr": 68.3,
-      "kda": 4.1
-    },
-    {
-      "role": "Top",
-      "games": 20,
-      "pct": 10.9,
-      "wins": 14,
-      "losses": 6,
-      "wr": 70.0,
-      "kda": 2.76
-    },
-    {
-      "role": "ADC",
-      "games": 9,
-      "pct": 4.9,
-      "wins": 3,
-      "losses": 6,
-      "wr": 33.3,
-      "kda": 1.61
-    },
-    {
-      "role": "Jungla",
-      "games": 8,
-      "pct": 4.3,
-      "wins": 3,
-      "losses": 5,
-      "wr": 37.5,
-      "kda": 2.79
-    },
-    {
-      "role": "Support",
-      "games": 5,
-      "pct": 2.7,
-      "wins": 3,
-      "losses": 2,
-      "wr": 60.0,
-      "kda": 2.17
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "DYENN_",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PALKIOGRE2",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "SNEITHH",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "REKTSUR",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "NOTOTAKUU",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JESUSCPEV",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "TOPETE_LOL",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "DYENN_",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MESITAS",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JESUSCPEV",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "SNEITHH",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "NERVER",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 6,
-        "wins": 6,
-        "losses": 0,
-        "hours": 2.3
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 19,
-        "wins": 18,
-        "losses": 1,
-        "hours": 8.2
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 17,
-        "wins": 13,
-        "losses": 4,
-        "hours": 7.6
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 20,
-        "wins": 13,
-        "losses": 7,
-        "hours": 8.8
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 19,
-        "wins": 16,
-        "losses": 3,
-        "hours": 8.7
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 14,
-        "wins": 8,
-        "losses": 6,
-        "hours": 6.5
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 23,
-        "wins": 8,
-        "losses": 15,
-        "hours": 10.5
-      },
-      {
-        "date": "Lun 07/12",
-        "games": 17,
-        "wins": 13,
-        "losses": 4,
-        "hours": 7.5
-      },
-      {
-        "date": "Mar 08/12",
-        "games": 24,
-        "wins": 14,
-        "losses": 10,
-        "hours": 10.9
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 17,
-        "wins": 7,
-        "losses": 10,
-        "hours": 8.0
-      },
-      {
-        "date": "Jue 10/12",
-        "games": 8,
-        "wins": 4,
-        "losses": 4,
-        "hours": 3.0
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 1,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 2,
-        "games": 2,
-        "wins": 0
-      },
-      {
-        "hour": 3,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 4,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 4,
-        "wins": 3
-      },
-      {
-        "hour": 7,
-        "games": 4,
-        "wins": 3
-      },
-      {
-        "hour": 8,
-        "games": 8,
-        "wins": 7
-      },
-      {
-        "hour": 9,
-        "games": 8,
-        "wins": 5
-      },
-      {
-        "hour": 10,
-        "games": 7,
-        "wins": 6
-      },
-      {
-        "hour": 11,
-        "games": 4,
-        "wins": 2
-      },
-      {
-        "hour": 12,
-        "games": 14,
-        "wins": 7
-      },
-      {
-        "hour": 13,
-        "games": 12,
-        "wins": 10
-      },
-      {
-        "hour": 14,
-        "games": 15,
-        "wins": 8
-      },
-      {
-        "hour": 15,
-        "games": 15,
-        "wins": 10
-      },
-      {
-        "hour": 16,
-        "games": 13,
-        "wins": 9
-      },
-      {
-        "hour": 17,
-        "games": 15,
-        "wins": 12
-      },
-      {
-        "hour": 18,
-        "games": 18,
-        "wins": 10
-      },
-      {
-        "hour": 19,
-        "games": 11,
-        "wins": 10
-      },
-      {
-        "hour": 20,
-        "games": 9,
-        "wins": 7
-      },
-      {
-        "hour": 21,
-        "games": 8,
-        "wins": 5
-      },
-      {
-        "hour": 22,
-        "games": 4,
-        "wins": 0
-      },
-      {
-        "hour": 23,
-        "games": 6,
-        "wins": 2
-      }
-    ]
-  },
   "recentMatches": [
     {
-      "matchId": "EUW1_8071791502",
-      "ts": 1796886920502,
-      "date": "10/12 04:15",
-      "dur": "24:09",
-      "win": true,
+      "matchId": "EUW1_8072176162",
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
+      "k": 8,
+      "d": 8,
+      "a": 9,
+      "cs": 197,
+      "csMin": 6.6,
+      "dmg": 24598,
+      "dpm": 818,
+      "gold": 13795,
+      "vis": 24,
+      "kp": 53.1,
+      "items": [
+        1082,
+        3157,
+        4645,
+        3171,
+        3100,
+        1058,
+        3364
+      ],
+      "duration": "30:04 min",
+      "durationSec": 1804,
+      "date": "10/12 14:32",
+      "ts": 1796923964070
+    },
+    {
+      "matchId": "EUW1_8072135763",
+      "champId": "Fizz",
+      "champName": "Fizz",
+      "role": "ADC",
+      "win": false,
+      "k": 11,
+      "d": 6,
+      "a": 7,
+      "cs": 248,
+      "csMin": 7.6,
+      "dmg": 30878,
+      "dpm": 947,
+      "gold": 16644,
+      "vis": 27,
+      "kp": 52.9,
+      "items": [
+        6653,
+        3157,
+        1058,
+        3145,
+        3100,
+        3089,
+        3363
+      ],
+      "duration": "32:36 min",
+      "durationSec": 1956,
+      "date": "10/12 13:52",
+      "ts": 1796921555430
+    },
+    {
+      "matchId": "EUW1_8072096035",
+      "champId": "Fizz",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
+      "k": 12,
+      "d": 4,
+      "a": 6,
+      "cs": 214,
+      "csMin": 7.6,
+      "dmg": 26590,
+      "dpm": 948,
+      "gold": 13308,
+      "vis": 25,
+      "kp": 69.2,
+      "items": [
+        3089,
+        3157,
+        1082,
+        3171,
+        3100,
+        3145,
+        3364
+      ],
+      "duration": "28:03 min",
+      "durationSec": 1683,
+      "date": "10/12 13:18",
+      "ts": 1796919527309
+    },
+    {
+      "matchId": "EUW1_8072073510",
+      "champId": "Darius",
+      "champName": "Darius",
+      "role": "TOP",
+      "win": true,
+      "k": 14,
+      "d": 5,
+      "a": 5,
+      "cs": 212,
+      "csMin": 8.2,
+      "dmg": 25937,
+      "dpm": 1007,
+      "gold": 13782,
+      "vis": 25,
+      "kp": 47.5,
+      "items": [
+        3142,
+        6333,
+        3047,
+        3742,
+        1011,
+        0,
+        3364
+      ],
+      "duration": "25:45 min",
+      "durationSec": 1545,
+      "date": "10/12 12:47",
+      "ts": 1796917649440
+    },
+    {
+      "matchId": "EUW1_8072027190",
+      "champId": "Fizz",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
+      "k": 11,
+      "d": 4,
+      "a": 3,
+      "cs": 208,
+      "csMin": 6.9,
+      "dmg": 19376,
+      "dpm": 646,
+      "gold": 13735,
+      "vis": 30,
+      "kp": 41.2,
+      "items": [
+        3135,
+        3157,
+        1082,
+        3171,
+        3100,
+        1058,
+        3364
+      ],
+      "duration": "30:01 min",
+      "durationSec": 1801,
+      "date": "10/12 12:06",
+      "ts": 1796915176165
+    },
+    {
+      "matchId": "EUW1_8071991448",
+      "champId": "Fizz",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
+      "k": 6,
+      "d": 7,
+      "a": 5,
+      "cs": 221,
+      "csMin": 7.2,
+      "dmg": 20237,
+      "dpm": 657,
+      "gold": 14746,
+      "vis": 28,
+      "kp": 50.0,
+      "items": [
+        4645,
+        3157,
+        3135,
+        3100,
+        3171,
+        0,
+        3364
+      ],
+      "duration": "30:47 min",
+      "durationSec": 1847,
+      "date": "10/12 11:29",
+      "ts": 1796912979786
+    },
+    {
+      "matchId": "EUW1_8071979535",
+      "champId": "Fizz",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
+      "k": 7,
+      "d": 2,
+      "a": 10,
+      "cs": 219,
+      "csMin": 8.3,
+      "dmg": 20791,
+      "dpm": 790,
+      "gold": 13247,
+      "vis": 20,
+      "kp": 58.6,
+      "items": [
+        4645,
+        3157,
+        1082,
+        3100,
+        3171,
+        1058,
+        3364
+      ],
+      "duration": "26:20 min",
+      "durationSec": 1580,
+      "date": "10/12 10:58",
+      "ts": 1796911111823
+    },
+    {
+      "matchId": "EUW1_8071795504",
+      "champId": "Lulu",
+      "champName": "Lulu",
+      "role": "SUP",
+      "win": false,
+      "k": 1,
+      "d": 6,
+      "a": 9,
+      "cs": 30,
+      "csMin": 1.1,
+      "dmg": 6575,
+      "dpm": 234,
+      "gold": 8025,
+      "vis": 60,
+      "kp": 45.5,
+      "items": [
+        3870,
+        3158,
+        1082,
+        6617,
+        3504,
+        3114,
+        3364
+      ],
+      "duration": "28:08 min",
+      "durationSec": 1688,
+      "date": "10/12 04:48",
+      "ts": 1796888934298
+    },
+    {
+      "matchId": "EUW1_8071791502",
+      "champId": "Fizz",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
       "k": 10,
       "d": 3,
       "a": 8,
       "cs": 174,
       "csMin": 7.2,
       "dmg": 16397,
+      "dpm": 679,
       "gold": 11592,
       "vis": 15,
+      "kp": 43.9,
       "items": [
         1058,
         3157,
@@ -905,26 +653,27 @@
         1058,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:09 min",
+      "durationSec": 1449,
+      "date": "10/12 04:15",
+      "ts": 1796886920502
     },
     {
       "matchId": "EUW1_8071771279",
-      "ts": 1796884916965,
-      "date": "10/12 03:41",
-      "dur": "26:35",
-      "win": false,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
       "k": 11,
       "d": 7,
       "a": 6,
       "cs": 202,
       "csMin": 7.6,
       "dmg": 29156,
+      "dpm": 1097,
       "gold": 12753,
       "vis": 18,
+      "kp": 54.8,
       "items": [
         4630,
         3157,
@@ -934,26 +683,27 @@
         3089,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:35 min",
+      "durationSec": 1595,
+      "date": "10/12 03:41",
+      "ts": 1796884916965
     },
     {
       "matchId": "EUW1_8071773968",
-      "ts": 1796883002496,
-      "date": "10/12 03:10",
-      "dur": "21:21",
-      "win": true,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
       "k": 14,
       "d": 0,
       "a": 2,
       "cs": 208,
       "csMin": 9.7,
       "dmg": 21324,
+      "dpm": 999,
       "gold": 13870,
       "vis": 16,
+      "kp": 48.5,
       "items": [
         3089,
         2420,
@@ -963,26 +713,27 @@
         1058,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "21:21 min",
+      "durationSec": 1281,
+      "date": "10/12 03:10",
+      "ts": 1796883002496
     },
     {
       "matchId": "EUW1_8071768815",
-      "ts": 1796880824010,
-      "date": "10/12 02:33",
-      "dur": "28:02",
-      "win": false,
       "champId": "Fizz",
-      "champ": "Fizz",
+      "champName": "Fizz",
       "role": "ADC",
+      "win": false,
       "k": 11,
       "d": 5,
       "a": 7,
       "cs": 197,
       "csMin": 7.0,
       "dmg": 23532,
+      "dpm": 839,
       "gold": 14621,
       "vis": 23,
+      "kp": 72.0,
       "items": [
         0,
         0,
@@ -992,26 +743,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:02 min",
+      "durationSec": 1682,
+      "date": "10/12 02:33",
+      "ts": 1796880824010
     },
     {
       "matchId": "EUW1_8071771555",
-      "ts": 1796879349066,
-      "date": "10/12 02:09",
-      "dur": "15:10",
-      "win": false,
       "champId": "Darius",
-      "champ": "Darius",
-      "role": "Top",
+      "champName": "Darius",
+      "role": "TOP",
+      "win": false,
       "k": 1,
       "d": 7,
       "a": 0,
       "cs": 76,
       "csMin": 5.0,
       "dmg": 4053,
+      "dpm": 267,
       "gold": 4081,
       "vis": 8,
+      "kp": 16.7,
       "items": [
         3142,
         1054,
@@ -1021,26 +773,27 @@
         0,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "15:10 min",
+      "durationSec": 910,
+      "date": "10/12 02:09",
+      "ts": 1796879349066
     },
     {
       "matchId": "EUW1_8071753279",
-      "ts": 1796877350055,
-      "date": "10/12 01:35",
-      "dur": "26:19",
-      "win": false,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
       "k": 6,
       "d": 12,
       "a": 7,
       "cs": 135,
       "csMin": 5.1,
       "dmg": 16811,
+      "dpm": 639,
       "gold": 10328,
       "vis": 14,
+      "kp": 48.1,
       "items": [
         1056,
         3157,
@@ -1050,26 +803,27 @@
         1058,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:19 min",
+      "durationSec": 1579,
+      "date": "10/12 01:35",
+      "ts": 1796877350055
     },
     {
       "matchId": "EUW1_8071748219",
-      "ts": 1796875946898,
-      "date": "10/12 01:12",
-      "dur": "15:18",
-      "win": true,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
       "k": 3,
       "d": 1,
       "a": 2,
       "cs": 108,
       "csMin": 7.1,
       "dmg": 6978,
+      "dpm": 456,
       "gold": 6602,
       "vis": 6,
+      "kp": 20.8,
       "items": [
         1056,
         2031,
@@ -1079,26 +833,27 @@
         1052,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "15:18 min",
+      "durationSec": 918,
+      "date": "10/12 01:12",
+      "ts": 1796875946898
     },
     {
       "matchId": "EUW1_8071748897",
-      "ts": 1796874005130,
-      "date": "10/12 00:40",
-      "dur": "24:49",
-      "win": true,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": true,
       "k": 7,
       "d": 2,
       "a": 8,
       "cs": 182,
       "csMin": 7.3,
       "dmg": 21230,
+      "dpm": 855,
       "gold": 12196,
       "vis": 10,
+      "kp": 45.5,
       "items": [
         3041,
         2420,
@@ -1108,26 +863,27 @@
         1058,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:49 min",
+      "durationSec": 1489,
+      "date": "10/12 00:40",
+      "ts": 1796874005130
     },
     {
       "matchId": "EUW1_8071741657",
-      "ts": 1796871108967,
-      "date": "09/12 23:51",
-      "dur": "33:35",
-      "win": false,
       "champId": "Darius",
-      "champ": "Darius",
-      "role": "Top",
+      "champName": "Darius",
+      "role": "TOP",
+      "win": false,
       "k": 8,
       "d": 13,
       "a": 7,
       "cs": 189,
       "csMin": 5.6,
       "dmg": 21873,
+      "dpm": 651,
       "gold": 11999,
       "vis": 22,
+      "kp": 34.1,
       "items": [
         3142,
         4401,
@@ -1137,26 +893,27 @@
         2021,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "33:35 min",
+      "durationSec": 2015,
+      "date": "09/12 23:51",
+      "ts": 1796871108967
     },
     {
       "matchId": "EUW1_8071723998",
-      "ts": 1796868555700,
-      "date": "09/12 23:09",
-      "dur": "28:07",
-      "win": false,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
       "k": 3,
       "d": 6,
       "a": 13,
       "cs": 170,
       "csMin": 6.0,
       "dmg": 17898,
+      "dpm": 637,
       "gold": 10303,
       "vis": 22,
+      "kp": 64.0,
       "items": [
         1058,
         3157,
@@ -1166,26 +923,27 @@
         1052,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:07 min",
+      "durationSec": 1687,
+      "date": "09/12 23:09",
+      "ts": 1796868555700
     },
     {
       "matchId": "EUW1_8071712807",
-      "ts": 1796866125324,
-      "date": "09/12 22:28",
-      "dur": "34:54",
-      "win": false,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
       "k": 12,
       "d": 9,
       "a": 8,
       "cs": 232,
       "csMin": 6.6,
       "dmg": 47165,
+      "dpm": 1351,
       "gold": 16314,
       "vis": 28,
+      "kp": 52.6,
       "items": [
         4630,
         3157,
@@ -1195,26 +953,27 @@
         4645,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:54 min",
+      "durationSec": 2094,
+      "date": "09/12 22:28",
+      "ts": 1796866125324
     },
     {
       "matchId": "EUW1_8071688975",
-      "ts": 1796864126072,
-      "date": "09/12 21:55",
-      "dur": "22:27",
-      "win": false,
       "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
+      "champName": "Fizz",
+      "role": "MID",
+      "win": false,
       "k": 1,
       "d": 5,
       "a": 4,
       "cs": 181,
       "csMin": 8.1,
       "dmg": 10935,
+      "dpm": 487,
       "gold": 8150,
       "vis": 12,
+      "kp": 35.7,
       "items": [
         0,
         3157,
@@ -1224,536 +983,10 @@
         1056,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071659158",
-      "ts": 1796861841135,
-      "date": "09/12 21:17",
-      "dur": "29:29",
-      "win": false,
-      "champId": "Nautilus",
-      "champ": "Nautilus",
-      "role": "Support",
-      "k": 4,
-      "d": 10,
-      "a": 7,
-      "cs": 33,
-      "csMin": 1.1,
-      "dmg": 6748,
-      "gold": 9202,
-      "vis": 94,
-      "items": [
-        3869,
-        3190,
-        3109,
-        3111,
-        2524,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071634660",
-      "ts": 1796859544303,
-      "date": "09/12 20:39",
-      "dur": "22:43",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 3,
-      "d": 5,
-      "a": 7,
-      "cs": 168,
-      "csMin": 7.4,
-      "dmg": 13456,
-      "gold": 9478,
-      "vis": 16,
-      "items": [
-        1056,
-        3157,
-        3100,
-        1082,
-        3171,
-        1052,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071596913",
-      "ts": 1796857625047,
-      "date": "09/12 20:07",
-      "dur": "25:33",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 6,
-      "d": 2,
-      "a": 8,
-      "cs": 197,
-      "csMin": 7.7,
-      "dmg": 17890,
-      "gold": 12730,
-      "vis": 22,
-      "items": [
-        3089,
-        3157,
-        0,
-        3100,
-        1082,
-        3171,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071584480",
-      "ts": 1796856363036,
-      "date": "09/12 19:46",
-      "dur": "15:18",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 6,
-      "d": 2,
-      "a": 1,
-      "cs": 127,
-      "csMin": 8.3,
-      "dmg": 11657,
-      "gold": 7050,
-      "vis": 7,
-      "items": [
-        2031,
-        2420,
-        1082,
-        3100,
-        3175,
-        1056,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071524602",
-      "ts": 1796853953785,
-      "date": "09/12 19:05",
-      "dur": "30:59",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Jungla",
-      "k": 2,
-      "d": 7,
-      "a": 5,
-      "cs": 164,
-      "csMin": 5.3,
-      "dmg": 16739,
-      "gold": 10424,
-      "vis": 31,
-      "items": [
-        2510,
-        2421,
-        1082,
-        3115,
-        3158,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "NERVER"
-      ]
-    },
-    {
-      "matchId": "EUW1_8071471912",
-      "ts": 1796852032708,
-      "date": "09/12 18:33",
-      "dur": "26:07",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 2,
-      "d": 4,
-      "a": 9,
-      "cs": 211,
-      "csMin": 8.1,
-      "dmg": 17412,
-      "gold": 9735,
-      "vis": 19,
-      "items": [
-        1056,
-        4633,
-        1082,
-        3171,
-        6653,
-        3147,
-        3364
-      ],
-      "aliadosSB": [
-        "TOPETE_LOL"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071423656",
-      "ts": 1796849804316,
-      "date": "09/12 17:56",
-      "dur": "27:40",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 7,
-      "d": 5,
-      "a": 4,
-      "cs": 176,
-      "csMin": 6.4,
-      "dmg": 17587,
-      "gold": 11284,
-      "vis": 24,
-      "items": [
-        3135,
-        3157,
-        1082,
-        3100,
-        3171,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071167222",
-      "ts": 1796839801228,
-      "date": "09/12 15:10",
-      "dur": "29:04",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 3,
-      "d": 4,
-      "a": 6,
-      "cs": 209,
-      "csMin": 7.2,
-      "dmg": 13882,
-      "gold": 11132,
-      "vis": 24,
-      "items": [
-        1058,
-        3157,
-        1082,
-        3171,
-        3145,
-        3100,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071096405",
-      "ts": 1796836405594,
-      "date": "09/12 14:13",
-      "dur": "42:04",
-      "win": true,
-      "champId": "Janna",
-      "champ": "Janna",
-      "role": "Support",
-      "k": 2,
-      "d": 9,
-      "a": 11,
-      "cs": 25,
-      "csMin": 0.6,
-      "dmg": 7260,
-      "gold": 11783,
-      "vis": 143,
-      "items": [
-        3869,
-        3107,
-        3222,
-        6617,
-        3158,
-        3067,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071070854",
-      "ts": 1796834064866,
-      "date": "09/12 13:34",
-      "dur": "27:17",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 14,
-      "d": 6,
-      "a": 7,
-      "cs": 204,
-      "csMin": 7.5,
-      "dmg": 19314,
-      "gold": 14406,
-      "vis": 22,
-      "items": [
-        3041,
-        3157,
-        3089,
-        3100,
-        3173,
-        4630,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8071023077",
-      "ts": 1796831965032,
-      "date": "09/12 12:59",
-      "dur": "26:35",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 11,
-      "d": 2,
-      "a": 5,
-      "cs": 206,
-      "csMin": 7.7,
-      "dmg": 25116,
-      "gold": 13499,
-      "vis": 23,
-      "items": [
-        3089,
-        3157,
-        1082,
-        3171,
-        3100,
-        4630,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070979271",
-      "ts": 1796828865335,
-      "date": "09/12 12:07",
-      "dur": "15:24",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "ADC",
-      "k": 3,
-      "d": 3,
-      "a": 5,
-      "cs": 104,
-      "csMin": 6.8,
-      "dmg": 6809,
-      "gold": 6271,
-      "vis": 7,
-      "items": [
-        1056,
-        3100,
-        1082,
-        1058,
-        1029,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070704001",
-      "ts": 1796786238170,
-      "date": "09/12 00:17",
-      "dur": "39:54",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 15,
-      "d": 5,
-      "a": 9,
-      "cs": 252,
-      "csMin": 6.3,
-      "dmg": 47224,
-      "gold": 19289,
-      "vis": 29,
-      "items": [
-        4645,
-        3157,
-        3089,
-        3171,
-        3100,
-        3135,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070701826",
-      "ts": 1796784564448,
-      "date": "08/12 23:49",
-      "dur": "21:52",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Top",
-      "k": 15,
-      "d": 1,
-      "a": 4,
-      "cs": 165,
-      "csMin": 7.5,
-      "dmg": 15858,
-      "gold": 14277,
-      "vis": 17,
-      "items": [
-        3089,
-        3157,
-        3041,
-        3100,
-        3158,
-        1056,
-        3364
-      ],
-      "aliadosSB": [
-        "PALKIOGRE2"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070682379",
-      "ts": 1796782369404,
-      "date": "08/12 23:12",
-      "dur": "30:00",
-      "win": true,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 12,
-      "d": 2,
-      "a": 4,
-      "cs": 250,
-      "csMin": 8.3,
-      "dmg": 32913,
-      "gold": 15156,
-      "vis": 24,
-      "items": [
-        3100,
-        3157,
-        4645,
-        3175,
-        1058,
-        3041,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070676172",
-      "ts": 1796780368645,
-      "date": "08/12 22:39",
-      "dur": "24:07",
-      "win": false,
-      "champId": "Akshan",
-      "champ": "Akshan",
-      "role": "ADC",
-      "k": 2,
-      "d": 10,
-      "a": 2,
-      "cs": 127,
-      "csMin": 5.3,
-      "dmg": 11916,
-      "gold": 7534,
-      "vis": 13,
-      "items": [
-        1055,
-        6676,
-        1018,
-        1037,
-        1038,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070656361",
-      "ts": 1796778186165,
-      "date": "08/12 22:03",
-      "dur": "27:57",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Mid",
-      "k": 1,
-      "d": 8,
-      "a": 1,
-      "cs": 193,
-      "csMin": 6.9,
-      "dmg": 6663,
-      "gold": 9527,
-      "vis": 24,
-      "items": [
-        2031,
-        2420,
-        1082,
-        3100,
-        3175,
-        1058,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "EUW1_8070652534",
-      "ts": 1796776205701,
-      "date": "08/12 21:30",
-      "dur": "25:24",
-      "win": false,
-      "champId": "Fizz",
-      "champ": "Fizz",
-      "role": "Jungla",
-      "k": 11,
-      "d": 4,
-      "a": 3,
-      "cs": 173,
-      "csMin": 6.8,
-      "dmg": 21094,
-      "gold": 14687,
-      "vis": 27,
-      "items": [
-        3115,
-        3157,
-        3158,
-        2510,
-        4645,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "22:27 min",
+      "durationSec": 1347,
+      "date": "09/12 21:55",
+      "ts": 1796864126072
     }
   ]
 }

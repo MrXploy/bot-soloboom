@@ -1,6 +1,134 @@
 {
   "streamer": "MADHUSITO",
-  "slug": "MADHUSITO",
+  "riotId": "El Mercenario#SB6",
+  "region": "LAN",
+  "category": "MID",
+  "elo": "Master · 800 LP",
+  "games": 179,
+  "wins": 115,
+  "losses": 64,
+  "remakes": 5,
+  "wr": 64.2,
+  "kda": 4.25,
+  "kp": 58.3,
+  "avgKda": {
+    "kills": 7.0,
+    "deaths": 4.1,
+    "assists": 10.4,
+    "label": "7.0 / 4.1 / 10.4"
+  },
+  "economy": {
+    "totalCs": 33574,
+    "avgCs": 187.6,
+    "csPerMin": 6.6,
+    "totalGold": 2290635,
+    "avgGold": 12797,
+    "goldPerMin": 448
+  },
+  "combat": {
+    "totalDmg": 3944763,
+    "avgDmg": 22038,
+    "dpm": 772,
+    "totalDmgTaken": 4463773,
+    "avgDmgTaken": 24937,
+    "totalMitigated": 4955313,
+    "avgMitigated": 27683,
+    "totalHeal": 13802,
+    "totalShield": 12133,
+    "soloKills": 203,
+    "firstBloods": 25,
+    "fbRate": 14.0,
+    "maxSpree": 20,
+    "multikills": {
+      "double": 119,
+      "triple": 20,
+      "quadra": 4,
+      "penta": 0
+    },
+    "skillshotsHit": 2767,
+    "skillshotsDodged": 5105,
+    "outnumberedKills": 246,
+    "timeDeadSec": 24218,
+    "avgTimeDeadSec": 135
+  },
+  "visionAndObjectives": {
+    "totalVision": 8544,
+    "avgVision": 47.7,
+    "vspm": 1.67,
+    "wardsPlaced": 1787,
+    "wardsKilled": 612,
+    "controlWards": 570,
+    "avgControlWards": 3.2,
+    "towers": 153,
+    "plates": 997,
+    "objDamage": 4060427,
+    "avgObjDamage": 22684,
+    "dragons": 203,
+    "barons": 61
+  },
+  "streaksAndSchedule": {
+    "hours": 85,
+    "avgDuration": "28:33 min",
+    "maxDailyHours": 11.7,
+    "maxStreak": 7,
+    "maxLossStreak": 4,
+    "currentStreak": 1,
+    "recentForm": [
+      "L",
+      "W",
+      "L",
+      "L",
+      "W",
+      "W",
+      "W",
+      "L",
+      "L",
+      "W"
+    ],
+    "recentWr": 50.0,
+    "nightGames": 77,
+    "nightWr": 58.4,
+    "timeSlots": {
+      "madrugada": 77,
+      "manana": 44,
+      "tarde": 3,
+      "noche": 55
+    }
+  },
+  "roles": [
+    {
+      "role": "JGL",
+      "games": 139,
+      "wins": 89,
+      "wr": 64.0,
+      "pct": 77.7,
+      "kda": 4.51
+    },
+    {
+      "role": "MID",
+      "games": 19,
+      "wins": 13,
+      "wr": 68.4,
+      "pct": 10.6,
+      "kda": 3.48
+    },
+    {
+      "role": "SUP",
+      "games": 16,
+      "wins": 9,
+      "wr": 56.2,
+      "pct": 8.9,
+      "kda": 3.26
+    },
+    {
+      "role": "TOP",
+      "games": 5,
+      "wins": 4,
+      "wr": 80.0,
+      "pct": 2.8,
+      "kda": 6.1
+    }
+  ],
   "champions": [
     {
       "id": "FiddleSticks",
@@ -16,27 +144,23 @@
       "csMin": 7.0,
       "dpm": 740,
       "gpm": 441,
-      "avgVis": 74.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.59
     },
     {
       "id": "Diana",
       "name": "Diana",
-      "games": 45,
+      "games": 46,
       "wins": 38,
-      "losses": 7,
-      "wr": 84.4,
-      "kda": 4.68,
-      "avgK": 8.4,
+      "losses": 8,
+      "wr": 82.6,
+      "kda": 4.6,
+      "avgK": 8.2,
       "avgD": 4.0,
-      "avgA": 10.4,
+      "avgA": 10.3,
       "csMin": 7.5,
       "dpm": 935,
-      "gpm": 496,
-      "avgVis": 32.7,
-      "quadras": 2,
-      "pentas": 0
+      "gpm": 495,
+      "vspm": 1.13
     },
     {
       "id": "MonkeyKing",
@@ -52,9 +176,7 @@
       "csMin": 6.9,
       "dpm": 803,
       "gpm": 453,
-      "avgVis": 30.0,
-      "quadras": 1,
-      "pentas": 0
+      "vspm": 1.07
     },
     {
       "id": "JarvanIV",
@@ -70,27 +192,23 @@
       "csMin": 7.6,
       "dpm": 989,
       "gpm": 561,
-      "avgVis": 29.4,
-      "quadras": 1,
-      "pentas": 0
+      "vspm": 1.03
     },
     {
       "id": "Rell",
       "name": "Rell",
-      "games": 9,
-      "wins": 6,
+      "games": 10,
+      "wins": 7,
       "losses": 3,
-      "wr": 66.7,
-      "kda": 3.89,
-      "avgK": 1.8,
-      "avgD": 4.9,
-      "avgA": 17.2,
+      "wr": 70.0,
+      "kda": 3.74,
+      "avgK": 1.9,
+      "avgD": 5.3,
+      "avgA": 17.9,
       "csMin": 0.9,
-      "dpm": 298,
-      "gpm": 303,
-      "avgVis": 72.7,
-      "quadras": 0,
-      "pentas": 0
+      "dpm": 313,
+      "gpm": 308,
+      "vspm": 2.86
     },
     {
       "id": "Vi",
@@ -106,9 +224,7 @@
       "csMin": 6.4,
       "dpm": 675,
       "gpm": 429,
-      "avgVis": 35.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.06
     },
     {
       "id": "Gragas",
@@ -124,9 +240,7 @@
       "csMin": 6.6,
       "dpm": 680,
       "gpm": 393,
-      "avgVis": 25.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.01
     },
     {
       "id": "Sylas",
@@ -142,9 +256,7 @@
       "csMin": 7.5,
       "dpm": 808,
       "gpm": 445,
-      "avgVis": 24.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.98
     },
     {
       "id": "Galio",
@@ -160,9 +272,7 @@
       "csMin": 6.6,
       "dpm": 564,
       "gpm": 336,
-      "avgVis": 20.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.78
     },
     {
       "id": "Nocturne",
@@ -178,9 +288,7 @@
       "csMin": 7.4,
       "dpm": 960,
       "gpm": 540,
-      "avgVis": 34.3,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.1
     },
     {
       "id": "Bard",
@@ -196,9 +304,7 @@
       "csMin": 0.9,
       "dpm": 382,
       "gpm": 288,
-      "avgVis": 104.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.32
     },
     {
       "id": "Leona",
@@ -214,9 +320,7 @@
       "csMin": 0.6,
       "dpm": 325,
       "gpm": 327,
-      "avgVis": 107.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.36
     },
     {
       "id": "Hecarim",
@@ -232,9 +336,7 @@
       "csMin": 6.7,
       "dpm": 637,
       "gpm": 402,
-      "avgVis": 19.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.74
     },
     {
       "id": "Pantheon",
@@ -250,9 +352,7 @@
       "csMin": 5.1,
       "dpm": 479,
       "gpm": 290,
-      "avgVis": 51.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.46
     },
     {
       "id": "Rakan",
@@ -268,9 +368,7 @@
       "csMin": 0.8,
       "dpm": 145,
       "gpm": 255,
-      "avgVis": 67.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.61
     },
     {
       "id": "Braum",
@@ -286,9 +384,7 @@
       "csMin": 0.6,
       "dpm": 155,
       "gpm": 246,
-      "avgVis": 98.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.18
     },
     {
       "id": "LeeSin",
@@ -304,2299 +400,895 @@
       "csMin": 6.8,
       "dpm": 428,
       "gpm": 384,
-      "avgVis": 40.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.3
     }
   ],
   "h2h": [
     {
-      "name": "JUANO",
+      "name": "JUANOXOXO",
+      "w": 2,
+      "l": 4,
       "games": 6,
-      "wins": 2,
-      "losses": 4,
       "wr": 33.3
     },
     {
       "name": "DAZAXDAZA",
+      "w": 3,
+      "l": 2,
       "games": 5,
-      "wins": 3,
-      "losses": 2,
       "wr": 60.0
     },
     {
-      "name": "SHANKS",
+      "name": "SHANKSGGS",
+      "w": 1,
+      "l": 3,
       "games": 4,
-      "wins": 1,
-      "losses": 3,
       "wr": 25.0
     },
     {
-      "name": "DXGO",
+      "name": "1DXGO",
+      "w": 3,
+      "l": 0,
       "games": 3,
-      "wins": 3,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "KEYARGA",
+      "w": 3,
+      "l": 0,
       "games": 3,
-      "wins": 3,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "DASHTROY",
+      "name": "DASHTROY5",
+      "w": 2,
+      "l": 1,
       "games": 3,
-      "wins": 2,
-      "losses": 1,
       "wr": 66.7
     },
     {
       "name": "CHAROLON",
+      "w": 2,
+      "l": 1,
       "games": 3,
-      "wins": 2,
-      "losses": 1,
       "wr": 66.7
     },
     {
       "name": "KENDALVZ",
+      "w": 2,
+      "l": 1,
       "games": 3,
-      "wins": 2,
-      "losses": 1,
       "wr": 66.7
     },
     {
-      "name": "HEXED",
+      "name": "HEXED_MX",
+      "w": 1,
+      "l": 2,
       "games": 3,
-      "wins": 1,
-      "losses": 2,
       "wr": 33.3
     },
     {
       "name": "MASORCO",
+      "w": 1,
+      "l": 2,
       "games": 3,
-      "wins": 1,
-      "losses": 2,
       "wr": 33.3
     },
     {
-      "name": "KASE",
+      "name": "KASELOL1",
+      "w": 1,
+      "l": 2,
       "games": 3,
-      "wins": 1,
-      "losses": 2,
       "wr": 33.3
     },
     {
       "name": "SUTAD2",
+      "w": 1,
+      "l": 2,
       "games": 3,
-      "wins": 1,
-      "losses": 2,
       "wr": 33.3
     },
     {
-      "name": "GREYKER",
+      "name": "GREYKER_",
+      "w": 1,
+      "l": 2,
       "games": 3,
-      "wins": 1,
-      "losses": 2,
+      "wr": 33.3
+    },
+    {
+      "name": "SKY_GIU",
+      "w": 1,
+      "l": 2,
+      "games": 3,
       "wr": 33.3
     },
     {
       "name": "EMARLIN_LOL",
+      "w": 0,
+      "l": 3,
       "games": 3,
-      "wins": 0,
-      "losses": 3,
       "wr": 0.0
     },
     {
-      "name": "ZENIX",
+      "name": "ZENIX654",
+      "w": 0,
+      "l": 3,
       "games": 3,
-      "wins": 0,
-      "losses": 3,
       "wr": 0.0
     },
     {
       "name": "ANITALAHUERFANITTA",
+      "w": 0,
+      "l": 3,
       "games": 3,
-      "wins": 0,
-      "losses": 3,
       "wr": 0.0
     },
     {
       "name": "FRIPLE",
+      "w": 2,
+      "l": 0,
       "games": 2,
-      "wins": 2,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "GLIFOS",
+      "name": "TRISTELIZ",
+      "w": 2,
+      "l": 0,
       "games": 2,
-      "wins": 2,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "JUANEIROTV",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
-      "name": "FORTYONE",
+      "name": "FORTYONEVAYNE",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
-      "name": "ZEROMEOW23_",
+      "name": "ZEROMEOW23",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
       "name": "ELJOSTIV",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
-      "name": "RATT",
+      "name": "RATTHH_",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
       "name": "BOLAA_7",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
       "name": "ELBLULOL",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
-      "name": "ZEYPHERLOL",
+      "name": "ADLERCASS",
+      "w": 0,
+      "l": 2,
       "games": 2,
-      "wins": 0,
-      "losses": 2,
+      "wr": 0.0
+    },
+    {
+      "name": "ZEYPHERLOL",
+      "w": 0,
+      "l": 2,
+      "games": 2,
       "wr": 0.0
     },
     {
       "name": "ESKAI",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "JUANSETE",
+      "name": "JUANSSETE",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "KAELUXU",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "ALESS",
+      "name": "LINK_ALESS",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "LUK",
+      "name": "LUK_X19",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "SHAPELESSLOL",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "ADNEXT",
+      "name": "ADNEXT2",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "ESKUIRO",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "XAVIER_ARAYA_MORALES",
+      "name": "XAVIER793",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "IMRICK",
+      "name": "LMRICK25",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "KERRI",
+      "name": "HARD2LOV3",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "QWERMIGUEL",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "RIKUU",
+      "name": "RIKUSHOWTIME",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "PEREZ",
+      "name": "PEREZ1473",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "ILUNSX_",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "AZRAEL_V",
+      "name": "AZRAELVHOUSE",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "ATTIS_ACKERMAN",
+      "name": "ATTIS_1",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "YUIODP",
+      "name": "YUIO_DP",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "SZSLEONIDAS",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "AMOR",
+      "name": "AMORENLOL",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "ADLERCASS",
+      "name": "LOLCASTI",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0
-    },
-    {
-      "name": "CASTI",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "THETYRAPH",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "PSYCRAW",
+      "name": "PSYCRAW_",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "CHALLENQ",
+      "name": "CHALLENQ1",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "PAPISOSA",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "CUTY",
+      "name": "CUTYJRR",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "NEWVEDETA",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "DEVOST",
+      "name": "ZDEVOST",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "IFRIX",
+      "name": "IFRIX21",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "XU_WEI",
+      "name": "XU_WX",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "MURILLOSAMA",
+      "name": "MURILLOSAMALOL",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "21SOULS",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "GALILEO",
+      "name": "GALILEOJAMES",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "SCENARI0_0",
+      "name": "ROEKID",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "HANZO_XO",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "SKYGIU",
+      "name": "BENJA4420",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "BENJINK8",
+      "name": "ALITANN",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0
-    },
-    {
-      "name": "ALITAN",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "LAZCKYR",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "ERK_LOL",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
   "duos": [
     {
-      "name": "SHANKS",
+      "name": "SHANKSGGS",
       "games": 4,
-      "wins": 3,
-      "losses": 1,
+      "w": 3,
+      "l": 1,
       "wr": 75.0
     },
     {
       "name": "BARAAOIVT",
       "games": 4,
-      "wins": 2,
-      "losses": 2,
+      "w": 2,
+      "l": 2,
       "wr": 50.0
     },
     {
-      "name": "ALESS",
+      "name": "LOLCASTI",
       "games": 3,
-      "wins": 3,
-      "losses": 0,
+      "w": 3,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "GREYKER",
+      "name": "LINK_ALESS",
       "games": 3,
-      "wins": 3,
-      "losses": 0,
+      "w": 3,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "ADNEXT",
+      "name": "GREYKER_",
       "games": 3,
-      "wins": 2,
-      "losses": 1,
+      "w": 3,
+      "l": 0,
+      "wr": 100.0
+    },
+    {
+      "name": "ADNEXT2",
+      "games": 3,
+      "w": 2,
+      "l": 1,
       "wr": 66.7
-    },
-    {
-      "name": "CASTI",
-      "games": 2,
-      "wins": 2,
-      "losses": 0,
-      "wr": 100.0
     },
     {
       "name": "HANZO_XO",
       "games": 2,
-      "wins": 2,
-      "losses": 0,
+      "w": 2,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "DASHTROY",
+      "name": "DASHTROY5",
       "games": 2,
-      "wins": 2,
-      "losses": 0,
+      "w": 2,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "LAZCKYR",
       "games": 2,
-      "wins": 1,
-      "losses": 1,
+      "w": 1,
+      "l": 1,
       "wr": 50.0
     },
     {
-      "name": "CHALLENQ",
+      "name": "CHALLENQ1",
       "games": 2,
-      "wins": 1,
-      "losses": 1,
+      "w": 1,
+      "l": 1,
       "wr": 50.0
     },
     {
       "name": "FRIPLE",
       "games": 2,
-      "wins": 1,
-      "losses": 1,
+      "w": 1,
+      "l": 1,
       "wr": 50.0
     },
     {
-      "name": "JUANO",
+      "name": "JUANOXOXO",
       "games": 2,
-      "wins": 1,
-      "losses": 1,
+      "w": 1,
+      "l": 1,
       "wr": 50.0
     },
     {
-      "name": "IFRIX",
+      "name": "IFRIX21",
       "games": 2,
-      "wins": 1,
-      "losses": 1,
+      "w": 1,
+      "l": 1,
       "wr": 50.0
     },
     {
       "name": "EMARLIN_LOL",
       "games": 2,
-      "wins": 0,
-      "losses": 2,
+      "w": 0,
+      "l": 2,
       "wr": 0.0
     },
     {
-      "name": "KISAKE",
+      "name": "IKISAKE",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "FALLEN_IV4",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "BLINDWALKER",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "REINNLOL",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "RAYSITO",
+      "name": "RAYSITOO",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "PIWOLOL1",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "KASE",
+      "name": "KASELOL1",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "XAVIER_ARAYA_MORALES",
+      "name": "XAVIER793",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "MELODIASTTV",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "BOLAA_7",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "LOL_YABOKU",
+      "name": "LOLYABOKU",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "ZEYPHERLOL",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "FORTYONE",
+      "name": "FORTYONEVAYNE",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "SAZZLG",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "KEYARGA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "LYONFAKER",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "PEREZ",
+      "name": "PEREZ1473",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "JUANSEGM",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "EMPANADITA",
+      "name": "EMPANADIITA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "KAELUXU",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "NEWVEDETA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "ELMASGUAPO",
+      "name": "MANJARRESLOL",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
+      "wr": 100.0
+    },
+    {
+      "name": "RATTHH_",
+      "games": 1,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "ELEMENTVPS",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "THETYRAPH",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
-      "name": "PSYCRAW",
+      "name": "PSYCRAW_",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "ILUNSX_",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "CAMIIL0L",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "ADRIANMISALCHICHA",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "KVOTHE_RT",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "CHAROLON",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "ELBLULOL",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
       "name": "21SOULS",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
+      "wr": 0.0
+    },
+    {
+      "name": "EIESED",
+      "games": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     }
   ],
-  "riotId": "El Mercenario#SB6",
-  "region": "LAN",
-  "category": "MID",
-  "elo": "Master · 798 LP",
-  "summary": {
-    "games": 177,
-    "wins": 114,
-    "losses": 63,
-    "remakes": 5,
-    "wr": 64.4,
-    "kda": 4.28,
-    "kp": 58.2,
-    "avgKills": 7.0,
-    "avgDeaths": 4.1,
-    "avgAssists": 10.4,
-    "totalKills": 1242,
-    "totalDeaths": 718,
-    "totalAssists": 1832,
-    "hoursPlayed": 84.3,
-    "avgDuration": "28:34",
-    "maxWinStreak": 7,
-    "maxLossStreak": 4,
-    "currentStreak": -1,
-    "hours": 84.3,
-    "csPerMin": 6.6,
-    "goldPerMin": 449,
-    "dpm": 773,
-    "avgVision": 47.7,
-    "soloKills": 202,
-    "firstBloods": 24,
-    "quadrakills": 4,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 773,
-    "gpm": 449,
-    "csMin": 6.6,
-    "visMin": 1.67,
-    "dmgTakenMin": 872
-  },
-  "combatAndMultikills": {
-    "doubles": 119,
-    "triples": 20,
-    "quadras": 4,
-    "pentas": 0,
-    "maxKillingSpree": 20,
-    "firstBloods": 24,
-    "soloKills": 202,
-    "outnumberedKills": 246,
-    "skillshotsHit": 2728,
-    "skillshotsDodged": 5038,
-    "totalDamage": 3908515,
-    "totalDamageTaken": 4411352,
-    "totalMitigated": 4885648,
-    "totalHealed": 13802,
-    "totalShielded": 12133,
-    "timeDeadSeconds": 23846,
-    "timeDeadFormatted": "6h 37m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 47.7,
-    "wardsPlaced": 1746,
-    "wardsKilled": 604,
-    "pinksBought": 565,
-    "avgPinks": 3.2,
-    "towersDestroyed": 152,
-    "platesTaken": 990,
-    "objectiveDamage": 4037832,
-    "dragons": 203,
-    "barons": 61
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 25,
-      "champ": "Jarvan IV",
-      "kda": "25/6/11",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 62172,
-      "champ": "Diana",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 342,
-      "csMin": 7.2,
-      "champ": "Diana",
-      "win": true
-    },
-    "mostVisionGame": {
-      "val": 155,
-      "champ": "FiddleSticks",
-      "win": false
-    },
-    "longestGame": {
-      "duration": "47:22",
-      "champ": "Diana",
-      "win": true
-    },
-    "fastestWin": {
-      "duration": "13:23",
-      "champ": "Wukong"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 17,
-    "uniqueWithWin": 11,
-    "championsWithWinList": [
-      "FiddleSticks",
-      "Diana",
-      "Wukong",
-      "Jarvan IV",
-      "Rell",
-      "Vi",
-      "Gragas",
-      "Sylas",
-      "Nocturne",
-      "Bard",
-      "Leona"
-    ],
-    "championsNoWinList": [
-      "Galio",
-      "Hecarim",
-      "Pantheon",
-      "Rakan",
-      "Braum",
-      "Lee Sin"
-    ],
-    "allChampions": [
-      {
-        "id": "FiddleSticks",
-        "name": "FiddleSticks",
-        "games": 50,
-        "wins": 32,
-        "losses": 18,
-        "wr": 64.0,
-        "kda": 4.28,
-        "avgK": 7.0,
-        "avgD": 4.0,
-        "avgA": 10.1,
-        "csMin": 7.0,
-        "dpm": 740,
-        "gpm": 441,
-        "avgVis": 74.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Diana",
-        "name": "Diana",
-        "games": 45,
-        "wins": 38,
-        "losses": 7,
-        "wr": 84.4,
-        "kda": 4.68,
-        "avgK": 8.4,
-        "avgD": 4.0,
-        "avgA": 10.4,
-        "csMin": 7.5,
-        "dpm": 935,
-        "gpm": 496,
-        "avgVis": 32.7,
-        "quadras": 2,
-        "pentas": 0
-      },
-      {
-        "id": "MonkeyKing",
-        "name": "Wukong",
-        "games": 30,
-        "wins": 16,
-        "losses": 14,
-        "wr": 53.3,
-        "kda": 4.73,
-        "avgK": 7.3,
-        "avgD": 3.3,
-        "avgA": 8.2,
-        "csMin": 6.9,
-        "dpm": 803,
-        "gpm": 453,
-        "avgVis": 30.0,
-        "quadras": 1,
-        "pentas": 0
-      },
-      {
-        "id": "JarvanIV",
-        "name": "Jarvan IV",
-        "games": 11,
-        "wins": 7,
-        "losses": 4,
-        "wr": 63.6,
-        "kda": 4.96,
-        "avgK": 10.6,
-        "avgD": 4.5,
-        "avgA": 11.5,
-        "csMin": 7.6,
-        "dpm": 989,
-        "gpm": 561,
-        "avgVis": 29.4,
-        "quadras": 1,
-        "pentas": 0
-      },
-      {
-        "id": "Rell",
-        "name": "Rell",
-        "games": 9,
-        "wins": 6,
-        "losses": 3,
-        "wr": 66.7,
-        "kda": 3.89,
-        "avgK": 1.8,
-        "avgD": 4.9,
-        "avgA": 17.2,
-        "csMin": 0.9,
-        "dpm": 298,
-        "gpm": 303,
-        "avgVis": 72.7,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Vi",
-        "name": "Vi",
-        "games": 7,
-        "wins": 4,
-        "losses": 3,
-        "wr": 57.1,
-        "kda": 3.68,
-        "avgK": 7.3,
-        "avgD": 5.4,
-        "avgA": 12.7,
-        "csMin": 6.4,
-        "dpm": 675,
-        "gpm": 429,
-        "avgVis": 35.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Gragas",
-        "name": "Gragas",
-        "games": 5,
-        "wins": 5,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 6.89,
-        "avgK": 4.6,
-        "avgD": 1.8,
-        "avgA": 7.8,
-        "csMin": 6.6,
-        "dpm": 680,
-        "gpm": 393,
-        "avgVis": 25.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Sylas",
-        "name": "Sylas",
-        "games": 4,
-        "wins": 3,
-        "losses": 1,
-        "wr": 75.0,
-        "kda": 6.0,
-        "avgK": 5.5,
-        "avgD": 2.8,
-        "avgA": 11.0,
-        "csMin": 7.5,
-        "dpm": 808,
-        "gpm": 445,
-        "avgVis": 24.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Galio",
-        "name": "Galio",
-        "games": 4,
-        "wins": 0,
-        "losses": 4,
-        "wr": 0.0,
-        "kda": 1.68,
-        "avgK": 2.8,
-        "avgD": 4.8,
-        "avgA": 5.2,
-        "csMin": 6.6,
-        "dpm": 564,
-        "gpm": 336,
-        "avgVis": 20.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nocturne",
-        "name": "Nocturne",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3,
-        "kda": 4.43,
-        "avgK": 12.0,
-        "avgD": 4.7,
-        "avgA": 8.7,
-        "csMin": 7.4,
-        "dpm": 960,
-        "gpm": 540,
-        "avgVis": 34.3,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Bard",
-        "name": "Bard",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3,
-        "kda": 2.32,
-        "avgK": 1.0,
-        "avgD": 8.3,
-        "avgA": 18.3,
-        "csMin": 0.9,
-        "dpm": 382,
-        "gpm": 288,
-        "avgVis": 104.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Leona",
-        "name": "Leona",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 5.6,
-        "avgK": 4.0,
-        "avgD": 5.0,
-        "avgA": 24.0,
-        "csMin": 0.6,
-        "dpm": 325,
-        "gpm": 327,
-        "avgVis": 107.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Hecarim",
-        "name": "Hecarim",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.14,
-        "avgK": 5.0,
-        "avgD": 7.0,
-        "avgA": 3.0,
-        "csMin": 6.7,
-        "dpm": 637,
-        "gpm": 402,
-        "avgVis": 19.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Pantheon",
-        "name": "Pantheon",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 2.0,
-        "avgK": 3.0,
-        "avgD": 4.0,
-        "avgA": 5.0,
-        "csMin": 5.1,
-        "dpm": 479,
-        "gpm": 290,
-        "avgVis": 51.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Rakan",
-        "name": "Rakan",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.5,
-        "avgK": 1.0,
-        "avgD": 6.0,
-        "avgA": 8.0,
-        "csMin": 0.8,
-        "dpm": 145,
-        "gpm": 255,
-        "avgVis": 67.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Braum",
-        "name": "Braum",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 2.6,
-        "avgK": 0.0,
-        "avgD": 5.0,
-        "avgA": 13.0,
-        "csMin": 0.6,
-        "dpm": 155,
-        "gpm": 246,
-        "avgVis": 98.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "LeeSin",
-        "name": "Lee Sin",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 3.0,
-        "avgK": 5.0,
-        "avgD": 4.0,
-        "avgA": 7.0,
-        "csMin": 6.8,
-        "dpm": 428,
-        "gpm": 384,
-        "avgVis": 40.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Jungla",
-      "games": 138,
-      "pct": 78.0,
-      "wins": 89,
-      "losses": 49,
-      "wr": 64.5,
-      "kda": 4.54
-    },
-    {
-      "role": "Mid",
-      "games": 19,
-      "pct": 10.7,
-      "wins": 13,
-      "losses": 6,
-      "wr": 68.4,
-      "kda": 3.48
-    },
-    {
-      "role": "Support",
-      "games": 15,
-      "pct": 8.5,
-      "wins": 8,
-      "losses": 7,
-      "wr": 53.3,
-      "kda": 3.28
-    },
-    {
-      "role": "Top",
-      "games": 5,
-      "pct": 2.8,
-      "wins": 4,
-      "losses": 1,
-      "wr": 80.0,
-      "kda": 6.1
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "SHANKS",
-        "games": 4,
-        "wins": 3,
-        "losses": 1,
-        "wr": 75.0
-      },
-      {
-        "name": "BARAAOIVT",
-        "games": 4,
-        "wins": 2,
-        "losses": 2,
-        "wr": 50.0
-      },
-      {
-        "name": "ALESS",
-        "games": 3,
-        "wins": 3,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "GREYKER",
-        "games": 3,
-        "wins": 3,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ADNEXT",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7
-      },
-      {
-        "name": "CASTI",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "HANZO_XO",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "DASHTROY",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "LAZCKYR",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "CHALLENQ",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "FRIPLE",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "JUANO",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "IFRIX",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "EMARLIN_LOL",
-        "games": 2,
-        "wins": 0,
-        "losses": 2,
-        "wr": 0.0
-      },
-      {
-        "name": "KISAKE",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "FALLEN_IV4",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "BLINDWALKER",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "REINNLOL",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "RAYSITO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PIWOLOL1",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KASE",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "XAVIER_ARAYA_MORALES",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MELODIASTTV",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "BOLAA_7",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "LOL_YABOKU",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ZEYPHERLOL",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "FORTYONE",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "SAZZLG",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KEYARGA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "LYONFAKER",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PEREZ",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JUANSEGM",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "EMPANADITA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KAELUXU",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "NEWVEDETA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ELMASGUAPO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ELEMENTVPS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "THETYRAPH",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "PSYCRAW",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ILUNSX_",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CAMIIL0L",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ADRIANMISALCHICHA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "KVOTHE_RT",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CHAROLON",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ELBLULOL",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "21SOULS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "JUANO",
-        "games": 6,
-        "wins": 2,
-        "losses": 4,
-        "wr": 33.3
-      },
-      {
-        "name": "DAZAXDAZA",
-        "games": 5,
-        "wins": 3,
-        "losses": 2,
-        "wr": 60.0
-      },
-      {
-        "name": "SHANKS",
-        "games": 4,
-        "wins": 1,
-        "losses": 3,
-        "wr": 25.0
-      },
-      {
-        "name": "DXGO",
-        "games": 3,
-        "wins": 3,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KEYARGA",
-        "games": 3,
-        "wins": 3,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "DASHTROY",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7
-      },
-      {
-        "name": "CHAROLON",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7
-      },
-      {
-        "name": "KENDALVZ",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7
-      },
-      {
-        "name": "HEXED",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3
-      },
-      {
-        "name": "MASORCO",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3
-      },
-      {
-        "name": "KASE",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3
-      },
-      {
-        "name": "SUTAD2",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3
-      },
-      {
-        "name": "GREYKER",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3
-      },
-      {
-        "name": "EMARLIN_LOL",
-        "games": 3,
-        "wins": 0,
-        "losses": 3,
-        "wr": 0.0
-      },
-      {
-        "name": "ZENIX",
-        "games": 3,
-        "wins": 0,
-        "losses": 3,
-        "wr": 0.0
-      },
-      {
-        "name": "ANITALAHUERFANITTA",
-        "games": 3,
-        "wins": 0,
-        "losses": 3,
-        "wr": 0.0
-      },
-      {
-        "name": "FRIPLE",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "GLIFOS",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JUANEIROTV",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "FORTYONE",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "ZEROMEOW23_",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "ELJOSTIV",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "RATT",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "BOLAA_7",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "ELBLULOL",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "ZEYPHERLOL",
-        "games": 2,
-        "wins": 0,
-        "losses": 2,
-        "wr": 0.0
-      },
-      {
-        "name": "ESKAI",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JUANSETE",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KAELUXU",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ALESS",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "LUK",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "SHAPELESSLOL",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ADNEXT",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ESKUIRO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "XAVIER_ARAYA_MORALES",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "IMRICK",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KERRI",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "QWERMIGUEL",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "RIKUU",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PEREZ",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ILUNSX_",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "AZRAEL_V",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ATTIS_ACKERMAN",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "YUIODP",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "SZSLEONIDAS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "AMOR",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ADLERCASS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CASTI",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "THETYRAPH",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "PSYCRAW",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CHALLENQ",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "PAPISOSA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CUTY",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "NEWVEDETA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "DEVOST",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "IFRIX",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "XU_WEI",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "MURILLOSAMA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "21SOULS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "GALILEO",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "SCENARI0_0",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "HANZO_XO",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "SKYGIU",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "BENJINK8",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ALITAN",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "LAZCKYR",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ERK_LOL",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 11,
-        "wins": 9,
-        "losses": 2,
-        "hours": 5.1
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 25,
-        "wins": 18,
-        "losses": 7,
-        "hours": 11.7
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 19,
-        "wins": 15,
-        "losses": 4,
-        "hours": 9.5
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 22,
-        "wins": 9,
-        "losses": 13,
-        "hours": 10.9
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 21,
-        "wins": 13,
-        "losses": 8,
-        "hours": 9.7
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 22,
-        "wins": 15,
-        "losses": 7,
-        "hours": 10.1
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 12,
-        "wins": 8,
-        "losses": 4,
-        "hours": 5.9
-      },
-      {
-        "date": "Lun 07/12",
-        "games": 7,
-        "wins": 6,
-        "losses": 1,
-        "hours": 3.3
-      },
-      {
-        "date": "Mar 08/12",
-        "games": 17,
-        "wins": 10,
-        "losses": 7,
-        "hours": 8.1
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 15,
-        "wins": 8,
-        "losses": 7,
-        "hours": 7.2
-      },
-      {
-        "date": "Jue 10/12",
-        "games": 6,
-        "wins": 3,
-        "losses": 3,
-        "hours": 2.7
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 12,
-        "wins": 6
-      },
-      {
-        "hour": 1,
-        "games": 15,
-        "wins": 8
-      },
-      {
-        "hour": 2,
-        "games": 15,
-        "wins": 10
-      },
-      {
-        "hour": 3,
-        "games": 9,
-        "wins": 5
-      },
-      {
-        "hour": 4,
-        "games": 13,
-        "wins": 10
-      },
-      {
-        "hour": 5,
-        "games": 11,
-        "wins": 5
-      },
-      {
-        "hour": 6,
-        "games": 9,
-        "wins": 7
-      },
-      {
-        "hour": 7,
-        "games": 12,
-        "wins": 8
-      },
-      {
-        "hour": 8,
-        "games": 7,
-        "wins": 5
-      },
-      {
-        "hour": 9,
-        "games": 8,
-        "wins": 3
-      },
-      {
-        "hour": 10,
-        "games": 6,
-        "wins": 4
-      },
-      {
-        "hour": 11,
-        "games": 2,
-        "wins": 2
-      },
-      {
-        "hour": 12,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 14,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 16,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 17,
-        "games": 3,
-        "wins": 1
-      },
-      {
-        "hour": 18,
-        "games": 5,
-        "wins": 4
-      },
-      {
-        "hour": 19,
-        "games": 7,
-        "wins": 6
-      },
-      {
-        "hour": 20,
-        "games": 9,
-        "wins": 7
-      },
-      {
-        "hour": 21,
-        "games": 9,
-        "wins": 5
-      },
-      {
-        "hour": 22,
-        "games": 12,
-        "wins": 10
-      },
-      {
-        "hour": 23,
-        "games": 13,
-        "wins": 8
-      }
-    ]
-  },
   "recentMatches": [
     {
-      "matchId": "LA1_1768390616",
-      "ts": 1796887222314,
-      "date": "10/12 04:20",
-      "dur": "29:09",
-      "win": false,
+      "matchId": "LA1_1768396866",
       "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
+      "champName": "Rell",
+      "role": "SUP",
+      "win": true,
+      "k": 3,
+      "d": 9,
+      "a": 24,
+      "cs": 18,
+      "csMin": 0.7,
+      "dmg": 11547,
+      "dpm": 451,
+      "gold": 9137,
+      "vis": 79,
+      "kp": 73.0,
+      "items": [
+        3067,
+        3109,
+        3869,
+        3111,
+        3050,
+        3114,
+        3364
+      ],
+      "duration": "25:35 min",
+      "durationSec": 1535,
+      "date": "10/12 05:53",
+      "ts": 1796892813103
+    },
+    {
+      "matchId": "LA1_1768395412",
+      "champId": "Diana",
+      "champName": "Diana",
+      "role": "JGL",
+      "win": false,
+      "k": 3,
+      "d": 5,
+      "a": 5,
+      "cs": 189,
+      "csMin": 7.1,
+      "dmg": 24701,
+      "dpm": 927,
+      "gold": 10794,
+      "vis": 25,
+      "kp": 66.7,
+      "items": [
+        2510,
+        3050,
+        3020,
+        4633,
+        1029,
+        0,
+        3364
+      ],
+      "duration": "26:38 min",
+      "durationSec": 1598,
+      "date": "10/12 05:07",
+      "ts": 1796890063748
+    },
+    {
+      "matchId": "LA1_1768390616",
+      "champId": "Rell",
+      "champName": "Rell",
+      "role": "SUP",
+      "win": false,
       "k": 2,
       "d": 6,
       "a": 12,
       "cs": 36,
       "csMin": 1.2,
       "dmg": 7635,
+      "dpm": 262,
       "gold": 8460,
       "vis": 87,
+      "kp": 87.5,
       "items": [
         3050,
         3109,
@@ -2606,32 +1298,27 @@
         1011,
         3364
       ],
-      "aliadosSB": [
-        "EMARLIN_LOL"
-      ],
-      "rivalesSB": [
-        "DAZAXDAZA",
-        "JUANO",
-        "ERK_LOL"
-      ]
+      "duration": "29:09 min",
+      "durationSec": 1749,
+      "date": "10/12 04:20",
+      "ts": 1796887222314
     },
     {
       "matchId": "LA1_1768379178",
-      "ts": 1796882309423,
-      "date": "10/12 02:58",
-      "dur": "33:10",
-      "win": true,
       "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
+      "champName": "Rell",
+      "role": "SUP",
+      "win": true,
       "k": 2,
       "d": 7,
       "a": 34,
       "cs": 27,
       "csMin": 0.8,
       "dmg": 10972,
+      "dpm": 331,
       "gold": 10524,
       "vis": 113,
+      "kp": 81.8,
       "items": [
         3050,
         3109,
@@ -2641,28 +1328,27 @@
         1028,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "KEYARGA"
-      ]
+      "duration": "33:10 min",
+      "durationSec": 1990,
+      "date": "10/12 02:58",
+      "ts": 1796882309423
     },
     {
       "matchId": "LA1_1768364967",
-      "ts": 1796880500394,
-      "date": "10/12 02:28",
-      "dur": "21:27",
-      "win": true,
       "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
+      "champName": "Rell",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 2,
       "a": 11,
       "cs": 20,
       "csMin": 0.9,
       "dmg": 4583,
+      "dpm": 214,
       "gold": 5874,
       "vis": 54,
+      "kp": 57.9,
       "items": [
         3047,
         3050,
@@ -2672,28 +1358,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ATTIS_ACKERMAN"
-      ]
+      "duration": "21:27 min",
+      "durationSec": 1287,
+      "date": "10/12 02:28",
+      "ts": 1796880500394
     },
     {
       "matchId": "LA1_1768361186",
-      "ts": 1796878502185,
-      "date": "10/12 01:55",
-      "dur": "24:07",
-      "win": true,
       "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
+      "champName": "Rell",
+      "role": "SUP",
+      "win": true,
       "k": 2,
       "d": 3,
       "a": 15,
       "cs": 20,
       "csMin": 0.8,
       "dmg": 6548,
+      "dpm": 272,
       "gold": 7218,
       "vis": 53,
+      "kp": 63.0,
       "items": [
         3050,
         3110,
@@ -2703,30 +1388,27 @@
         2422,
         3364
       ],
-      "aliadosSB": [
-        "ELMASGUAPO"
-      ],
-      "rivalesSB": [
-        "FRIPLE"
-      ]
+      "duration": "24:07 min",
+      "durationSec": 1447,
+      "date": "10/12 01:55",
+      "ts": 1796878502185
     },
     {
       "matchId": "LA1_1768340640",
-      "ts": 1796875687489,
-      "date": "10/12 01:08",
-      "dur": "27:41",
-      "win": false,
       "champId": "MonkeyKing",
-      "champ": "Wukong",
-      "role": "Jungla",
+      "champName": "Wukong",
+      "role": "JGL",
+      "win": false,
       "k": 8,
       "d": 3,
       "a": 12,
       "cs": 173,
       "csMin": 6.2,
       "dmg": 22283,
+      "dpm": 805,
       "gold": 12759,
       "vis": 23,
+      "kp": 58.8,
       "items": [
         3111,
         3078,
@@ -2736,31 +1418,27 @@
         0,
         3364
       ],
-      "aliadosSB": [
-        "EMARLIN_LOL"
-      ],
-      "rivalesSB": [
-        "DAZAXDAZA",
-        "ZEYPHERLOL"
-      ]
+      "duration": "27:41 min",
+      "durationSec": 1661,
+      "date": "10/12 01:08",
+      "ts": 1796875687489
     },
     {
       "matchId": "LA1_1768322260",
-      "ts": 1796872505551,
-      "date": "10/12 00:15",
-      "dur": "28:28",
-      "win": false,
       "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
+      "champName": "FiddleSticks",
+      "role": "JGL",
+      "win": false,
       "k": 1,
       "d": 6,
       "a": 4,
       "cs": 186,
       "csMin": 6.5,
       "dmg": 13463,
+      "dpm": 473,
       "gold": 9962,
       "vis": 52,
+      "kp": 50.0,
       "items": [
         4646,
         3020,
@@ -2770,26 +1448,27 @@
         0,
         3330
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:28 min",
+      "durationSec": 1708,
+      "date": "10/12 00:15",
+      "ts": 1796872505551
     },
     {
       "matchId": "LA1_1768307980",
-      "ts": 1796870305674,
-      "date": "09/12 23:38",
-      "dur": "22:13",
-      "win": true,
       "champId": "Diana",
-      "champ": "Diana",
-      "role": "Jungla",
+      "champName": "Diana",
+      "role": "JGL",
+      "win": true,
       "k": 9,
       "d": 0,
       "a": 5,
       "cs": 194,
       "csMin": 8.7,
       "dmg": 20543,
+      "dpm": 925,
       "gold": 12243,
       "vis": 25,
+      "kp": 63.6,
       "items": [
         4633,
         2510,
@@ -2799,28 +1478,27 @@
         1082,
         3364
       ],
-      "aliadosSB": [
-        "FRIPLE"
-      ],
-      "rivalesSB": []
+      "duration": "22:13 min",
+      "durationSec": 1333,
+      "date": "09/12 23:38",
+      "ts": 1796870305674
     },
     {
       "matchId": "LA1_1768293807",
-      "ts": 1796868010734,
-      "date": "09/12 23:00",
-      "dur": "27:10",
-      "win": false,
       "champId": "Diana",
-      "champ": "Diana",
-      "role": "Mid",
+      "champName": "Diana",
+      "role": "MID",
+      "win": false,
       "k": 8,
       "d": 10,
       "a": 6,
       "cs": 140,
       "csMin": 5.2,
       "dmg": 21188,
+      "dpm": 780,
       "gold": 11602,
       "vis": 28,
+      "kp": 70.0,
       "items": [
         1056,
         3157,
@@ -2830,31 +1508,27 @@
         1082,
         3340
       ],
-      "aliadosSB": [
-        "21SOULS"
-      ],
-      "rivalesSB": [
-        "LAZCKYR",
-        "JUANO"
-      ]
+      "duration": "27:10 min",
+      "durationSec": 1630,
+      "date": "09/12 23:00",
+      "ts": 1796868010734
     },
     {
       "matchId": "LA1_1768280533",
-      "ts": 1796865349269,
-      "date": "09/12 22:15",
-      "dur": "30:56",
-      "win": true,
       "champId": "MonkeyKing",
-      "champ": "Wukong",
-      "role": "Jungla",
+      "champName": "Wukong",
+      "role": "JGL",
+      "win": true,
       "k": 11,
       "d": 2,
       "a": 13,
       "cs": 214,
       "csMin": 6.9,
       "dmg": 38642,
+      "dpm": 1249,
       "gold": 15297,
       "vis": 39,
+      "kp": 72.7,
       "items": [
         3156,
         3078,
@@ -2864,28 +1538,27 @@
         8020,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "GLIFOS"
-      ]
+      "duration": "30:56 min",
+      "durationSec": 1856,
+      "date": "09/12 22:15",
+      "ts": 1796865349269
     },
     {
       "matchId": "LA1_1768270338",
-      "ts": 1796862620774,
-      "date": "09/12 21:30",
-      "dur": "27:58",
-      "win": true,
       "champId": "Vi",
-      "champ": "Vi",
-      "role": "Jungla",
+      "champName": "Vi",
+      "role": "JGL",
+      "win": true,
       "k": 5,
       "d": 5,
       "a": 11,
       "cs": 179,
       "csMin": 6.4,
       "dmg": 15828,
+      "dpm": 566,
       "gold": 11545,
       "vis": 34,
+      "kp": 45.7,
       "items": [
         3073,
         3078,
@@ -2895,28 +1568,27 @@
         1037,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "AZRAEL_V"
-      ]
+      "duration": "27:58 min",
+      "durationSec": 1678,
+      "date": "09/12 21:30",
+      "ts": 1796862620774
     },
     {
       "matchId": "LA1_1768258817",
-      "ts": 1796860451327,
-      "date": "09/12 20:54",
-      "dur": "27:08",
-      "win": true,
       "champId": "MonkeyKing",
-      "champ": "Wukong",
-      "role": "Jungla",
+      "champName": "Wukong",
+      "role": "JGL",
+      "win": true,
       "k": 4,
       "d": 2,
       "a": 5,
       "cs": 196,
       "csMin": 7.2,
       "dmg": 11123,
+      "dpm": 410,
       "gold": 11245,
       "vis": 33,
+      "kp": 33.3,
       "items": [
         8020,
         1001,
@@ -2926,28 +1598,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ELBLULOL"
-      ]
+      "duration": "27:08 min",
+      "durationSec": 1628,
+      "date": "09/12 20:54",
+      "ts": 1796860451327
     },
     {
       "matchId": "LA1_1768251172",
-      "ts": 1796857928320,
-      "date": "09/12 20:12",
-      "dur": "30:58",
-      "win": false,
       "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
+      "champName": "FiddleSticks",
+      "role": "JGL",
+      "win": false,
       "k": 5,
       "d": 5,
       "a": 8,
       "cs": 223,
       "csMin": 7.2,
       "dmg": 20922,
+      "dpm": 676,
       "gold": 12512,
       "vis": 71,
+      "kp": 52.0,
       "items": [
         3135,
         4646,
@@ -2957,26 +1628,27 @@
         2055,
         3330
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "30:58 min",
+      "durationSec": 1858,
+      "date": "09/12 20:12",
+      "ts": 1796857928320
     },
     {
       "matchId": "LA1_1768241266",
-      "ts": 1796854873734,
-      "date": "09/12 19:21",
-      "dur": "39:54",
-      "win": true,
       "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
+      "champName": "FiddleSticks",
+      "role": "JGL",
+      "win": true,
       "k": 7,
       "d": 8,
       "a": 12,
       "cs": 241,
       "csMin": 6.0,
       "dmg": 35827,
+      "dpm": 898,
       "gold": 15293,
       "vis": 111,
+      "kp": 50.0,
       "items": [
         4645,
         2421,
@@ -2986,26 +1658,27 @@
         3135,
         3330
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "39:54 min",
+      "durationSec": 2394,
+      "date": "09/12 19:21",
+      "ts": 1796854873734
     },
     {
       "matchId": "LA1_1768228963",
-      "ts": 1796852462523,
-      "date": "09/12 18:41",
-      "dur": "25:54",
-      "win": true,
       "champId": "Diana",
-      "champ": "Diana",
-      "role": "Mid",
+      "champName": "Diana",
+      "role": "MID",
+      "win": true,
       "k": 7,
       "d": 3,
       "a": 6,
       "cs": 166,
       "csMin": 6.4,
       "dmg": 18891,
+      "dpm": 729,
       "gold": 10646,
       "vis": 49,
+      "kp": 33.3,
       "items": [
         1056,
         4646,
@@ -3015,32 +1688,27 @@
         1058,
         3340
       ],
-      "aliadosSB": [
-        "EMPANADITA",
-        "KAELUXU",
-        "NEWVEDETA"
-      ],
-      "rivalesSB": [
-        "GLIFOS"
-      ]
+      "duration": "25:54 min",
+      "durationSec": 1554,
+      "date": "09/12 18:41",
+      "ts": 1796852462523
     },
     {
       "matchId": "LA1_1768225245",
-      "ts": 1796849319663,
-      "date": "09/12 17:48",
-      "dur": "38:42",
-      "win": false,
       "champId": "Diana",
-      "champ": "Diana",
-      "role": "Jungla",
+      "champName": "Diana",
+      "role": "JGL",
+      "win": false,
       "k": 6,
       "d": 6,
       "a": 7,
       "cs": 296,
       "csMin": 7.6,
       "dmg": 22588,
+      "dpm": 584,
       "gold": 18590,
       "vis": 30,
+      "kp": 50.0,
       "items": [
         2510,
         3157,
@@ -3050,30 +1718,27 @@
         4633,
         3364
       ],
-      "aliadosSB": [
-        "ELBLULOL"
-      ],
-      "rivalesSB": [
-        "ELJOSTIV"
-      ]
+      "duration": "38:42 min",
+      "durationSec": 2322,
+      "date": "09/12 17:48",
+      "ts": 1796849319663
     },
     {
       "matchId": "LA1_1768160179",
-      "ts": 1796804943623,
-      "date": "09/12 05:29",
-      "dur": "31:53",
-      "win": false,
       "champId": "Bard",
-      "champ": "Bard",
-      "role": "Support",
+      "champName": "Bard",
+      "role": "SUP",
+      "win": false,
       "k": 3,
       "d": 10,
       "a": 27,
       "cs": 24,
       "csMin": 0.8,
       "dmg": 13163,
+      "dpm": 413,
       "gold": 10664,
       "vis": 102,
+      "kp": 65.2,
       "items": [
         3190,
         3107,
@@ -3083,26 +1748,27 @@
         3211,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:53 min",
+      "durationSec": 1913,
+      "date": "09/12 05:29",
+      "ts": 1796804943623
     },
     {
       "matchId": "LA1_1768155143",
-      "ts": 1796801365283,
-      "date": "09/12 04:29",
-      "dur": "30:48",
-      "win": false,
       "champId": "LeeSin",
-      "champ": "Lee Sin",
-      "role": "Jungla",
+      "champName": "Lee Sin",
+      "role": "JGL",
+      "win": false,
       "k": 5,
       "d": 4,
       "a": 7,
       "cs": 208,
       "csMin": 6.8,
       "dmg": 13172,
+      "dpm": 428,
       "gold": 11829,
       "vis": 40,
+      "kp": 70.6,
       "items": [
         3071,
         6692,
@@ -3112,30 +1778,27 @@
         3111,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "BENJINK8",
-        "ALITAN",
-        "DASHTROY"
-      ]
+      "duration": "30:48 min",
+      "durationSec": 1848,
+      "date": "09/12 04:29",
+      "ts": 1796801365283
     },
     {
       "matchId": "LA1_1768149137",
-      "ts": 1796798648612,
-      "date": "09/12 03:44",
-      "dur": "31:21",
-      "win": false,
       "champId": "MonkeyKing",
-      "champ": "Wukong",
-      "role": "Jungla",
+      "champName": "Wukong",
+      "role": "JGL",
+      "win": false,
       "k": 8,
       "d": 5,
       "a": 8,
       "cs": 205,
       "csMin": 6.5,
       "dmg": 24711,
+      "dpm": 788,
       "gold": 13845,
       "vis": 47,
+      "kp": 84.2,
       "items": [
         3143,
         3071,
@@ -3145,388 +1808,10 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "EMARLIN_LOL",
-        "BOLAA_7"
-      ]
-    },
-    {
-      "matchId": "LA1_1768134404",
-      "ts": 1796794968264,
-      "date": "09/12 02:42",
-      "dur": "22:33",
-      "win": true,
-      "champId": "Diana",
-      "champ": "Diana",
-      "role": "Jungla",
-      "k": 6,
-      "d": 0,
-      "a": 7,
-      "cs": 214,
-      "csMin": 9.5,
-      "dmg": 16526,
-      "gold": 12073,
-      "vis": 17,
-      "items": [
-        4633,
-        2510,
-        3050,
-        1052,
-        1001,
-        1082,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768114827",
-      "ts": 1796791535112,
-      "date": "09/12 01:45",
-      "dur": "25:06",
-      "win": false,
-      "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
-      "k": 3,
-      "d": 3,
-      "a": 7,
-      "cs": 176,
-      "csMin": 7.0,
-      "dmg": 14560,
-      "gold": 10166,
-      "vis": 60,
-      "items": [
-        4646,
-        4645,
-        2055,
-        3020,
-        1082,
-        4630,
-        3330
-      ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "SKYGIU"
-      ]
-    },
-    {
-      "matchId": "LA1_1768097592",
-      "ts": 1796788066671,
-      "date": "09/12 00:47",
-      "dur": "21:53",
-      "win": true,
-      "champId": "Diana",
-      "champ": "Diana",
-      "role": "Mid",
-      "k": 11,
-      "d": 0,
-      "a": 10,
-      "cs": 201,
-      "csMin": 9.2,
-      "dmg": 26282,
-      "gold": 12812,
-      "vis": 26,
-      "items": [
-        4630,
-        3157,
-        4646,
-        3174,
-        1082,
-        3108,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ZEROMEOW23_",
-        "SUTAD2"
-      ]
-    },
-    {
-      "matchId": "LA1_1768078146",
-      "ts": 1796784543123,
-      "date": "08/12 23:49",
-      "dur": "27:39",
-      "win": true,
-      "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
-      "k": 8,
-      "d": 3,
-      "a": 8,
-      "cs": 189,
-      "csMin": 6.8,
-      "dmg": 20607,
-      "gold": 12238,
-      "vis": 83,
-      "items": [
-        4645,
-        3157,
-        0,
-        3020,
-        4646,
-        0,
-        3330
-      ],
-      "aliadosSB": [
-        "JUANSEGM"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768063481",
-      "ts": 1796782188286,
-      "date": "08/12 23:09",
-      "dur": "25:58",
-      "win": true,
-      "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
-      "k": 6,
-      "d": 3,
-      "a": 5,
-      "cs": 188,
-      "csMin": 7.2,
-      "dmg": 17225,
-      "gold": 11125,
-      "vis": 50,
-      "items": [
-        4646,
-        1082,
-        4630,
-        3020,
-        4645,
-        1026,
-        3330
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768045960",
-      "ts": 1796779178747,
-      "date": "08/12 22:19",
-      "dur": "28:21",
-      "win": true,
-      "champId": "FiddleSticks",
-      "champ": "FiddleSticks",
-      "role": "Jungla",
-      "k": 3,
-      "d": 1,
-      "a": 9,
-      "cs": 213,
-      "csMin": 7.5,
-      "dmg": 15666,
-      "gold": 11697,
-      "vis": 78,
-      "items": [
-        4646,
-        2420,
-        4645,
-        1082,
-        4630,
-        3020,
-        3330
-      ],
-      "aliadosSB": [
-        "DASHTROY"
-      ],
-      "rivalesSB": [
-        "JUANO"
-      ]
-    },
-    {
-      "matchId": "LA1_1767933092",
-      "ts": 1796736150244,
-      "date": "08/12 10:22",
-      "dur": "30:08",
-      "win": true,
-      "champId": "Bard",
-      "champ": "Bard",
-      "role": "Support",
-      "k": 0,
-      "d": 6,
-      "a": 14,
-      "cs": 22,
-      "csMin": 0.7,
-      "dmg": 11901,
-      "gold": 8144,
-      "vis": 104,
-      "items": [
-        2504,
-        1082,
-        3869,
-        3067,
-        3111,
-        1033,
-        3364
-      ],
-      "aliadosSB": [
-        "HANZO_XO",
-        "PEREZ"
-      ],
-      "rivalesSB": [
-        "ILUNSX_"
-      ]
-    },
-    {
-      "matchId": "LA1_1767929225",
-      "ts": 1796733552814,
-      "date": "08/12 09:39",
-      "dur": "30:42",
-      "win": false,
-      "champId": "Vi",
-      "champ": "Vi",
-      "role": "Jungla",
-      "k": 6,
-      "d": 7,
-      "a": 6,
-      "cs": 166,
-      "csMin": 5.4,
-      "dmg": 14800,
-      "gold": 11740,
-      "vis": 32,
-      "items": [
-        3073,
-        3078,
-        3047,
-        3161,
-        0,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ANITALAHUERFANITTA",
-        "HANZO_XO"
-      ]
-    },
-    {
-      "matchId": "LA1_1767924670",
-      "ts": 1796729467255,
-      "date": "08/12 08:31",
-      "dur": "24:27",
-      "win": false,
-      "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
-      "k": 3,
-      "d": 8,
-      "a": 11,
-      "cs": 24,
-      "csMin": 1.0,
-      "dmg": 7490,
-      "gold": 7147,
-      "vis": 77,
-      "items": [
-        3050,
-        3109,
-        3869,
-        3067,
-        2422,
-        1028,
-        3364
-      ],
-      "aliadosSB": [
-        "CHAROLON"
-      ],
-      "rivalesSB": [
-        "RATT"
-      ]
-    },
-    {
-      "matchId": "LA1_1767927478",
-      "ts": 1796727277781,
-      "date": "08/12 07:54",
-      "dur": "15:58",
-      "win": true,
-      "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
-      "k": 2,
-      "d": 1,
-      "a": 10,
-      "cs": 19,
-      "csMin": 1.2,
-      "dmg": 5215,
-      "gold": 5196,
-      "vis": 28,
-      "items": [
-        2422,
-        3050,
-        3869,
-        3067,
-        1029,
-        1006,
-        3364
-      ],
-      "aliadosSB": [
-        "LYONFAKER"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767924369",
-      "ts": 1796724506573,
-      "date": "08/12 07:08",
-      "dur": "27:08",
-      "win": true,
-      "champId": "Diana",
-      "champ": "Diana",
-      "role": "Jungla",
-      "k": 6,
-      "d": 1,
-      "a": 13,
-      "cs": 225,
-      "csMin": 8.3,
-      "dmg": 28556,
-      "gold": 13209,
-      "vis": 18,
-      "items": [
-        4633,
-        2420,
-        3050,
-        1082,
-        2510,
-        3111,
-        3364
-      ],
-      "aliadosSB": [
-        "SHANKS"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767922688",
-      "ts": 1796722269076,
-      "date": "08/12 06:31",
-      "dur": "25:24",
-      "win": true,
-      "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
-      "k": 1,
-      "d": 3,
-      "a": 20,
-      "cs": 18,
-      "csMin": 0.7,
-      "dmg": 9517,
-      "gold": 8062,
-      "vis": 67,
-      "items": [
-        3050,
-        3109,
-        3869,
-        3111,
-        3067,
-        1028,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "KENDALVZ"
-      ]
+      "duration": "31:21 min",
+      "durationSec": 1881,
+      "date": "09/12 03:44",
+      "ts": 1796798648612
     }
   ]
 }

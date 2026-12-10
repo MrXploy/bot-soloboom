@@ -1,6 +1,126 @@
 {
   "streamer": "MISSANTO",
-  "slug": "MISSANTO",
+  "riotId": "MISSANTO#SB6",
+  "region": "LAS",
+  "category": "LOW",
+  "elo": "Oro IV · 0 LP",
+  "games": 69,
+  "wins": 21,
+  "losses": 48,
+  "remakes": 2,
+  "wr": 30.4,
+  "kda": 2.06,
+  "kp": 41.7,
+  "avgKda": {
+    "kills": 2.5,
+    "deaths": 6.2,
+    "assists": 10.3,
+    "label": "2.5 / 6.2 / 10.3"
+  },
+  "economy": {
+    "totalCs": 5016,
+    "avgCs": 72.7,
+    "csPerMin": 2.4,
+    "totalGold": 653343,
+    "avgGold": 9469,
+    "goldPerMin": 314
+  },
+  "combat": {
+    "totalDmg": 764732,
+    "avgDmg": 11083,
+    "dpm": 367,
+    "totalDmgTaken": 1416721,
+    "avgDmgTaken": 20532,
+    "totalMitigated": 1037930,
+    "avgMitigated": 15042,
+    "totalHeal": 75205,
+    "totalShield": 162443,
+    "soloKills": 11,
+    "firstBloods": 7,
+    "fbRate": 10.1,
+    "maxSpree": 20,
+    "multikills": {
+      "double": 11,
+      "triple": 2,
+      "quadra": 0,
+      "penta": 0
+    },
+    "skillshotsHit": 2139,
+    "skillshotsDodged": 2095,
+    "outnumberedKills": 24,
+    "timeDeadSec": 11759,
+    "avgTimeDeadSec": 170
+  },
+  "visionAndObjectives": {
+    "totalVision": 5668,
+    "avgVision": 82.1,
+    "vspm": 2.72,
+    "wardsPlaced": 2280,
+    "wardsKilled": 565,
+    "controlWards": 281,
+    "avgControlWards": 4.1,
+    "towers": 20,
+    "plates": 302,
+    "objDamage": 272014,
+    "avgObjDamage": 3942,
+    "dragons": 4,
+    "barons": 1
+  },
+  "streaksAndSchedule": {
+    "hours": 35,
+    "avgDuration": "30:12 min",
+    "maxDailyHours": 10.1,
+    "maxStreak": 4,
+    "maxLossStreak": 9,
+    "currentStreak": -9,
+    "recentForm": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+    ],
+    "recentWr": 10.0,
+    "nightGames": 14,
+    "nightWr": 28.6,
+    "timeSlots": {
+      "madrugada": 14,
+      "manana": 9,
+      "tarde": 16,
+      "noche": 30
+    }
+  },
+  "roles": [
+    {
+      "role": "SUP",
+      "games": 51,
+      "wins": 17,
+      "wr": 33.3,
+      "pct": 73.9,
+      "kda": 2.2
+    },
+    {
+      "role": "ADC",
+      "games": 17,
+      "wins": 3,
+      "wr": 17.6,
+      "pct": 24.6,
+      "kda": 1.63
+    },
+    {
+      "role": "MID",
+      "games": 1,
+      "wins": 1,
+      "wr": 100.0,
+      "pct": 1.4,
+      "kda": 3.0
+    }
+  ],
   "champions": [
     {
       "id": "Karma",
@@ -16,9 +136,7 @@
       "csMin": 1.3,
       "dpm": 266,
       "gpm": 273,
-      "avgVis": 98.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.38
     },
     {
       "id": "MissFortune",
@@ -34,9 +152,7 @@
       "csMin": 6.0,
       "dpm": 562,
       "gpm": 427,
-      "avgVis": 26.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.94
     },
     {
       "id": "Leona",
@@ -52,9 +168,7 @@
       "csMin": 1.1,
       "dpm": 298,
       "gpm": 277,
-      "avgVis": 104.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.3
     },
     {
       "id": "Lux",
@@ -70,9 +184,7 @@
       "csMin": 1.6,
       "dpm": 498,
       "gpm": 316,
-      "avgVis": 108.6,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.27
     },
     {
       "id": "Lulu",
@@ -88,9 +200,7 @@
       "csMin": 1.1,
       "dpm": 217,
       "gpm": 279,
-      "avgVis": 96.6,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.31
     },
     {
       "id": "Ashe",
@@ -106,9 +216,7 @@
       "csMin": 4.5,
       "dpm": 497,
       "gpm": 346,
-      "avgVis": 48.2,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.55
     },
     {
       "id": "Milio",
@@ -124,9 +232,7 @@
       "csMin": 1.1,
       "dpm": 200,
       "gpm": 285,
-      "avgVis": 95.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.3
     },
     {
       "id": "Mel",
@@ -142,9 +248,7 @@
       "csMin": 5.8,
       "dpm": 552,
       "gpm": 328,
-      "avgVis": 36.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.94
     },
     {
       "id": "Nami",
@@ -160,38 +264,36 @@
       "csMin": 0.9,
       "dpm": 295,
       "gpm": 290,
-      "avgVis": 86.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.77
     }
   ],
   "h2h": [
     {
-      "name": "ARFYSS",
+      "name": "GOD_OF_WAR_2",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "VANGEANCE_LOL",
+      "name": "VANNN_X",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "NIOZ",
+      "name": "EL_NIOZ",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "CHANCHO3000",
+      "name": "SOYCHANCHO3000",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -199,566 +301,35 @@
     {
       "name": "GBSETT",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
-      "name": "QUANTUM",
+      "name": "BUENAQUANTUM",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     }
   ],
-  "riotId": "MISSANTO#SB6",
-  "region": "LAS",
-  "category": "LOW",
-  "elo": "Oro IV · 0 LP",
-  "summary": {
-    "games": 69,
-    "wins": 21,
-    "losses": 48,
-    "remakes": 2,
-    "wr": 30.4,
-    "kda": 2.06,
-    "kp": 41.7,
-    "avgKills": 2.5,
-    "avgDeaths": 6.2,
-    "avgAssists": 10.3,
-    "totalKills": 171,
-    "totalDeaths": 429,
-    "totalAssists": 714,
-    "hoursPlayed": 34.7,
-    "avgDuration": "30:12",
-    "maxWinStreak": 4,
-    "maxLossStreak": 9,
-    "currentStreak": -9,
-    "hours": 34.7,
-    "csPerMin": 2.4,
-    "goldPerMin": 314,
-    "dpm": 367,
-    "avgVision": 82.1,
-    "soloKills": 11,
-    "firstBloods": 7,
-    "quadrakills": 0,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 367,
-    "gpm": 314,
-    "csMin": 2.4,
-    "visMin": 2.72,
-    "dmgTakenMin": 680
-  },
-  "combatAndMultikills": {
-    "doubles": 11,
-    "triples": 2,
-    "quadras": 0,
-    "pentas": 0,
-    "maxKillingSpree": 20,
-    "firstBloods": 7,
-    "soloKills": 11,
-    "outnumberedKills": 24,
-    "skillshotsHit": 2139,
-    "skillshotsDodged": 2095,
-    "totalDamage": 764732,
-    "totalDamageTaken": 1416721,
-    "totalMitigated": 1037930,
-    "totalHealed": 75205,
-    "totalShielded": 162443,
-    "timeDeadSeconds": 11759,
-    "timeDeadFormatted": "3h 15m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 82.1,
-    "wardsPlaced": 2280,
-    "wardsKilled": 565,
-    "pinksBought": 281,
-    "avgPinks": 4.1,
-    "towersDestroyed": 20,
-    "platesTaken": 302,
-    "objectiveDamage": 272014,
-    "dragons": 4,
-    "barons": 1
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 21,
-      "champ": "Miss Fortune",
-      "kda": "21/3/7",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 52879,
-      "champ": "Miss Fortune",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 262,
-      "csMin": 5.9,
-      "champ": "Miss Fortune",
-      "win": true
-    },
-    "mostVisionGame": {
-      "val": 174,
-      "champ": "Karma",
-      "win": false
-    },
-    "longestGame": {
-      "duration": "47:19",
-      "champ": "Leona",
-      "win": true
-    },
-    "fastestWin": {
-      "duration": "18:43",
-      "champ": "Karma"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 9,
-    "uniqueWithWin": 7,
-    "championsWithWinList": [
-      "Karma",
-      "Miss Fortune",
-      "Leona",
-      "Lux",
-      "Lulu",
-      "Milio",
-      "Mel"
-    ],
-    "championsNoWinList": [
-      "Ashe",
-      "Nami"
-    ],
-    "allChampions": [
-      {
-        "id": "Karma",
-        "name": "Karma",
-        "games": 20,
-        "wins": 7,
-        "losses": 13,
-        "wr": 35.0,
-        "kda": 2.11,
-        "avgK": 0.8,
-        "avgD": 5.6,
-        "avgA": 11.0,
-        "csMin": 1.3,
-        "dpm": 266,
-        "gpm": 273,
-        "avgVis": 98.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "MissFortune",
-        "name": "Miss Fortune",
-        "games": 13,
-        "wins": 3,
-        "losses": 10,
-        "wr": 23.1,
-        "kda": 1.67,
-        "avgK": 5.3,
-        "avgD": 6.0,
-        "avgA": 4.7,
-        "csMin": 6.0,
-        "dpm": 562,
-        "gpm": 427,
-        "avgVis": 26.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Leona",
-        "name": "Leona",
-        "games": 13,
-        "wins": 3,
-        "losses": 10,
-        "wr": 23.1,
-        "kda": 2.28,
-        "avgK": 1.8,
-        "avgD": 6.3,
-        "avgA": 12.6,
-        "csMin": 1.1,
-        "dpm": 298,
-        "gpm": 277,
-        "avgVis": 104.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Lux",
-        "name": "Lux",
-        "games": 7,
-        "wins": 4,
-        "losses": 3,
-        "wr": 57.1,
-        "kda": 2.16,
-        "avgK": 3.7,
-        "avgD": 8.3,
-        "avgA": 14.1,
-        "csMin": 1.6,
-        "dpm": 498,
-        "gpm": 316,
-        "avgVis": 108.6,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Lulu",
-        "name": "Lulu",
-        "games": 7,
-        "wins": 2,
-        "losses": 5,
-        "wr": 28.6,
-        "kda": 2.25,
-        "avgK": 1.1,
-        "avgD": 5.7,
-        "avgA": 11.7,
-        "csMin": 1.1,
-        "dpm": 217,
-        "gpm": 279,
-        "avgVis": 96.6,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Ashe",
-        "name": "Ashe",
-        "games": 5,
-        "wins": 0,
-        "losses": 5,
-        "wr": 0.0,
-        "kda": 1.83,
-        "avgK": 3.8,
-        "avgD": 7.2,
-        "avgA": 9.4,
-        "csMin": 4.5,
-        "dpm": 497,
-        "gpm": 346,
-        "avgVis": 48.2,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Milio",
-        "name": "Milio",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0,
-        "kda": 1.92,
-        "avgK": 0.5,
-        "avgD": 6.5,
-        "avgA": 12.0,
-        "csMin": 1.1,
-        "dpm": 200,
-        "gpm": 285,
-        "avgVis": 95.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Mel",
-        "name": "Mel",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 3.0,
-        "avgK": 5.0,
-        "avgD": 4.0,
-        "avgA": 7.0,
-        "csMin": 5.8,
-        "dpm": 552,
-        "gpm": 328,
-        "avgVis": 36.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nami",
-        "name": "Nami",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 2.33,
-        "avgK": 4.0,
-        "avgD": 6.0,
-        "avgA": 10.0,
-        "csMin": 0.9,
-        "dpm": 295,
-        "gpm": 290,
-        "avgVis": 86.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Support",
-      "games": 51,
-      "pct": 73.9,
-      "wins": 17,
-      "losses": 34,
-      "wr": 33.3,
-      "kda": 2.2
-    },
-    {
-      "role": "ADC",
-      "games": 17,
-      "pct": 24.6,
-      "wins": 3,
-      "losses": 14,
-      "wr": 17.6,
-      "kda": 1.63
-    },
-    {
-      "role": "Mid",
-      "games": 1,
-      "pct": 1.4,
-      "wins": 1,
-      "losses": 0,
-      "wr": 100.0,
-      "kda": 3.0
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "GBSETT",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "QUANTUM",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "ARFYSS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "VANGEANCE_LOL",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "NIOZ",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CHANCHO3000",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 11,
-        "wins": 2,
-        "losses": 9,
-        "hours": 5.1
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 15,
-        "wins": 7,
-        "losses": 8,
-        "hours": 7.9
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 16,
-        "wins": 7,
-        "losses": 9,
-        "hours": 8.2
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 20,
-        "wins": 5,
-        "losses": 15,
-        "hours": 10.1
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 4,
-        "wins": 0,
-        "losses": 4,
-        "hours": 1.9
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 3,
-        "wins": 0,
-        "losses": 3,
-        "hours": 1.5
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 4,
-        "wins": 1
-      },
-      {
-        "hour": 1,
-        "games": 3,
-        "wins": 2
-      },
-      {
-        "hour": 2,
-        "games": 3,
-        "wins": 1
-      },
-      {
-        "hour": 3,
-        "games": 3,
-        "wins": 0
-      },
-      {
-        "hour": 4,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 7,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 8,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 9,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 10,
-        "games": 4,
-        "wins": 1
-      },
-      {
-        "hour": 11,
-        "games": 3,
-        "wins": 2
-      },
-      {
-        "hour": 12,
-        "games": 3,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 2,
-        "wins": 0
-      },
-      {
-        "hour": 14,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 16,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 17,
-        "games": 6,
-        "wins": 3
-      },
-      {
-        "hour": 18,
-        "games": 5,
-        "wins": 3
-      },
-      {
-        "hour": 19,
-        "games": 4,
-        "wins": 0
-      },
-      {
-        "hour": 20,
-        "games": 7,
-        "wins": 1
-      },
-      {
-        "hour": 21,
-        "games": 4,
-        "wins": 2
-      },
-      {
-        "hour": 22,
-        "games": 6,
-        "wins": 2
-      },
-      {
-        "hour": 23,
-        "games": 4,
-        "wins": 0
-      }
-    ]
-  },
   "recentMatches": [
     {
       "matchId": "LA2_1643211998",
-      "ts": 1796862454934,
-      "date": "09/12 21:27",
-      "dur": "21:48",
-      "win": false,
       "champId": "MissFortune",
-      "champ": "Miss Fortune",
+      "champName": "Miss Fortune",
       "role": "ADC",
+      "win": false,
       "k": 5,
       "d": 6,
       "a": 1,
       "cs": 161,
       "csMin": 7.4,
       "dmg": 8193,
+      "dpm": 376,
       "gold": 10215,
       "vis": 23,
+      "kp": 54.5,
       "items": [
         3031,
         6676,
@@ -768,26 +339,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "21:48 min",
+      "durationSec": 1308,
+      "date": "09/12 21:27",
+      "ts": 1796862454934
     },
     {
       "matchId": "LA2_1643202185",
-      "ts": 1796859530928,
-      "date": "09/12 20:38",
-      "dur": "42:54",
-      "win": false,
       "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 8,
       "a": 17,
       "cs": 44,
       "csMin": 1.0,
       "dmg": 12599,
+      "dpm": 294,
       "gold": 10400,
       "vis": 174,
+      "kp": 47.4,
       "items": [
         3871,
         3158,
@@ -797,26 +369,27 @@
         3114,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "42:54 min",
+      "durationSec": 2574,
+      "date": "09/12 20:38",
+      "ts": 1796859530928
     },
     {
       "matchId": "LA2_1643192683",
-      "ts": 1796857831978,
-      "date": "09/12 20:10",
-      "dur": "22:42",
-      "win": false,
       "champId": "Lulu",
-      "champ": "Lulu",
-      "role": "Support",
+      "champName": "Lulu",
+      "role": "SUP",
+      "win": false,
       "k": 3,
       "d": 6,
       "a": 7,
       "cs": 33,
       "csMin": 1.5,
       "dmg": 5851,
+      "dpm": 258,
       "gold": 7464,
       "vis": 56,
+      "kp": 43.5,
       "items": [
         3871,
         2065,
@@ -826,26 +399,27 @@
         1052,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "22:42 min",
+      "durationSec": 1362,
+      "date": "09/12 20:10",
+      "ts": 1796857831978
     },
     {
       "matchId": "LA2_1642133140",
-      "ts": 1796514263326,
-      "date": "05/12 20:44",
-      "dur": "24:51",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 6,
       "a": 13,
       "cs": 29,
       "csMin": 1.2,
       "dmg": 7647,
+      "dpm": 308,
       "gold": 6487,
       "vis": 59,
+      "kp": 77.8,
       "items": [
         3876,
         3190,
@@ -855,26 +429,27 @@
         1031,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:51 min",
+      "durationSec": 1491,
+      "date": "05/12 20:44",
+      "ts": 1796514263326
     },
     {
       "matchId": "LA2_1642124014",
-      "ts": 1796511713040,
-      "date": "05/12 20:01",
-      "dur": "38:08",
-      "win": false,
       "champId": "Ashe",
-      "champ": "Ashe",
-      "role": "Support",
+      "champName": "Ashe",
+      "role": "SUP",
+      "win": false,
       "k": 2,
       "d": 5,
       "a": 16,
       "cs": 51,
       "csMin": 1.3,
       "dmg": 22256,
+      "dpm": 584,
       "gold": 11186,
       "vis": 135,
+      "kp": 47.4,
       "items": [
         3871,
         3118,
@@ -884,26 +459,27 @@
         2508,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "38:08 min",
+      "durationSec": 2288,
+      "date": "05/12 20:01",
+      "ts": 1796511713040
     },
     {
       "matchId": "LA2_1642111796",
-      "ts": 1796509767897,
-      "date": "05/12 19:29",
-      "dur": "26:15",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 8,
       "a": 0,
       "cs": 20,
       "csMin": 0.8,
       "dmg": 4575,
+      "dpm": 174,
       "gold": 5679,
       "vis": 81,
+      "kp": 0.0,
       "items": [
         3876,
         3190,
@@ -913,26 +489,27 @@
         3076,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:15 min",
+      "durationSec": 1575,
+      "date": "05/12 19:29",
+      "ts": 1796509767897
     },
     {
       "matchId": "LA2_1642106379",
-      "ts": 1796507810245,
-      "date": "05/12 18:56",
-      "dur": "25:47",
-      "win": false,
       "champId": "Milio",
-      "champ": "Milio",
-      "role": "Support",
+      "champName": "Milio",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 7,
       "a": 7,
       "cs": 38,
       "csMin": 1.5,
       "dmg": 5515,
+      "dpm": 214,
       "gold": 6446,
       "vis": 73,
+      "kp": 33.3,
       "items": [
         3870,
         6620,
@@ -942,26 +519,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:47 min",
+      "durationSec": 1547,
+      "date": "05/12 18:56",
+      "ts": 1796507810245
     },
     {
       "matchId": "LA2_1641624695",
-      "ts": 1796328597099,
-      "date": "03/12 17:09",
-      "dur": "39:11",
-      "win": false,
       "champId": "MissFortune",
-      "champ": "Miss Fortune",
+      "champName": "Miss Fortune",
       "role": "ADC",
+      "win": false,
       "k": 6,
       "d": 6,
       "a": 9,
       "cs": 245,
       "csMin": 6.3,
       "dmg": 23646,
+      "dpm": 603,
       "gold": 16687,
       "vis": 57,
+      "kp": 36.6,
       "items": [
         2019,
         3036,
@@ -971,26 +549,27 @@
         1038,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "39:11 min",
+      "durationSec": 2351,
+      "date": "03/12 17:09",
+      "ts": 1796328597099
     },
     {
       "matchId": "LA2_1641617786",
-      "ts": 1796326652422,
-      "date": "03/12 16:37",
-      "dur": "26:57",
-      "win": false,
       "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 3,
       "a": 12,
       "cs": 39,
       "csMin": 1.4,
       "dmg": 9233,
+      "dpm": 343,
       "gold": 7767,
       "vis": 77,
+      "kp": 59.1,
       "items": [
         3871,
         3158,
@@ -1000,26 +579,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:57 min",
+      "durationSec": 1617,
+      "date": "03/12 16:37",
+      "ts": 1796326652422
     },
     {
       "matchId": "LA2_1641613448",
-      "ts": 1796324161266,
-      "date": "03/12 15:56",
-      "dur": "35:45",
-      "win": true,
       "champId": "Lux",
-      "champ": "Lux",
-      "role": "Support",
+      "champName": "Lux",
+      "role": "SUP",
+      "win": true,
       "k": 4,
       "d": 6,
       "a": 16,
       "cs": 57,
       "csMin": 1.6,
       "dmg": 19053,
+      "dpm": 533,
       "gold": 11841,
       "vis": 133,
+      "kp": 54.1,
       "items": [
         3871,
         6655,
@@ -1029,26 +609,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "35:45 min",
+      "durationSec": 2145,
+      "date": "03/12 15:56",
+      "ts": 1796324161266
     },
     {
       "matchId": "LA2_1641606612",
-      "ts": 1796322217209,
-      "date": "03/12 15:23",
-      "dur": "26:44",
-      "win": false,
       "champId": "MissFortune",
-      "champ": "Miss Fortune",
+      "champName": "Miss Fortune",
       "role": "ADC",
+      "win": false,
       "k": 2,
       "d": 8,
       "a": 4,
       "cs": 168,
       "csMin": 6.3,
       "dmg": 11880,
+      "dpm": 444,
       "gold": 10494,
       "vis": 15,
+      "kp": 31.6,
       "items": [
         1086,
         6676,
@@ -1058,26 +639,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:44 min",
+      "durationSec": 1604,
+      "date": "03/12 15:23",
+      "ts": 1796322217209
     },
     {
       "matchId": "LA2_1641603040",
-      "ts": 1796318560700,
-      "date": "03/12 14:22",
-      "dur": "35:55",
-      "win": false,
       "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 12,
       "a": 9,
       "cs": 34,
       "csMin": 0.9,
       "dmg": 6145,
+      "dpm": 171,
       "gold": 8570,
       "vis": 121,
+      "kp": 34.6,
       "items": [
         3876,
         3158,
@@ -1087,26 +669,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "35:55 min",
+      "durationSec": 2155,
+      "date": "03/12 14:22",
+      "ts": 1796318560700
     },
     {
       "matchId": "LA2_1641588945",
-      "ts": 1796315387085,
-      "date": "03/12 13:29",
-      "dur": "30:46",
-      "win": false,
       "champId": "Lux",
-      "champ": "Lux",
-      "role": "Support",
+      "champName": "Lux",
+      "role": "SUP",
+      "win": false,
       "k": 3,
       "d": 6,
       "a": 6,
       "cs": 66,
       "csMin": 2.1,
       "dmg": 14668,
+      "dpm": 477,
       "gold": 9757,
       "vis": 91,
+      "kp": 37.5,
       "items": [
         3871,
         3020,
@@ -1116,26 +699,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "30:46 min",
+      "durationSec": 1846,
+      "date": "03/12 13:29",
+      "ts": 1796315387085
     },
     {
       "matchId": "LA2_1641588114",
-      "ts": 1796312723284,
-      "date": "03/12 12:45",
-      "dur": "34:41",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 2,
       "d": 4,
       "a": 8,
       "cs": 38,
       "csMin": 1.1,
       "dmg": 8085,
+      "dpm": 233,
       "gold": 8856,
       "vis": 130,
+      "kp": 34.5,
       "items": [
         3876,
         3190,
@@ -1145,26 +729,27 @@
         1033,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:41 min",
+      "durationSec": 2081,
+      "date": "03/12 12:45",
+      "ts": 1796312723284
     },
     {
       "matchId": "LA2_1641583606",
-      "ts": 1796311301058,
-      "date": "03/12 12:21",
-      "dur": "19:21",
-      "win": false,
       "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 1,
       "a": 4,
       "cs": 28,
       "csMin": 1.4,
       "dmg": 4455,
+      "dpm": 230,
       "gold": 4770,
       "vis": 51,
+      "kp": 80.0,
       "items": [
         3871,
         6617,
@@ -1174,26 +759,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "19:21 min",
+      "durationSec": 1161,
+      "date": "03/12 12:21",
+      "ts": 1796311301058
     },
     {
       "matchId": "LA2_1641577938",
-      "ts": 1796308902150,
-      "date": "03/12 11:41",
-      "dur": "34:15",
-      "win": false,
       "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 4,
       "a": 7,
       "cs": 52,
       "csMin": 1.5,
       "dmg": 5133,
+      "dpm": 150,
       "gold": 8621,
       "vis": 126,
+      "kp": 26.9,
       "items": [
         3871,
         3158,
@@ -1203,26 +789,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:15 min",
+      "durationSec": 2055,
+      "date": "03/12 11:41",
+      "ts": 1796308902150
     },
     {
       "matchId": "LA2_1641580024",
-      "ts": 1796306227250,
-      "date": "03/12 10:57",
-      "dur": "38:21",
-      "win": true,
       "champId": "Mel",
-      "champ": "Mel",
-      "role": "Mid",
+      "champName": "Mel",
+      "role": "MID",
+      "win": true,
       "k": 5,
       "d": 4,
       "a": 7,
       "cs": 222,
       "csMin": 5.8,
       "dmg": 21184,
+      "dpm": 552,
       "gold": 12578,
       "vis": 36,
+      "kp": 25.5,
       "items": [
         1056,
         3157,
@@ -1232,26 +819,27 @@
         2508,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "38:21 min",
+      "durationSec": 2301,
+      "date": "03/12 10:57",
+      "ts": 1796306227250
     },
     {
       "matchId": "LA2_1641572951",
-      "ts": 1796304316054,
-      "date": "03/12 10:25",
-      "dur": "24:52",
-      "win": false,
       "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 7,
       "a": 5,
       "cs": 42,
       "csMin": 1.7,
       "dmg": 4906,
+      "dpm": 197,
       "gold": 6097,
       "vis": 70,
+      "kp": 37.5,
       "items": [
         3871,
         3158,
@@ -1261,26 +849,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:52 min",
+      "durationSec": 1492,
+      "date": "03/12 10:25",
+      "ts": 1796304316054
     },
     {
       "matchId": "LA2_1641573504",
-      "ts": 1796301689741,
-      "date": "03/12 09:41",
-      "dur": "38:03",
-      "win": true,
       "champId": "Lulu",
-      "champ": "Lulu",
-      "role": "Support",
+      "champName": "Lulu",
+      "role": "SUP",
+      "win": true,
       "k": 1,
       "d": 8,
       "a": 19,
       "cs": 38,
       "csMin": 1.0,
       "dmg": 9900,
+      "dpm": 260,
       "gold": 11050,
       "vis": 144,
+      "kp": 41.7,
       "items": [
         3871,
         2065,
@@ -1290,26 +879,27 @@
         3504,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "38:03 min",
+      "durationSec": 2283,
+      "date": "03/12 09:41",
+      "ts": 1796301689741
     },
     {
       "matchId": "LA2_1641556856",
-      "ts": 1796282538612,
-      "date": "03/12 04:22",
-      "dur": "27:10",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 3,
       "d": 7,
       "a": 10,
       "cs": 26,
       "csMin": 1.0,
       "dmg": 7730,
+      "dpm": 285,
       "gold": 7959,
       "vis": 80,
+      "kp": 52.0,
       "items": [
         3876,
         3190,
@@ -1319,298 +909,10 @@
         1006,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641561192",
-      "ts": 1796280583579,
-      "date": "03/12 03:49",
-      "dur": "21:52",
-      "win": false,
-      "champId": "MissFortune",
-      "champ": "Miss Fortune",
-      "role": "ADC",
-      "k": 0,
-      "d": 4,
-      "a": 0,
-      "cs": 136,
-      "csMin": 6.2,
-      "dmg": 1765,
-      "gold": 6836,
-      "vis": 16,
-      "items": [
-        6672,
-        6670,
-        1036,
-        1036,
-        0,
-        0,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641550961",
-      "ts": 1796278726538,
-      "date": "03/12 03:18",
-      "dur": "21:35",
-      "win": false,
-      "champId": "MissFortune",
-      "champ": "Miss Fortune",
-      "role": "ADC",
-      "k": 0,
-      "d": 13,
-      "a": 1,
-      "cs": 94,
-      "csMin": 4.4,
-      "dmg": 5074,
-      "gold": 5914,
-      "vis": 14,
-      "items": [
-        1086,
-        6672,
-        1036,
-        1018,
-        0,
-        0,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641553095",
-      "ts": 1796276571818,
-      "date": "03/12 02:42",
-      "dur": "27:10",
-      "win": false,
-      "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
-      "k": 0,
-      "d": 6,
-      "a": 4,
-      "cs": 34,
-      "csMin": 1.3,
-      "dmg": 5021,
-      "gold": 6110,
-      "vis": 89,
-      "items": [
-        3871,
-        3158,
-        6617,
-        6620,
-        0,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641547022",
-      "ts": 1796274351738,
-      "date": "03/12 02:05",
-      "dur": "31:15",
-      "win": false,
-      "champId": "Lulu",
-      "champ": "Lulu",
-      "role": "Support",
-      "k": 0,
-      "d": 3,
-      "a": 3,
-      "cs": 47,
-      "csMin": 1.5,
-      "dmg": 2267,
-      "gold": 7030,
-      "vis": 117,
-      "items": [
-        3871,
-        2065,
-        3222,
-        3158,
-        2022,
-        1004,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641533611",
-      "ts": 1796271637982,
-      "date": "03/12 01:20",
-      "dur": "32:01",
-      "win": true,
-      "champId": "Milio",
-      "champ": "Milio",
-      "role": "Support",
-      "k": 1,
-      "d": 6,
-      "a": 17,
-      "cs": 27,
-      "csMin": 0.8,
-      "dmg": 6020,
-      "gold": 10023,
-      "vis": 118,
-      "items": [
-        3871,
-        2065,
-        3158,
-        6617,
-        6620,
-        1028,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641524938",
-      "ts": 1796269664759,
-      "date": "03/12 00:47",
-      "dur": "25:19",
-      "win": false,
-      "champId": "Ashe",
-      "champ": "Ashe",
-      "role": "ADC",
-      "k": 3,
-      "d": 7,
-      "a": 4,
-      "cs": 114,
-      "csMin": 4.5,
-      "dmg": 10098,
-      "gold": 7866,
-      "vis": 27,
-      "items": [
-        2523,
-        3046,
-        2010,
-        1036,
-        0,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641509866",
-      "ts": 1796267139361,
-      "date": "03/12 00:05",
-      "dur": "33:55",
-      "win": true,
-      "champId": "Lux",
-      "champ": "Lux",
-      "role": "Support",
-      "k": 3,
-      "d": 8,
-      "a": 19,
-      "cs": 71,
-      "csMin": 2.1,
-      "dmg": 16870,
-      "gold": 10574,
-      "vis": 123,
-      "items": [
-        3871,
-        6655,
-        3020,
-        4646,
-        3802,
-        1026,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641500473",
-      "ts": 1796264931029,
-      "date": "02/12 23:28",
-      "dur": "31:54",
-      "win": false,
-      "champId": "Karma",
-      "champ": "Karma",
-      "role": "Support",
-      "k": 1,
-      "d": 9,
-      "a": 11,
-      "cs": 41,
-      "csMin": 1.3,
-      "dmg": 8027,
-      "gold": 8594,
-      "vis": 136,
-      "items": [
-        3871,
-        3158,
-        6617,
-        6620,
-        1027,
-        3067,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641482820",
-      "ts": 1796262296084,
-      "date": "02/12 22:44",
-      "dur": "30:18",
-      "win": false,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 1,
-      "d": 5,
-      "a": 17,
-      "cs": 29,
-      "csMin": 1.0,
-      "dmg": 11875,
-      "gold": 8277,
-      "vis": 94,
-      "items": [
-        3876,
-        3190,
-        3111,
-        3075,
-        3211,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641471468",
-      "ts": 1796259656078,
-      "date": "02/12 22:00",
-      "dur": "37:57",
-      "win": false,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 1,
-      "d": 11,
-      "a": 21,
-      "cs": 40,
-      "csMin": 1.1,
-      "dmg": 12829,
-      "gold": 10324,
-      "vis": 127,
-      "items": [
-        3876,
-        3190,
-        3111,
-        3075,
-        2504,
-        1028,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:10 min",
+      "durationSec": 1630,
+      "date": "03/12 04:22",
+      "ts": 1796282538612
     }
   ]
 }

@@ -1,24 +1,150 @@
 {
   "streamer": "CARESAPO",
-  "slug": "CARESAPO",
+  "riotId": "BesoArcoiris#SB6",
+  "region": "LAN",
+  "category": "MID",
+  "elo": "Diamante III · 10 LP",
+  "games": 103,
+  "wins": 64,
+  "losses": 39,
+  "remakes": 5,
+  "wr": 62.1,
+  "kda": 1.7,
+  "kp": 36.5,
+  "avgKda": {
+    "kills": 8.6,
+    "deaths": 6.7,
+    "assists": 2.7,
+    "label": "8.6 / 6.7 / 2.7"
+  },
+  "economy": {
+    "totalCs": 27145,
+    "avgCs": 263.5,
+    "csPerMin": 8.7,
+    "totalGold": 1574655,
+    "avgGold": 15288,
+    "goldPerMin": 502
+  },
+  "combat": {
+    "totalDmg": 3811131,
+    "avgDmg": 37001,
+    "dpm": 1215,
+    "totalDmgTaken": 2251611,
+    "avgDmgTaken": 21860,
+    "totalMitigated": 1000515,
+    "avgMitigated": 9714,
+    "totalHeal": 0,
+    "totalShield": 0,
+    "soloKills": 618,
+    "firstBloods": 23,
+    "fbRate": 22.3,
+    "maxSpree": 9,
+    "multikills": {
+      "double": 91,
+      "triple": 12,
+      "quadra": 1,
+      "penta": 0
+    },
+    "skillshotsHit": 6283,
+    "skillshotsDodged": 1674,
+    "outnumberedKills": 292,
+    "timeDeadSec": 25105,
+    "avgTimeDeadSec": 244
+  },
+  "visionAndObjectives": {
+    "totalVision": 1845,
+    "avgVision": 17.9,
+    "vspm": 0.59,
+    "wardsPlaced": 986,
+    "wardsKilled": 98,
+    "controlWards": 2,
+    "avgControlWards": 0.0,
+    "towers": 312,
+    "plates": 1407,
+    "objDamage": 4150869,
+    "avgObjDamage": 40300,
+    "dragons": 33,
+    "barons": 84
+  },
+  "streaksAndSchedule": {
+    "hours": 52,
+    "avgDuration": "30:27 min",
+    "maxDailyHours": 9.4,
+    "maxStreak": 14,
+    "maxLossStreak": 4,
+    "currentStreak": 2,
+    "recentForm": [
+      "W",
+      "L",
+      "L",
+      "L",
+      "L",
+      "W",
+      "W",
+      "L",
+      "W",
+      "W"
+    ],
+    "recentWr": 50.0,
+    "nightGames": 32,
+    "nightWr": 75.0,
+    "timeSlots": {
+      "madrugada": 32,
+      "manana": 0,
+      "tarde": 12,
+      "noche": 59
+    }
+  },
+  "roles": [
+    {
+      "role": "TOP",
+      "games": 95,
+      "wins": 59,
+      "wr": 62.1,
+      "pct": 92.2,
+      "kda": 1.69
+    },
+    {
+      "role": "MID",
+      "games": 6,
+      "wins": 4,
+      "wr": 66.7,
+      "pct": 5.8,
+      "kda": 1.92
+    },
+    {
+      "role": "SUP",
+      "games": 1,
+      "wins": 1,
+      "wr": 100.0,
+      "pct": 1.0,
+      "kda": 4.75
+    },
+    {
+      "role": "ADC",
+      "games": 1,
+      "wins": 0,
+      "wr": 0.0,
+      "pct": 1.0,
+      "kda": 0.58
+    }
+  ],
   "champions": [
     {
       "id": "Heimerdinger",
       "name": "Heimerdinger",
-      "games": 98,
-      "wins": 61,
+      "games": 99,
+      "wins": 62,
       "losses": 37,
-      "wr": 62.2,
-      "kda": 1.74,
+      "wr": 62.6,
+      "kda": 1.73,
       "avgK": 8.9,
       "avgD": 6.7,
       "avgA": 2.7,
       "csMin": 8.7,
-      "dpm": 1239,
+      "dpm": 1242,
       "gpm": 506,
-      "avgVis": 18.0,
-      "quadras": 1,
-      "pentas": 0
+      "vspm": 0.59
     },
     {
       "id": "Malzahar",
@@ -34,9 +160,7 @@
       "csMin": 9.8,
       "dpm": 558,
       "gpm": 442,
-      "avgVis": 19.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.73
     },
     {
       "id": "Quinn",
@@ -52,9 +176,7 @@
       "csMin": 6.2,
       "dpm": 322,
       "gpm": 326,
-      "avgVis": 13.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.4
     },
     {
       "id": "Gnar",
@@ -70,150 +192,148 @@
       "csMin": 6.3,
       "dpm": 285,
       "gpm": 279,
-      "avgVis": 12.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.57
     }
   ],
   "h2h": [
     {
       "name": "JUANEIROTV",
+      "w": 2,
+      "l": 1,
       "games": 3,
-      "wins": 2,
-      "losses": 1,
       "wr": 66.7
     },
     {
       "name": "ARCDOW",
+      "w": 1,
+      "l": 1,
       "games": 2,
-      "wins": 1,
-      "losses": 1,
       "wr": 50.0
     },
     {
       "name": "MASORCO",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "MAIQUIYO",
+      "name": "MAIQUITODANIEI",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "MELODIASTTV",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "SOYMAMUU",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "ALESS",
+      "name": "LINK_ALESS",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "FRANEX",
+      "name": "1FRANEX",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "SWEEHO",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "QWERMIGUEL",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "ELEMENTVPS",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "PASTELERO_YUUTA",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "PAPAY1TA",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "MELOJOS",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "DANYMARSHALL",
+      "name": "DANY_MARSHAL",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "RIFTSIDERICKY",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "CHAROLON",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "ATTIS_ACKERMAN",
+      "name": "ATTIS_1",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "ALIENCITOCAT",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "EJAY",
+      "name": "EAUQUE",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -221,767 +341,135 @@
     {
       "name": "MAWUF",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "CHIKOFLAMER",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "STEPZ2",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "GODLESGG",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "FORTYONE",
+      "name": "FORTYONEVAYNE",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "PROTEGOD",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "VALKIRIAN",
+      "name": "VALKIRIAN_LOL",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "FRANEX",
+      "name": "1FRANEX",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "BARRERA",
+      "name": "GRANBARRERA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "AZRAEL_V",
+      "name": "AZRAELVHOUSE",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "NARCKGAMER05-MLOCOX",
+      "name": "NARCKGAMER05",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "MASORCO",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     }
   ],
-  "riotId": "BesoArcoiris#SB6",
-  "region": "LAN",
-  "category": "MID",
-  "elo": "Diamante IV · 80 LP",
-  "summary": {
-    "games": 102,
-    "wins": 63,
-    "losses": 39,
-    "remakes": 5,
-    "wr": 61.8,
-    "kda": 1.71,
-    "kp": 36.5,
-    "avgKills": 8.6,
-    "avgDeaths": 6.6,
-    "avgAssists": 2.7,
-    "totalKills": 879,
-    "totalDeaths": 677,
-    "totalAssists": 278,
-    "hoursPlayed": 51.7,
-    "avgDuration": "30:25",
-    "maxWinStreak": 14,
-    "maxLossStreak": 4,
-    "currentStreak": 1,
-    "hours": 51.7,
-    "csPerMin": 8.6,
-    "goldPerMin": 502,
-    "dpm": 1212,
-    "avgVision": 17.9,
-    "soloKills": 611,
-    "firstBloods": 23,
-    "quadrakills": 1,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 1212,
-    "gpm": 502,
-    "csMin": 8.6,
-    "visMin": 0.59,
-    "dmgTakenMin": 716
-  },
-  "combatAndMultikills": {
-    "doubles": 90,
-    "triples": 11,
-    "quadras": 1,
-    "pentas": 0,
-    "maxKillingSpree": 9,
-    "firstBloods": 23,
-    "soloKills": 611,
-    "outnumberedKills": 287,
-    "skillshotsHit": 6193,
-    "skillshotsDodged": 1669,
-    "totalDamage": 3759621,
-    "totalDamageTaken": 2221439,
-    "totalMitigated": 986387,
-    "totalHealed": 0,
-    "totalShielded": 0,
-    "timeDeadSeconds": 24720,
-    "timeDeadFormatted": "6h 52m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 17.9,
-    "wardsPlaced": 975,
-    "wardsKilled": 98,
-    "pinksBought": 2,
-    "avgPinks": 0.0,
-    "towersDestroyed": 308,
-    "platesTaken": 1393,
-    "objectiveDamage": 4102777,
-    "dragons": 33,
-    "barons": 82
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 26,
-      "champ": "Heimerdinger",
-      "kda": "26/14/3",
-      "win": false
-    },
-    "mostDamageGame": {
-      "val": 105395,
-      "champ": "Heimerdinger",
-      "win": false
-    },
-    "mostCsGame": {
-      "val": 434,
-      "csMin": 9.3,
-      "champ": "Heimerdinger",
-      "win": false
-    },
-    "mostVisionGame": {
-      "val": 38,
-      "champ": "Heimerdinger",
-      "win": true
-    },
-    "longestGame": {
-      "duration": "46:29",
-      "champ": "Heimerdinger",
-      "win": false
-    },
-    "fastestWin": {
-      "duration": "15:14",
-      "champ": "Heimerdinger"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 4,
-    "uniqueWithWin": 3,
-    "championsWithWinList": [
-      "Heimerdinger",
-      "Malzahar",
-      "Quinn"
-    ],
-    "championsNoWinList": [
-      "Gnar"
-    ],
-    "allChampions": [
-      {
-        "id": "Heimerdinger",
-        "name": "Heimerdinger",
-        "games": 98,
-        "wins": 61,
-        "losses": 37,
-        "wr": 62.2,
-        "kda": 1.74,
-        "avgK": 8.9,
-        "avgD": 6.7,
-        "avgA": 2.7,
-        "csMin": 8.7,
-        "dpm": 1239,
-        "gpm": 506,
-        "avgVis": 18.0,
-        "quadras": 1,
-        "pentas": 0
-      },
-      {
-        "id": "Malzahar",
-        "name": "Malzahar",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0,
-        "kda": 0.92,
-        "avgK": 2.0,
-        "avgD": 6.0,
-        "avgA": 3.5,
-        "csMin": 9.8,
-        "dpm": 558,
-        "gpm": 442,
-        "avgVis": 19.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Quinn",
-        "name": "Quinn",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 0.62,
-        "avgK": 0.0,
-        "avgD": 8.0,
-        "avgA": 5.0,
-        "csMin": 6.2,
-        "dpm": 322,
-        "gpm": 326,
-        "avgVis": 13.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Gnar",
-        "name": "Gnar",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.5,
-        "avgK": 1.0,
-        "avgD": 4.0,
-        "avgA": 1.0,
-        "csMin": 6.3,
-        "dpm": 285,
-        "gpm": 279,
-        "avgVis": 12.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Top",
-      "games": 94,
-      "pct": 92.2,
-      "wins": 58,
-      "losses": 36,
-      "wr": 61.7,
-      "kda": 1.7
-    },
-    {
-      "role": "Mid",
-      "games": 6,
-      "pct": 5.9,
-      "wins": 4,
-      "losses": 2,
-      "wr": 66.7,
-      "kda": 1.92
-    },
-    {
-      "role": "Support",
-      "games": 1,
-      "pct": 1.0,
-      "wins": 1,
-      "losses": 0,
-      "wr": 100.0,
-      "kda": 4.75
-    },
-    {
-      "role": "ADC",
-      "games": 1,
-      "pct": 1.0,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0,
-      "kda": 0.58
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "MAWUF",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "CHIKOFLAMER",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "STEPZ2",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "GODLESGG",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "FORTYONE",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PROTEGOD",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "VALKIRIAN",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "FRANEX",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "BARRERA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "AZRAEL_V",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "NARCKGAMER05-MLOCOX",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MASORCO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "JUANEIROTV",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7
-      },
-      {
-        "name": "ARCDOW",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0
-      },
-      {
-        "name": "MASORCO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MAIQUIYO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MELODIASTTV",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "SOYMAMUU",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ALESS",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "FRANEX",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "SWEEHO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "QWERMIGUEL",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ELEMENTVPS",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PASTELERO_YUUTA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "PAPAY1TA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "MELOJOS",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "DANYMARSHALL",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "RIFTSIDERICKY",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "CHAROLON",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ATTIS_ACKERMAN",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "ALIENCITOCAT",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "EJAY",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 7,
-        "wins": 7,
-        "losses": 0,
-        "hours": 3.1
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 5,
-        "wins": 5,
-        "losses": 0,
-        "hours": 2.5
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 5,
-        "wins": 3,
-        "losses": 2,
-        "hours": 3.4
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 9,
-        "wins": 5,
-        "losses": 4,
-        "hours": 4.2
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 12,
-        "wins": 9,
-        "losses": 3,
-        "hours": 5.5
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 13,
-        "wins": 7,
-        "losses": 6,
-        "hours": 6.7
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 12,
-        "wins": 5,
-        "losses": 7,
-        "hours": 6.7
-      },
-      {
-        "date": "Lun 07/12",
-        "games": 12,
-        "wins": 8,
-        "losses": 4,
-        "hours": 6.1
-      },
-      {
-        "date": "Mar 08/12",
-        "games": 4,
-        "wins": 4,
-        "losses": 0,
-        "hours": 2.2
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 19,
-        "wins": 7,
-        "losses": 12,
-        "hours": 9.4
-      },
-      {
-        "date": "Jue 10/12",
-        "games": 4,
-        "wins": 3,
-        "losses": 1,
-        "hours": 2.0
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 14,
-        "wins": 10
-      },
-      {
-        "hour": 1,
-        "games": 9,
-        "wins": 7
-      },
-      {
-        "hour": 2,
-        "games": 9,
-        "wins": 7
-      },
-      {
-        "hour": 3,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 4,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 7,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 8,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 9,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 10,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 11,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 12,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 14,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 4,
-        "wins": 3
-      },
-      {
-        "hour": 16,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 17,
-        "games": 3,
-        "wins": 2
-      },
-      {
-        "hour": 18,
-        "games": 9,
-        "wins": 4
-      },
-      {
-        "hour": 19,
-        "games": 7,
-        "wins": 5
-      },
-      {
-        "hour": 20,
-        "games": 13,
-        "wins": 7
-      },
-      {
-        "hour": 21,
-        "games": 8,
-        "wins": 6
-      },
-      {
-        "hour": 22,
-        "games": 10,
-        "wins": 5
-      },
-      {
-        "hour": 23,
-        "games": 12,
-        "wins": 5
-      }
-    ]
-  },
   "recentMatches": [
     {
-      "matchId": "LA1_1768371236",
-      "ts": 1796880819883,
-      "date": "10/12 02:33",
-      "dur": "30:16",
-      "win": true,
+      "matchId": "LA1_1768425201",
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
+      "k": 10,
+      "d": 11,
+      "a": 3,
+      "cs": 305,
+      "csMin": 9.0,
+      "dmg": 51510,
+      "dpm": 1520,
+      "gold": 18054,
+      "vis": 19,
+      "kp": 44.8,
+      "items": [
+        1056,
+        3135,
+        6655,
+        4645,
+        4646,
+        3089,
+        3363
+      ],
+      "duration": "33:53 min",
+      "durationSec": 2033,
+      "date": "10/12 14:04",
+      "ts": 1796922269882
+    },
+    {
+      "matchId": "LA1_1768371236",
+      "champId": "Heimerdinger",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 9,
       "d": 3,
       "a": 2,
       "cs": 284,
       "csMin": 9.4,
       "dmg": 37056,
+      "dpm": 1224,
       "gold": 16018,
       "vis": 19,
+      "kp": 26.8,
       "items": [
         3135,
         3089,
@@ -991,26 +479,27 @@
         1052,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "30:16 min",
+      "durationSec": 1816,
+      "date": "10/12 02:33",
+      "ts": 1796880819883
     },
     {
       "matchId": "LA1_1768360929",
-      "ts": 1796879267916,
-      "date": "10/12 02:07",
-      "dur": "20:59",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 3,
       "d": 7,
       "a": 1,
       "cs": 190,
       "csMin": 9.1,
       "dmg": 19662,
+      "dpm": 937,
       "gold": 8401,
       "vis": 9,
+      "kp": 44.4,
       "items": [
         1056,
         3089,
@@ -1020,28 +509,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "JUANEIROTV"
-      ]
+      "duration": "20:59 min",
+      "durationSec": 1259,
+      "date": "10/12 02:07",
+      "ts": 1796879267916
     },
     {
       "matchId": "LA1_1768345931",
-      "ts": 1796876196102,
-      "date": "10/12 01:16",
-      "dur": "43:20",
-      "win": true,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 5,
       "d": 9,
       "a": 7,
       "cs": 320,
       "csMin": 7.4,
       "dmg": 30649,
+      "dpm": 707,
       "gold": 17015,
       "vis": 29,
+      "kp": 30.0,
       "items": [
         3145,
         3135,
@@ -1051,29 +539,27 @@
         3020,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "JUANEIROTV",
-        "ELEMENTVPS"
-      ]
+      "duration": "43:20 min",
+      "durationSec": 2600,
+      "date": "10/12 01:16",
+      "ts": 1796876196102
     },
     {
       "matchId": "LA1_1768332994",
-      "ts": 1796874188495,
-      "date": "10/12 00:43",
-      "dur": "26:45",
-      "win": true,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 7,
       "d": 6,
       "a": 4,
       "cs": 202,
       "csMin": 7.6,
       "dmg": 26130,
+      "dpm": 977,
       "gold": 12265,
       "vis": 13,
+      "kp": 28.2,
       "items": [
         1056,
         6653,
@@ -1083,28 +569,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "QWERMIGUEL"
-      ]
+      "duration": "26:45 min",
+      "durationSec": 1605,
+      "date": "10/12 00:43",
+      "ts": 1796874188495
     },
     {
       "matchId": "LA1_1768311813",
-      "ts": 1796871073077,
-      "date": "09/12 23:51",
-      "dur": "46:29",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 18,
       "d": 7,
       "a": 4,
       "cs": 434,
       "csMin": 9.3,
       "dmg": 105395,
+      "dpm": 2267,
       "gold": 27721,
       "vis": 31,
+      "kp": 71.0,
       "items": [
         3157,
         3089,
@@ -1114,28 +599,27 @@
         3135,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "EJAY"
-      ]
+      "duration": "46:29 min",
+      "durationSec": 2789,
+      "date": "09/12 23:51",
+      "ts": 1796871073077
     },
     {
       "matchId": "LA1_1768303713",
-      "ts": 1796869086691,
-      "date": "09/12 23:18",
-      "dur": "27:25",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Mid",
+      "champName": "Heimerdinger",
+      "role": "MID",
+      "win": false,
       "k": 6,
       "d": 8,
       "a": 1,
       "cs": 230,
       "csMin": 8.4,
       "dmg": 24645,
+      "dpm": 899,
       "gold": 12382,
       "vis": 18,
+      "kp": 22.6,
       "items": [
         1056,
         3135,
@@ -1145,26 +629,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:25 min",
+      "durationSec": 1645,
+      "date": "09/12 23:18",
+      "ts": 1796869086691
     },
     {
       "matchId": "LA1_1768287930",
-      "ts": 1796867004141,
-      "date": "09/12 22:43",
-      "dur": "27:47",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 6,
       "d": 9,
       "a": 0,
       "cs": 224,
       "csMin": 8.1,
       "dmg": 25850,
+      "dpm": 930,
       "gold": 12577,
       "vis": 13,
+      "kp": 42.9,
       "items": [
         1056,
         3089,
@@ -1174,28 +659,27 @@
         3113,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ALIENCITOCAT"
-      ]
+      "duration": "27:47 min",
+      "durationSec": 1667,
+      "date": "09/12 22:43",
+      "ts": 1796867004141
     },
     {
       "matchId": "LA1_1768279641",
-      "ts": 1796864531447,
-      "date": "09/12 22:02",
-      "dur": "36:20",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 8,
       "d": 10,
       "a": 0,
       "cs": 311,
       "csMin": 8.6,
       "dmg": 38827,
+      "dpm": 1069,
       "gold": 17133,
       "vis": 29,
+      "kp": 25.8,
       "items": [
         6655,
         3089,
@@ -1205,26 +689,27 @@
         3135,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "36:20 min",
+      "durationSec": 2180,
+      "date": "09/12 22:02",
+      "ts": 1796864531447
     },
     {
       "matchId": "LA1_1768265998",
-      "ts": 1796862221425,
-      "date": "09/12 21:23",
-      "dur": "32:14",
-      "win": true,
       "champId": "Quinn",
-      "champ": "Quinn",
-      "role": "Top",
+      "champName": "Quinn",
+      "role": "TOP",
+      "win": true,
       "k": 0,
       "d": 8,
       "a": 5,
       "cs": 201,
       "csMin": 6.2,
       "dmg": 10368,
+      "dpm": 322,
       "gold": 10495,
       "vis": 13,
+      "kp": 13.2,
       "items": [
         1055,
         6672,
@@ -1234,28 +719,27 @@
         3035,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "SWEEHO"
-      ]
+      "duration": "32:14 min",
+      "durationSec": 1934,
+      "date": "09/12 21:23",
+      "ts": 1796862221425
     },
     {
       "matchId": "LA1_1768257674",
-      "ts": 1796860207319,
-      "date": "09/12 20:50",
-      "dur": "24:20",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 3,
       "d": 8,
       "a": 2,
       "cs": 184,
       "csMin": 7.6,
       "dmg": 24958,
+      "dpm": 1026,
       "gold": 9630,
       "vis": 19,
+      "kp": 25.0,
       "items": [
         1056,
         3135,
@@ -1265,28 +749,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ARCDOW"
-      ]
+      "duration": "24:20 min",
+      "durationSec": 1460,
+      "date": "09/12 20:50",
+      "ts": 1796860207319
     },
     {
       "matchId": "LA1_1768254622",
-      "ts": 1796858696253,
-      "date": "09/12 20:24",
-      "dur": "19:30",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 1,
       "d": 3,
       "a": 0,
       "cs": 150,
       "csMin": 7.7,
       "dmg": 18860,
+      "dpm": 967,
       "gold": 6459,
       "vis": 8,
+      "kp": 50.0,
       "items": [
         1056,
         3089,
@@ -1296,28 +779,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ATTIS_ACKERMAN"
-      ]
+      "duration": "19:30 min",
+      "durationSec": 1170,
+      "date": "09/12 20:24",
+      "ts": 1796858696253
     },
     {
       "matchId": "LA1_1768238907",
-      "ts": 1796855818547,
-      "date": "09/12 19:36",
-      "dur": "32:34",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 4,
       "d": 6,
       "a": 1,
       "cs": 299,
       "csMin": 9.2,
       "dmg": 29216,
+      "dpm": 897,
       "gold": 14984,
       "vis": 36,
+      "kp": 22.7,
       "items": [
         1056,
         6655,
@@ -1327,26 +809,27 @@
         3113,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:34 min",
+      "durationSec": 1954,
+      "date": "09/12 19:36",
+      "ts": 1796855818547
     },
     {
       "matchId": "LA1_1768234524",
-      "ts": 1796853533418,
-      "date": "09/12 18:58",
-      "dur": "30:30",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
+      "champName": "Heimerdinger",
       "role": "ADC",
+      "win": false,
       "k": 5,
       "d": 12,
       "a": 2,
       "cs": 236,
       "csMin": 7.7,
       "dmg": 23514,
+      "dpm": 771,
       "gold": 13002,
       "vis": 16,
+      "kp": 26.9,
       "items": [
         1056,
         3135,
@@ -1356,28 +839,27 @@
         1052,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "CHAROLON"
-      ]
+      "duration": "30:30 min",
+      "durationSec": 1830,
+      "date": "09/12 18:58",
+      "ts": 1796853533418
     },
     {
       "matchId": "LA1_1768208005",
-      "ts": 1796844594378,
-      "date": "09/12 16:29",
-      "dur": "30:56",
-      "win": true,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 4,
       "d": 7,
       "a": 2,
       "cs": 239,
       "csMin": 7.7,
       "dmg": 24127,
+      "dpm": 780,
       "gold": 12031,
       "vis": 16,
+      "kp": 21.4,
       "items": [
         3135,
         3089,
@@ -1387,26 +869,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "30:56 min",
+      "durationSec": 1856,
+      "date": "09/12 16:29",
+      "ts": 1796844594378
     },
     {
       "matchId": "LA1_1768201776",
-      "ts": 1796841935221,
-      "date": "09/12 15:45",
-      "dur": "33:22",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 7,
       "d": 7,
       "a": 1,
       "cs": 312,
       "csMin": 9.4,
       "dmg": 52153,
+      "dpm": 1563,
       "gold": 15179,
       "vis": 22,
+      "kp": 30.8,
       "items": [
         3135,
         3089,
@@ -1416,26 +899,27 @@
         1052,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "33:22 min",
+      "durationSec": 2002,
+      "date": "09/12 15:45",
+      "ts": 1796841935221
     },
     {
       "matchId": "LA1_1768195860",
-      "ts": 1796839692990,
-      "date": "09/12 15:08",
-      "dur": "29:49",
-      "win": true,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 8,
       "d": 8,
       "a": 2,
       "cs": 262,
       "csMin": 8.8,
       "dmg": 45062,
+      "dpm": 1511,
       "gold": 15256,
       "vis": 15,
+      "kp": 27.8,
       "items": [
         3135,
         3089,
@@ -1445,28 +929,27 @@
         3145,
         3363
       ],
-      "aliadosSB": [
-        "MASORCO"
-      ],
-      "rivalesSB": []
+      "duration": "29:49 min",
+      "durationSec": 1789,
+      "date": "09/12 15:08",
+      "ts": 1796839692990
     },
     {
       "matchId": "LA1_1768184754",
-      "ts": 1796836622671,
-      "date": "09/12 14:17",
-      "dur": "29:28",
-      "win": false,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": false,
       "k": 4,
       "d": 5,
       "a": 3,
       "cs": 265,
       "csMin": 9.0,
       "dmg": 40740,
+      "dpm": 1383,
       "gold": 12856,
       "vis": 15,
+      "kp": 36.8,
       "items": [
         3135,
         3089,
@@ -1476,26 +959,27 @@
         1052,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:28 min",
+      "durationSec": 1768,
+      "date": "09/12 14:17",
+      "ts": 1796836622671
     },
     {
       "matchId": "LA1_1768185045",
-      "ts": 1796834467704,
-      "date": "09/12 13:41",
-      "dur": "28:52",
-      "win": true,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 10,
       "d": 5,
       "a": 2,
       "cs": 295,
       "csMin": 10.2,
       "dmg": 31651,
+      "dpm": 1096,
       "gold": 16518,
       "vis": 20,
+      "kp": 42.9,
       "items": [
         3135,
         3089,
@@ -1505,26 +989,27 @@
         1052,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:52 min",
+      "durationSec": 1732,
+      "date": "09/12 13:41",
+      "ts": 1796834467704
     },
     {
       "matchId": "LA1_1768127313",
-      "ts": 1796793339698,
-      "date": "09/12 02:15",
-      "dur": "27:49",
-      "win": true,
       "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
+      "champName": "Heimerdinger",
+      "role": "TOP",
+      "win": true,
       "k": 8,
       "d": 4,
       "a": 0,
       "cs": 248,
       "csMin": 8.9,
       "dmg": 29822,
+      "dpm": 1072,
       "gold": 14202,
       "vis": 24,
+      "kp": 34.8,
       "items": [
         3135,
         3089,
@@ -1534,333 +1019,10 @@
         1052,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768115694",
-      "ts": 1796791400374,
-      "date": "09/12 01:43",
-      "dur": "27:14",
-      "win": false,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 1,
-      "d": 7,
-      "a": 0,
-      "cs": 263,
-      "csMin": 9.7,
-      "dmg": 23424,
-      "gold": 10638,
-      "vis": 19,
-      "items": [
-        1056,
-        3089,
-        3135,
-        4645,
-        0,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768106736",
-      "ts": 1796789627036,
-      "date": "09/12 01:13",
-      "dur": "24:04",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 15,
-      "d": 3,
-      "a": 5,
-      "cs": 224,
-      "csMin": 9.3,
-      "dmg": 30805,
-      "gold": 15968,
-      "vis": 5,
-      "items": [
-        1056,
-        3089,
-        3135,
-        4645,
-        4646,
-        0,
-        3363
-      ],
-      "aliadosSB": [
-        "NARCKGAMER05-MLOCOX"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768091903",
-      "ts": 1796787538807,
-      "date": "09/12 00:38",
-      "dur": "31:18",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 3,
-      "d": 8,
-      "a": 6,
-      "cs": 270,
-      "csMin": 8.6,
-      "dmg": 19353,
-      "gold": 14671,
-      "vis": 26,
-      "items": [
-        3145,
-        6655,
-        3089,
-        3135,
-        0,
-        3020,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768082566",
-      "ts": 1796785551046,
-      "date": "09/12 00:05",
-      "dur": "26:12",
-      "win": false,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 0,
-      "d": 11,
-      "a": 3,
-      "cs": 189,
-      "csMin": 7.2,
-      "dmg": 18826,
-      "gold": 8500,
-      "vis": 10,
-      "items": [
-        1056,
-        3135,
-        3145,
-        3089,
-        0,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1768073026",
-      "ts": 1796783432365,
-      "date": "08/12 23:30",
-      "dur": "28:46",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 8,
-      "d": 5,
-      "a": 2,
-      "cs": 268,
-      "csMin": 9.3,
-      "dmg": 31387,
-      "gold": 15280,
-      "vis": 8,
-      "items": [
-        3113,
-        3089,
-        3135,
-        4645,
-        6655,
-        1052,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "FRANEX"
-      ]
-    },
-    {
-      "matchId": "LA1_1767878155",
-      "ts": 1796704306809,
-      "date": "08/12 01:31",
-      "dur": "30:49",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 7,
-      "d": 4,
-      "a": 0,
-      "cs": 336,
-      "csMin": 10.9,
-      "dmg": 22985,
-      "gold": 17346,
-      "vis": 20,
-      "items": [
-        3802,
-        3089,
-        3135,
-        4645,
-        4646,
-        3020,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767863360",
-      "ts": 1796701654160,
-      "date": "08/12 00:47",
-      "dur": "36:25",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 10,
-      "d": 12,
-      "a": 5,
-      "cs": 277,
-      "csMin": 7.6,
-      "dmg": 54342,
-      "gold": 16044,
-      "vis": 25,
-      "items": [
-        3145,
-        4646,
-        6655,
-        3089,
-        3135,
-        1058,
-        3363
-      ],
-      "aliadosSB": [
-        "AZRAEL_V"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767849548",
-      "ts": 1796699243871,
-      "date": "08/12 00:07",
-      "dur": "34:33",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 13,
-      "d": 8,
-      "a": 2,
-      "cs": 328,
-      "csMin": 9.5,
-      "dmg": 42648,
-      "gold": 18130,
-      "vis": 18,
-      "items": [
-        2421,
-        3135,
-        4645,
-        3089,
-        4646,
-        3020,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767841302",
-      "ts": 1796697619327,
-      "date": "07/12 23:40",
-      "dur": "21:00",
-      "win": false,
-      "champId": "Gnar",
-      "champ": "Gnar",
-      "role": "Top",
-      "k": 1,
-      "d": 4,
-      "a": 1,
-      "cs": 133,
-      "csMin": 6.3,
-      "dmg": 5985,
-      "gold": 5857,
-      "vis": 12,
-      "items": [
-        1055,
-        3047,
-        3071,
-        1037,
-        0,
-        0,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767829553",
-      "ts": 1796695452741,
-      "date": "07/12 23:04",
-      "dur": "31:14",
-      "win": true,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 6,
-      "d": 4,
-      "a": 0,
-      "cs": 293,
-      "csMin": 9.4,
-      "dmg": 19045,
-      "gold": 14974,
-      "vis": 20,
-      "items": [
-        3089,
-        4646,
-        6655,
-        3135,
-        3145,
-        3020,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767816925",
-      "ts": 1796692902562,
-      "date": "07/12 22:21",
-      "dur": "36:09",
-      "win": false,
-      "champId": "Heimerdinger",
-      "champ": "Heimerdinger",
-      "role": "Top",
-      "k": 8,
-      "d": 7,
-      "a": 6,
-      "cs": 342,
-      "csMin": 9.5,
-      "dmg": 42966,
-      "gold": 18335,
-      "vis": 26,
-      "items": [
-        6655,
-        3089,
-        3135,
-        4645,
-        4646,
-        3020,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:49 min",
+      "durationSec": 1669,
+      "date": "09/12 02:15",
+      "ts": 1796793339698
     }
   ]
 }

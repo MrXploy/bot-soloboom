@@ -1,6 +1,118 @@
 {
   "streamer": "NIOZ",
-  "slug": "NIOZ",
+  "riotId": "Acido#SB6",
+  "region": "LAS",
+  "category": "MID",
+  "elo": "Oro II · 71 LP",
+  "games": 41,
+  "wins": 26,
+  "losses": 15,
+  "remakes": 1,
+  "wr": 63.4,
+  "kda": 4.31,
+  "kp": 54.1,
+  "avgKda": {
+    "kills": 10.3,
+    "deaths": 4.1,
+    "assists": 7.5,
+    "label": "10.3 / 4.1 / 7.5"
+  },
+  "economy": {
+    "totalCs": 8933,
+    "avgCs": 217.9,
+    "csPerMin": 7.6,
+    "totalGold": 589431,
+    "avgGold": 14376,
+    "goldPerMin": 498
+  },
+  "combat": {
+    "totalDmg": 989376,
+    "avgDmg": 24131,
+    "dpm": 836,
+    "totalDmgTaken": 1137775,
+    "avgDmgTaken": 27751,
+    "totalMitigated": 900417,
+    "avgMitigated": 21961,
+    "totalHeal": 774,
+    "totalShield": 5393,
+    "soloKills": 90,
+    "firstBloods": 8,
+    "fbRate": 19.5,
+    "maxSpree": 20,
+    "multikills": {
+      "double": 52,
+      "triple": 6,
+      "quadra": 1,
+      "penta": 0
+    },
+    "skillshotsHit": 1075,
+    "skillshotsDodged": 1167,
+    "outnumberedKills": 87,
+    "timeDeadSec": 5771,
+    "avgTimeDeadSec": 141
+  },
+  "visionAndObjectives": {
+    "totalVision": 1282,
+    "avgVision": 31.3,
+    "vspm": 1.08,
+    "wardsPlaced": 369,
+    "wardsKilled": 165,
+    "controlWards": 154,
+    "avgControlWards": 3.8,
+    "towers": 29,
+    "plates": 251,
+    "objDamage": 965192,
+    "avgObjDamage": 23541,
+    "dragons": 57,
+    "barons": 18
+  },
+  "streaksAndSchedule": {
+    "hours": 20,
+    "avgDuration": "28:51 min",
+    "maxDailyHours": 7.6,
+    "maxStreak": 6,
+    "maxLossStreak": 3,
+    "currentStreak": -1,
+    "recentForm": [
+      "W",
+      "L",
+      "W",
+      "L",
+      "L",
+      "L",
+      "W",
+      "W",
+      "W",
+      "L"
+    ],
+    "recentWr": 50.0,
+    "nightGames": 7,
+    "nightWr": 71.4,
+    "timeSlots": {
+      "madrugada": 7,
+      "manana": 0,
+      "tarde": 2,
+      "noche": 32
+    }
+  },
+  "roles": [
+    {
+      "role": "JGL",
+      "games": 31,
+      "wins": 20,
+      "wr": 64.5,
+      "pct": 75.6,
+      "kda": 4.93
+    },
+    {
+      "role": "MID",
+      "games": 10,
+      "wins": 6,
+      "wr": 60.0,
+      "pct": 24.4,
+      "kda": 3.21
+    }
+  ],
   "champions": [
     {
       "id": "Viego",
@@ -16,9 +128,7 @@
       "csMin": 7.9,
       "dpm": 736,
       "gpm": 531,
-      "avgVis": 32.7,
-      "quadras": 1,
-      "pentas": 0
+      "vspm": 1.15
     },
     {
       "id": "Sylas",
@@ -34,9 +144,7 @@
       "csMin": 6.7,
       "dpm": 776,
       "gpm": 433,
-      "avgVis": 23.4,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.86
     },
     {
       "id": "LeeSin",
@@ -52,9 +160,7 @@
       "csMin": 7.8,
       "dpm": 855,
       "gpm": 498,
-      "avgVis": 37.6,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.24
     },
     {
       "id": "Vex",
@@ -70,9 +176,7 @@
       "csMin": 7.2,
       "dpm": 1391,
       "gpm": 492,
-      "avgVis": 29.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.9
     },
     {
       "id": "Leblanc",
@@ -88,9 +192,7 @@
       "csMin": 6.8,
       "dpm": 841,
       "gpm": 402,
-      "avgVis": 34.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.07
     },
     {
       "id": "Ekko",
@@ -106,9 +208,7 @@
       "csMin": 8.6,
       "dpm": 679,
       "gpm": 549,
-      "avgVis": 25.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.12
     },
     {
       "id": "Locke",
@@ -124,9 +224,7 @@
       "csMin": 6.4,
       "dpm": 701,
       "gpm": 400,
-      "avgVis": 31.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.0
     },
     {
       "id": "Akali",
@@ -142,9 +240,7 @@
       "csMin": 7.4,
       "dpm": 1183,
       "gpm": 499,
-      "avgVis": 26.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.92
     },
     {
       "id": "MonkeyKing",
@@ -160,31 +256,29 @@
       "csMin": 6.8,
       "dpm": 457,
       "gpm": 403,
-      "avgVis": 24.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.02
     }
   ],
   "h2h": [
     {
       "name": "MISSANTO",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "PESOPLUMA",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "TAO1V9",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -192,578 +286,49 @@
     {
       "name": "DELTANUXX",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "VOLCANICDOG",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "PANCHEETO_",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "TUGFASENPAI23",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     }
   ],
-  "riotId": "Acido#SB6",
-  "region": "LAS",
-  "category": "MID",
-  "elo": "Oro II · 71 LP",
-  "summary": {
-    "games": 41,
-    "wins": 26,
-    "losses": 15,
-    "remakes": 1,
-    "wr": 63.4,
-    "kda": 4.31,
-    "kp": 54.1,
-    "avgKills": 10.3,
-    "avgDeaths": 4.1,
-    "avgAssists": 7.5,
-    "totalKills": 421,
-    "totalDeaths": 169,
-    "totalAssists": 307,
-    "hoursPlayed": 19.7,
-    "avgDuration": "28:51",
-    "maxWinStreak": 6,
-    "maxLossStreak": 3,
-    "currentStreak": -1,
-    "hours": 19.7,
-    "csPerMin": 7.6,
-    "goldPerMin": 498,
-    "dpm": 836,
-    "avgVision": 31.3,
-    "soloKills": 90,
-    "firstBloods": 8,
-    "quadrakills": 1,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 836,
-    "gpm": 498,
-    "csMin": 7.6,
-    "visMin": 1.08,
-    "dmgTakenMin": 962
-  },
-  "combatAndMultikills": {
-    "doubles": 52,
-    "triples": 6,
-    "quadras": 1,
-    "pentas": 0,
-    "maxKillingSpree": 20,
-    "firstBloods": 8,
-    "soloKills": 90,
-    "outnumberedKills": 87,
-    "skillshotsHit": 1075,
-    "skillshotsDodged": 1167,
-    "totalDamage": 989376,
-    "totalDamageTaken": 1137775,
-    "totalMitigated": 900417,
-    "totalHealed": 774,
-    "totalShielded": 5393,
-    "timeDeadSeconds": 5771,
-    "timeDeadFormatted": "1h 36m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 31.3,
-    "wardsPlaced": 369,
-    "wardsKilled": 165,
-    "pinksBought": 154,
-    "avgPinks": 3.8,
-    "towersDestroyed": 29,
-    "platesTaken": 251,
-    "objectiveDamage": 965192,
-    "dragons": 57,
-    "barons": 18
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 25,
-      "champ": "Vex",
-      "kda": "25/4/9",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 71587,
-      "champ": "Vex",
-      "win": false
-    },
-    "mostCsGame": {
-      "val": 341,
-      "csMin": 6.6,
-      "champ": "Leblanc",
-      "win": false
-    },
-    "mostVisionGame": {
-      "val": 60,
-      "champ": "Leblanc",
-      "win": false
-    },
-    "longestGame": {
-      "duration": "51:34",
-      "champ": "Leblanc",
-      "win": false
-    },
-    "fastestWin": {
-      "duration": "12:01",
-      "champ": "Leblanc"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 9,
-    "uniqueWithWin": 8,
-    "championsWithWinList": [
-      "Viego",
-      "Sylas",
-      "Lee Sin",
-      "Vex",
-      "Leblanc",
-      "Ekko",
-      "Locke",
-      "Akali"
-    ],
-    "championsNoWinList": [
-      "Wukong"
-    ],
-    "allChampions": [
-      {
-        "id": "Viego",
-        "name": "Viego",
-        "games": 21,
-        "wins": 17,
-        "losses": 4,
-        "wr": 81.0,
-        "kda": 5.18,
-        "avgK": 10.4,
-        "avgD": 3.4,
-        "avgA": 7.1,
-        "csMin": 7.9,
-        "dpm": 736,
-        "gpm": 531,
-        "avgVis": 32.7,
-        "quadras": 1,
-        "pentas": 0
-      },
-      {
-        "id": "Sylas",
-        "name": "Sylas",
-        "games": 5,
-        "wins": 3,
-        "losses": 2,
-        "wr": 60.0,
-        "kda": 4.3,
-        "avgK": 8.0,
-        "avgD": 4.0,
-        "avgA": 9.2,
-        "csMin": 6.7,
-        "dpm": 776,
-        "gpm": 433,
-        "avgVis": 23.4,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "LeeSin",
-        "name": "Lee Sin",
-        "games": 5,
-        "wins": 1,
-        "losses": 4,
-        "wr": 20.0,
-        "kda": 4.32,
-        "avgK": 10.0,
-        "avgD": 4.4,
-        "avgA": 9.0,
-        "csMin": 7.8,
-        "dpm": 855,
-        "gpm": 498,
-        "avgVis": 37.6,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Vex",
-        "name": "Vex",
-        "games": 4,
-        "wins": 1,
-        "losses": 3,
-        "wr": 25.0,
-        "kda": 3.0,
-        "avgK": 15.0,
-        "avgD": 7.5,
-        "avgA": 7.5,
-        "csMin": 7.2,
-        "dpm": 1391,
-        "gpm": 492,
-        "avgVis": 29.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Leblanc",
-        "name": "Leblanc",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0,
-        "kda": 2.83,
-        "avgK": 9.0,
-        "avgD": 6.0,
-        "avgA": 8.0,
-        "csMin": 6.8,
-        "dpm": 841,
-        "gpm": 402,
-        "avgVis": 34.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Ekko",
-        "name": "Ekko",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 17.0,
-        "avgK": 8.0,
-        "avgD": 1.0,
-        "avgA": 9.0,
-        "csMin": 8.6,
-        "dpm": 679,
-        "gpm": 549,
-        "avgVis": 25.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Locke",
-        "name": "Locke",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 1.86,
-        "avgK": 7.0,
-        "avgD": 7.0,
-        "avgA": 6.0,
-        "csMin": 6.4,
-        "dpm": 701,
-        "gpm": 400,
-        "avgVis": 31.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Akali",
-        "name": "Akali",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 6.67,
-        "avgK": 15.0,
-        "avgD": 3.0,
-        "avgA": 5.0,
-        "csMin": 7.4,
-        "dpm": 1183,
-        "gpm": 499,
-        "avgVis": 26.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "MonkeyKing",
-        "name": "Wukong",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.67,
-        "avgK": 4.0,
-        "avgD": 3.0,
-        "avgA": 1.0,
-        "csMin": 6.8,
-        "dpm": 457,
-        "gpm": 403,
-        "avgVis": 24.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Jungla",
-      "games": 31,
-      "pct": 75.6,
-      "wins": 20,
-      "losses": 11,
-      "wr": 64.5,
-      "kda": 4.93
-    },
-    {
-      "role": "Mid",
-      "games": 10,
-      "pct": 24.4,
-      "wins": 6,
-      "losses": 4,
-      "wr": 60.0,
-      "kda": 3.21
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "DELTANUXX",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "VOLCANICDOG",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PANCHEETO_",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "TUGFASENPAI23",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "MISSANTO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PESOPLUMA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "TAO1V9",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 10,
-        "wins": 7,
-        "losses": 3,
-        "hours": 5.2
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 17,
-        "wins": 13,
-        "losses": 4,
-        "hours": 7.6
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 6,
-        "wins": 2,
-        "losses": 4,
-        "hours": 3.0
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 4,
-        "wins": 1,
-        "losses": 3,
-        "hours": 1.9
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 3,
-        "wins": 3,
-        "losses": 0,
-        "hours": 1.5
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "hours": 0.5
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 3,
-        "wins": 2
-      },
-      {
-        "hour": 1,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 2,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 3,
-        "games": 2,
-        "wins": 2
-      },
-      {
-        "hour": 4,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 7,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 8,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 9,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 10,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 11,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 12,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 14,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 16,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 17,
-        "games": 2,
-        "wins": 2
-      },
-      {
-        "hour": 18,
-        "games": 6,
-        "wins": 2
-      },
-      {
-        "hour": 19,
-        "games": 7,
-        "wins": 3
-      },
-      {
-        "hour": 20,
-        "games": 6,
-        "wins": 3
-      },
-      {
-        "hour": 21,
-        "games": 4,
-        "wins": 3
-      },
-      {
-        "hour": 22,
-        "games": 5,
-        "wins": 4
-      },
-      {
-        "hour": 23,
-        "games": 4,
-        "wins": 4
-      }
-    ]
-  },
   "recentMatches": [
     {
       "matchId": "LA2_1642192716",
-      "ts": 1796526643525,
-      "date": "06/12 00:10",
-      "dur": "32:45",
-      "win": false,
       "champId": "Vex",
-      "champ": "Vex",
-      "role": "Mid",
+      "champName": "Vex",
+      "role": "MID",
+      "win": false,
       "k": 11,
       "d": 7,
       "a": 2,
       "cs": 269,
       "csMin": 8.2,
       "dmg": 29986,
+      "dpm": 916,
       "gold": 14147,
       "vis": 32,
+      "kp": 44.8,
       "items": [
         3157,
         3041,
@@ -773,26 +338,27 @@
         4645,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:45 min",
+      "durationSec": 1965,
+      "date": "06/12 00:10",
+      "ts": 1796526643525
     },
     {
       "matchId": "LA2_1642173405",
-      "ts": 1796522963240,
-      "date": "05/12 23:09",
-      "dur": "28:24",
-      "win": true,
       "champId": "Akali",
-      "champ": "Akali",
-      "role": "Mid",
+      "champName": "Akali",
+      "role": "MID",
+      "win": true,
       "k": 15,
       "d": 3,
       "a": 5,
       "cs": 211,
       "csMin": 7.4,
       "dmg": 33589,
+      "dpm": 1183,
       "gold": 14164,
       "vis": 26,
+      "kp": 57.1,
       "items": [
         1056,
         3146,
@@ -802,26 +368,27 @@
         3147,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:24 min",
+      "durationSec": 1704,
+      "date": "05/12 23:09",
+      "ts": 1796522963240
     },
     {
       "matchId": "LA2_1642162316",
-      "ts": 1796520507873,
-      "date": "05/12 22:28",
-      "dur": "31:05",
-      "win": true,
       "champId": "Locke",
-      "champ": "Locke",
-      "role": "Mid",
+      "champName": "Locke",
+      "role": "MID",
+      "win": true,
       "k": 7,
       "d": 7,
       "a": 6,
       "cs": 199,
       "csMin": 6.4,
       "dmg": 21784,
+      "dpm": 701,
       "gold": 12443,
       "vis": 31,
+      "kp": 41.9,
       "items": [
         4632,
         3157,
@@ -831,26 +398,27 @@
         3916,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:05 min",
+      "durationSec": 1865,
+      "date": "05/12 22:28",
+      "ts": 1796520507873
     },
     {
       "matchId": "LA2_1642147742",
-      "ts": 1796518192484,
-      "date": "05/12 21:49",
-      "dur": "31:14",
-      "win": true,
       "champId": "Sylas",
-      "champ": "Sylas",
-      "role": "Mid",
+      "champName": "Sylas",
+      "role": "MID",
+      "win": true,
       "k": 8,
       "d": 5,
       "a": 14,
       "cs": 194,
       "csMin": 6.2,
       "dmg": 31634,
+      "dpm": 1013,
       "gold": 12783,
       "vis": 21,
+      "kp": 51.2,
       "items": [
         1056,
         3152,
@@ -860,26 +428,27 @@
         1052,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:14 min",
+      "durationSec": 1874,
+      "date": "05/12 21:49",
+      "ts": 1796518192484
     },
     {
       "matchId": "LA2_1641666383",
-      "ts": 1796339966800,
-      "date": "03/12 20:19",
-      "dur": "33:57",
-      "win": false,
       "champId": "LeeSin",
-      "champ": "Lee Sin",
-      "role": "Jungla",
+      "champName": "Lee Sin",
+      "role": "JGL",
+      "win": false,
       "k": 7,
       "d": 6,
       "a": 5,
       "cs": 267,
       "csMin": 7.9,
       "dmg": 19030,
+      "dpm": 561,
       "gold": 14735,
       "vis": 43,
+      "kp": 60.0,
       "items": [
         6698,
         1037,
@@ -889,26 +458,27 @@
         3111,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "33:57 min",
+      "durationSec": 2037,
+      "date": "03/12 20:19",
+      "ts": 1796339966800
     },
     {
       "matchId": "LA2_1641657765",
-      "ts": 1796338093798,
-      "date": "03/12 19:48",
-      "dur": "23:32",
-      "win": false,
       "champId": "MonkeyKing",
-      "champ": "Wukong",
-      "role": "Jungla",
+      "champName": "Wukong",
+      "role": "JGL",
+      "win": false,
       "k": 4,
       "d": 3,
       "a": 1,
       "cs": 160,
       "csMin": 6.8,
       "dmg": 10747,
+      "dpm": 457,
       "gold": 9476,
       "vis": 24,
+      "kp": 41.7,
       "items": [
         3111,
         3078,
@@ -918,26 +488,27 @@
         2003,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:32 min",
+      "durationSec": 1412,
+      "date": "03/12 19:48",
+      "ts": 1796338093798
     },
     {
       "matchId": "LA2_1641651493",
-      "ts": 1796336040531,
-      "date": "03/12 19:14",
-      "dur": "25:11",
-      "win": false,
       "champId": "Sylas",
-      "champ": "Sylas",
-      "role": "Jungla",
+      "champName": "Sylas",
+      "role": "JGL",
+      "win": false,
       "k": 6,
       "d": 5,
       "a": 5,
       "cs": 172,
       "csMin": 6.8,
       "dmg": 13296,
+      "dpm": 528,
       "gold": 9867,
       "vis": 28,
+      "kp": 47.8,
       "items": [
         3020,
         3152,
@@ -947,26 +518,27 @@
         1052,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:11 min",
+      "durationSec": 1511,
+      "date": "03/12 19:14",
+      "ts": 1796336040531
     },
     {
       "matchId": "LA2_1641644447",
-      "ts": 1796333890555,
-      "date": "03/12 18:38",
-      "dur": "29:13",
-      "win": true,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": true,
       "k": 10,
       "d": 3,
       "a": 8,
       "cs": 222,
       "csMin": 7.6,
       "dmg": 17010,
+      "dpm": 582,
       "gold": 14207,
       "vis": 34,
+      "kp": 54.5,
       "items": [
         3047,
         6672,
@@ -976,26 +548,27 @@
         2055,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:13 min",
+      "durationSec": 1753,
+      "date": "03/12 18:38",
+      "ts": 1796333890555
     },
     {
       "matchId": "LA2_1641451561",
-      "ts": 1796255480348,
-      "date": "02/12 20:51",
-      "dur": "34:14",
-      "win": false,
       "champId": "LeeSin",
-      "champ": "Lee Sin",
-      "role": "Jungla",
+      "champName": "Lee Sin",
+      "role": "JGL",
+      "win": false,
       "k": 17,
       "d": 5,
       "a": 12,
       "cs": 268,
       "csMin": 7.8,
       "dmg": 45520,
+      "dpm": 1330,
       "gold": 18830,
       "vis": 45,
+      "kp": 74.4,
       "items": [
         6698,
         6333,
@@ -1005,26 +578,27 @@
         3071,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:14 min",
+      "durationSec": 2054,
+      "date": "02/12 20:51",
+      "ts": 1796255480348
     },
     {
       "matchId": "LA2_1641443270",
-      "ts": 1796253213284,
-      "date": "02/12 20:13",
-      "dur": "30:09",
-      "win": true,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": true,
       "k": 7,
       "d": 5,
       "a": 12,
       "cs": 230,
       "csMin": 7.6,
       "dmg": 24856,
+      "dpm": 824,
       "gold": 15597,
       "vis": 33,
+      "kp": 63.3,
       "items": [
         3111,
         6672,
@@ -1034,26 +608,27 @@
         2019,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "30:09 min",
+      "durationSec": 1809,
+      "date": "02/12 20:13",
+      "ts": 1796253213284
     },
     {
       "matchId": "LA2_1641435704",
-      "ts": 1796251308097,
-      "date": "02/12 19:41",
-      "dur": "26:31",
-      "win": false,
       "champId": "LeeSin",
-      "champ": "Lee Sin",
-      "role": "Jungla",
+      "champName": "Lee Sin",
+      "role": "JGL",
+      "win": false,
       "k": 7,
       "d": 4,
       "a": 6,
       "cs": 206,
       "csMin": 7.8,
       "dmg": 13252,
+      "dpm": 500,
       "gold": 12088,
       "vis": 40,
+      "kp": 50.0,
       "items": [
         3077,
         2019,
@@ -1063,26 +638,27 @@
         6692,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:31 min",
+      "durationSec": 1591,
+      "date": "02/12 19:41",
+      "ts": 1796251308097
     },
     {
       "matchId": "LA2_1641426176",
-      "ts": 1796248362859,
-      "date": "02/12 18:52",
-      "dur": "38:01",
-      "win": false,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": false,
       "k": 14,
       "d": 9,
       "a": 5,
       "cs": 269,
       "csMin": 7.1,
       "dmg": 25573,
+      "dpm": 673,
       "gold": 19472,
       "vis": 46,
+      "kp": 43.2,
       "items": [
         6676,
         3111,
@@ -1092,28 +668,27 @@
         3091,
         3364
       ],
-      "aliadosSB": [
-        "TUGFASENPAI23"
-      ],
-      "rivalesSB": []
+      "duration": "38:01 min",
+      "durationSec": 2281,
+      "date": "02/12 18:52",
+      "ts": 1796248362859
     },
     {
       "matchId": "LA2_1641412746",
-      "ts": 1796245505198,
-      "date": "02/12 18:05",
-      "dur": "40:14",
-      "win": false,
       "champId": "Vex",
-      "champ": "Vex",
-      "role": "Mid",
+      "champName": "Vex",
+      "role": "MID",
+      "win": false,
       "k": 18,
       "d": 9,
       "a": 14,
       "cs": 278,
       "csMin": 6.9,
       "dmg": 71587,
+      "dpm": 1779,
       "gold": 21483,
       "vis": 36,
+      "kp": 82.1,
       "items": [
         3157,
         3135,
@@ -1123,26 +698,27 @@
         3102,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "40:14 min",
+      "durationSec": 2414,
+      "date": "02/12 18:05",
+      "ts": 1796245505198
     },
     {
       "matchId": "LA2_1641409980",
-      "ts": 1796244405549,
-      "date": "02/12 17:46",
-      "dur": "12:01",
-      "win": true,
       "champId": "Leblanc",
-      "champ": "Leblanc",
-      "role": "Mid",
+      "champName": "Leblanc",
+      "role": "MID",
+      "win": true,
       "k": 5,
       "d": 1,
       "a": 2,
       "cs": 89,
       "csMin": 7.4,
       "dmg": 7129,
+      "dpm": 593,
       "gold": 5263,
       "vis": 8,
+      "kp": 50.0,
       "items": [
         1056,
         1082,
@@ -1152,26 +728,27 @@
         2031,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "12:01 min",
+      "durationSec": 721,
+      "date": "02/12 17:46",
+      "ts": 1796244405549
     },
     {
       "matchId": "LA2_1641289508",
-      "ts": 1796179773121,
-      "date": "01/12 23:49",
-      "dur": "25:10",
-      "win": true,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": true,
       "k": 6,
       "d": 3,
       "a": 9,
       "cs": 198,
       "csMin": 7.9,
       "dmg": 15079,
+      "dpm": 599,
       "gold": 12124,
       "vis": 20,
+      "kp": 37.5,
       "items": [
         3153,
         6672,
@@ -1181,28 +758,27 @@
         2055,
         3364
       ],
-      "aliadosSB": [
-        "PANCHEETO_"
-      ],
-      "rivalesSB": []
+      "duration": "25:10 min",
+      "durationSec": 1510,
+      "date": "01/12 23:49",
+      "ts": 1796179773121
     },
     {
       "matchId": "LA2_1641275747",
-      "ts": 1796177607741,
-      "date": "01/12 23:13",
-      "dur": "25:39",
-      "win": true,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": true,
       "k": 13,
       "d": 3,
       "a": 3,
       "cs": 195,
       "csMin": 7.6,
       "dmg": 18612,
+      "dpm": 726,
       "gold": 15021,
       "vis": 31,
+      "kp": 59.3,
       "items": [
         3153,
         6672,
@@ -1212,26 +788,27 @@
         1037,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:39 min",
+      "durationSec": 1539,
+      "date": "01/12 23:13",
+      "ts": 1796177607741
     },
     {
       "matchId": "LA2_1641266397",
-      "ts": 1796175460442,
-      "date": "01/12 22:37",
-      "dur": "26:09",
-      "win": true,
       "champId": "Sylas",
-      "champ": "Sylas",
-      "role": "Mid",
+      "champName": "Sylas",
+      "role": "MID",
+      "win": true,
       "k": 7,
       "d": 4,
       "a": 10,
       "cs": 172,
       "csMin": 6.6,
       "dmg": 21313,
+      "dpm": 815,
       "gold": 11303,
       "vis": 22,
+      "kp": 50.0,
       "items": [
         1054,
         3152,
@@ -1241,26 +818,27 @@
         1052,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:09 min",
+      "durationSec": 1569,
+      "date": "01/12 22:37",
+      "ts": 1796175460442
     },
     {
       "matchId": "LA2_1641258138",
-      "ts": 1796173812050,
-      "date": "01/12 22:10",
-      "dur": "22:12",
-      "win": true,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": true,
       "k": 7,
       "d": 2,
       "a": 9,
       "cs": 230,
       "csMin": 10.4,
       "dmg": 14977,
+      "dpm": 675,
       "gold": 13047,
       "vis": 17,
+      "kp": 45.7,
       "items": [
         3153,
         3091,
@@ -1270,26 +848,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "22:12 min",
+      "durationSec": 1332,
+      "date": "01/12 22:10",
+      "ts": 1796173812050
     },
     {
       "matchId": "LA2_1641244409",
-      "ts": 1796171451707,
-      "date": "01/12 21:30",
-      "dur": "29:30",
-      "win": false,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": false,
       "k": 9,
       "d": 4,
       "a": 2,
       "cs": 239,
       "csMin": 8.1,
       "dmg": 16388,
+      "dpm": 556,
       "gold": 15718,
       "vis": 42,
+      "kp": 73.3,
       "items": [
         3111,
         6676,
@@ -1299,26 +878,27 @@
         1038,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:30 min",
+      "durationSec": 1770,
+      "date": "01/12 21:30",
+      "ts": 1796171451707
     },
     {
       "matchId": "LA2_1641233698",
-      "ts": 1796169114155,
-      "date": "01/12 20:51",
-      "dur": "24:59",
-      "win": true,
       "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
+      "champName": "Viego",
+      "role": "JGL",
+      "win": true,
       "k": 7,
       "d": 1,
       "a": 6,
       "cs": 218,
       "csMin": 8.7,
       "dmg": 13477,
+      "dpm": 539,
       "gold": 12867,
       "vis": 29,
+      "kp": 52.0,
       "items": [
         6673,
         3047,
@@ -1328,298 +908,10 @@
         2055,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641220537",
-      "ts": 1796165797476,
-      "date": "01/12 19:56",
-      "dur": "31:56",
-      "win": true,
-      "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
-      "k": 15,
-      "d": 4,
-      "a": 9,
-      "cs": 243,
-      "csMin": 7.6,
-      "dmg": 32105,
-      "gold": 17774,
-      "vis": 39,
-      "items": [
-        6673,
-        3031,
-        6672,
-        3111,
-        3035,
-        1053,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641214312",
-      "ts": 1796164003230,
-      "date": "01/12 19:26",
-      "dur": "25:43",
-      "win": false,
-      "champId": "Sylas",
-      "champ": "Sylas",
-      "role": "Jungla",
-      "k": 6,
-      "d": 5,
-      "a": 3,
-      "cs": 159,
-      "csMin": 6.2,
-      "dmg": 13394,
-      "gold": 10891,
-      "vis": 19,
-      "items": [
-        4633,
-        3152,
-        3020,
-        1058,
-        2420,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641203975",
-      "ts": 1796161845731,
-      "date": "01/12 18:50",
-      "dur": "27:49",
-      "win": true,
-      "champId": "Sylas",
-      "champ": "Sylas",
-      "role": "Jungla",
-      "k": 13,
-      "d": 1,
-      "a": 14,
-      "cs": 211,
-      "csMin": 7.6,
-      "dmg": 26025,
-      "gold": 14124,
-      "vis": 27,
-      "items": [
-        4633,
-        3152,
-        3020,
-        2510,
-        1058,
-        2031,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641204010",
-      "ts": 1796160164668,
-      "date": "01/12 18:22",
-      "dur": "19:35",
-      "win": false,
-      "champId": "LeeSin",
-      "champ": "Lee Sin",
-      "role": "Jungla",
-      "k": 3,
-      "d": 3,
-      "a": 2,
-      "cs": 142,
-      "csMin": 7.3,
-      "dmg": 4323,
-      "gold": 7975,
-      "vis": 13,
-      "items": [
-        3077,
-        2055,
-        3111,
-        6692,
-        2022,
-        3155,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641194462",
-      "ts": 1796157637404,
-      "date": "01/12 17:40",
-      "dur": "33:07",
-      "win": true,
-      "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
-      "k": 8,
-      "d": 0,
-      "a": 3,
-      "cs": 291,
-      "csMin": 8.8,
-      "dmg": 13757,
-      "gold": 16411,
-      "vis": 43,
-      "items": [
-        6673,
-        6676,
-        3111,
-        3036,
-        3031,
-        2055,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641129673",
-      "ts": 1796110996661,
-      "date": "01/12 04:43",
-      "dur": "25:05",
-      "win": true,
-      "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
-      "k": 13,
-      "d": 3,
-      "a": 6,
-      "cs": 193,
-      "csMin": 7.7,
-      "dmg": 15238,
-      "gold": 14341,
-      "vis": 42,
-      "items": [
-        6673,
-        6676,
-        3111,
-        3033,
-        1038,
-        2055,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641126816",
-      "ts": 1796108898226,
-      "date": "01/12 04:08",
-      "dur": "29:00",
-      "win": false,
-      "champId": "Vex",
-      "champ": "Vex",
-      "role": "Mid",
-      "k": 6,
-      "d": 10,
-      "a": 5,
-      "cs": 172,
-      "csMin": 5.9,
-      "dmg": 25213,
-      "gold": 10044,
-      "vis": 23,
-      "items": [
-        1056,
-        6655,
-        1082,
-        3175,
-        4645,
-        1052,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641129014",
-      "ts": 1796106885891,
-      "date": "01/12 03:34",
-      "dur": "28:13",
-      "win": true,
-      "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
-      "k": 13,
-      "d": 5,
-      "a": 8,
-      "cs": 223,
-      "csMin": 7.9,
-      "dmg": 23482,
-      "gold": 16164,
-      "vis": 27,
-      "items": [
-        6673,
-        6676,
-        3047,
-        3078,
-        3035,
-        1038,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641124178",
-      "ts": 1796104971389,
-      "date": "01/12 03:02",
-      "dur": "26:39",
-      "win": true,
-      "champId": "Vex",
-      "champ": "Vex",
-      "role": "Mid",
-      "k": 25,
-      "d": 4,
-      "a": 9,
-      "cs": 208,
-      "csMin": 7.8,
-      "dmg": 52207,
-      "gold": 17659,
-      "vis": 25,
-      "items": [
-        4630,
-        3157,
-        6655,
-        3175,
-        4645,
-        3041,
-        3340
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641097350",
-      "ts": 1796096515654,
-      "date": "01/12 00:41",
-      "dur": "40:45",
-      "win": true,
-      "champId": "Viego",
-      "champ": "Viego",
-      "role": "Jungla",
-      "k": 18,
-      "d": 7,
-      "a": 14,
-      "cs": 290,
-      "csMin": 7.1,
-      "dmg": 39609,
-      "gold": 22216,
-      "vis": 28,
-      "items": [
-        3047,
-        6676,
-        6673,
-        3036,
-        3031,
-        6333,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:59 min",
+      "durationSec": 1499,
+      "date": "01/12 20:51",
+      "ts": 1796169114155
     }
   ]
 }

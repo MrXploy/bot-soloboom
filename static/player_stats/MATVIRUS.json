@@ -1,6 +1,126 @@
 {
   "streamer": "MATVIRUS",
-  "slug": "MATVIRUS",
+  "riotId": "MatVirus#SB6",
+  "region": "LAS",
+  "category": "LOW",
+  "elo": "Platino III · 24 LP",
+  "games": 102,
+  "wins": 50,
+  "losses": 52,
+  "remakes": 10,
+  "wr": 49.0,
+  "kda": 3.91,
+  "kp": 56.5,
+  "avgKda": {
+    "kills": 3.9,
+    "deaths": 4.4,
+    "assists": 13.2,
+    "label": "3.9 / 4.4 / 13.2"
+  },
+  "economy": {
+    "totalCs": 5122,
+    "avgCs": 50.2,
+    "csPerMin": 1.7,
+    "totalGold": 1056729,
+    "avgGold": 10360,
+    "goldPerMin": 344
+  },
+  "combat": {
+    "totalDmg": 1740516,
+    "avgDmg": 17064,
+    "dpm": 567,
+    "totalDmgTaken": 1934682,
+    "avgDmgTaken": 18967,
+    "totalMitigated": 923705,
+    "avgMitigated": 9056,
+    "totalHeal": 619632,
+    "totalShield": 150719,
+    "soloKills": 31,
+    "firstBloods": 12,
+    "fbRate": 11.8,
+    "maxSpree": 9,
+    "multikills": {
+      "double": 20,
+      "triple": 0,
+      "quadra": 0,
+      "penta": 0
+    },
+    "skillshotsHit": 3324,
+    "skillshotsDodged": 2621,
+    "outnumberedKills": 26,
+    "timeDeadSec": 12656,
+    "avgTimeDeadSec": 124
+  },
+  "visionAndObjectives": {
+    "totalVision": 6893,
+    "avgVision": 67.6,
+    "vspm": 2.25,
+    "wardsPlaced": 2736,
+    "wardsKilled": 542,
+    "controlWards": 460,
+    "avgControlWards": 4.5,
+    "towers": 67,
+    "plates": 756,
+    "objDamage": 597479,
+    "avgObjDamage": 5858,
+    "dragons": 10,
+    "barons": 1
+  },
+  "streaksAndSchedule": {
+    "hours": 51,
+    "avgDuration": "30:05 min",
+    "maxDailyHours": 8.6,
+    "maxStreak": 6,
+    "maxLossStreak": 4,
+    "currentStreak": -2,
+    "recentForm": [
+      "W",
+      "W",
+      "W",
+      "L",
+      "W",
+      "L",
+      "W",
+      "W",
+      "L",
+      "L"
+    ],
+    "recentWr": 60.0,
+    "nightGames": 65,
+    "nightWr": 47.7,
+    "timeSlots": {
+      "madrugada": 65,
+      "manana": 22,
+      "tarde": 2,
+      "noche": 13
+    }
+  },
+  "roles": [
+    {
+      "role": "SUP",
+      "games": 97,
+      "wins": 47,
+      "wr": 48.5,
+      "pct": 95.1,
+      "kda": 3.93
+    },
+    {
+      "role": "ADC",
+      "games": 3,
+      "wins": 2,
+      "wr": 66.7,
+      "pct": 2.9,
+      "kda": 3.56
+    },
+    {
+      "role": "MID",
+      "games": 2,
+      "wins": 1,
+      "wr": 50.0,
+      "pct": 2.0,
+      "kda": 3.33
+    }
+  ],
   "champions": [
     {
       "id": "Senna",
@@ -16,9 +136,7 @@
       "csMin": 1.7,
       "dpm": 655,
       "gpm": 372,
-      "avgVis": 64.2,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.22
     },
     {
       "id": "Soraka",
@@ -34,9 +152,7 @@
       "csMin": 1.0,
       "dpm": 241,
       "gpm": 289,
-      "avgVis": 61.4,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.17
     },
     {
       "id": "Velkoz",
@@ -52,9 +168,7 @@
       "csMin": 2.0,
       "dpm": 792,
       "gpm": 345,
-      "avgVis": 88.4,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.43
     },
     {
       "id": "Sona",
@@ -70,9 +184,7 @@
       "csMin": 1.1,
       "dpm": 446,
       "gpm": 300,
-      "avgVis": 95.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.62
     },
     {
       "id": "Xerath",
@@ -88,9 +200,7 @@
       "csMin": 3.8,
       "dpm": 864,
       "gpm": 361,
-      "avgVis": 47.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.45
     },
     {
       "id": "Bard",
@@ -106,9 +216,7 @@
       "csMin": 1.2,
       "dpm": 428,
       "gpm": 332,
-      "avgVis": 89.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.84
     },
     {
       "id": "Karma",
@@ -124,9 +232,7 @@
       "csMin": 3.5,
       "dpm": 452,
       "gpm": 286,
-      "avgVis": 56.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.87
     },
     {
       "id": "Seraphine",
@@ -142,9 +248,7 @@
       "csMin": 1.5,
       "dpm": 422,
       "gpm": 322,
-      "avgVis": 93.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.74
     },
     {
       "id": "MissFortune",
@@ -160,9 +264,7 @@
       "csMin": 6.4,
       "dpm": 373,
       "gpm": 306,
-      "avgVis": 11.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.46
     },
     {
       "id": "Nami",
@@ -178,9 +280,7 @@
       "csMin": 0.8,
       "dpm": 299,
       "gpm": 252,
-      "avgVis": 58.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.93
     },
     {
       "id": "Nautilus",
@@ -196,9 +296,7 @@
       "csMin": 1.2,
       "dpm": 365,
       "gpm": 292,
-      "avgVis": 102.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.74
     },
     {
       "id": "Janna",
@@ -214,45 +312,43 @@
       "csMin": 0.9,
       "dpm": 324,
       "gpm": 284,
-      "avgVis": 114.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.1
     }
   ],
   "h2h": [
     {
       "name": "LUUUCILA",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "DELTANUXX",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "KICK_SUUBVERSA",
+      "name": "SUUBVERSA",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "MALE",
+      "name": "MALE6552",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "AMARGOMATE",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -260,707 +356,63 @@
     {
       "name": "MISRRAVB",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
-      "name": "YUSEONG_VII",
+      "name": "CODE20034",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "XPLOY_",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "EKIZTRES",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "JUANPABLOAZQ",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     },
     {
-      "name": "QUANTUM",
+      "name": "BUENAQUANTUM",
       "games": 1,
-      "wins": 0,
-      "losses": 1,
+      "w": 0,
+      "l": 1,
       "wr": 0.0
     }
   ],
-  "riotId": "MatVirus#SB6",
-  "region": "LAS",
-  "category": "LOW",
-  "elo": "Platino III · 24 LP",
-  "summary": {
-    "games": 102,
-    "wins": 50,
-    "losses": 52,
-    "remakes": 10,
-    "wr": 49.0,
-    "kda": 3.91,
-    "kp": 56.5,
-    "avgKills": 3.9,
-    "avgDeaths": 4.4,
-    "avgAssists": 13.2,
-    "totalKills": 397,
-    "totalDeaths": 446,
-    "totalAssists": 1348,
-    "hoursPlayed": 51.1,
-    "avgDuration": "30:05",
-    "maxWinStreak": 6,
-    "maxLossStreak": 4,
-    "currentStreak": -2,
-    "hours": 51.1,
-    "csPerMin": 1.7,
-    "goldPerMin": 344,
-    "dpm": 567,
-    "avgVision": 67.6,
-    "soloKills": 31,
-    "firstBloods": 12,
-    "quadrakills": 0,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 567,
-    "gpm": 344,
-    "csMin": 1.7,
-    "visMin": 2.25,
-    "dmgTakenMin": 631
-  },
-  "combatAndMultikills": {
-    "doubles": 20,
-    "triples": 0,
-    "quadras": 0,
-    "pentas": 0,
-    "maxKillingSpree": 9,
-    "firstBloods": 12,
-    "soloKills": 31,
-    "outnumberedKills": 26,
-    "skillshotsHit": 3324,
-    "skillshotsDodged": 2621,
-    "totalDamage": 1740516,
-    "totalDamageTaken": 1934682,
-    "totalMitigated": 923705,
-    "totalHealed": 619632,
-    "totalShielded": 150719,
-    "timeDeadSeconds": 12656,
-    "timeDeadFormatted": "3h 30m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 67.6,
-    "wardsPlaced": 2736,
-    "wardsKilled": 542,
-    "pinksBought": 460,
-    "avgPinks": 4.5,
-    "towersDestroyed": 67,
-    "platesTaken": 756,
-    "objectiveDamage": 597479,
-    "dragons": 10,
-    "barons": 1
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 12,
-      "champ": "Senna",
-      "kda": "12/2/15",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 50676,
-      "champ": "Velkoz",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 189,
-      "csMin": 5.7,
-      "champ": "Xerath",
-      "win": true
-    },
-    "mostVisionGame": {
-      "val": 154,
-      "champ": "Velkoz",
-      "win": true
-    },
-    "longestGame": {
-      "duration": "53:30",
-      "champ": "Velkoz",
-      "win": true
-    },
-    "fastestWin": {
-      "duration": "12:52",
-      "champ": "Senna"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 12,
-    "uniqueWithWin": 6,
-    "championsWithWinList": [
-      "Senna",
-      "Soraka",
-      "Velkoz",
-      "Xerath",
-      "Bard",
-      "Seraphine"
-    ],
-    "championsNoWinList": [
-      "Sona",
-      "Karma",
-      "Miss Fortune",
-      "Nami",
-      "Nautilus",
-      "Janna"
-    ],
-    "allChampions": [
-      {
-        "id": "Senna",
-        "name": "Senna",
-        "games": 59,
-        "wins": 30,
-        "losses": 29,
-        "wr": 50.8,
-        "kda": 4.25,
-        "avgK": 4.7,
-        "avgD": 4.2,
-        "avgA": 13.2,
-        "csMin": 1.7,
-        "dpm": 655,
-        "gpm": 372,
-        "avgVis": 64.2,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Soraka",
-        "name": "Soraka",
-        "games": 19,
-        "wins": 10,
-        "losses": 9,
-        "wr": 52.6,
-        "kda": 4.18,
-        "avgK": 0.9,
-        "avgD": 3.7,
-        "avgA": 14.7,
-        "csMin": 1.0,
-        "dpm": 241,
-        "gpm": 289,
-        "avgVis": 61.4,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Velkoz",
-        "name": "Velkoz",
-        "games": 9,
-        "wins": 6,
-        "losses": 3,
-        "wr": 66.7,
-        "kda": 3.5,
-        "avgK": 6.6,
-        "avgD": 5.8,
-        "avgA": 13.7,
-        "csMin": 2.0,
-        "dpm": 792,
-        "gpm": 345,
-        "avgVis": 88.4,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Sona",
-        "name": "Sona",
-        "games": 4,
-        "wins": 0,
-        "losses": 4,
-        "wr": 0.0,
-        "kda": 2.7,
-        "avgK": 3.5,
-        "avgD": 5.8,
-        "avgA": 12.0,
-        "csMin": 1.1,
-        "dpm": 446,
-        "gpm": 300,
-        "avgVis": 95.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Xerath",
-        "name": "Xerath",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 7.0,
-        "avgK": 5.0,
-        "avgD": 2.5,
-        "avgA": 12.5,
-        "csMin": 3.8,
-        "dpm": 864,
-        "gpm": 361,
-        "avgVis": 47.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Bard",
-        "name": "Bard",
-        "games": 2,
-        "wins": 1,
-        "losses": 1,
-        "wr": 50.0,
-        "kda": 3.75,
-        "avgK": 4.5,
-        "avgD": 4.0,
-        "avgA": 10.5,
-        "csMin": 1.2,
-        "dpm": 428,
-        "gpm": 332,
-        "avgVis": 89.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Karma",
-        "name": "Karma",
-        "games": 2,
-        "wins": 0,
-        "losses": 2,
-        "wr": 0.0,
-        "kda": 2.67,
-        "avgK": 2.5,
-        "avgD": 3.0,
-        "avgA": 5.5,
-        "csMin": 3.5,
-        "dpm": 452,
-        "gpm": 286,
-        "avgVis": 56.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Seraphine",
-        "name": "Seraphine",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 3.0,
-        "avgK": 4.0,
-        "avgD": 8.0,
-        "avgA": 20.0,
-        "csMin": 1.5,
-        "dpm": 422,
-        "gpm": 322,
-        "avgVis": 93.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "MissFortune",
-        "name": "Miss Fortune",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.6,
-        "avgK": 1.0,
-        "avgD": 5.0,
-        "avgA": 2.0,
-        "csMin": 6.4,
-        "dpm": 373,
-        "gpm": 306,
-        "avgVis": 11.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nami",
-        "name": "Nami",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.6,
-        "avgK": 1.0,
-        "avgD": 5.0,
-        "avgA": 7.0,
-        "csMin": 0.8,
-        "dpm": 299,
-        "gpm": 252,
-        "avgVis": 58.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nautilus",
-        "name": "Nautilus",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.7,
-        "avgK": 1.0,
-        "avgD": 10.0,
-        "avgA": 16.0,
-        "csMin": 1.2,
-        "dpm": 365,
-        "gpm": 292,
-        "avgVis": 102.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Janna",
-        "name": "Janna",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 3.6,
-        "avgK": 1.0,
-        "avgD": 5.0,
-        "avgA": 17.0,
-        "csMin": 0.9,
-        "dpm": 324,
-        "gpm": 284,
-        "avgVis": 114.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Support",
-      "games": 97,
-      "pct": 95.1,
-      "wins": 47,
-      "losses": 50,
-      "wr": 48.5,
-      "kda": 3.93
-    },
-    {
-      "role": "ADC",
-      "games": 3,
-      "pct": 2.9,
-      "wins": 2,
-      "losses": 1,
-      "wr": 66.7,
-      "kda": 3.56
-    },
-    {
-      "role": "Mid",
-      "games": 2,
-      "pct": 2.0,
-      "wins": 1,
-      "losses": 1,
-      "wr": 50.0,
-      "kda": 3.33
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "MISRRAVB",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "YUSEONG_VII",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "XPLOY_",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "EKIZTRES",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JUANPABLOAZQ",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "QUANTUM",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "LUUUCILA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "DELTANUXX",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KICK_SUUBVERSA",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "MALE",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "AMARGOMATE",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 8,
-        "wins": 4,
-        "losses": 4,
-        "hours": 3.4
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 14,
-        "wins": 8,
-        "losses": 6,
-        "hours": 7.3
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 15,
-        "wins": 7,
-        "losses": 8,
-        "hours": 8.6
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 12,
-        "wins": 4,
-        "losses": 8,
-        "hours": 6.0
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 13,
-        "wins": 5,
-        "losses": 8,
-        "hours": 6.9
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 16,
-        "wins": 9,
-        "losses": 7,
-        "hours": 7.7
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 13,
-        "wins": 7,
-        "losses": 6,
-        "hours": 5.9
-      },
-      {
-        "date": "Lun 07/12",
-        "games": 9,
-        "wins": 6,
-        "losses": 3,
-        "hours": 4.4
-      },
-      {
-        "date": "Mar 08/12",
-        "games": 2,
-        "wins": 0,
-        "losses": 2,
-        "hours": 0.9
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 6,
-        "wins": 2
-      },
-      {
-        "hour": 1,
-        "games": 14,
-        "wins": 8
-      },
-      {
-        "hour": 2,
-        "games": 12,
-        "wins": 9
-      },
-      {
-        "hour": 3,
-        "games": 10,
-        "wins": 1
-      },
-      {
-        "hour": 4,
-        "games": 11,
-        "wins": 4
-      },
-      {
-        "hour": 5,
-        "games": 12,
-        "wins": 7
-      },
-      {
-        "hour": 6,
-        "games": 8,
-        "wins": 4
-      },
-      {
-        "hour": 7,
-        "games": 8,
-        "wins": 3
-      },
-      {
-        "hour": 8,
-        "games": 3,
-        "wins": 1
-      },
-      {
-        "hour": 9,
-        "games": 2,
-        "wins": 2
-      },
-      {
-        "hour": 10,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 11,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 12,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 14,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 16,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 17,
-        "games": 2,
-        "wins": 0
-      },
-      {
-        "hour": 18,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 19,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 20,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 21,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 22,
-        "games": 4,
-        "wins": 2
-      },
-      {
-        "hour": 23,
-        "games": 6,
-        "wins": 5
-      }
-    ]
-  },
   "recentMatches": [
     {
       "matchId": "LA2_1642741331",
-      "ts": 1796703101289,
-      "date": "08/12 01:11",
-      "dur": "31:22",
-      "win": false,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": false,
       "k": 6,
       "d": 4,
       "a": 14,
       "cs": 47,
       "csMin": 1.5,
       "dmg": 21101,
+      "dpm": 673,
       "gold": 11655,
       "vis": 68,
+      "kp": 69.0,
       "items": [
         3877,
         3009,
@@ -970,26 +422,27 @@
         1018,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:22 min",
+      "durationSec": 1882,
+      "date": "08/12 01:11",
+      "ts": 1796703101289
     },
     {
       "matchId": "LA2_1642722837",
-      "ts": 1796700719651,
-      "date": "08/12 00:31",
-      "dur": "24:25",
-      "win": false,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 5,
       "a": 8,
       "cs": 21,
       "csMin": 0.9,
       "dmg": 13179,
+      "dpm": 540,
       "gold": 6656,
       "vis": 29,
+      "kp": 69.2,
       "items": [
         3877,
         3009,
@@ -999,26 +452,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:25 min",
+      "durationSec": 1465,
+      "date": "08/12 00:31",
+      "ts": 1796700719651
     },
     {
       "matchId": "LA2_1642518566",
-      "ts": 1796633932360,
-      "date": "07/12 05:58",
-      "dur": "21:27",
-      "win": true,
       "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
+      "champName": "Soraka",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 1,
       "a": 14,
       "cs": 21,
       "csMin": 1.0,
       "dmg": 4915,
+      "dpm": 229,
       "gold": 6587,
       "vis": 38,
+      "kp": 41.2,
       "items": [
         3869,
         2031,
@@ -1028,26 +482,27 @@
         3108,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "21:27 min",
+      "durationSec": 1287,
+      "date": "07/12 05:58",
+      "ts": 1796633932360
     },
     {
       "matchId": "LA2_1642520039",
-      "ts": 1796631185809,
-      "date": "07/12 05:13",
-      "dur": "27:17",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 4,
       "d": 2,
       "a": 12,
       "cs": 18,
       "csMin": 0.7,
       "dmg": 13404,
+      "dpm": 491,
       "gold": 9682,
       "vis": 72,
+      "kp": 55.2,
       "items": [
         3877,
         3071,
@@ -1057,28 +512,27 @@
         0,
         3364
       ],
-      "aliadosSB": [
-        "EKIZTRES"
-      ],
-      "rivalesSB": []
+      "duration": "27:17 min",
+      "durationSec": 1637,
+      "date": "07/12 05:13",
+      "ts": 1796631185809
     },
     {
       "matchId": "LA2_1642515652",
-      "ts": 1796628897721,
-      "date": "07/12 04:34",
-      "dur": "31:57",
-      "win": false,
       "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
+      "champName": "Soraka",
+      "role": "SUP",
+      "win": false,
       "k": 3,
       "d": 7,
       "a": 6,
       "cs": 28,
       "csMin": 0.9,
       "dmg": 6885,
+      "dpm": 215,
       "gold": 8249,
       "vis": 53,
+      "kp": 50.0,
       "items": [
         3869,
         3107,
@@ -1088,26 +542,27 @@
         3114,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:57 min",
+      "durationSec": 1917,
+      "date": "07/12 04:34",
+      "ts": 1796628897721
     },
     {
       "matchId": "LA2_1642512515",
-      "ts": 1796626924693,
-      "date": "07/12 04:02",
-      "dur": "27:02",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 4,
       "d": 1,
       "a": 11,
       "cs": 35,
       "csMin": 1.3,
       "dmg": 14185,
+      "dpm": 525,
       "gold": 9769,
       "vis": 49,
+      "kp": 68.2,
       "items": [
         3877,
         3071,
@@ -1117,26 +572,27 @@
         1036,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:02 min",
+      "durationSec": 1622,
+      "date": "07/12 04:02",
+      "ts": 1796626924693
     },
     {
       "matchId": "LA2_1642508554",
-      "ts": 1796624676259,
-      "date": "07/12 03:24",
-      "dur": "31:31",
-      "win": false,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": false,
       "k": 5,
       "d": 4,
       "a": 11,
       "cs": 70,
       "csMin": 2.2,
       "dmg": 17354,
+      "dpm": 551,
       "gold": 11185,
       "vis": 73,
+      "kp": 61.5,
       "items": [
         3877,
         3814,
@@ -1146,26 +602,27 @@
         1037,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:31 min",
+      "durationSec": 1891,
+      "date": "07/12 03:24",
+      "ts": 1796624676259
     },
     {
       "matchId": "LA2_1642500824",
-      "ts": 1796622304547,
-      "date": "07/12 02:45",
-      "dur": "34:48",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 2,
       "d": 2,
       "a": 17,
       "cs": 59,
       "csMin": 1.7,
       "dmg": 14096,
+      "dpm": 405,
       "gold": 12770,
       "vis": 68,
+      "kp": 42.2,
       "items": [
         3877,
         3071,
@@ -1175,28 +632,27 @@
         3134,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "DELTANUXX"
-      ]
+      "duration": "34:48 min",
+      "durationSec": 2088,
+      "date": "07/12 02:45",
+      "ts": 1796622304547
     },
     {
       "matchId": "LA2_1642492792",
-      "ts": 1796619862698,
-      "date": "07/12 02:04",
-      "dur": "34:55",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 3,
       "d": 6,
       "a": 31,
       "cs": 69,
       "csMin": 2.0,
       "dmg": 28964,
+      "dpm": 830,
       "gold": 14661,
       "vis": 85,
+      "kp": 68.0,
       "items": [
         3877,
         3071,
@@ -1206,26 +662,27 @@
         2523,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:55 min",
+      "durationSec": 2095,
+      "date": "07/12 02:04",
+      "ts": 1796619862698
     },
     {
       "matchId": "LA2_1642486314",
-      "ts": 1796617760522,
-      "date": "07/12 01:29",
-      "dur": "28:55",
-      "win": true,
       "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
+      "champName": "Soraka",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 1,
       "a": 10,
       "cs": 24,
       "csMin": 0.8,
       "dmg": 4271,
+      "dpm": 148,
       "gold": 7995,
       "vis": 61,
+      "kp": 41.7,
       "items": [
         3869,
         3107,
@@ -1235,26 +692,27 @@
         1004,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:55 min",
+      "durationSec": 1735,
+      "date": "07/12 01:29",
+      "ts": 1796617760522
     },
     {
       "matchId": "LA2_1642474796",
-      "ts": 1796616022487,
-      "date": "07/12 01:00",
-      "dur": "24:10",
-      "win": false,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": false,
       "k": 5,
       "d": 5,
       "a": 2,
       "cs": 46,
       "csMin": 1.9,
       "dmg": 6604,
+      "dpm": 273,
       "gold": 8225,
       "vis": 43,
+      "kp": 63.6,
       "items": [
         3877,
         3071,
@@ -1264,26 +722,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:10 min",
+      "durationSec": 1450,
+      "date": "07/12 01:00",
+      "ts": 1796616022487
     },
     {
       "matchId": "LA2_1642262313",
-      "ts": 1796554238351,
-      "date": "06/12 07:50",
-      "dur": "33:55",
-      "win": false,
       "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
+      "champName": "Soraka",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 5,
       "a": 30,
       "cs": 26,
       "csMin": 0.8,
       "dmg": 12356,
+      "dpm": 364,
       "gold": 10392,
       "vis": 102,
+      "kp": 81.6,
       "items": [
         3869,
         3107,
@@ -1293,26 +752,27 @@
         3114,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "33:55 min",
+      "durationSec": 2035,
+      "date": "06/12 07:50",
+      "ts": 1796554238351
     },
     {
       "matchId": "LA2_1642262149",
-      "ts": 1796551786374,
-      "date": "06/12 07:09",
-      "dur": "32:55",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 3,
       "d": 5,
       "a": 10,
       "cs": 26,
       "csMin": 0.8,
       "dmg": 18857,
+      "dpm": 573,
       "gold": 10481,
       "vis": 90,
+      "kp": 43.3,
       "items": [
         3877,
         3071,
@@ -1322,26 +782,27 @@
         3144,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:55 min",
+      "durationSec": 1975,
+      "date": "06/12 07:09",
+      "ts": 1796551786374
     },
     {
       "matchId": "LA2_1642262055",
-      "ts": 1796550541014,
-      "date": "06/12 06:49",
-      "dur": "16:45",
-      "win": false,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 1,
       "a": 1,
       "cs": 24,
       "csMin": 1.4,
       "dmg": 5193,
+      "dpm": 310,
       "gold": 4492,
       "vis": 25,
+      "kp": 40.0,
       "items": [
         3877,
         3071,
@@ -1351,26 +812,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "16:45 min",
+      "durationSec": 1005,
+      "date": "06/12 06:49",
+      "ts": 1796550541014
     },
     {
       "matchId": "LA2_1642260207",
-      "ts": 1796548749557,
-      "date": "06/12 06:19",
-      "dur": "21:36",
-      "win": true,
       "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
+      "champName": "Soraka",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 4,
       "a": 10,
       "cs": 17,
       "csMin": 0.8,
       "dmg": 4405,
+      "dpm": 204,
       "gold": 5338,
       "vis": 40,
+      "kp": 35.7,
       "items": [
         3869,
         6617,
@@ -1380,26 +842,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "21:36 min",
+      "durationSec": 1296,
+      "date": "06/12 06:19",
+      "ts": 1796548749557
     },
     {
       "matchId": "LA2_1642259107",
-      "ts": 1796547037903,
-      "date": "06/12 05:50",
-      "dur": "22:31",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 5,
       "d": 0,
       "a": 11,
       "cs": 33,
       "csMin": 1.5,
       "dmg": 12725,
+      "dpm": 565,
       "gold": 9592,
       "vis": 38,
+      "kp": 59.3,
       "items": [
         3877,
         3071,
@@ -1409,26 +872,27 @@
         1018,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "22:31 min",
+      "durationSec": 1351,
+      "date": "06/12 05:50",
+      "ts": 1796547037903
     },
     {
       "matchId": "LA2_1642257405",
-      "ts": 1796544969210,
-      "date": "06/12 05:16",
-      "dur": "27:55",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 6,
       "d": 2,
       "a": 19,
       "cs": 54,
       "csMin": 1.9,
       "dmg": 26681,
+      "dpm": 956,
       "gold": 11405,
       "vis": 69,
+      "kp": 62.5,
       "items": [
         3877,
         3071,
@@ -1438,26 +902,27 @@
         1018,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:55 min",
+      "durationSec": 1675,
+      "date": "06/12 05:16",
+      "ts": 1796544969210
     },
     {
       "matchId": "LA2_1642254247",
-      "ts": 1796542351623,
-      "date": "06/12 04:32",
-      "dur": "38:22",
-      "win": false,
       "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
+      "champName": "Soraka",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 9,
       "a": 29,
       "cs": 32,
       "csMin": 0.8,
       "dmg": 12390,
+      "dpm": 323,
       "gold": 10803,
       "vis": 118,
+      "kp": 68.2,
       "items": [
         3869,
         3107,
@@ -1467,26 +932,27 @@
         6617,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "38:22 min",
+      "durationSec": 2302,
+      "date": "06/12 04:32",
+      "ts": 1796542351623
     },
     {
       "matchId": "LA2_1642247615",
-      "ts": 1796540044268,
-      "date": "06/12 03:54",
-      "dur": "32:14",
-      "win": true,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": true,
       "k": 8,
       "d": 5,
       "a": 18,
       "cs": 41,
       "csMin": 1.3,
       "dmg": 20553,
+      "dpm": 638,
       "gold": 13141,
       "vis": 91,
+      "kp": 61.9,
       "items": [
         3877,
         3071,
@@ -1496,26 +962,27 @@
         3113,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:14 min",
+      "durationSec": 1934,
+      "date": "06/12 03:54",
+      "ts": 1796540044268
     },
     {
       "matchId": "LA2_1642244290",
-      "ts": 1796537758507,
-      "date": "06/12 03:15",
-      "dur": "31:21",
-      "win": false,
       "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
+      "champName": "Senna",
+      "role": "SUP",
+      "win": false,
       "k": 3,
       "d": 6,
       "a": 10,
       "cs": 42,
       "csMin": 1.3,
       "dmg": 12124,
+      "dpm": 387,
       "gold": 10040,
       "vis": 46,
+      "kp": 52.0,
       "items": [
         3877,
         3071,
@@ -1525,300 +992,10 @@
         6670,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642239472",
-      "ts": 1796536183503,
-      "date": "06/12 02:49",
-      "dur": "21:22",
-      "win": true,
-      "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
-      "k": 9,
-      "d": 1,
-      "a": 13,
-      "cs": 33,
-      "csMin": 1.5,
-      "dmg": 18415,
-      "gold": 11026,
-      "vis": 41,
-      "items": [
-        3877,
-        3009,
-        3071,
-        1038,
-        3094,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642232562",
-      "ts": 1796534803536,
-      "date": "06/12 02:26",
-      "dur": "17:10",
-      "win": true,
-      "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
-      "k": 5,
-      "d": 0,
-      "a": 8,
-      "cs": 26,
-      "csMin": 1.5,
-      "dmg": 8287,
-      "gold": 7129,
-      "vis": 18,
-      "items": [
-        3877,
-        3071,
-        3094,
-        2422,
-        0,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642224253",
-      "ts": 1796532523294,
-      "date": "06/12 01:48",
-      "dur": "31:42",
-      "win": false,
-      "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
-      "k": 2,
-      "d": 5,
-      "a": 11,
-      "cs": 62,
-      "csMin": 2.0,
-      "dmg": 19503,
-      "gold": 9363,
-      "vis": 54,
-      "items": [
-        3877,
-        3071,
-        3009,
-        3094,
-        1037,
-        1036,
-        3364
-      ],
-      "aliadosSB": [
-        "QUANTUM"
-      ],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642210950",
-      "ts": 1796530233397,
-      "date": "06/12 01:10",
-      "dur": "28:15",
-      "win": false,
-      "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
-      "k": 1,
-      "d": 2,
-      "a": 7,
-      "cs": 42,
-      "csMin": 1.5,
-      "dmg": 7126,
-      "gold": 7629,
-      "vis": 49,
-      "items": [
-        3869,
-        3107,
-        6617,
-        3158,
-        1026,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642022580",
-      "ts": 1796475976988,
-      "date": "05/12 10:06",
-      "dur": "34:14",
-      "win": true,
-      "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
-      "k": 1,
-      "d": 8,
-      "a": 20,
-      "cs": 33,
-      "csMin": 1.0,
-      "dmg": 10705,
-      "gold": 10838,
-      "vis": 104,
-      "items": [
-        3869,
-        3107,
-        6617,
-        6621,
-        3158,
-        3114,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642021279",
-      "ts": 1796473458894,
-      "date": "05/12 09:24",
-      "dur": "33:56",
-      "win": true,
-      "champId": "Seraphine",
-      "champ": "Seraphine",
-      "role": "Support",
-      "k": 4,
-      "d": 8,
-      "a": 20,
-      "cs": 51,
-      "csMin": 1.5,
-      "dmg": 14328,
-      "gold": 10930,
-      "vis": 93,
-      "items": [
-        3877,
-        4005,
-        3116,
-        3158,
-        3802,
-        3145,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642020189",
-      "ts": 1796472268003,
-      "date": "05/12 09:04",
-      "dur": "14:09",
-      "win": true,
-      "champId": "Soraka",
-      "champ": "Soraka",
-      "role": "Support",
-      "k": 2,
-      "d": 1,
-      "a": 2,
-      "cs": 15,
-      "csMin": 1.1,
-      "dmg": 3335,
-      "gold": 4144,
-      "vis": 11,
-      "items": [
-        3869,
-        6617,
-        0,
-        0,
-        0,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642019046",
-      "ts": 1796470256559,
-      "date": "05/12 08:30",
-      "dur": "27:10",
-      "win": true,
-      "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
-      "k": 4,
-      "d": 1,
-      "a": 21,
-      "cs": 43,
-      "csMin": 1.6,
-      "dmg": 15393,
-      "gold": 11431,
-      "vis": 47,
-      "items": [
-        3877,
-        3071,
-        3094,
-        3009,
-        3031,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642018484",
-      "ts": 1796467683311,
-      "date": "05/12 07:48",
-      "dur": "33:10",
-      "win": true,
-      "champId": "Xerath",
-      "champ": "Xerath",
-      "role": "Mid",
-      "k": 6,
-      "d": 4,
-      "a": 13,
-      "cs": 189,
-      "csMin": 5.7,
-      "dmg": 31750,
-      "gold": 12609,
-      "vis": 23,
-      "items": [
-        1056,
-        3157,
-        6655,
-        3175,
-        4646,
-        2055,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642016549",
-      "ts": 1796465208556,
-      "date": "05/12 07:06",
-      "dur": "34:50",
-      "win": true,
-      "champId": "Senna",
-      "champ": "Senna",
-      "role": "Support",
-      "k": 1,
-      "d": 5,
-      "a": 21,
-      "cs": 50,
-      "csMin": 1.4,
-      "dmg": 26075,
-      "gold": 11998,
-      "vis": 103,
-      "items": [
-        3877,
-        3071,
-        3094,
-        3009,
-        1037,
-        6695,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:21 min",
+      "durationSec": 1881,
+      "date": "06/12 03:15",
+      "ts": 1796537758507
     }
   ]
 }

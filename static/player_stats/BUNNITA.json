@@ -1,6 +1,126 @@
 {
   "streamer": "BUNNITA",
-  "slug": "BUNNITA",
+  "riotId": "Sylveon#SB6",
+  "region": "LAN",
+  "category": "LOW",
+  "elo": "Platino IV · 4 LP",
+  "games": 114,
+  "wins": 50,
+  "losses": 64,
+  "remakes": 9,
+  "wr": 43.9,
+  "kda": 2.77,
+  "kp": 52.2,
+  "avgKda": {
+    "kills": 8.5,
+    "deaths": 6.4,
+    "assists": 9.3,
+    "label": "8.5 / 6.4 / 9.3"
+  },
+  "economy": {
+    "totalCs": 22159,
+    "avgCs": 194.4,
+    "csPerMin": 6.1,
+    "totalGold": 1595293,
+    "avgGold": 13994,
+    "goldPerMin": 441
+  },
+  "combat": {
+    "totalDmg": 3448917,
+    "avgDmg": 30254,
+    "dpm": 954,
+    "totalDmgTaken": 2654592,
+    "avgDmgTaken": 23286,
+    "totalMitigated": 1584262,
+    "avgMitigated": 13897,
+    "totalHeal": 134196,
+    "totalShield": 107843,
+    "soloKills": 162,
+    "firstBloods": 21,
+    "fbRate": 18.4,
+    "maxSpree": 17,
+    "multikills": {
+      "double": 105,
+      "triple": 13,
+      "quadra": 2,
+      "penta": 0
+    },
+    "skillshotsHit": 11147,
+    "skillshotsDodged": 3571,
+    "outnumberedKills": 143,
+    "timeDeadSec": 23639,
+    "avgTimeDeadSec": 207
+  },
+  "visionAndObjectives": {
+    "totalVision": 4264,
+    "avgVision": 37.4,
+    "vspm": 1.18,
+    "wardsPlaced": 2034,
+    "wardsKilled": 347,
+    "controlWards": 408,
+    "avgControlWards": 3.6,
+    "towers": 127,
+    "plates": 1043,
+    "objDamage": 1040682,
+    "avgObjDamage": 9129,
+    "dragons": 9,
+    "barons": 3
+  },
+  "streaksAndSchedule": {
+    "hours": 60,
+    "avgDuration": "31:42 min",
+    "maxDailyHours": 10.7,
+    "maxStreak": 6,
+    "maxLossStreak": 9,
+    "currentStreak": -7,
+    "recentForm": [
+      "L",
+      "W",
+      "W",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L"
+    ],
+    "recentWr": 20.0,
+    "nightGames": 33,
+    "nightWr": 36.4,
+    "timeSlots": {
+      "madrugada": 33,
+      "manana": 15,
+      "tarde": 31,
+      "noche": 35
+    }
+  },
+  "roles": [
+    {
+      "role": "ADC",
+      "games": 61,
+      "wins": 27,
+      "wr": 44.3,
+      "pct": 53.5,
+      "kda": 2.51
+    },
+    {
+      "role": "MID",
+      "games": 32,
+      "wins": 11,
+      "wr": 34.4,
+      "pct": 28.1,
+      "kda": 2.75
+    },
+    {
+      "role": "SUP",
+      "games": 21,
+      "wins": 12,
+      "wr": 57.1,
+      "pct": 18.4,
+      "kda": 3.79
+    }
+  ],
   "champions": [
     {
       "id": "Mel",
@@ -16,9 +136,7 @@
       "csMin": 7.6,
       "dpm": 1171,
       "gpm": 494,
-      "avgVis": 26.7,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.83
     },
     {
       "id": "Smolder",
@@ -34,9 +152,7 @@
       "csMin": 7.0,
       "dpm": 1055,
       "gpm": 447,
-      "avgVis": 26.3,
-      "quadras": 2,
-      "pentas": 0
+      "vspm": 0.82
     },
     {
       "id": "Kaisa",
@@ -52,9 +168,7 @@
       "csMin": 7.1,
       "dpm": 880,
       "gpm": 474,
-      "avgVis": 31.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.9
     },
     {
       "id": "Seraphine",
@@ -70,9 +184,7 @@
       "csMin": 1.8,
       "dpm": 585,
       "gpm": 342,
-      "avgVis": 82.4,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.54
     },
     {
       "id": "Jinx",
@@ -88,9 +200,7 @@
       "csMin": 7.1,
       "dpm": 1095,
       "gpm": 517,
-      "avgVis": 27.5,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.92
     },
     {
       "id": "Karma",
@@ -106,9 +216,7 @@
       "csMin": 1.5,
       "dpm": 549,
       "gpm": 320,
-      "avgVis": 100.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.95
     },
     {
       "id": "Lux",
@@ -124,9 +232,7 @@
       "csMin": 5.2,
       "dpm": 1002,
       "gpm": 397,
-      "avgVis": 42.7,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.34
     },
     {
       "id": "Morgana",
@@ -142,9 +248,7 @@
       "csMin": 1.5,
       "dpm": 578,
       "gpm": 337,
-      "avgVis": 62.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.48
     },
     {
       "id": "Syndra",
@@ -160,9 +264,7 @@
       "csMin": 6.9,
       "dpm": 1246,
       "gpm": 439,
-      "avgVis": 31.3,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.92
     },
     {
       "id": "MissFortune",
@@ -178,9 +280,7 @@
       "csMin": 6.5,
       "dpm": 940,
       "gpm": 440,
-      "avgVis": 29.3,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.93
     },
     {
       "id": "Jhin",
@@ -196,9 +296,7 @@
       "csMin": 7.2,
       "dpm": 739,
       "gpm": 490,
-      "avgVis": 17.3,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.71
     },
     {
       "id": "Tristana",
@@ -214,9 +312,7 @@
       "csMin": 6.2,
       "dpm": 616,
       "gpm": 441,
-      "avgVis": 17.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.62
     },
     {
       "id": "Samira",
@@ -232,9 +328,7 @@
       "csMin": 7.6,
       "dpm": 651,
       "gpm": 475,
-      "avgVis": 15.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.7
     },
     {
       "id": "Lulu",
@@ -250,9 +344,7 @@
       "csMin": 0.8,
       "dpm": 274,
       "gpm": 278,
-      "avgVis": 114.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.15
     },
     {
       "id": "Ahri",
@@ -268,9 +360,7 @@
       "csMin": 5.8,
       "dpm": 1305,
       "gpm": 357,
-      "avgVis": 19.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.55
     },
     {
       "id": "Nautilus",
@@ -286,9 +376,7 @@
       "csMin": 1.1,
       "dpm": 314,
       "gpm": 262,
-      "avgVis": 70.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.77
     },
     {
       "id": "Ziggs",
@@ -304,9 +392,7 @@
       "csMin": 6.4,
       "dpm": 795,
       "gpm": 404,
-      "avgVis": 26.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.8
     },
     {
       "id": "Xayah",
@@ -322,9 +408,7 @@
       "csMin": 6.6,
       "dpm": 378,
       "gpm": 361,
-      "avgVis": 27.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.43
     },
     {
       "id": "Caitlyn",
@@ -340,9 +424,7 @@
       "csMin": 7.0,
       "dpm": 423,
       "gpm": 344,
-      "avgVis": 34.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.14
     },
     {
       "id": "Vayne",
@@ -358,9 +440,7 @@
       "csMin": 5.4,
       "dpm": 662,
       "gpm": 367,
-      "avgVis": 25.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.84
     }
   ],
   "h2h": [],
@@ -368,760 +448,35 @@
     {
       "name": "SMOKER_VILORIA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "MIDALIA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     }
   ],
-  "riotId": "Sylveon#SB6",
-  "region": "LAN",
-  "category": "LOW",
-  "elo": "Platino IV · 4 LP",
-  "summary": {
-    "games": 114,
-    "wins": 50,
-    "losses": 64,
-    "remakes": 9,
-    "wr": 43.9,
-    "kda": 2.77,
-    "kp": 52.2,
-    "avgKills": 8.5,
-    "avgDeaths": 6.4,
-    "avgAssists": 9.3,
-    "totalKills": 969,
-    "totalDeaths": 731,
-    "totalAssists": 1057,
-    "hoursPlayed": 60.2,
-    "avgDuration": "31:42",
-    "maxWinStreak": 6,
-    "maxLossStreak": 9,
-    "currentStreak": -7,
-    "hours": 60.2,
-    "csPerMin": 6.1,
-    "goldPerMin": 441,
-    "dpm": 954,
-    "avgVision": 37.4,
-    "soloKills": 162,
-    "firstBloods": 21,
-    "quadrakills": 2,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 954,
-    "gpm": 441,
-    "csMin": 6.1,
-    "visMin": 1.18,
-    "dmgTakenMin": 734
-  },
-  "combatAndMultikills": {
-    "doubles": 105,
-    "triples": 13,
-    "quadras": 2,
-    "pentas": 0,
-    "maxKillingSpree": 17,
-    "firstBloods": 21,
-    "soloKills": 162,
-    "outnumberedKills": 143,
-    "skillshotsHit": 11147,
-    "skillshotsDodged": 3571,
-    "totalDamage": 3448917,
-    "totalDamageTaken": 2654592,
-    "totalMitigated": 1584262,
-    "totalHealed": 134196,
-    "totalShielded": 107843,
-    "timeDeadSeconds": 23639,
-    "timeDeadFormatted": "6h 33m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 37.4,
-    "wardsPlaced": 2034,
-    "wardsKilled": 347,
-    "pinksBought": 408,
-    "avgPinks": 3.6,
-    "towersDestroyed": 127,
-    "platesTaken": 1043,
-    "objectiveDamage": 1040682,
-    "dragons": 9,
-    "barons": 3
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 29,
-      "champ": "Smolder",
-      "kda": "29/3/6",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 85776,
-      "champ": "Smolder",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 384,
-      "csMin": 8.9,
-      "champ": "Mel",
-      "win": true
-    },
-    "mostVisionGame": {
-      "val": 139,
-      "champ": "Seraphine",
-      "win": true
-    },
-    "longestGame": {
-      "duration": "46:59",
-      "champ": "Seraphine",
-      "win": false
-    },
-    "fastestWin": {
-      "duration": "8:26",
-      "champ": "Morgana"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 20,
-    "uniqueWithWin": 13,
-    "championsWithWinList": [
-      "Mel",
-      "Smolder",
-      "Kaisa",
-      "Seraphine",
-      "Jinx",
-      "Karma",
-      "Lux",
-      "Morgana",
-      "Syndra",
-      "Miss Fortune",
-      "Jhin",
-      "Samira",
-      "Lulu"
-    ],
-    "championsNoWinList": [
-      "Tristana",
-      "Ahri",
-      "Nautilus",
-      "Ziggs",
-      "Xayah",
-      "Caitlyn",
-      "Vayne"
-    ],
-    "allChampions": [
-      {
-        "id": "Mel",
-        "name": "Mel",
-        "games": 30,
-        "wins": 13,
-        "losses": 17,
-        "wr": 43.3,
-        "kda": 2.84,
-        "avgK": 12.8,
-        "avgD": 6.6,
-        "avgA": 6.0,
-        "csMin": 7.6,
-        "dpm": 1171,
-        "gpm": 494,
-        "avgVis": 26.7,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Smolder",
-        "name": "Smolder",
-        "games": 27,
-        "wins": 13,
-        "losses": 14,
-        "wr": 48.1,
-        "kda": 3.16,
-        "avgK": 8.5,
-        "avgD": 5.4,
-        "avgA": 8.4,
-        "csMin": 7.0,
-        "dpm": 1055,
-        "gpm": 447,
-        "avgVis": 26.3,
-        "quadras": 2,
-        "pentas": 0
-      },
-      {
-        "id": "Kaisa",
-        "name": "Kaisa",
-        "games": 11,
-        "wins": 4,
-        "losses": 7,
-        "wr": 36.4,
-        "kda": 1.84,
-        "avgK": 9.4,
-        "avgD": 9.5,
-        "avgA": 8.2,
-        "csMin": 7.1,
-        "dpm": 880,
-        "gpm": 474,
-        "avgVis": 31.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Seraphine",
-        "name": "Seraphine",
-        "games": 10,
-        "wins": 5,
-        "losses": 5,
-        "wr": 50.0,
-        "kda": 4.62,
-        "avgK": 3.8,
-        "avgD": 4.5,
-        "avgA": 17.0,
-        "csMin": 1.8,
-        "dpm": 585,
-        "gpm": 342,
-        "avgVis": 82.4,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Jinx",
-        "name": "Jinx",
-        "games": 6,
-        "wins": 3,
-        "losses": 3,
-        "wr": 50.0,
-        "kda": 2.86,
-        "avgK": 10.3,
-        "avgD": 7.2,
-        "avgA": 10.2,
-        "csMin": 7.1,
-        "dpm": 1095,
-        "gpm": 517,
-        "avgVis": 27.5,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Karma",
-        "name": "Karma",
-        "games": 5,
-        "wins": 3,
-        "losses": 2,
-        "wr": 60.0,
-        "kda": 2.85,
-        "avgK": 2.8,
-        "avgD": 8.0,
-        "avgA": 20.0,
-        "csMin": 1.5,
-        "dpm": 549,
-        "gpm": 320,
-        "avgVis": 100.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Lux",
-        "name": "Lux",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7,
-        "kda": 3.5,
-        "avgK": 6.3,
-        "avgD": 5.3,
-        "avgA": 12.3,
-        "csMin": 5.2,
-        "dpm": 1002,
-        "gpm": 397,
-        "avgVis": 42.7,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Morgana",
-        "name": "Morgana",
-        "games": 3,
-        "wins": 2,
-        "losses": 1,
-        "wr": 66.7,
-        "kda": 2.93,
-        "avgK": 2.7,
-        "avgD": 5.0,
-        "avgA": 12.0,
-        "csMin": 1.5,
-        "dpm": 578,
-        "gpm": 337,
-        "avgVis": 62.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Syndra",
-        "name": "Syndra",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3,
-        "kda": 3.05,
-        "avgK": 11.0,
-        "avgD": 6.7,
-        "avgA": 9.3,
-        "csMin": 6.9,
-        "dpm": 1246,
-        "gpm": 439,
-        "avgVis": 31.3,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "MissFortune",
-        "name": "Miss Fortune",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3,
-        "kda": 1.03,
-        "avgK": 5.3,
-        "avgD": 11.7,
-        "avgA": 6.7,
-        "csMin": 6.5,
-        "dpm": 940,
-        "gpm": 440,
-        "avgVis": 29.3,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Jhin",
-        "name": "Jhin",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "wr": 33.3,
-        "kda": 4.0,
-        "avgK": 7.3,
-        "avgD": 3.7,
-        "avgA": 7.3,
-        "csMin": 7.2,
-        "dpm": 739,
-        "gpm": 490,
-        "avgVis": 17.3,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Tristana",
-        "name": "Tristana",
-        "games": 2,
-        "wins": 0,
-        "losses": 2,
-        "wr": 0.0,
-        "kda": 2.38,
-        "avgK": 6.5,
-        "avgD": 6.5,
-        "avgA": 9.0,
-        "csMin": 6.2,
-        "dpm": 616,
-        "gpm": 441,
-        "avgVis": 17.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Samira",
-        "name": "Samira",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 4.33,
-        "avgK": 5.0,
-        "avgD": 3.0,
-        "avgA": 8.0,
-        "csMin": 7.6,
-        "dpm": 651,
-        "gpm": 475,
-        "avgVis": 15.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Lulu",
-        "name": "Lulu",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 4.8,
-        "avgK": 1.0,
-        "avgD": 5.0,
-        "avgA": 23.0,
-        "csMin": 0.8,
-        "dpm": 274,
-        "gpm": 278,
-        "avgVis": 114.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Ahri",
-        "name": "Ahri",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 2.0,
-        "avgK": 5.0,
-        "avgD": 7.0,
-        "avgA": 9.0,
-        "csMin": 5.8,
-        "dpm": 1305,
-        "gpm": 357,
-        "avgVis": 19.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nautilus",
-        "name": "Nautilus",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 2.25,
-        "avgK": 1.0,
-        "avgD": 4.0,
-        "avgA": 8.0,
-        "csMin": 1.1,
-        "dpm": 314,
-        "gpm": 262,
-        "avgVis": 70.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Ziggs",
-        "name": "Ziggs",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.67,
-        "avgK": 6.0,
-        "avgD": 9.0,
-        "avgA": 9.0,
-        "csMin": 6.4,
-        "dpm": 795,
-        "gpm": 404,
-        "avgVis": 26.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Xayah",
-        "name": "Xayah",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.75,
-        "avgK": 2.0,
-        "avgD": 4.0,
-        "avgA": 1.0,
-        "csMin": 6.6,
-        "dpm": 378,
-        "gpm": 361,
-        "avgVis": 27.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Caitlyn",
-        "name": "Caitlyn",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.38,
-        "avgK": 0.0,
-        "avgD": 8.0,
-        "avgA": 3.0,
-        "csMin": 7.0,
-        "dpm": 423,
-        "gpm": 344,
-        "avgVis": 34.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Vayne",
-        "name": "Vayne",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 3.0,
-        "avgK": 8.0,
-        "avgD": 5.0,
-        "avgA": 7.0,
-        "csMin": 5.4,
-        "dpm": 662,
-        "gpm": 367,
-        "avgVis": 25.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "ADC",
-      "games": 61,
-      "pct": 53.5,
-      "wins": 27,
-      "losses": 34,
-      "wr": 44.3,
-      "kda": 2.51
-    },
-    {
-      "role": "Mid",
-      "games": 32,
-      "pct": 28.1,
-      "wins": 11,
-      "losses": 21,
-      "wr": 34.4,
-      "kda": 2.75
-    },
-    {
-      "role": "Support",
-      "games": 21,
-      "pct": 18.4,
-      "wins": 12,
-      "losses": 9,
-      "wr": 57.1,
-      "kda": 3.79
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "SMOKER_VILORIA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MIDALIA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      }
-    ],
-    "h2h": []
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Mar 01/12",
-        "games": 11,
-        "wins": 5,
-        "losses": 6,
-        "hours": 5.9
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 19,
-        "wins": 9,
-        "losses": 10,
-        "hours": 10.6
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 21,
-        "wins": 9,
-        "losses": 12,
-        "hours": 9.8
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 20,
-        "wins": 9,
-        "losses": 11,
-        "hours": 10.7
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 17,
-        "wins": 7,
-        "losses": 10,
-        "hours": 9.4
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 12,
-        "wins": 7,
-        "losses": 5,
-        "hours": 6.5
-      },
-      {
-        "date": "Mar 08/12",
-        "games": 9,
-        "wins": 4,
-        "losses": 5,
-        "hours": 4.5
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 5,
-        "wins": 0,
-        "losses": 5,
-        "hours": 2.7
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 3,
-        "wins": 0
-      },
-      {
-        "hour": 1,
-        "games": 5,
-        "wins": 1
-      },
-      {
-        "hour": 2,
-        "games": 6,
-        "wins": 4
-      },
-      {
-        "hour": 3,
-        "games": 7,
-        "wins": 2
-      },
-      {
-        "hour": 4,
-        "games": 6,
-        "wins": 3
-      },
-      {
-        "hour": 5,
-        "games": 6,
-        "wins": 2
-      },
-      {
-        "hour": 6,
-        "games": 3,
-        "wins": 2
-      },
-      {
-        "hour": 7,
-        "games": 4,
-        "wins": 4
-      },
-      {
-        "hour": 8,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 9,
-        "games": 4,
-        "wins": 2
-      },
-      {
-        "hour": 10,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 11,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 12,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 4,
-        "wins": 4
-      },
-      {
-        "hour": 14,
-        "games": 3,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 7,
-        "wins": 4
-      },
-      {
-        "hour": 16,
-        "games": 8,
-        "wins": 4
-      },
-      {
-        "hour": 17,
-        "games": 9,
-        "wins": 3
-      },
-      {
-        "hour": 18,
-        "games": 8,
-        "wins": 3
-      },
-      {
-        "hour": 19,
-        "games": 7,
-        "wins": 2
-      },
-      {
-        "hour": 20,
-        "games": 7,
-        "wins": 4
-      },
-      {
-        "hour": 21,
-        "games": 5,
-        "wins": 2
-      },
-      {
-        "hour": 22,
-        "games": 4,
-        "wins": 1
-      },
-      {
-        "hour": 23,
-        "games": 4,
-        "wins": 0
-      }
-    ]
-  },
   "recentMatches": [
     {
       "matchId": "LA1_1768241432",
-      "ts": 1796855249453,
-      "date": "09/12 19:27",
-      "dur": "32:19",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 2,
       "d": 5,
       "a": 8,
       "cs": 175,
       "csMin": 5.4,
       "dmg": 20025,
+      "dpm": 620,
       "gold": 10720,
       "vis": 31,
+      "kp": 31.2,
       "items": [
         3071,
         6697,
@@ -1131,26 +486,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:19 min",
+      "durationSec": 1939,
+      "date": "09/12 19:27",
+      "ts": 1796855249453
     },
     {
       "matchId": "LA1_1768235096",
-      "ts": 1796852915821,
-      "date": "09/12 18:48",
-      "dur": "31:31",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 2,
       "d": 8,
       "a": 6,
       "cs": 173,
       "csMin": 5.5,
       "dmg": 22586,
+      "dpm": 717,
       "gold": 10624,
       "vis": 30,
+      "kp": 26.7,
       "items": [
         1028,
         6697,
@@ -1160,26 +516,27 @@
         1037,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:31 min",
+      "durationSec": 1891,
+      "date": "09/12 18:48",
+      "ts": 1796852915821
     },
     {
       "matchId": "LA1_1768224789",
-      "ts": 1796850371777,
-      "date": "09/12 18:06",
-      "dur": "29:46",
-      "win": false,
       "champId": "Vayne",
-      "champ": "Vayne",
+      "champName": "Vayne",
       "role": "ADC",
+      "win": false,
       "k": 8,
       "d": 5,
       "a": 7,
       "cs": 160,
       "csMin": 5.4,
       "dmg": 19691,
+      "dpm": 662,
       "gold": 10939,
       "vis": 25,
+      "kp": 40.5,
       "items": [
         3123,
         3073,
@@ -1189,26 +546,27 @@
         0,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:46 min",
+      "durationSec": 1786,
+      "date": "09/12 18:06",
+      "ts": 1796850371777
     },
     {
       "matchId": "LA1_1768216396",
-      "ts": 1796847570257,
-      "date": "09/12 17:19",
-      "dur": "40:33",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 12,
       "d": 11,
       "a": 14,
       "cs": 235,
       "csMin": 5.8,
       "dmg": 54659,
+      "dpm": 1348,
       "gold": 17949,
       "vis": 28,
+      "kp": 55.3,
       "items": [
         3139,
         6697,
@@ -1218,26 +576,27 @@
         1018,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "40:33 min",
+      "durationSec": 2433,
+      "date": "09/12 17:19",
+      "ts": 1796847570257
     },
     {
       "matchId": "LA1_1768210412",
-      "ts": 1796845383676,
-      "date": "09/12 16:43",
-      "dur": "29:36",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "Mid",
+      "champName": "Smolder",
+      "role": "MID",
+      "win": false,
       "k": 2,
       "d": 9,
       "a": 10,
       "cs": 173,
       "csMin": 5.8,
       "dmg": 16506,
+      "dpm": 558,
       "gold": 9599,
       "vis": 28,
+      "kp": 44.4,
       "items": [
         1120,
         6697,
@@ -1247,26 +606,27 @@
         3133,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:36 min",
+      "durationSec": 1776,
+      "date": "09/12 16:43",
+      "ts": 1796845383676
     },
     {
       "matchId": "LA1_1767984694",
-      "ts": 1796763595250,
-      "date": "08/12 17:59",
-      "dur": "17:19",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "Mid",
+      "champName": "Smolder",
+      "role": "MID",
+      "win": false,
       "k": 1,
       "d": 4,
       "a": 2,
       "cs": 105,
       "csMin": 6.1,
       "dmg": 8128,
+      "dpm": 469,
       "gold": 5140,
       "vis": 8,
+      "kp": 50.0,
       "items": [
         1120,
         6697,
@@ -1276,26 +636,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "17:19 min",
+      "durationSec": 1039,
+      "date": "08/12 17:59",
+      "ts": 1796763595250
     },
     {
       "matchId": "LA1_1767979248",
-      "ts": 1796760783118,
-      "date": "08/12 17:13",
-      "dur": "37:40",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "Mid",
+      "champName": "Smolder",
+      "role": "MID",
+      "win": false,
       "k": 14,
       "d": 4,
       "a": 12,
       "cs": 295,
       "csMin": 7.8,
       "dmg": 66317,
+      "dpm": 1761,
       "gold": 17486,
       "vis": 27,
+      "kp": 63.4,
       "items": [
         2019,
         6697,
@@ -1305,26 +666,27 @@
         3031,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "37:40 min",
+      "durationSec": 2260,
+      "date": "08/12 17:13",
+      "ts": 1796760783118
     },
     {
       "matchId": "LA1_1767969824",
-      "ts": 1796757849196,
-      "date": "08/12 16:24",
-      "dur": "38:10",
-      "win": true,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": true,
       "k": 7,
       "d": 8,
       "a": 9,
       "cs": 278,
       "csMin": 7.3,
       "dmg": 44528,
+      "dpm": 1167,
       "gold": 16929,
       "vis": 32,
+      "kp": 36.4,
       "items": [
         1120,
         6697,
@@ -1334,26 +696,27 @@
         1037,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "38:10 min",
+      "durationSec": 2290,
+      "date": "08/12 16:24",
+      "ts": 1796757849196
     },
     {
       "matchId": "LA1_1767968137",
-      "ts": 1796756282235,
-      "date": "08/12 15:58",
-      "dur": "20:01",
-      "win": true,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": true,
       "k": 1,
       "d": 3,
       "a": 3,
       "cs": 162,
       "csMin": 8.1,
       "dmg": 7636,
+      "dpm": 381,
       "gold": 7543,
       "vis": 22,
+      "kp": 15.4,
       "items": [
         1120,
         6697,
@@ -1363,26 +726,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "20:01 min",
+      "durationSec": 1201,
+      "date": "08/12 15:58",
+      "ts": 1796756282235
     },
     {
       "matchId": "LA1_1767956889",
-      "ts": 1796753504808,
-      "date": "08/12 15:11",
-      "dur": "39:58",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 10,
       "d": 8,
       "a": 12,
       "cs": 236,
       "csMin": 5.9,
       "dmg": 43005,
+      "dpm": 1076,
       "gold": 16790,
       "vis": 47,
+      "kp": 42.3,
       "items": [
         3031,
         3508,
@@ -1392,26 +756,27 @@
         1029,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "39:58 min",
+      "durationSec": 2398,
+      "date": "08/12 15:11",
+      "ts": 1796753504808
     },
     {
       "matchId": "LA1_1767910738",
-      "ts": 1796713311426,
-      "date": "08/12 04:01",
-      "dur": "38:12",
-      "win": true,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": true,
       "k": 8,
       "d": 4,
       "a": 21,
       "cs": 208,
       "csMin": 5.4,
       "dmg": 41606,
+      "dpm": 1089,
       "gold": 16837,
       "vis": 29,
+      "kp": 48.3,
       "items": [
         3161,
         3508,
@@ -1421,26 +786,27 @@
         1018,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "38:12 min",
+      "durationSec": 2292,
+      "date": "08/12 04:01",
+      "ts": 1796713311426
     },
     {
       "matchId": "LA1_1767904804",
-      "ts": 1796711308280,
-      "date": "08/12 03:28",
-      "dur": "24:16",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 1,
       "d": 7,
       "a": 7,
       "cs": 142,
       "csMin": 5.9,
       "dmg": 12337,
+      "dpm": 508,
       "gold": 7549,
       "vis": 14,
+      "kp": 57.1,
       "items": [
         1120,
         6697,
@@ -1450,26 +816,27 @@
         1036,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:16 min",
+      "durationSec": 1456,
+      "date": "08/12 03:28",
+      "ts": 1796711308280
     },
     {
       "matchId": "LA1_1767900113",
-      "ts": 1796709248261,
-      "date": "08/12 02:54",
-      "dur": "28:15",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 2,
       "d": 8,
       "a": 3,
       "cs": 164,
       "csMin": 5.8,
       "dmg": 13968,
+      "dpm": 494,
       "gold": 9155,
       "vis": 19,
+      "kp": 33.3,
       "items": [
         1120,
         3123,
@@ -1479,26 +846,27 @@
         1018,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:15 min",
+      "durationSec": 1695,
+      "date": "08/12 02:54",
+      "ts": 1796709248261
     },
     {
       "matchId": "LA1_1767891345",
-      "ts": 1796706949749,
-      "date": "08/12 02:15",
-      "dur": "27:36",
-      "win": true,
       "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "Mid",
+      "champName": "Smolder",
+      "role": "MID",
+      "win": true,
       "k": 4,
       "d": 1,
       "a": 12,
       "cs": 154,
       "csMin": 5.6,
       "dmg": 21417,
+      "dpm": 776,
       "gold": 9941,
       "vis": 21,
+      "kp": 38.1,
       "items": [
         1120,
         6697,
@@ -1508,26 +876,27 @@
         3067,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:36 min",
+      "durationSec": 1656,
+      "date": "08/12 02:15",
+      "ts": 1796706949749
     },
     {
       "matchId": "LA1_1767569710",
-      "ts": 1796601596314,
-      "date": "06/12 20:59",
-      "dur": "27:45",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 2,
       "d": 10,
       "a": 3,
       "cs": 129,
       "csMin": 4.6,
       "dmg": 22365,
+      "dpm": 806,
       "gold": 8597,
       "vis": 20,
+      "kp": 41.7,
       "items": [
         3123,
         6697,
@@ -1537,26 +906,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:45 min",
+      "durationSec": 1665,
+      "date": "06/12 20:59",
+      "ts": 1796601596314
     },
     {
       "matchId": "LA1_1767563033",
-      "ts": 1796599574136,
-      "date": "06/12 20:26",
-      "dur": "30:07",
-      "win": true,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": true,
       "k": 8,
       "d": 1,
       "a": 10,
       "cs": 195,
       "csMin": 6.5,
       "dmg": 26674,
+      "dpm": 886,
       "gold": 13197,
       "vis": 31,
+      "kp": 56.2,
       "items": [
         1120,
         6697,
@@ -1566,26 +936,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "30:07 min",
+      "durationSec": 1807,
+      "date": "06/12 20:26",
+      "ts": 1796599574136
     },
     {
       "matchId": "LA1_1767549586",
-      "ts": 1796597052054,
-      "date": "06/12 19:44",
-      "dur": "36:11",
-      "win": true,
       "champId": "Lulu",
-      "champ": "Lulu",
-      "role": "Support",
+      "champName": "Lulu",
+      "role": "SUP",
+      "win": true,
       "k": 1,
       "d": 5,
       "a": 23,
       "cs": 28,
       "csMin": 0.8,
       "dmg": 9915,
+      "dpm": 274,
       "gold": 10067,
       "vis": 114,
+      "kp": 52.2,
       "items": [
         3870,
         3107,
@@ -1595,26 +966,27 @@
         1052,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "36:11 min",
+      "durationSec": 2171,
+      "date": "06/12 19:44",
+      "ts": 1796597052054
     },
     {
       "matchId": "LA1_1767536732",
-      "ts": 1796594100481,
-      "date": "06/12 18:55",
-      "dur": "42:44",
-      "win": true,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": true,
       "k": 25,
       "d": 7,
       "a": 14,
       "cs": 318,
       "csMin": 7.4,
       "dmg": 85776,
+      "dpm": 2007,
       "gold": 25621,
       "vis": 30,
+      "kp": 75.0,
       "items": [
         3071,
         6697,
@@ -1624,26 +996,27 @@
         3026,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "42:44 min",
+      "durationSec": 2564,
+      "date": "06/12 18:55",
+      "ts": 1796594100481
     },
     {
       "matchId": "LA1_1767529736",
-      "ts": 1796592376860,
-      "date": "06/12 18:26",
-      "dur": "23:11",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
+      "champName": "Smolder",
       "role": "ADC",
+      "win": false,
       "k": 2,
       "d": 6,
       "a": 3,
       "cs": 127,
       "csMin": 5.5,
       "dmg": 10727,
+      "dpm": 463,
       "gold": 7906,
       "vis": 15,
+      "kp": 35.7,
       "items": [
         1120,
         6697,
@@ -1653,26 +1026,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:11 min",
+      "durationSec": 1391,
+      "date": "06/12 18:26",
+      "ts": 1796592376860
     },
     {
       "matchId": "LA1_1767521525",
-      "ts": 1796590288339,
-      "date": "06/12 17:51",
-      "dur": "29:02",
-      "win": false,
       "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "Mid",
+      "champName": "Smolder",
+      "role": "MID",
+      "win": false,
       "k": 6,
       "d": 6,
       "a": 5,
       "cs": 210,
       "csMin": 7.2,
       "dmg": 31473,
+      "dpm": 1084,
       "gold": 12323,
       "vis": 14,
+      "kp": 68.8,
       "items": [
         3508,
         6697,
@@ -1682,298 +1056,10 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767503785",
-      "ts": 1796585811379,
-      "date": "06/12 16:36",
-      "dur": "32:28",
-      "win": false,
-      "champId": "Seraphine",
-      "champ": "Seraphine",
-      "role": "Support",
-      "k": 2,
-      "d": 4,
-      "a": 15,
-      "cs": 67,
-      "csMin": 2.1,
-      "dmg": 18052,
-      "gold": 10888,
-      "vis": 59,
-      "items": [
-        3870,
-        3222,
-        3116,
-        3158,
-        3916,
-        6620,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767496723",
-      "ts": 1796583421154,
-      "date": "06/12 15:57",
-      "dur": "34:16",
-      "win": true,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 29,
-      "d": 3,
-      "a": 6,
-      "cs": 288,
-      "csMin": 8.4,
-      "dmg": 68073,
-      "gold": 22772,
-      "vis": 17,
-      "items": [
-        3031,
-        6697,
-        3508,
-        3071,
-        3094,
-        3161,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767488959",
-      "ts": 1796581133715,
-      "date": "06/12 15:18",
-      "dur": "28:52",
-      "win": true,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 5,
-      "d": 2,
-      "a": 9,
-      "cs": 247,
-      "csMin": 8.6,
-      "dmg": 25994,
-      "gold": 13188,
-      "vis": 31,
-      "items": [
-        1055,
-        6697,
-        3508,
-        3044,
-        1037,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767484413",
-      "ts": 1796578699058,
-      "date": "06/12 14:38",
-      "dur": "30:50",
-      "win": false,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 5,
-      "d": 2,
-      "a": 7,
-      "cs": 282,
-      "csMin": 9.1,
-      "dmg": 23768,
-      "gold": 14178,
-      "vis": 23,
-      "items": [
-        3031,
-        6697,
-        3508,
-        0,
-        3094,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767477453",
-      "ts": 1796576218954,
-      "date": "06/12 13:56",
-      "dur": "35:44",
-      "win": true,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 22,
-      "d": 5,
-      "a": 8,
-      "cs": 288,
-      "csMin": 8.1,
-      "dmg": 55849,
-      "gold": 21871,
-      "vis": 33,
-      "items": [
-        3031,
-        6697,
-        3508,
-        3033,
-        3094,
-        3026,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767469931",
-      "ts": 1796573581544,
-      "date": "06/12 13:13",
-      "dur": "38:28",
-      "win": true,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 12,
-      "d": 8,
-      "a": 16,
-      "cs": 329,
-      "csMin": 8.6,
-      "dmg": 36990,
-      "gold": 20920,
-      "vis": 38,
-      "items": [
-        3031,
-        6697,
-        3508,
-        3071,
-        3094,
-        3026,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767318615",
-      "ts": 1796515581476,
-      "date": "05/12 21:06",
-      "dur": "40:41",
-      "win": false,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 6,
-      "d": 6,
-      "a": 6,
-      "cs": 339,
-      "csMin": 8.3,
-      "dmg": 36073,
-      "gold": 17834,
-      "vis": 33,
-      "items": [
-        3161,
-        6697,
-        3508,
-        3071,
-        3094,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767307775",
-      "ts": 1796513186183,
-      "date": "05/12 20:26",
-      "dur": "35:28",
-      "win": true,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 15,
-      "d": 2,
-      "a": 10,
-      "cs": 312,
-      "csMin": 8.8,
-      "dmg": 42115,
-      "gold": 19862,
-      "vis": 37,
-      "items": [
-        3031,
-        6697,
-        3508,
-        3123,
-        3094,
-        1038,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767296890",
-      "ts": 1796510665231,
-      "date": "05/12 19:44",
-      "dur": "34:09",
-      "win": true,
-      "champId": "Smolder",
-      "champ": "Smolder",
-      "role": "ADC",
-      "k": 23,
-      "d": 3,
-      "a": 5,
-      "cs": 259,
-      "csMin": 7.6,
-      "dmg": 45680,
-      "gold": 20576,
-      "vis": 31,
-      "items": [
-        3071,
-        6697,
-        3161,
-        3156,
-        3094,
-        1038,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA1_1767289775",
-      "ts": 1796508600080,
-      "date": "05/12 19:10",
-      "dur": "27:58",
-      "win": false,
-      "champId": "Mel",
-      "champ": "Mel",
-      "role": "ADC",
-      "k": 9,
-      "d": 7,
-      "a": 5,
-      "cs": 206,
-      "csMin": 7.4,
-      "dmg": 20085,
-      "gold": 13738,
-      "vis": 22,
-      "items": [
-        3157,
-        6655,
-        4645,
-        1058,
-        1056,
-        1058,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:02 min",
+      "durationSec": 1742,
+      "date": "06/12 17:51",
+      "ts": 1796590288339
     }
   ]
 }

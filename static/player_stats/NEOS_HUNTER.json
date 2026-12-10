@@ -1,24 +1,150 @@
 {
   "streamer": "NEOS_HUNTER",
-  "slug": "NEOS_HUNTER",
+  "riotId": "DaisyJuegaPorMi#SB6",
+  "region": "LAS",
+  "category": "HIGH",
+  "elo": "Oro II · 75 LP",
+  "games": 41,
+  "wins": 27,
+  "losses": 14,
+  "remakes": 2,
+  "wr": 65.9,
+  "kda": 2.92,
+  "kp": 49.8,
+  "avgKda": {
+    "kills": 9.8,
+    "deaths": 5.8,
+    "assists": 7.0,
+    "label": "9.8 / 5.8 / 7.0"
+  },
+  "economy": {
+    "totalCs": 6678,
+    "avgCs": 162.9,
+    "csPerMin": 6.0,
+    "totalGold": 513282,
+    "avgGold": 12519,
+    "goldPerMin": 458
+  },
+  "combat": {
+    "totalDmg": 1146874,
+    "avgDmg": 27973,
+    "dpm": 1024,
+    "totalDmgTaken": 966047,
+    "avgDmgTaken": 23562,
+    "totalMitigated": 811603,
+    "avgMitigated": 19795,
+    "totalHeal": 0,
+    "totalShield": 185682,
+    "soloKills": 168,
+    "firstBloods": 6,
+    "fbRate": 14.6,
+    "maxSpree": 10,
+    "multikills": {
+      "double": 31,
+      "triple": 4,
+      "quadra": 0,
+      "penta": 0
+    },
+    "skillshotsHit": 788,
+    "skillshotsDodged": 1269,
+    "outnumberedKills": 85,
+    "timeDeadSec": 7672,
+    "avgTimeDeadSec": 187
+  },
+  "visionAndObjectives": {
+    "totalVision": 903,
+    "avgVision": 22.0,
+    "vspm": 0.81,
+    "wardsPlaced": 316,
+    "wardsKilled": 91,
+    "controlWards": 30,
+    "avgControlWards": 0.7,
+    "towers": 41,
+    "plates": 329,
+    "objDamage": 644280,
+    "avgObjDamage": 15714,
+    "dragons": 28,
+    "barons": 7
+  },
+  "streaksAndSchedule": {
+    "hours": 19,
+    "avgDuration": "27:19 min",
+    "maxDailyHours": 6.6,
+    "maxStreak": 7,
+    "maxLossStreak": 4,
+    "currentStreak": 5,
+    "recentForm": [
+      "L",
+      "W",
+      "W",
+      "W",
+      "L",
+      "W",
+      "W",
+      "W",
+      "W",
+      "W"
+    ],
+    "recentWr": 80.0,
+    "nightGames": 3,
+    "nightWr": 100.0,
+    "timeSlots": {
+      "madrugada": 3,
+      "manana": 3,
+      "tarde": 12,
+      "noche": 23
+    }
+  },
+  "roles": [
+    {
+      "role": "TOP",
+      "games": 22,
+      "wins": 14,
+      "wr": 63.6,
+      "pct": 53.7,
+      "kda": 2.92
+    },
+    {
+      "role": "JGL",
+      "games": 17,
+      "wins": 12,
+      "wr": 70.6,
+      "pct": 41.5,
+      "kda": 2.99
+    },
+    {
+      "role": "MID",
+      "games": 1,
+      "wins": 1,
+      "wr": 100.0,
+      "pct": 2.4,
+      "kda": 6.0
+    },
+    {
+      "role": "SUP",
+      "games": 1,
+      "wins": 0,
+      "wr": 0.0,
+      "pct": 2.4,
+      "kda": 1.0
+    }
+  ],
   "champions": [
     {
       "id": "Ivern",
       "name": "Ivern",
-      "games": 24,
-      "wins": 14,
+      "games": 26,
+      "wins": 16,
       "losses": 10,
-      "wr": 58.3,
-      "kda": 3.19,
-      "avgK": 8.9,
-      "avgD": 5.1,
-      "avgA": 7.5,
+      "wr": 61.5,
+      "kda": 3.22,
+      "avgK": 8.7,
+      "avgD": 5.0,
+      "avgA": 7.4,
       "csMin": 5.9,
-      "dpm": 1073,
+      "dpm": 1062,
       "gpm": 434,
-      "avgVis": 21.8,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.82
     },
     {
       "id": "Briar",
@@ -34,9 +160,7 @@
       "csMin": 6.1,
       "dpm": 1080,
       "gpm": 513,
-      "avgVis": 18.9,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.65
     },
     {
       "id": "LeeSin",
@@ -52,9 +176,7 @@
       "csMin": 6.7,
       "dpm": 624,
       "gpm": 476,
-      "avgVis": 28.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.87
     },
     {
       "id": "Gnar",
@@ -70,9 +192,7 @@
       "csMin": 8.2,
       "dpm": 544,
       "gpm": 427,
-      "avgVis": 36.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.1
     },
     {
       "id": "Pyke",
@@ -88,557 +208,145 @@
       "csMin": 1.5,
       "dpm": 333,
       "gpm": 369,
-      "avgVis": 52.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.15
     }
   ],
   "h2h": [
     {
       "name": "SKAANZ",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "KAIRONNAVY",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "VIEJOGOVIR",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
-      "name": "VCN1",
+      "name": "VCN",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "SV3NTHEGOD",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "FERNASUS145",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
-      "name": "EVILADRO",
+      "name": "EVILADR0",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     },
     {
       "name": "NICOTD10",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
   "duos": [],
-  "riotId": "DaisyJuegaPorMi#SB6",
-  "region": "LAS",
-  "category": "HIGH",
-  "elo": "Oro II · 15 LP",
-  "summary": {
-    "games": 39,
-    "wins": 25,
-    "losses": 14,
-    "remakes": 2,
-    "wr": 64.1,
-    "kda": 2.9,
-    "kp": 50.5,
-    "avgKills": 10.0,
-    "avgDeaths": 5.9,
-    "avgAssists": 7.1,
-    "totalKills": 389,
-    "totalDeaths": 229,
-    "totalAssists": 275,
-    "hoursPlayed": 17.9,
-    "avgDuration": "27:34",
-    "maxWinStreak": 7,
-    "maxLossStreak": 4,
-    "currentStreak": 3,
-    "hours": 17.9,
-    "csPerMin": 6.0,
-    "goldPerMin": 459,
-    "dpm": 1029,
-    "avgVision": 22.2,
-    "soloKills": 158,
-    "firstBloods": 6,
-    "quadrakills": 0,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 1029,
-    "gpm": 459,
-    "csMin": 6.0,
-    "visMin": 0.8,
-    "dmgTakenMin": 874
-  },
-  "combatAndMultikills": {
-    "doubles": 31,
-    "triples": 4,
-    "quadras": 0,
-    "pentas": 0,
-    "maxKillingSpree": 10,
-    "firstBloods": 6,
-    "soloKills": 158,
-    "outnumberedKills": 82,
-    "skillshotsHit": 758,
-    "skillshotsDodged": 1241,
-    "totalDamage": 1106022,
-    "totalDamageTaken": 939034,
-    "totalMitigated": 787540,
-    "totalHealed": 0,
-    "totalShielded": 175804,
-    "timeDeadSeconds": 7490,
-    "timeDeadFormatted": "2h 4m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 22.2,
-    "wardsPlaced": 300,
-    "wardsKilled": 90,
-    "pinksBought": 29,
-    "avgPinks": 0.7,
-    "towersDestroyed": 39,
-    "platesTaken": 303,
-    "objectiveDamage": 624364,
-    "dragons": 28,
-    "barons": 7
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 24,
-      "champ": "Ivern",
-      "kda": "24/8/9",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 84670,
-      "champ": "Briar",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 270,
-      "csMin": 8.2,
-      "champ": "Gnar",
-      "win": true
-    },
-    "mostVisionGame": {
-      "val": 52,
-      "champ": "Pyke",
-      "win": false
-    },
-    "longestGame": {
-      "duration": "47:54",
-      "champ": "Briar",
-      "win": true
-    },
-    "fastestWin": {
-      "duration": "4:40",
-      "champ": "Ivern"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 5,
-    "uniqueWithWin": 4,
-    "championsWithWinList": [
-      "Ivern",
-      "Briar",
-      "Lee Sin",
-      "Gnar"
-    ],
-    "championsNoWinList": [
-      "Pyke"
-    ],
-    "allChampions": [
-      {
-        "id": "Ivern",
-        "name": "Ivern",
-        "games": 24,
-        "wins": 14,
-        "losses": 10,
-        "wr": 58.3,
-        "kda": 3.19,
-        "avgK": 8.9,
-        "avgD": 5.1,
-        "avgA": 7.5,
-        "csMin": 5.9,
-        "dpm": 1073,
-        "gpm": 434,
-        "avgVis": 21.8,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Briar",
-        "name": "Briar",
-        "games": 12,
-        "wins": 9,
-        "losses": 3,
-        "wr": 75.0,
-        "kda": 2.49,
-        "avgK": 13.1,
-        "avgD": 7.7,
-        "avgA": 6.0,
-        "csMin": 6.1,
-        "dpm": 1080,
-        "gpm": 513,
-        "avgVis": 18.9,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "LeeSin",
-        "name": "Lee Sin",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 5.25,
-        "avgK": 10.0,
-        "avgD": 4.0,
-        "avgA": 11.0,
-        "csMin": 6.7,
-        "dpm": 624,
-        "gpm": 476,
-        "avgVis": 28.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Gnar",
-        "name": "Gnar",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 5.0,
-        "avgK": 3.0,
-        "avgD": 3.0,
-        "avgA": 12.0,
-        "csMin": 8.2,
-        "dpm": 544,
-        "gpm": 427,
-        "avgVis": 36.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Pyke",
-        "name": "Pyke",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.0,
-        "avgK": 6.0,
-        "avgD": 7.0,
-        "avgA": 1.0,
-        "csMin": 1.5,
-        "dpm": 333,
-        "gpm": 369,
-        "avgVis": 52.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Top",
-      "games": 20,
-      "pct": 51.3,
-      "wins": 12,
-      "losses": 8,
-      "wr": 60.0,
-      "kda": 2.87
-    },
-    {
-      "role": "Jungla",
-      "games": 17,
-      "pct": 43.6,
-      "wins": 12,
-      "losses": 5,
-      "wr": 70.6,
-      "kda": 2.99
-    },
-    {
-      "role": "Mid",
-      "games": 1,
-      "pct": 2.6,
-      "wins": 1,
-      "losses": 0,
-      "wr": 100.0,
-      "kda": 6.0
-    },
-    {
-      "role": "Support",
-      "games": 1,
-      "pct": 2.6,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0,
-      "kda": 1.0
-    }
-  ],
-  "social": {
-    "duos": [],
-    "h2h": [
-      {
-        "name": "SKAANZ",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KAIRONNAVY",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "VIEJOGOVIR",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "VCN1",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "SV3NTHEGOD",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "FERNASUS145",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "EVILADRO",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      },
-      {
-        "name": "NICOTD10",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 8,
-        "wins": 5,
-        "losses": 3,
-        "hours": 3.4
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 15,
-        "wins": 9,
-        "losses": 6,
-        "hours": 6.6
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 9,
-        "wins": 5,
-        "losses": 4,
-        "hours": 4.3
-      },
-      {
-        "date": "Lun 07/12",
-        "games": 5,
-        "wins": 4,
-        "losses": 1,
-        "hours": 2.7
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "hours": 0.8
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 1,
-        "games": 2,
-        "wins": 2
-      },
-      {
-        "hour": 2,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 3,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 4,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 7,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 8,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 9,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 10,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 11,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 12,
-        "games": 3,
-        "wins": 3
-      },
-      {
-        "hour": 13,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 14,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 15,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 16,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 17,
-        "games": 2,
-        "wins": 0
-      },
-      {
-        "hour": 18,
-        "games": 4,
-        "wins": 3
-      },
-      {
-        "hour": 19,
-        "games": 3,
-        "wins": 2
-      },
-      {
-        "hour": 20,
-        "games": 4,
-        "wins": 2
-      },
-      {
-        "hour": 21,
-        "games": 5,
-        "wins": 4
-      },
-      {
-        "hour": 22,
-        "games": 4,
-        "wins": 2
-      },
-      {
-        "hour": 23,
-        "games": 3,
-        "wins": 3
-      }
-    ]
-  },
   "recentMatches": [
     {
-      "matchId": "LA2_1643111573",
-      "ts": 1796836474018,
-      "date": "09/12 14:14",
-      "dur": "24:53",
-      "win": true,
+      "matchId": "LA2_1643370732",
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": true,
+      "k": 8,
+      "d": 4,
+      "a": 1,
+      "cs": 131,
+      "csMin": 6.2,
+      "dmg": 19675,
+      "dpm": 930,
+      "gold": 9521,
+      "vis": 22,
+      "kp": 23.1,
+      "items": [
+        1056,
+        3118,
+        3158,
+        6653,
+        1052,
+        1052,
+        3340
+      ],
+      "duration": "21:09 min",
+      "durationSec": 1269,
+      "date": "10/12 14:25",
+      "ts": 1796923559029
+    },
+    {
+      "matchId": "LA2_1643365645",
+      "champId": "Ivern",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": true,
+      "k": 4,
+      "d": 3,
+      "a": 13,
+      "cs": 143,
+      "csMin": 6.0,
+      "dmg": 21177,
+      "dpm": 882,
+      "gold": 10633,
+      "vis": 16,
+      "kp": 48.6,
+      "items": [
+        1056,
+        3118,
+        3020,
+        6653,
+        1052,
+        1029,
+        3363
+      ],
+      "duration": "24:01 min",
+      "durationSec": 1441,
+      "date": "10/12 13:41",
+      "ts": 1796920887300
+    },
+    {
+      "matchId": "LA2_1643111573",
+      "champId": "Ivern",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": true,
       "k": 4,
       "d": 5,
       "a": 2,
       "cs": 161,
       "csMin": 6.5,
       "dmg": 17038,
+      "dpm": 685,
       "gold": 9891,
       "vis": 18,
+      "kp": 18.8,
       "items": [
         2508,
         3118,
@@ -648,26 +356,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "24:53 min",
+      "durationSec": 1493,
+      "date": "09/12 14:14",
+      "ts": 1796836474018
     },
     {
       "matchId": "LA2_1643104442",
-      "ts": 1796833695304,
-      "date": "09/12 13:28",
-      "dur": "25:20",
-      "win": true,
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": true,
       "k": 5,
       "d": 4,
       "a": 8,
       "cs": 149,
       "csMin": 5.9,
       "dmg": 25425,
+      "dpm": 1004,
       "gold": 9640,
       "vis": 13,
+      "kp": 31.0,
       "items": [
         1056,
         3118,
@@ -677,26 +386,27 @@
         1058,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:20 min",
+      "durationSec": 1520,
+      "date": "09/12 13:28",
+      "ts": 1796833695304
     },
     {
       "matchId": "LA2_1642698042",
-      "ts": 1796696685989,
-      "date": "07/12 23:24",
-      "dur": "32:48",
-      "win": true,
       "champId": "Gnar",
-      "champ": "Gnar",
-      "role": "Top",
+      "champName": "Gnar",
+      "role": "TOP",
+      "win": true,
       "k": 3,
       "d": 3,
       "a": 12,
       "cs": 270,
       "csMin": 8.2,
       "dmg": 17849,
+      "dpm": 544,
       "gold": 13993,
       "vis": 36,
+      "kp": 50.0,
       "items": [
         1054,
         3078,
@@ -706,26 +416,27 @@
         3082,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:48 min",
+      "durationSec": 1968,
+      "date": "07/12 23:24",
+      "ts": 1796696685989
     },
     {
       "matchId": "LA2_1642680775",
-      "ts": 1796694679698,
-      "date": "07/12 22:51",
-      "dur": "27:49",
-      "win": false,
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": false,
       "k": 10,
       "d": 7,
       "a": 7,
       "cs": 144,
       "csMin": 5.2,
       "dmg": 29503,
+      "dpm": 1061,
       "gold": 12800,
       "vis": 17,
+      "kp": 68.0,
       "items": [
         6653,
         3118,
@@ -735,26 +446,27 @@
         3108,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:49 min",
+      "durationSec": 1669,
+      "date": "07/12 22:51",
+      "ts": 1796694679698
     },
     {
       "matchId": "LA2_1642662686",
-      "ts": 1796691438405,
-      "date": "07/12 21:57",
-      "dur": "47:54",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 19,
       "d": 18,
       "a": 9,
       "cs": 240,
       "csMin": 5.0,
       "dmg": 84670,
+      "dpm": 1768,
       "gold": 22230,
       "vis": 26,
+      "kp": 40.6,
       "items": [
         3031,
         6676,
@@ -764,26 +476,27 @@
         6333,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "47:54 min",
+      "durationSec": 2874,
+      "date": "07/12 21:57",
+      "ts": 1796691438405
     },
     {
       "matchId": "LA2_1642652443",
-      "ts": 1796688817310,
-      "date": "07/12 21:13",
-      "dur": "28:04",
-      "win": true,
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": true,
       "k": 14,
       "d": 5,
       "a": 10,
       "cs": 181,
       "csMin": 6.4,
       "dmg": 34278,
+      "dpm": 1221,
       "gold": 13903,
       "vis": 30,
+      "kp": 40.7,
       "items": [
         6653,
         3158,
@@ -793,26 +506,27 @@
         1052,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:04 min",
+      "durationSec": 1684,
+      "date": "07/12 21:13",
+      "ts": 1796688817310
     },
     {
       "matchId": "LA2_1642640866",
-      "ts": 1796686788978,
-      "date": "07/12 20:39",
-      "dur": "27:57",
-      "win": true,
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": true,
       "k": 6,
       "d": 7,
       "a": 10,
       "cs": 176,
       "csMin": 6.3,
       "dmg": 20568,
+      "dpm": 736,
       "gold": 10915,
       "vis": 19,
+      "kp": 33.3,
       "items": [
         1056,
         3118,
@@ -822,26 +536,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:57 min",
+      "durationSec": 1677,
+      "date": "07/12 20:39",
+      "ts": 1796686788978
     },
     {
       "matchId": "LA2_1641633087",
-      "ts": 1796329780087,
-      "date": "03/12 17:29",
-      "dur": "21:30",
-      "win": false,
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
+      "champName": "Ivern",
+      "role": "TOP",
+      "win": false,
       "k": 2,
       "d": 4,
       "a": 6,
       "cs": 141,
       "csMin": 6.6,
       "dmg": 16676,
+      "dpm": 776,
       "gold": 7888,
       "vis": 16,
+      "kp": 61.5,
       "items": [
         1056,
         3158,
@@ -851,26 +566,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "21:30 min",
+      "durationSec": 1290,
+      "date": "03/12 17:29",
+      "ts": 1796329780087
     },
     {
       "matchId": "LA2_1641626106",
-      "ts": 1796327537802,
-      "date": "03/12 16:52",
-      "dur": "31:14",
-      "win": false,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": false,
       "k": 5,
       "d": 12,
       "a": 11,
       "cs": 172,
       "csMin": 5.5,
       "dmg": 24090,
+      "dpm": 771,
       "gold": 12378,
       "vis": 26,
+      "kp": 53.3,
       "items": [
         3047,
         3153,
@@ -880,28 +596,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "NICOTD10"
-      ]
+      "duration": "31:14 min",
+      "durationSec": 1874,
+      "date": "03/12 16:52",
+      "ts": 1796327537802
     },
     {
       "matchId": "LA2_1641597530",
-      "ts": 1796317309464,
-      "date": "03/12 14:01",
-      "dur": "32:02",
-      "win": false,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": false,
       "k": 11,
       "d": 12,
       "a": 9,
       "cs": 167,
       "csMin": 5.2,
       "dmg": 25529,
+      "dpm": 797,
       "gold": 14785,
       "vis": 16,
+      "kp": 62.5,
       "items": [
         3031,
         6676,
@@ -911,26 +626,27 @@
         1028,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:02 min",
+      "durationSec": 1922,
+      "date": "03/12 14:01",
+      "ts": 1796317309464
     },
     {
       "matchId": "LA2_1641588734",
-      "ts": 1796314692277,
-      "date": "03/12 13:18",
-      "dur": "35:47",
-      "win": false,
       "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Jungla",
+      "champName": "Ivern",
+      "role": "JGL",
+      "win": false,
       "k": 13,
       "d": 8,
       "a": 19,
       "cs": 182,
       "csMin": 5.1,
       "dmg": 32467,
+      "dpm": 907,
       "gold": 14711,
       "vis": 36,
+      "kp": 57.1,
       "items": [
         3116,
         3158,
@@ -940,26 +656,27 @@
         2508,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "35:47 min",
+      "durationSec": 2147,
+      "date": "03/12 13:18",
+      "ts": 1796314692277
     },
     {
       "matchId": "LA2_1641586848",
-      "ts": 1796312886115,
-      "date": "03/12 12:48",
-      "dur": "23:29",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 9,
       "d": 4,
       "a": 4,
       "cs": 171,
       "csMin": 7.3,
       "dmg": 22576,
+      "dpm": 961,
       "gold": 11481,
       "vis": 17,
+      "kp": 33.3,
       "items": [
         6676,
         3047,
@@ -969,26 +686,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:29 min",
+      "durationSec": 1409,
+      "date": "03/12 12:48",
+      "ts": 1796312886115
     },
     {
       "matchId": "LA2_1641586173",
-      "ts": 1796310807098,
-      "date": "03/12 12:13",
-      "dur": "26:35",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 12,
       "d": 6,
       "a": 1,
       "cs": 194,
       "csMin": 7.3,
       "dmg": 17504,
+      "dpm": 658,
       "gold": 14240,
       "vis": 23,
+      "kp": 32.5,
       "items": [
         3031,
         6676,
@@ -998,26 +716,27 @@
         1037,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:35 min",
+      "durationSec": 1595,
+      "date": "03/12 12:13",
+      "ts": 1796310807098
     },
     {
       "matchId": "LA2_1641543142",
-      "ts": 1796272890089,
-      "date": "03/12 01:41",
-      "dur": "25:15",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 15,
       "d": 4,
       "a": 7,
       "cs": 184,
       "csMin": 7.3,
       "dmg": 24703,
+      "dpm": 978,
       "gold": 14271,
       "vis": 18,
+      "kp": 68.8,
       "items": [
         3047,
         6676,
@@ -1027,26 +746,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:15 min",
+      "durationSec": 1515,
+      "date": "03/12 01:41",
+      "ts": 1796272890089
     },
     {
       "matchId": "LA2_1641529806",
-      "ts": 1796270603139,
-      "date": "03/12 01:03",
-      "dur": "32:17",
-      "win": true,
       "champId": "LeeSin",
-      "champ": "Lee Sin",
-      "role": "Jungla",
+      "champName": "Lee Sin",
+      "role": "JGL",
+      "win": true,
       "k": 10,
       "d": 4,
       "a": 11,
       "cs": 215,
       "csMin": 6.7,
       "dmg": 20134,
+      "dpm": 624,
       "gold": 15382,
       "vis": 28,
+      "kp": 41.2,
       "items": [
         3071,
         6692,
@@ -1056,26 +776,27 @@
         3047,
         3340
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:17 min",
+      "durationSec": 1937,
+      "date": "03/12 01:03",
+      "ts": 1796270603139
     },
     {
       "matchId": "LA2_1641520342",
-      "ts": 1796268684601,
-      "date": "03/12 00:31",
-      "dur": "27:13",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 13,
       "d": 5,
       "a": 7,
       "cs": 151,
       "csMin": 5.5,
       "dmg": 29093,
+      "dpm": 1069,
       "gold": 13967,
       "vis": 13,
+      "kp": 46.5,
       "items": [
         3031,
         6676,
@@ -1085,26 +806,27 @@
         1037,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:13 min",
+      "durationSec": 1633,
+      "date": "03/12 00:31",
+      "ts": 1796268684601
     },
     {
       "matchId": "LA2_1641511239",
-      "ts": 1796266545652,
-      "date": "02/12 23:55",
-      "dur": "28:18",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 23,
       "d": 5,
       "a": 1,
       "cs": 198,
       "csMin": 7.0,
       "dmg": 37227,
+      "dpm": 1315,
       "gold": 18253,
       "vis": 24,
+      "kp": 57.1,
       "items": [
         3031,
         6676,
@@ -1114,26 +836,27 @@
         1037,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:18 min",
+      "durationSec": 1698,
+      "date": "02/12 23:55",
+      "ts": 1796266545652
     },
     {
       "matchId": "LA2_1641498921",
-      "ts": 1796265295794,
-      "date": "02/12 23:34",
-      "dur": "15:14",
-      "win": true,
       "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
+      "champName": "Briar",
+      "role": "JGL",
+      "win": true,
       "k": 4,
       "d": 1,
       "a": 3,
       "cs": 84,
       "csMin": 5.5,
       "dmg": 6668,
+      "dpm": 438,
       "gold": 6243,
       "vis": 11,
+      "kp": 46.7,
       "items": [
         0,
         6676,
@@ -1143,358 +866,10 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "VIEJOGOVIR"
-      ]
-    },
-    {
-      "matchId": "LA2_1641485315",
-      "ts": 1796262564521,
-      "date": "02/12 22:49",
-      "dur": "37:25",
-      "win": false,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
-      "k": 6,
-      "d": 12,
-      "a": 5,
-      "cs": 230,
-      "csMin": 6.1,
-      "dmg": 35997,
-      "gold": 14042,
-      "vis": 39,
-      "items": [
-        3115,
-        3118,
-        4005,
-        3157,
-        3158,
-        2508,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641474554",
-      "ts": 1796260677066,
-      "date": "02/12 22:17",
-      "dur": "25:14",
-      "win": true,
-      "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
-      "k": 15,
-      "d": 8,
-      "a": 9,
-      "cs": 164,
-      "csMin": 6.5,
-      "dmg": 27815,
-      "gold": 14308,
-      "vis": 15,
-      "items": [
-        3036,
-        6676,
-        3047,
-        3153,
-        1037,
-        1038,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641467020",
-      "ts": 1796258698640,
-      "date": "02/12 21:44",
-      "dur": "26:56",
-      "win": true,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Jungla",
-      "k": 2,
-      "d": 3,
-      "a": 16,
-      "cs": 147,
-      "csMin": 5.5,
-      "dmg": 20449,
-      "gold": 9824,
-      "vis": 33,
-      "items": [
-        6653,
-        3118,
-        3020,
-        1052,
-        2022,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641455265",
-      "ts": 1796256279383,
-      "date": "02/12 21:04",
-      "dur": "33:07",
-      "win": false,
-      "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
-      "k": 16,
-      "d": 10,
-      "a": 5,
-      "cs": 171,
-      "csMin": 5.2,
-      "dmg": 41190,
-      "gold": 18545,
-      "vis": 15,
-      "items": [
-        3047,
-        6676,
-        3031,
-        3139,
-        3036,
-        3508,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641446634",
-      "ts": 1796253965225,
-      "date": "02/12 20:26",
-      "dur": "32:00",
-      "win": true,
-      "champId": "Briar",
-      "champ": "Briar",
-      "role": "Jungla",
-      "k": 15,
-      "d": 7,
-      "a": 6,
-      "cs": 235,
-      "csMin": 7.3,
-      "dmg": 34352,
-      "gold": 17506,
-      "vis": 23,
-      "items": [
-        3031,
-        6676,
-        3047,
-        3508,
-        3036,
-        2019,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641439077",
-      "ts": 1796251528126,
-      "date": "02/12 19:45",
-      "dur": "34:30",
-      "win": false,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Jungla",
-      "k": 12,
-      "d": 6,
-      "a": 8,
-      "cs": 179,
-      "csMin": 5.2,
-      "dmg": 44959,
-      "gold": 15500,
-      "vis": 31,
-      "items": [
-        4645,
-        3118,
-        3020,
-        3157,
-        6653,
-        3108,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641429597",
-      "ts": 1796249539940,
-      "date": "02/12 19:12",
-      "dur": "27:48",
-      "win": true,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Jungla",
-      "k": 10,
-      "d": 2,
-      "a": 14,
-      "cs": 166,
-      "csMin": 6.0,
-      "dmg": 31738,
-      "gold": 13088,
-      "vis": 33,
-      "items": [
-        6653,
-        3118,
-        3020,
-        3157,
-        1026,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641422659",
-      "ts": 1796247537150,
-      "date": "02/12 18:38",
-      "dur": "27:25",
-      "win": true,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
-      "k": 8,
-      "d": 3,
-      "a": 7,
-      "cs": 203,
-      "csMin": 7.4,
-      "dmg": 27317,
-      "gold": 14142,
-      "vis": 18,
-      "items": [
-        6653,
-        3118,
-        3158,
-        3157,
-        3115,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641415468",
-      "ts": 1796245327188,
-      "date": "02/12 18:02",
-      "dur": "24:13",
-      "win": false,
-      "champId": "Pyke",
-      "champ": "Pyke",
-      "role": "Support",
-      "k": 6,
-      "d": 7,
-      "a": 1,
-      "cs": 36,
-      "csMin": 1.5,
-      "dmg": 8054,
-      "gold": 8948,
-      "vis": 52,
-      "items": [
-        3179,
-        3158,
-        3142,
-        3877,
-        1028,
-        3134,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641361960",
-      "ts": 1796224683096,
-      "date": "02/12 12:18",
-      "dur": "18:52",
-      "win": true,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Mid",
-      "k": 9,
-      "d": 2,
-      "a": 3,
-      "cs": 124,
-      "csMin": 6.6,
-      "dmg": 15373,
-      "gold": 8323,
-      "vis": 2,
-      "items": [
-        1056,
-        3118,
-        3171,
-        3115,
-        2031,
-        0,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641358488",
-      "ts": 1796222450307,
-      "date": "02/12 11:40",
-      "dur": "31:04",
-      "win": false,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
-      "k": 10,
-      "d": 6,
-      "a": 4,
-      "cs": 201,
-      "csMin": 6.5,
-      "dmg": 40432,
-      "gold": 13881,
-      "vis": 22,
-      "items": [
-        6653,
-        3118,
-        3158,
-        3157,
-        3115,
-        1052,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1641353905",
-      "ts": 1796219980612,
-      "date": "02/12 10:59",
-      "dur": "31:32",
-      "win": false,
-      "champId": "Ivern",
-      "champ": "Ivern",
-      "role": "Top",
-      "k": 12,
-      "d": 9,
-      "a": 5,
-      "cs": 200,
-      "csMin": 6.3,
-      "dmg": 34309,
-      "gold": 15735,
-      "vis": 26,
-      "items": [
-        6653,
-        3118,
-        3020,
-        3157,
-        4005,
-        1058,
-        3363
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "15:14 min",
+      "durationSec": 914,
+      "date": "02/12 23:34",
+      "ts": 1796265295794
     }
   ]
 }

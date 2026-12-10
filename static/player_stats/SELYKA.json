@@ -1,6 +1,126 @@
 {
   "streamer": "SELYKA",
-  "slug": "SELYKA",
+  "riotId": "Selyka#SB6",
+  "region": "LAS",
+  "category": "LOW",
+  "elo": "Esmeralda III · 1 LP",
+  "games": 79,
+  "wins": 51,
+  "losses": 28,
+  "remakes": 5,
+  "wr": 64.6,
+  "kda": 2.95,
+  "kp": 51.1,
+  "avgKda": {
+    "kills": 1.9,
+    "deaths": 5.8,
+    "assists": 15.2,
+    "label": "1.9 / 5.8 / 15.2"
+  },
+  "economy": {
+    "totalCs": 3135,
+    "avgCs": 39.7,
+    "csPerMin": 1.5,
+    "totalGold": 705647,
+    "avgGold": 8932,
+    "goldPerMin": 327
+  },
+  "combat": {
+    "totalDmg": 767343,
+    "avgDmg": 9713,
+    "dpm": 356,
+    "totalDmgTaken": 1926822,
+    "avgDmgTaken": 24390,
+    "totalMitigated": 2171607,
+    "avgMitigated": 27489,
+    "totalHeal": 24799,
+    "totalShield": 4363,
+    "soloKills": 11,
+    "firstBloods": 16,
+    "fbRate": 20.3,
+    "maxSpree": 4,
+    "multikills": {
+      "double": 6,
+      "triple": 1,
+      "quadra": 0,
+      "penta": 0
+    },
+    "skillshotsHit": 1725,
+    "skillshotsDodged": 3266,
+    "outnumberedKills": 25,
+    "timeDeadSec": 11729,
+    "avgTimeDeadSec": 148
+  },
+  "visionAndObjectives": {
+    "totalVision": 7295,
+    "avgVision": 92.3,
+    "vspm": 3.39,
+    "wardsPlaced": 3003,
+    "wardsKilled": 752,
+    "controlWards": 786,
+    "avgControlWards": 9.9,
+    "towers": 41,
+    "plates": 624,
+    "objDamage": 225805,
+    "avgObjDamage": 2858,
+    "dragons": 0,
+    "barons": 2
+  },
+  "streaksAndSchedule": {
+    "hours": 36,
+    "avgDuration": "27:17 min",
+    "maxDailyHours": 6.0,
+    "maxStreak": 9,
+    "maxLossStreak": 3,
+    "currentStreak": 1,
+    "recentForm": [
+      "W",
+      "L",
+      "L",
+      "W",
+      "W",
+      "W",
+      "W",
+      "W",
+      "L",
+      "W"
+    ],
+    "recentWr": 70.0,
+    "nightGames": 10,
+    "nightWr": 60.0,
+    "timeSlots": {
+      "madrugada": 10,
+      "manana": 0,
+      "tarde": 2,
+      "noche": 67
+    }
+  },
+  "roles": [
+    {
+      "role": "SUP",
+      "games": 75,
+      "wins": 51,
+      "wr": 68.0,
+      "pct": 94.9,
+      "kda": 3.08
+    },
+    {
+      "role": "ADC",
+      "games": 3,
+      "wins": 0,
+      "wr": 0.0,
+      "pct": 3.8,
+      "kda": 1.12
+    },
+    {
+      "role": "TOP",
+      "games": 1,
+      "wins": 0,
+      "wr": 0.0,
+      "pct": 1.3,
+      "kda": 0.0
+    }
+  ],
   "champions": [
     {
       "id": "Leona",
@@ -16,9 +136,7 @@
       "csMin": 1.3,
       "dpm": 354,
       "gpm": 327,
-      "avgVis": 98.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.51
     },
     {
       "id": "Rell",
@@ -34,9 +152,7 @@
       "csMin": 1.6,
       "dpm": 324,
       "gpm": 314,
-      "avgVis": 67.2,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.21
     },
     {
       "id": "Yuumi",
@@ -52,9 +168,7 @@
       "csMin": 0.5,
       "dpm": 216,
       "gpm": 329,
-      "avgVis": 73.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 2.69
     },
     {
       "id": "Camille",
@@ -70,9 +184,7 @@
       "csMin": 2.9,
       "dpm": 163,
       "gpm": 200,
-      "avgVis": 7.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.49
     },
     {
       "id": "Caitlyn",
@@ -88,9 +200,7 @@
       "csMin": 5.3,
       "dpm": 345,
       "gpm": 318,
-      "avgVis": 32.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.28
     },
     {
       "id": "Xayah",
@@ -106,9 +216,7 @@
       "csMin": 5.7,
       "dpm": 229,
       "gpm": 298,
-      "avgVis": 35.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.35
     },
     {
       "id": "Jinx",
@@ -124,45 +232,43 @@
       "csMin": 6.0,
       "dpm": 875,
       "gpm": 464,
-      "avgVis": 50.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 1.55
     }
   ],
   "h2h": [
     {
       "name": "ZH4IFER",
+      "w": 2,
+      "l": 0,
       "games": 2,
-      "wins": 2,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "MAITW0",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "KMIKIRA",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "BENJIPVG",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "MZI10",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -170,682 +276,98 @@
     {
       "name": "TOTYTO",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "PASKYZAO",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "GABLEX",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "FRANMOTA18",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "GONNDER",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "TAO1V9",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "JURAJO1X",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "KHADIKING",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "ANNIEFORTUNEE",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "CHANCHO3000",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     },
     {
       "name": "PICKLEZ",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     }
   ],
-  "riotId": "Selyka#SB6",
-  "region": "LAS",
-  "category": "LOW",
-  "elo": "Esmeralda III · 1 LP",
-  "summary": {
-    "games": 79,
-    "wins": 51,
-    "losses": 28,
-    "remakes": 5,
-    "wr": 64.6,
-    "kda": 2.95,
-    "kp": 51.1,
-    "avgKills": 1.9,
-    "avgDeaths": 5.8,
-    "avgAssists": 15.2,
-    "totalKills": 152,
-    "totalDeaths": 460,
-    "totalAssists": 1204,
-    "hoursPlayed": 35.9,
-    "avgDuration": "27:17",
-    "maxWinStreak": 9,
-    "maxLossStreak": 3,
-    "currentStreak": 1,
-    "hours": 35.9,
-    "csPerMin": 1.5,
-    "goldPerMin": 327,
-    "dpm": 356,
-    "avgVision": 92.3,
-    "soloKills": 11,
-    "firstBloods": 16,
-    "quadrakills": 0,
-    "pentakills": 0
-  },
-  "perMinute": {
-    "dpm": 356,
-    "gpm": 327,
-    "csMin": 1.5,
-    "visMin": 3.39,
-    "dmgTakenMin": 894
-  },
-  "combatAndMultikills": {
-    "doubles": 6,
-    "triples": 1,
-    "quadras": 0,
-    "pentas": 0,
-    "maxKillingSpree": 4,
-    "firstBloods": 16,
-    "soloKills": 11,
-    "outnumberedKills": 25,
-    "skillshotsHit": 1725,
-    "skillshotsDodged": 3266,
-    "totalDamage": 767343,
-    "totalDamageTaken": 1926822,
-    "totalMitigated": 2171607,
-    "totalHealed": 24799,
-    "totalShielded": 4363,
-    "timeDeadSeconds": 11729,
-    "timeDeadFormatted": "3h 15m"
-  },
-  "visionAndObjectives": {
-    "avgVision": 92.3,
-    "wardsPlaced": 3003,
-    "wardsKilled": 752,
-    "pinksBought": 786,
-    "avgPinks": 9.9,
-    "towersDestroyed": 41,
-    "platesTaken": 624,
-    "objectiveDamage": 225805,
-    "dragons": 0,
-    "barons": 2
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 12,
-      "champ": "Jinx",
-      "kda": "12/11/5",
-      "win": false
-    },
-    "mostDamageGame": {
-      "val": 28211,
-      "champ": "Jinx",
-      "win": false
-    },
-    "mostCsGame": {
-      "val": 193,
-      "csMin": 6.0,
-      "champ": "Jinx",
-      "win": false
-    },
-    "mostVisionGame": {
-      "val": 175,
-      "champ": "Leona",
-      "win": false
-    },
-    "longestGame": {
-      "duration": "49:22",
-      "champ": "Leona",
-      "win": false
-    },
-    "fastestWin": {
-      "duration": "5:55",
-      "champ": "Rell"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 7,
-    "uniqueWithWin": 3,
-    "championsWithWinList": [
-      "Leona",
-      "Rell",
-      "Yuumi"
-    ],
-    "championsNoWinList": [
-      "Camille",
-      "Caitlyn",
-      "Xayah",
-      "Jinx"
-    ],
-    "allChampions": [
-      {
-        "id": "Leona",
-        "name": "Leona",
-        "games": 69,
-        "wins": 47,
-        "losses": 22,
-        "wr": 68.1,
-        "kda": 3.09,
-        "avgK": 1.9,
-        "avgD": 5.9,
-        "avgA": 16.2,
-        "csMin": 1.3,
-        "dpm": 354,
-        "gpm": 327,
-        "avgVis": 98.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Rell",
-        "name": "Rell",
-        "games": 5,
-        "wins": 3,
-        "losses": 2,
-        "wr": 60.0,
-        "kda": 2.38,
-        "avgK": 0.8,
-        "avgD": 4.8,
-        "avgA": 10.6,
-        "csMin": 1.6,
-        "dpm": 324,
-        "gpm": 314,
-        "avgVis": 67.2,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Yuumi",
-        "name": "Yuumi",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 7.0,
-        "avgK": 2.0,
-        "avgD": 3.0,
-        "avgA": 19.0,
-        "csMin": 0.5,
-        "dpm": 216,
-        "gpm": 329,
-        "avgVis": 73.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Camille",
-        "name": "Camille",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.0,
-        "avgK": 0.0,
-        "avgD": 3.0,
-        "avgA": 0.0,
-        "csMin": 2.9,
-        "dpm": 163,
-        "gpm": 200,
-        "avgVis": 7.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Caitlyn",
-        "name": "Caitlyn",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.0,
-        "avgK": 3.0,
-        "avgD": 8.0,
-        "avgA": 5.0,
-        "csMin": 5.3,
-        "dpm": 345,
-        "gpm": 318,
-        "avgVis": 32.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Xayah",
-        "name": "Xayah",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.57,
-        "avgK": 0.0,
-        "avgD": 7.0,
-        "avgA": 4.0,
-        "csMin": 5.7,
-        "dpm": 229,
-        "gpm": 298,
-        "avgVis": 35.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Jinx",
-        "name": "Jinx",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.55,
-        "avgK": 12.0,
-        "avgD": 11.0,
-        "avgA": 5.0,
-        "csMin": 6.0,
-        "dpm": 875,
-        "gpm": 464,
-        "avgVis": 50.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Support",
-      "games": 75,
-      "pct": 94.9,
-      "wins": 51,
-      "losses": 24,
-      "wr": 68.0,
-      "kda": 3.08
-    },
-    {
-      "role": "ADC",
-      "games": 3,
-      "pct": 3.8,
-      "wins": 0,
-      "losses": 3,
-      "wr": 0.0,
-      "kda": 1.12
-    },
-    {
-      "role": "Top",
-      "games": 1,
-      "pct": 1.3,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0,
-      "kda": 0.0
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "TOTYTO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PASKYZAO",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "GABLEX",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "FRANMOTA18",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "GONNDER",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "TAO1V9",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "JURAJO1X",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KHADIKING",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "ANNIEFORTUNEE",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "CHANCHO3000",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "PICKLEZ",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "ZH4IFER",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MAITW0",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KMIKIRA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "BENJIPVG",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "MZI10",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 6,
-        "wins": 5,
-        "losses": 1,
-        "hours": 2.1
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 8,
-        "wins": 2,
-        "losses": 6,
-        "hours": 3.9
-      },
-      {
-        "date": "Mié 02/12",
-        "games": 10,
-        "wins": 9,
-        "losses": 1,
-        "hours": 4.5
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 10,
-        "wins": 6,
-        "losses": 4,
-        "hours": 4.6
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 6,
-        "wins": 3,
-        "losses": 3,
-        "hours": 3.2
-      },
-      {
-        "date": "Dom 06/12",
-        "games": 13,
-        "wins": 7,
-        "losses": 6,
-        "hours": 6.0
-      },
-      {
-        "date": "Lun 07/12",
-        "games": 9,
-        "wins": 7,
-        "losses": 2,
-        "hours": 3.9
-      },
-      {
-        "date": "Mar 08/12",
-        "games": 9,
-        "wins": 6,
-        "losses": 3,
-        "hours": 4.3
-      },
-      {
-        "date": "Mié 09/12",
-        "games": 8,
-        "wins": 6,
-        "losses": 2,
-        "hours": 3.3
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 6,
-        "wins": 3
-      },
-      {
-        "hour": 1,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 2,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 3,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 4,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 7,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 8,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 9,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 10,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 11,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 12,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 13,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 14,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 15,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 16,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 17,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 18,
-        "games": 8,
-        "wins": 7
-      },
-      {
-        "hour": 19,
-        "games": 14,
-        "wins": 10
-      },
-      {
-        "hour": 20,
-        "games": 15,
-        "wins": 11
-      },
-      {
-        "hour": 21,
-        "games": 13,
-        "wins": 9
-      },
-      {
-        "hour": 22,
-        "games": 8,
-        "wins": 2
-      },
-      {
-        "hour": 23,
-        "games": 9,
-        "wins": 5
-      }
-    ]
-  },
   "recentMatches": [
     {
       "matchId": "LA2_1643257852",
-      "ts": 1796869177020,
-      "date": "09/12 23:19",
-      "dur": "34:12",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 1,
       "d": 10,
       "a": 28,
       "cs": 32,
       "csMin": 0.9,
       "dmg": 11500,
+      "dpm": 336,
       "gold": 10833,
       "vis": 114,
+      "kp": 64.4,
       "items": [
         3877,
         3109,
@@ -855,26 +377,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:12 min",
+      "durationSec": 2052,
+      "date": "09/12 23:19",
+      "ts": 1796869177020
     },
     {
       "matchId": "LA2_1643232055",
-      "ts": 1796864753000,
-      "date": "09/12 22:05",
-      "dur": "26:02",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 2,
       "d": 9,
       "a": 12,
       "cs": 30,
       "csMin": 1.2,
       "dmg": 8562,
+      "dpm": 329,
       "gold": 7250,
       "vis": 98,
+      "kp": 46.7,
       "items": [
         3877,
         3109,
@@ -884,26 +407,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "26:02 min",
+      "durationSec": 1562,
+      "date": "09/12 22:05",
+      "ts": 1796864753000
     },
     {
       "matchId": "LA2_1643215654",
-      "ts": 1796862319483,
-      "date": "09/12 21:25",
-      "dur": "34:36",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 1,
       "d": 11,
       "a": 30,
       "cs": 32,
       "csMin": 0.9,
       "dmg": 14920,
+      "dpm": 431,
       "gold": 11487,
       "vis": 122,
+      "kp": 66.0,
       "items": [
         3877,
         3109,
@@ -913,26 +437,27 @@
         1028,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:36 min",
+      "durationSec": 2076,
+      "date": "09/12 21:25",
+      "ts": 1796862319483
     },
     {
       "matchId": "LA2_1643204633",
-      "ts": 1796860135206,
-      "date": "09/12 20:48",
-      "dur": "28:16",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 3,
       "d": 5,
       "a": 18,
       "cs": 37,
       "csMin": 1.3,
       "dmg": 11666,
+      "dpm": 413,
       "gold": 10372,
       "vis": 108,
+      "kp": 67.7,
       "items": [
         3877,
         3109,
@@ -942,26 +467,27 @@
         1033,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:16 min",
+      "durationSec": 1696,
+      "date": "09/12 20:48",
+      "ts": 1796860135206
     },
     {
       "matchId": "LA2_1643196299",
-      "ts": 1796858458687,
-      "date": "09/12 20:20",
-      "dur": "21:35",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 5,
       "d": 3,
       "a": 12,
       "cs": 33,
       "csMin": 1.5,
       "dmg": 8609,
+      "dpm": 399,
       "gold": 8154,
       "vis": 84,
+      "kp": 44.7,
       "items": [
         3877,
         3109,
@@ -971,26 +497,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "21:35 min",
+      "durationSec": 1295,
+      "date": "09/12 20:20",
+      "ts": 1796858458687
     },
     {
       "matchId": "LA2_1643187014",
-      "ts": 1796856740748,
-      "date": "09/12 19:52",
-      "dur": "23:03",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 0,
       "a": 13,
       "cs": 32,
       "csMin": 1.4,
       "dmg": 7727,
+      "dpm": 335,
       "gold": 8613,
       "vis": 83,
+      "kp": 50.0,
       "items": [
         3877,
         3109,
@@ -1000,26 +527,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:03 min",
+      "durationSec": 1383,
+      "date": "09/12 19:52",
+      "ts": 1796856740748
     },
     {
       "matchId": "LA2_1643182243",
-      "ts": 1796855877147,
-      "date": "09/12 19:37",
-      "dur": "9:52",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 2,
       "a": 2,
       "cs": 20,
       "csMin": 2.0,
       "dmg": 1410,
+      "dpm": 143,
       "gold": 2379,
       "vis": 9,
+      "kp": 40.0,
       "items": [
         3866,
         3067,
@@ -1029,26 +557,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "9:52 min",
+      "durationSec": 592,
+      "date": "09/12 19:37",
+      "ts": 1796855877147
     },
     {
       "matchId": "LA2_1643171765",
-      "ts": 1796853967237,
-      "date": "09/12 19:06",
-      "dur": "23:08",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 6,
       "a": 7,
       "cs": 42,
       "csMin": 1.8,
       "dmg": 6926,
+      "dpm": 299,
       "gold": 7065,
       "vis": 74,
+      "kp": 50.0,
       "items": [
         3877,
         3109,
@@ -1058,26 +587,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:08 min",
+      "durationSec": 1388,
+      "date": "09/12 19:06",
+      "ts": 1796853967237
     },
     {
       "matchId": "LA2_1642958256",
-      "ts": 1796776744006,
-      "date": "08/12 21:39",
-      "dur": "23:34",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 10,
       "a": 3,
       "cs": 30,
       "csMin": 1.3,
       "dmg": 4447,
+      "dpm": 189,
       "gold": 5363,
       "vis": 72,
+      "kp": 37.5,
       "items": [
         3877,
         3110,
@@ -1087,26 +617,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:34 min",
+      "durationSec": 1414,
+      "date": "08/12 21:39",
+      "ts": 1796776744006
     },
     {
       "matchId": "LA2_1642946147",
-      "ts": 1796774570730,
-      "date": "08/12 21:02",
-      "dur": "23:20",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 3,
       "d": 4,
       "a": 11,
       "cs": 38,
       "csMin": 1.6,
       "dmg": 7424,
+      "dpm": 318,
       "gold": 8140,
       "vis": 62,
+      "kp": 48.3,
       "items": [
         3877,
         3109,
@@ -1116,26 +647,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "23:20 min",
+      "durationSec": 1400,
+      "date": "08/12 21:02",
+      "ts": 1796774570730
     },
     {
       "matchId": "LA2_1642926875",
-      "ts": 1796771962496,
-      "date": "08/12 20:19",
-      "dur": "33:22",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 2,
       "d": 5,
       "a": 13,
       "cs": 38,
       "csMin": 1.1,
       "dmg": 9251,
+      "dpm": 277,
       "gold": 10345,
       "vis": 126,
+      "kp": 46.9,
       "items": [
         3877,
         3109,
@@ -1145,26 +677,27 @@
         1033,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "33:22 min",
+      "durationSec": 2002,
+      "date": "08/12 20:19",
+      "ts": 1796771962496
     },
     {
       "matchId": "LA2_1642914643",
-      "ts": 1796769574613,
-      "date": "08/12 19:39",
-      "dur": "34:04",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 3,
       "d": 7,
       "a": 26,
       "cs": 44,
       "csMin": 1.3,
       "dmg": 14503,
+      "dpm": 426,
       "gold": 12453,
       "vis": 129,
+      "kp": 69.0,
       "items": [
         3877,
         3109,
@@ -1174,28 +707,27 @@
         2524,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "BENJIPVG"
-      ]
+      "duration": "34:04 min",
+      "durationSec": 2044,
+      "date": "08/12 19:39",
+      "ts": 1796769574613
     },
     {
       "matchId": "LA2_1642903748",
-      "ts": 1796767607092,
-      "date": "08/12 19:06",
-      "dur": "26:27",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 3,
       "d": 3,
       "a": 8,
       "cs": 36,
       "csMin": 1.4,
       "dmg": 4906,
+      "dpm": 185,
       "gold": 8002,
       "vis": 83,
+      "kp": 27.5,
       "items": [
         3877,
         3109,
@@ -1205,28 +737,27 @@
         0,
         3364
       ],
-      "aliadosSB": [
-        "PICKLEZ"
-      ],
-      "rivalesSB": []
+      "duration": "26:27 min",
+      "durationSec": 1587,
+      "date": "08/12 19:06",
+      "ts": 1796767607092
     },
     {
       "matchId": "LA2_1642896799",
-      "ts": 1796766387677,
-      "date": "08/12 18:46",
-      "dur": "14:17",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 0,
       "d": 2,
       "a": 7,
       "cs": 26,
       "csMin": 1.8,
       "dmg": 3165,
+      "dpm": 222,
       "gold": 4510,
       "vis": 31,
+      "kp": 41.2,
       "items": [
         3877,
         3109,
@@ -1236,28 +767,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ZH4IFER"
-      ]
+      "duration": "14:17 min",
+      "durationSec": 857,
+      "date": "08/12 18:46",
+      "ts": 1796766387677
     },
     {
       "matchId": "LA2_1642886547",
-      "ts": 1796763919485,
-      "date": "08/12 18:05",
-      "dur": "33:31",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 1,
       "d": 2,
       "a": 18,
       "cs": 48,
       "csMin": 1.4,
       "dmg": 7261,
+      "dpm": 217,
       "gold": 10752,
       "vis": 154,
+      "kp": 50.0,
       "items": [
         3877,
         3109,
@@ -1267,28 +797,27 @@
         1011,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "ZH4IFER"
-      ]
+      "duration": "33:31 min",
+      "durationSec": 2011,
+      "date": "08/12 18:05",
+      "ts": 1796763919485
     },
     {
       "matchId": "LA2_1642727604",
-      "ts": 1796701297237,
-      "date": "08/12 00:41",
-      "dur": "36:46",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 0,
       "d": 9,
       "a": 14,
       "cs": 59,
       "csMin": 1.6,
       "dmg": 11156,
+      "dpm": 303,
       "gold": 10200,
       "vis": 148,
+      "kp": 40.0,
       "items": [
         3877,
         3109,
@@ -1298,26 +827,27 @@
         3067,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "36:46 min",
+      "durationSec": 2206,
+      "date": "08/12 00:41",
+      "ts": 1796701297237
     },
     {
       "matchId": "LA2_1642713628",
-      "ts": 1796698978026,
-      "date": "08/12 00:02",
-      "dur": "31:55",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 6,
       "a": 20,
       "cs": 30,
       "csMin": 0.9,
       "dmg": 10264,
+      "dpm": 322,
       "gold": 10003,
       "vis": 97,
+      "kp": 60.0,
       "items": [
         3877,
         3109,
@@ -1327,26 +857,27 @@
         3082,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "31:55 min",
+      "durationSec": 1915,
+      "date": "08/12 00:02",
+      "ts": 1796698978026
     },
     {
       "matchId": "LA2_1642702374",
-      "ts": 1796697390860,
-      "date": "07/12 23:36",
-      "dur": "21:29",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 2,
       "d": 3,
       "a": 15,
       "cs": 33,
       "csMin": 1.5,
       "dmg": 8439,
+      "dpm": 393,
       "gold": 8000,
       "vis": 64,
+      "kp": 77.3,
       "items": [
         3877,
         3109,
@@ -1356,28 +887,27 @@
         0,
         3364
       ],
-      "aliadosSB": [
-        "CHANCHO3000"
-      ],
-      "rivalesSB": []
+      "duration": "21:29 min",
+      "durationSec": 1289,
+      "date": "07/12 23:36",
+      "ts": 1796697390860
     },
     {
       "matchId": "LA2_1642685651",
-      "ts": 1796695405229,
-      "date": "07/12 23:03",
-      "dur": "27:43",
-      "win": true,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
       "k": 1,
       "d": 4,
       "a": 19,
       "cs": 38,
       "csMin": 1.4,
       "dmg": 10834,
+      "dpm": 391,
       "gold": 8936,
       "vis": 116,
+      "kp": 51.3,
       "items": [
         3877,
         3109,
@@ -1387,26 +917,27 @@
         1028,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:43 min",
+      "durationSec": 1663,
+      "date": "07/12 23:03",
+      "ts": 1796695405229
     },
     {
       "matchId": "LA2_1642664426",
-      "ts": 1796691224267,
-      "date": "07/12 21:53",
-      "dur": "32:12",
-      "win": false,
       "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 7,
       "a": 14,
       "cs": 42,
       "csMin": 1.3,
       "dmg": 11272,
+      "dpm": 350,
       "gold": 9399,
       "vis": 124,
+      "kp": 50.0,
       "items": [
         3877,
         3109,
@@ -1416,298 +947,10 @@
         1011,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642652765",
-      "ts": 1796689186390,
-      "date": "07/12 21:19",
-      "dur": "27:54",
-      "win": true,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 2,
-      "d": 4,
-      "a": 26,
-      "cs": 33,
-      "csMin": 1.2,
-      "dmg": 9999,
-      "gold": 10122,
-      "vis": 93,
-      "items": [
-        3877,
-        3109,
-        3047,
-        2524,
-        2525,
-        1029,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642642815",
-      "ts": 1796687348535,
-      "date": "07/12 20:49",
-      "dur": "25:24",
-      "win": false,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 0,
-      "d": 10,
-      "a": 15,
-      "cs": 23,
-      "csMin": 0.9,
-      "dmg": 7966,
-      "gold": 7773,
-      "vis": 79,
-      "items": [
-        3877,
-        3109,
-        3047,
-        2524,
-        2022,
-        1028,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642631565",
-      "ts": 1796684865882,
-      "date": "07/12 20:07",
-      "dur": "21:09",
-      "win": true,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 1,
-      "d": 5,
-      "a": 17,
-      "cs": 21,
-      "csMin": 1.0,
-      "dmg": 10167,
-      "gold": 7836,
-      "vis": 57,
-      "items": [
-        3877,
-        3109,
-        3047,
-        2524,
-        2022,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642619821",
-      "ts": 1796682448003,
-      "date": "07/12 19:27",
-      "dur": "33:43",
-      "win": true,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 0,
-      "d": 6,
-      "a": 17,
-      "cs": 37,
-      "csMin": 1.1,
-      "dmg": 11908,
-      "gold": 9892,
-      "vis": 130,
-      "items": [
-        3877,
-        3109,
-        3047,
-        2524,
-        3067,
-        1011,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642617146",
-      "ts": 1796680427608,
-      "date": "07/12 18:53",
-      "dur": "26:57",
-      "win": true,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 2,
-      "d": 8,
-      "a": 15,
-      "cs": 32,
-      "csMin": 1.2,
-      "dmg": 9232,
-      "gold": 9265,
-      "vis": 95,
-      "items": [
-        3877,
-        3109,
-        3047,
-        2525,
-        1029,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642607343",
-      "ts": 1796678945606,
-      "date": "07/12 18:29",
-      "dur": "18:57",
-      "win": true,
-      "champId": "Rell",
-      "champ": "Rell",
-      "role": "Support",
-      "k": 1,
-      "d": 0,
-      "a": 9,
-      "cs": 41,
-      "csMin": 2.2,
-      "dmg": 5364,
-      "gold": 5805,
-      "vis": 65,
-      "items": [
-        3876,
-        3158,
-        3050,
-        2022,
-        0,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642429729",
-      "ts": 1796608180931,
-      "date": "06/12 22:49",
-      "dur": "25:47",
-      "win": false,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 3,
-      "d": 9,
-      "a": 13,
-      "cs": 30,
-      "csMin": 1.2,
-      "dmg": 11428,
-      "gold": 7973,
-      "vis": 74,
-      "items": [
-        3877,
-        3109,
-        3047,
-        2504,
-        2022,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642420570",
-      "ts": 1796606296506,
-      "date": "06/12 22:18",
-      "dur": "27:32",
-      "win": false,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 1,
-      "d": 8,
-      "a": 11,
-      "cs": 27,
-      "csMin": 1.0,
-      "dmg": 9792,
-      "gold": 7500,
-      "vis": 95,
-      "items": [
-        3877,
-        3047,
-        2525,
-        3211,
-        1057,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642398391",
-      "ts": 1796601947244,
-      "date": "06/12 21:05",
-      "dur": "36:21",
-      "win": true,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 1,
-      "d": 5,
-      "a": 16,
-      "cs": 50,
-      "csMin": 1.4,
-      "dmg": 13210,
-      "gold": 11485,
-      "vis": 139,
-      "items": [
-        3877,
-        3109,
-        3111,
-        2524,
-        2504,
-        0,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
-    },
-    {
-      "matchId": "LA2_1642385823",
-      "ts": 1796599908484,
-      "date": "06/12 20:31",
-      "dur": "28:43",
-      "win": true,
-      "champId": "Leona",
-      "champ": "Leona",
-      "role": "Support",
-      "k": 2,
-      "d": 2,
-      "a": 20,
-      "cs": 40,
-      "csMin": 1.4,
-      "dmg": 8743,
-      "gold": 10141,
-      "vis": 93,
-      "items": [
-        3877,
-        3109,
-        3047,
-        3076,
-        2524,
-        1031,
-        3364
-      ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "32:12 min",
+      "durationSec": 1932,
+      "date": "07/12 21:53",
+      "ts": 1796691224267
     }
   ]
 }

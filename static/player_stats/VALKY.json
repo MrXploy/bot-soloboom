@@ -1,6 +1,134 @@
 {
   "streamer": "VALKY",
-  "slug": "VALKY",
+  "riotId": "Valkyfamily#SB6",
+  "region": "LAN",
+  "category": "HIGH",
+  "elo": "Plata II · 82 LP",
+  "games": 12,
+  "wins": 8,
+  "losses": 4,
+  "remakes": 2,
+  "wr": 66.7,
+  "kda": 2.59,
+  "kp": 49.7,
+  "avgKda": {
+    "kills": 13.7,
+    "deaths": 7.2,
+    "assists": 5.1,
+    "label": "13.7 / 7.2 / 5.1"
+  },
+  "economy": {
+    "totalCs": 2609,
+    "avgCs": 217.4,
+    "csPerMin": 7.2,
+    "totalGold": 198427,
+    "avgGold": 16536,
+    "goldPerMin": 544
+  },
+  "combat": {
+    "totalDmg": 458146,
+    "avgDmg": 38179,
+    "dpm": 1256,
+    "totalDmgTaken": 504718,
+    "avgDmgTaken": 42060,
+    "totalMitigated": 607729,
+    "avgMitigated": 50644,
+    "totalHeal": 6818,
+    "totalShield": 2842,
+    "soloKills": 76,
+    "firstBloods": 4,
+    "fbRate": 33.3,
+    "maxSpree": 19,
+    "multikills": {
+      "double": 23,
+      "triple": 8,
+      "quadra": 2,
+      "penta": 1
+    },
+    "skillshotsHit": 267,
+    "skillshotsDodged": 617,
+    "outnumberedKills": 48,
+    "timeDeadSec": 3098,
+    "avgTimeDeadSec": 258
+  },
+  "visionAndObjectives": {
+    "totalVision": 268,
+    "avgVision": 22.3,
+    "vspm": 0.73,
+    "wardsPlaced": 104,
+    "wardsKilled": 35,
+    "controlWards": 13,
+    "avgControlWards": 1.1,
+    "towers": 45,
+    "plates": 209,
+    "objDamage": 254518,
+    "avgObjDamage": 21210,
+    "dragons": 0,
+    "barons": 0
+  },
+  "streaksAndSchedule": {
+    "hours": 6,
+    "avgDuration": "30:24 min",
+    "maxDailyHours": 2.2,
+    "maxStreak": 5,
+    "maxLossStreak": 2,
+    "currentStreak": -1,
+    "recentForm": [
+      "L",
+      "L",
+      "W",
+      "W",
+      "W",
+      "W",
+      "W",
+      "L",
+      "W",
+      "L"
+    ],
+    "recentWr": 60.0,
+    "nightGames": 1,
+    "nightWr": 100.0,
+    "timeSlots": {
+      "madrugada": 1,
+      "manana": 0,
+      "tarde": 4,
+      "noche": 7
+    }
+  },
+  "roles": [
+    {
+      "role": "TOP",
+      "games": 9,
+      "wins": 7,
+      "wr": 77.8,
+      "pct": 75.0,
+      "kda": 2.78
+    },
+    {
+      "role": "MID",
+      "games": 1,
+      "wins": 1,
+      "wr": 100.0,
+      "pct": 8.3,
+      "kda": 2.25
+    },
+    {
+      "role": "JGL",
+      "games": 1,
+      "wins": 0,
+      "wr": 0.0,
+      "pct": 8.3,
+      "kda": 1.73
+    },
+    {
+      "role": "SUP",
+      "games": 1,
+      "wins": 0,
+      "wr": 0.0,
+      "pct": 8.3,
+      "kda": 3.0
+    }
+  ],
   "champions": [
     {
       "id": "Olaf",
@@ -16,9 +144,7 @@
       "csMin": 8.5,
       "dpm": 1529,
       "gpm": 627,
-      "avgVis": 12.2,
-      "quadras": 1,
-      "pentas": 0
+      "vspm": 0.45
     },
     {
       "id": "Malphite",
@@ -34,9 +160,7 @@
       "csMin": 7.7,
       "dpm": 628,
       "gpm": 404,
-      "avgVis": 15.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.96
     },
     {
       "id": "Irelia",
@@ -52,9 +176,7 @@
       "csMin": 9.1,
       "dpm": 1562,
       "gpm": 737,
-      "avgVis": 11.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.44
     },
     {
       "id": "MasterYi",
@@ -70,9 +192,7 @@
       "csMin": 7.2,
       "dpm": 1791,
       "gpm": 650,
-      "avgVis": 33.0,
-      "quadras": 1,
-      "pentas": 1
+      "vspm": 0.78
     },
     {
       "id": "Garen",
@@ -88,9 +208,7 @@
       "csMin": 7.1,
       "dpm": 1131,
       "gpm": 534,
-      "avgVis": 14.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.38
     },
     {
       "id": "MonkeyKing",
@@ -106,9 +224,7 @@
       "csMin": 5.6,
       "dpm": 1107,
       "gpm": 449,
-      "avgVis": 30.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.95
     },
     {
       "id": "Thresh",
@@ -124,9 +240,7 @@
       "csMin": 1.4,
       "dpm": 473,
       "gpm": 321,
-      "avgVis": 83.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 3.01
     },
     {
       "id": "Nasus",
@@ -142,9 +256,7 @@
       "csMin": 7.2,
       "dpm": 1133,
       "gpm": 457,
-      "avgVis": 12.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.35
     },
     {
       "id": "Fiora",
@@ -160,24 +272,22 @@
       "csMin": 7.2,
       "dpm": 904,
       "gpm": 459,
-      "avgVis": 21.0,
-      "quadras": 0,
-      "pentas": 0
+      "vspm": 0.49
     }
   ],
   "h2h": [
     {
       "name": "YILBERNC1",
+      "w": 1,
+      "l": 0,
       "games": 1,
-      "wins": 1,
-      "losses": 0,
       "wr": 100.0
     },
     {
       "name": "KVOTHE_RT",
+      "w": 0,
+      "l": 1,
       "games": 1,
-      "wins": 0,
-      "losses": 1,
       "wr": 0.0
     }
   ],
@@ -185,540 +295,28 @@
     {
       "name": "ANITANANA",
       "games": 1,
-      "wins": 1,
-      "losses": 0,
+      "w": 1,
+      "l": 0,
       "wr": 100.0
     }
   ],
-  "riotId": "Valkyfamily#SB6",
-  "region": "LAN",
-  "category": "HIGH",
-  "elo": "Plata II · 82 LP",
-  "summary": {
-    "games": 12,
-    "wins": 8,
-    "losses": 4,
-    "remakes": 2,
-    "wr": 66.7,
-    "kda": 2.59,
-    "kp": 49.7,
-    "avgKills": 13.7,
-    "avgDeaths": 7.2,
-    "avgAssists": 5.1,
-    "totalKills": 164,
-    "totalDeaths": 87,
-    "totalAssists": 61,
-    "hoursPlayed": 6.1,
-    "avgDuration": "30:24",
-    "maxWinStreak": 5,
-    "maxLossStreak": 2,
-    "currentStreak": -1,
-    "hours": 6.1,
-    "csPerMin": 7.2,
-    "goldPerMin": 544,
-    "dpm": 1256,
-    "avgVision": 22.3,
-    "soloKills": 76,
-    "firstBloods": 4,
-    "quadrakills": 2,
-    "pentakills": 1
-  },
-  "perMinute": {
-    "dpm": 1256,
-    "gpm": 544,
-    "csMin": 7.2,
-    "visMin": 0.73,
-    "dmgTakenMin": 1384
-  },
-  "combatAndMultikills": {
-    "doubles": 23,
-    "triples": 8,
-    "quadras": 2,
-    "pentas": 1,
-    "maxKillingSpree": 19,
-    "firstBloods": 4,
-    "soloKills": 76,
-    "outnumberedKills": 48,
-    "skillshotsHit": 267,
-    "skillshotsDodged": 617,
-    "totalDamage": 458146,
-    "totalDamageTaken": 504718,
-    "totalMitigated": 607729,
-    "totalHealed": 6818,
-    "totalShielded": 2842,
-    "timeDeadSeconds": 3098,
-    "timeDeadFormatted": "51 min"
-  },
-  "visionAndObjectives": {
-    "avgVision": 22.3,
-    "wardsPlaced": 104,
-    "wardsKilled": 35,
-    "pinksBought": 13,
-    "avgPinks": 1.1,
-    "towersDestroyed": 45,
-    "platesTaken": 209,
-    "objectiveDamage": 254518,
-    "dragons": 0,
-    "barons": 0
-  },
-  "records": {
-    "mostKillsGame": {
-      "val": 25,
-      "champ": "Olaf",
-      "kda": "25/3/2",
-      "win": true
-    },
-    "mostDamageGame": {
-      "val": 75857,
-      "champ": "Master Yi",
-      "win": true
-    },
-    "mostCsGame": {
-      "val": 306,
-      "csMin": 7.2,
-      "champ": "Fiora",
-      "win": false
-    },
-    "mostVisionGame": {
-      "val": 83,
-      "champ": "Thresh",
-      "win": false
-    },
-    "longestGame": {
-      "duration": "42:44",
-      "champ": "Fiora",
-      "win": false
-    },
-    "fastestWin": {
-      "duration": "15:42",
-      "champ": "Malphite"
-    }
-  },
-  "championPool": {
-    "uniquePlayed": 9,
-    "uniqueWithWin": 5,
-    "championsWithWinList": [
-      "Olaf",
-      "Malphite",
-      "Irelia",
-      "Master Yi",
-      "Garen"
-    ],
-    "championsNoWinList": [
-      "Wukong",
-      "Thresh",
-      "Nasus",
-      "Fiora"
-    ],
-    "allChampions": [
-      {
-        "id": "Olaf",
-        "name": "Olaf",
-        "games": 4,
-        "wins": 4,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 5.18,
-        "avgK": 17.8,
-        "avgD": 4.2,
-        "avgA": 4.2,
-        "csMin": 8.5,
-        "dpm": 1529,
-        "gpm": 627,
-        "avgVis": 12.2,
-        "quadras": 1,
-        "pentas": 0
-      },
-      {
-        "id": "Malphite",
-        "name": "Malphite",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 5.0,
-        "avgK": 4.0,
-        "avgD": 1.0,
-        "avgA": 1.0,
-        "csMin": 7.7,
-        "dpm": 628,
-        "gpm": 404,
-        "avgVis": 15.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Irelia",
-        "name": "Irelia",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 5.25,
-        "avgK": 18.0,
-        "avgD": 4.0,
-        "avgA": 3.0,
-        "csMin": 9.1,
-        "dpm": 1562,
-        "gpm": 737,
-        "avgVis": 11.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "MasterYi",
-        "name": "Master Yi",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 2.25,
-        "avgK": 23.0,
-        "avgD": 12.0,
-        "avgA": 4.0,
-        "csMin": 7.2,
-        "dpm": 1791,
-        "gpm": 650,
-        "avgVis": 33.0,
-        "quadras": 1,
-        "pentas": 1
-      },
-      {
-        "id": "Garen",
-        "name": "Garen",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "kda": 2.08,
-        "avgK": 18.0,
-        "avgD": 12.0,
-        "avgA": 7.0,
-        "csMin": 7.1,
-        "dpm": 1131,
-        "gpm": 534,
-        "avgVis": 14.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "MonkeyKing",
-        "name": "Wukong",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.73,
-        "avgK": 11.0,
-        "avgD": 11.0,
-        "avgA": 8.0,
-        "csMin": 5.6,
-        "dpm": 1107,
-        "gpm": 449,
-        "avgVis": 30.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Thresh",
-        "name": "Thresh",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 3.0,
-        "avgK": 1.0,
-        "avgD": 6.0,
-        "avgA": 17.0,
-        "csMin": 1.4,
-        "dpm": 473,
-        "gpm": 321,
-        "avgVis": 83.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Nasus",
-        "name": "Nasus",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 1.25,
-        "avgK": 8.0,
-        "avgD": 8.0,
-        "avgA": 2.0,
-        "csMin": 7.2,
-        "dpm": 1133,
-        "gpm": 457,
-        "avgVis": 12.0,
-        "quadras": 0,
-        "pentas": 0
-      },
-      {
-        "id": "Fiora",
-        "name": "Fiora",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "kda": 0.75,
-        "avgK": 10.0,
-        "avgD": 16.0,
-        "avgA": 2.0,
-        "csMin": 7.2,
-        "dpm": 904,
-        "gpm": 459,
-        "avgVis": 21.0,
-        "quadras": 0,
-        "pentas": 0
-      }
-    ]
-  },
-  "roles": [
-    {
-      "role": "Top",
-      "games": 9,
-      "pct": 75.0,
-      "wins": 7,
-      "losses": 2,
-      "wr": 77.8,
-      "kda": 2.78
-    },
-    {
-      "role": "Jungla",
-      "games": 1,
-      "pct": 8.3,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0,
-      "kda": 1.73
-    },
-    {
-      "role": "Support",
-      "games": 1,
-      "pct": 8.3,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0,
-      "kda": 3.0
-    },
-    {
-      "role": "Mid",
-      "games": 1,
-      "pct": 8.3,
-      "wins": 1,
-      "losses": 0,
-      "wr": 100.0,
-      "kda": 2.25
-    }
-  ],
-  "social": {
-    "duos": [
-      {
-        "name": "ANITANANA",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      }
-    ],
-    "h2h": [
-      {
-        "name": "YILBERNC1",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "wr": 100.0
-      },
-      {
-        "name": "KVOTHE_RT",
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0
-      }
-    ]
-  },
-  "activity": {
-    "byDay": [
-      {
-        "date": "Lun 30/11",
-        "games": 5,
-        "wins": 3,
-        "losses": 2,
-        "hours": 2.2
-      },
-      {
-        "date": "Mar 01/12",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "hours": 0.4
-      },
-      {
-        "date": "Jue 03/12",
-        "games": 1,
-        "wins": 1,
-        "losses": 0,
-        "hours": 0.7
-      },
-      {
-        "date": "Vie 04/12",
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "hours": 0.9
-      },
-      {
-        "date": "Sáb 05/12",
-        "games": 3,
-        "wins": 1,
-        "losses": 2,
-        "hours": 1.9
-      }
-    ],
-    "byHour": [
-      {
-        "hour": 0,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 1,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 2,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 3,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 4,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 5,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 6,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 7,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 8,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 9,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 10,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 11,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 12,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 13,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 14,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 15,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 16,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 17,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 18,
-        "games": 2,
-        "wins": 2
-      },
-      {
-        "hour": 19,
-        "games": 2,
-        "wins": 1
-      },
-      {
-        "hour": 20,
-        "games": 1,
-        "wins": 1
-      },
-      {
-        "hour": 21,
-        "games": 0,
-        "wins": 0
-      },
-      {
-        "hour": 22,
-        "games": 1,
-        "wins": 0
-      },
-      {
-        "hour": 23,
-        "games": 1,
-        "wins": 1
-      }
-    ]
-  },
   "recentMatches": [
     {
       "matchId": "LA1_1767246914",
-      "ts": 1796495360959,
-      "date": "05/12 15:29",
-      "dur": "42:44",
-      "win": false,
       "champId": "Fiora",
-      "champ": "Fiora",
-      "role": "Top",
+      "champName": "Fiora",
+      "role": "TOP",
+      "win": false,
       "k": 10,
       "d": 16,
       "a": 2,
       "cs": 306,
       "csMin": 7.2,
       "dmg": 38616,
+      "dpm": 904,
       "gold": 19614,
       "vis": 21,
+      "kp": 23.5,
       "items": [
         3047,
         3074,
@@ -728,26 +326,27 @@
         6692,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "42:44 min",
+      "durationSec": 2564,
+      "date": "05/12 15:29",
+      "ts": 1796495360959
     },
     {
       "matchId": "LA1_1767240878",
-      "ts": 1796492712876,
-      "date": "05/12 14:45",
-      "dur": "36:35",
-      "win": true,
       "champId": "Garen",
-      "champ": "Garen",
-      "role": "Top",
+      "champName": "Garen",
+      "role": "TOP",
+      "win": true,
       "k": 18,
       "d": 12,
       "a": 7,
       "cs": 261,
       "csMin": 7.1,
       "dmg": 41381,
+      "dpm": 1131,
       "gold": 19524,
       "vis": 14,
+      "kp": 47.2,
       "items": [
         3142,
         6631,
@@ -757,26 +356,27 @@
         3031,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "36:35 min",
+      "durationSec": 2195,
+      "date": "05/12 14:45",
+      "ts": 1796492712876
     },
     {
       "matchId": "LA1_1767238400",
-      "ts": 1796490222306,
-      "date": "05/12 14:03",
-      "dur": "34:25",
-      "win": false,
       "champId": "Nasus",
-      "champ": "Nasus",
-      "role": "Top",
+      "champName": "Nasus",
+      "role": "TOP",
+      "win": false,
       "k": 8,
       "d": 8,
       "a": 2,
       "cs": 247,
       "csMin": 7.2,
       "dmg": 39009,
+      "dpm": 1133,
       "gold": 15721,
       "vis": 12,
+      "kp": 26.3,
       "items": [
         6662,
         3143,
@@ -786,26 +386,27 @@
         1011,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "34:25 min",
+      "durationSec": 2065,
+      "date": "05/12 14:03",
+      "ts": 1796490222306
     },
     {
       "matchId": "LA1_1767076821",
-      "ts": 1796426824378,
-      "date": "04/12 20:27",
-      "dur": "25:27",
-      "win": true,
       "champId": "Olaf",
-      "champ": "Olaf",
-      "role": "Top",
+      "champName": "Olaf",
+      "role": "TOP",
+      "win": true,
       "k": 15,
       "d": 4,
       "a": 2,
       "cs": 206,
       "csMin": 8.1,
       "dmg": 27006,
+      "dpm": 1061,
       "gold": 15037,
       "vis": 14,
+      "kp": 53.1,
       "items": [
         2501,
         6631,
@@ -815,26 +416,27 @@
         2022,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:27 min",
+      "durationSec": 1527,
+      "date": "04/12 20:27",
+      "ts": 1796426824378
     },
     {
       "matchId": "LA1_1767071443",
-      "ts": 1796424558266,
-      "date": "04/12 19:49",
-      "dur": "28:03",
-      "win": true,
       "champId": "Olaf",
-      "champ": "Olaf",
-      "role": "Top",
+      "champName": "Olaf",
+      "role": "TOP",
+      "win": true,
       "k": 15,
       "d": 6,
       "a": 6,
       "cs": 235,
       "csMin": 8.4,
       "dmg": 40863,
+      "dpm": 1457,
       "gold": 16700,
       "vis": 10,
+      "kp": 48.8,
       "items": [
         3073,
         6631,
@@ -844,26 +446,27 @@
         0,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "28:03 min",
+      "durationSec": 1683,
+      "date": "04/12 19:49",
+      "ts": 1796424558266
     },
     {
       "matchId": "LA1_1766780107",
-      "ts": 1796312389089,
-      "date": "03/12 12:39",
-      "dur": "42:21",
-      "win": true,
       "champId": "MasterYi",
-      "champ": "Master Yi",
-      "role": "Mid",
+      "champName": "Master Yi",
+      "role": "MID",
+      "win": true,
       "k": 23,
       "d": 12,
       "a": 4,
       "cs": 303,
       "csMin": 7.2,
       "dmg": 75857,
+      "dpm": 1791,
       "gold": 27545,
       "vis": 33,
+      "kp": 47.4,
       "items": [
         6676,
         3139,
@@ -873,26 +476,27 @@
         3172,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "42:21 min",
+      "durationSec": 2541,
+      "date": "03/12 12:39",
+      "ts": 1796312389089
     },
     {
       "matchId": "LA1_1766271234",
-      "ts": 1796094215837,
-      "date": "01/12 00:03",
-      "dur": "25:45",
-      "win": true,
       "champId": "Olaf",
-      "champ": "Olaf",
-      "role": "Top",
+      "champName": "Olaf",
+      "role": "TOP",
+      "win": true,
       "k": 25,
       "d": 3,
       "a": 2,
       "cs": 238,
       "csMin": 9.2,
       "dmg": 52075,
+      "dpm": 2022,
       "gold": 19701,
       "vis": 13,
+      "kp": 77.1,
       "items": [
         3053,
         6631,
@@ -902,26 +506,27 @@
         3742,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:45 min",
+      "durationSec": 1545,
+      "date": "01/12 00:03",
+      "ts": 1796094215837
     },
     {
       "matchId": "LA1_1766257501",
-      "ts": 1796092101113,
-      "date": "30/11 23:28",
-      "dur": "29:19",
-      "win": true,
       "champId": "Olaf",
-      "champ": "Olaf",
-      "role": "Top",
+      "champName": "Olaf",
+      "role": "TOP",
+      "win": true,
       "k": 16,
       "d": 4,
       "a": 7,
       "cs": 249,
       "csMin": 8.5,
       "dmg": 46039,
+      "dpm": 1570,
       "gold": 16627,
       "vis": 12,
+      "kp": 48.9,
       "items": [
         3073,
         6631,
@@ -931,26 +536,27 @@
         3123,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "29:19 min",
+      "durationSec": 1759,
+      "date": "30/11 23:28",
+      "ts": 1796092101113
     },
     {
       "matchId": "LA1_1766249102",
-      "ts": 1796089398890,
-      "date": "30/11 22:43",
-      "dur": "27:32",
-      "win": false,
       "champId": "Thresh",
-      "champ": "Thresh",
-      "role": "Support",
+      "champName": "Thresh",
+      "role": "SUP",
+      "win": false,
       "k": 1,
       "d": 6,
       "a": 17,
       "cs": 38,
       "csMin": 1.4,
       "dmg": 13028,
+      "dpm": 473,
       "gold": 8838,
       "vis": 83,
+      "kp": 66.7,
       "items": [
         3869,
         3190,
@@ -960,26 +566,27 @@
         0,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "27:32 min",
+      "durationSec": 1652,
+      "date": "30/11 22:43",
+      "ts": 1796089398890
     },
     {
       "matchId": "LA1_1766201527",
-      "ts": 1796076495229,
-      "date": "30/11 19:08",
-      "dur": "31:36",
-      "win": false,
       "champId": "MonkeyKing",
-      "champ": "Wukong",
-      "role": "Jungla",
+      "champName": "Wukong",
+      "role": "JGL",
+      "win": false,
       "k": 11,
       "d": 11,
       "a": 8,
       "cs": 176,
       "csMin": 5.6,
       "dmg": 34991,
+      "dpm": 1107,
       "gold": 14187,
       "vis": 30,
+      "kp": 63.3,
       "items": [
         3047,
         1038,
@@ -989,28 +596,27 @@
         3078,
         3364
       ],
-      "aliadosSB": [],
-      "rivalesSB": [
-        "KVOTHE_RT"
-      ]
+      "duration": "31:36 min",
+      "durationSec": 1896,
+      "date": "30/11 19:08",
+      "ts": 1796076495229
     },
     {
       "matchId": "LA1_1766194444",
-      "ts": 1796074207597,
-      "date": "30/11 18:30",
-      "dur": "25:14",
-      "win": true,
       "champId": "Irelia",
-      "champ": "Irelia",
-      "role": "Top",
+      "champName": "Irelia",
+      "role": "TOP",
+      "win": true,
       "k": 18,
       "d": 4,
       "a": 3,
       "cs": 229,
       "csMin": 9.1,
       "dmg": 39424,
+      "dpm": 1562,
       "gold": 18588,
       "vis": 11,
+      "kp": 70.0,
       "items": [
         3153,
         3143,
@@ -1020,26 +626,27 @@
         3181,
         3363
       ],
-      "aliadosSB": [],
-      "rivalesSB": []
+      "duration": "25:14 min",
+      "durationSec": 1514,
+      "date": "30/11 18:30",
+      "ts": 1796074207597
     },
     {
       "matchId": "LA1_1766189788",
-      "ts": 1796072710119,
-      "date": "30/11 18:05",
-      "dur": "15:42",
-      "win": true,
       "champId": "Malphite",
-      "champ": "Malphite",
-      "role": "Top",
+      "champName": "Malphite",
+      "role": "TOP",
+      "win": true,
       "k": 4,
       "d": 1,
       "a": 1,
       "cs": 121,
       "csMin": 7.7,
       "dmg": 9857,
+      "dpm": 628,
       "gold": 6345,
       "vis": 15,
+      "kp": 23.8,
       "items": [
         3068,
         0,
@@ -1049,12 +656,10 @@
         0,
         3363
       ],
-      "aliadosSB": [
-        "ANITANANA"
-      ],
-      "rivalesSB": [
-        "YILBERNC1"
-      ]
+      "duration": "15:42 min",
+      "durationSec": 942,
+      "date": "30/11 18:05",
+      "ts": 1796072710119
     }
   ]
 }
