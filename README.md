@@ -60,7 +60,7 @@ Herramienta comunitaria pensada para **Twitch**, **Kick** y la comunidad de **So
 
 * **Comando para compartir el Recap en el chat:**
   ```text
-  !addcom !recap Mirá mi recap oficial de SoloBoom VI acá: https://bot-soloboom.onrender.com/?player=$(channel)
+  !addcom !recap Mirá mi recap oficial de SoloBoom VI acá: https://bot-soloboom.onrender.com/recap
   ```
 
 ---
