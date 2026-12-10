@@ -313,8 +313,8 @@
 
         <!-- Sección de Tarjeta del Jugador -->
         <section id="player-card-section" class="hidden flex-col items-center w-full">
-          <!-- Barra de progreso de revelado -->
-          <div id="reveal-progress-bar" class="mode-story mb-3 flex items-center justify-between gap-2 px-1">
+          <!-- Barra de progreso de revelado + Botón Estadísticas Full -->
+          <div id="reveal-progress-bar" class="mode-story mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
             <div class="flex items-center gap-2">
               <div id="reveal-dots" class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
@@ -325,6 +325,15 @@
             </div>
 
             <div class="flex items-center gap-2">
+              <button
+                id="btn-full-stats"
+                type="button"
+                onclick="openFullStatsModal()"
+                class="text-[11px] font-bold text-hextech hover:text-cyan-300 px-2.5 py-1 rounded bg-hextech/15 border border-hextech/45 transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Estadísticas Full</span>
+              </button>
               <button
                 id="btn-reset-reveal"
                 type="button"
@@ -736,7 +745,7 @@
                   <img
                     src="./redbull.png"
                     alt="Red Bull"
-                    onerror="this.outerHTML='<svg class=\'w-full max-w-[84px] h-auto\' viewBox=\'0 0 120 44\' fill=\'none\'><path d=\'M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M51 17l6 3-4 4-5-3 3-4z\' fill=\'#E11D48\'/><path d=\'M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M69 17l-6 3 4 4 5-3-3-4z\' fill=\'#E11D48\'/><text x=\'60\' y=\'40\' text-anchor=\'middle\' fill=\'#E11D48\' font-family=\'Inter, sans-serif\' font-weight=\'900\' font-size=\'11.5\' letter-spacing=\'0.5\'>Red Bull</text></svg>'"
+                    onerror="this.outerHTML='<svg class='w-full max-w-[84px] h-auto' viewBox='0 0 120 44' fill='none'><path d='M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z' fill='#E11D48'/><path d='M51 17l6 3-4 4-5-3 3-4z' fill='#E11D48'/><path d='M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z' fill='#E11D48'/><path d='M69 17l-6 3 4 4 5-3-3-4z' fill='#E11D48'/><text x='60' y='40' text-anchor='middle' fill='#E11D48' font-family='Inter, sans-serif' font-weight='900' font-size='11.5' letter-spacing='0.5'>Red Bull</text></svg>'"
                     class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[96px] w-auto object-contain"
                   />
                 </div>
@@ -761,7 +770,7 @@
                   <img
                     src="./bonoxs.webp"
                     alt="BONOXS"
-                    onerror="this.outerHTML='<svg class=\'w-full max-w-[86px] h-auto\' viewBox=\'0 0 210 42\' fill=\'none\'><text x=\'105\' y=\'31\' text-anchor=\'middle\' fill=\'#EEFF00\' font-family=\'Rajdhani, sans-serif\' font-weight=\'800\' font-size=\'33\' letter-spacing=\'3\'>BONOXS</text></svg>'"
+                    onerror="this.outerHTML='<svg class='w-full max-w-[86px] h-auto' viewBox='0 0 210 42' fill='none'><text x='105' y='31' text-anchor='middle' fill='#EEFF00' font-family='Rajdhani, sans-serif' font-weight='800' font-size='33' letter-spacing='3'>BONOXS</text></svg>'"
                     class="max-h-5 sm:max-h-6 max-w-[84px] sm:max-w-[96px] w-auto object-contain"
                   />
                 </div>
@@ -891,7 +900,7 @@
                 <img
                   src="./redbull.png"
                   alt="Red Bull"
-                  onerror="this.outerHTML='<svg class=\'w-full max-w-[88px] h-auto\' viewBox=\'0 0 120 44\' fill=\'none\'><path d=\'M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M51 17l6 3-4 4-5-3 3-4z\' fill=\'#E11D48\'/><path d=\'M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M69 17l-6 3 4 4 5-3-3-4z\' fill=\'#E11D48\'/><text x=\'60\' y=\'40\' text-anchor=\'middle\' fill=\'#E11D48\' font-family=\'Inter, sans-serif\' font-weight=\'900\' font-size=\'11.5\' letter-spacing=\'0.5\'>Red Bull</text></svg>'"
+                  onerror="this.outerHTML='<svg class='w-full max-w-[88px] h-auto' viewBox='0 0 120 44' fill='none'><path d='M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z' fill='#E11D48'/><path d='M51 17l6 3-4 4-5-3 3-4z' fill='#E11D48'/><path d='M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z' fill='#E11D48'/><path d='M69 17l-6 3 4 4 5-3-3-4z' fill='#E11D48'/><text x='60' y='40' text-anchor='middle' fill='#E11D48' font-family='Inter, sans-serif' font-weight='900' font-size='11.5' letter-spacing='0.5'>Red Bull</text></svg>'"
                   class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[94px] w-auto object-contain"
                 />
               </div>
@@ -916,7 +925,7 @@
                 <img
                   src="./bonoxs.webp"
                   alt="BONOXS"
-                  onerror="this.outerHTML='<svg class=\'w-full max-w-[86px] sm:max-w-[98px] h-auto\' viewBox=\'0 0 210 42\' fill=\'none\'><text x=\'105\' y=\'31\' text-anchor=\'middle\' fill=\'#EEFF00\' font-family=\'Rajdhani, sans-serif\' font-weight=\'800\' font-size=\'33\' letter-spacing=\'3\'>BONOXS</text></svg>'"
+                  onerror="this.outerHTML='<svg class='w-full max-w-[86px] sm:max-w-[98px] h-auto' viewBox='0 0 210 42' fill='none'><text x='105' y='31' text-anchor='middle' fill='#EEFF00' font-family='Rajdhani, sans-serif' font-weight='800' font-size='33' letter-spacing='3'>BONOXS</text></svg>'"
                   class="max-h-5 sm:max-h-6 max-w-[86px] sm:max-w-[98px] w-auto object-contain"
                 />
               </div>
@@ -989,7 +998,7 @@
                 <img
                   src="./redbull.png"
                   alt="Red Bull"
-                  onerror="this.outerHTML='<svg class=\'w-full max-w-[88px] h-auto\' viewBox=\'0 0 120 44\' fill=\'none\'><path d=\'M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M51 17l6 3-4 4-5-3 3-4z\' fill=\'#E11D48\'/><path d=\'M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z\' fill=\'#E11D48\'/><path d=\'M69 17l-6 3 4 4 5-3-3-4z\' fill=\'#E11D48\'/><text x=\'60\' y=\'40\' text-anchor=\'middle\' fill=\'#E11D48\' font-family=\'Inter, sans-serif\' font-weight=\'900\' font-size=\'11.5\' letter-spacing=\'0.5\'>Red Bull</text></svg>'"
+                  onerror="this.outerHTML='<svg class='w-full max-w-[88px] h-auto' viewBox='0 0 120 44' fill='none'><path d='M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z' fill='#E11D48'/><path d='M51 17l6 3-4 4-5-3 3-4z' fill='#E11D48'/><path d='M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z' fill='#E11D48'/><path d='M69 17l-6 3 4 4 5-3-3-4z' fill='#E11D48'/><text x='60' y='40' text-anchor='middle' fill='#E11D48' font-family='Inter, sans-serif' font-weight='900' font-size='11.5' letter-spacing='0.5'>Red Bull</text></svg>'"
                   class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[94px] w-auto object-contain"
                 />
               </div>
@@ -1014,7 +1023,7 @@
                 <img
                   src="./bonoxs.webp"
                   alt="BONOXS"
-                  onerror="this.outerHTML='<svg class=\'w-full max-w-[86px] sm:max-w-[98px] h-auto\' viewBox=\'0 0 210 42\' fill=\'none\'><text x=\'105\' y=\'31\' text-anchor=\'middle\' fill=\'#EEFF00\' font-family=\'Rajdhani, sans-serif\' font-weight=\'800\' font-size=\'33\' letter-spacing=\'3\'>BONOXS</text></svg>'"
+                  onerror="this.outerHTML='<svg class='w-full max-w-[86px] sm:max-w-[98px] h-auto' viewBox='0 0 210 42' fill='none'><text x='105' y='31' text-anchor='middle' fill='#EEFF00' font-family='Rajdhani, sans-serif' font-weight='800' font-size='33' letter-spacing='3'>BONOXS</text></svg>'"
                   class="max-h-5 sm:max-h-6 max-w-[86px] sm:max-w-[98px] w-auto object-contain"
                 />
               </div>
@@ -1022,9 +1031,43 @@
           </div>
         </section>
       </div>
+
+      <!-- =================================================================== -->
+      <!-- MODAL DE ESTADÍSTICAS FULL POR JUGADOR (static/player_stats/*.json) -->
+      <!-- =================================================================== -->
+      <div
+        id="full-stats-modal"
+        onclick="if (event.target === this) closeFullStatsModal()"
+        class="hidden fixed inset-0 z-50 bg-sbDark/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
+      >
+        <div class="w-full max-w-5xl bg-sbCard border-2 border-sbGold/75 rounded-3xl shadow-[0_24px_80px_rgba(0,0,0,0.95)] overflow-hidden my-auto relative">
+          <!-- Header del Modal -->
+          <div class="p-4 sm:p-6 bg-gradient-to-r from-surface via-sbCard to-surface border-b border-sbGold/35 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-hextech block">
+                DESGLOSE COMPLETO · SOLOBOOM VI
+              </span>
+              <h3 id="fs-modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white truncate">
+                ESTADÍSTICAS FULL
+              </h3>
+              <p id="fs-modal-subtitle" class="text-xs text-slate-400 truncate mt-0.5"></p>
+            </div>
+            <button
+              type="button"
+              onclick="closeFullStatsModal()"
+              class="w-10 h-10 rounded-xl bg-surface border border-slate-700 hover:border-sbGold text-slate-300 hover:text-white flex items-center justify-center transition shrink-0"
+            >
+              <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+          </div>
+
+          <!-- Cuerpo Dinámico -->
+          <div id="fs-modal-body" class="p-4 sm:p-6 space-y-6"></div>
+        </div>
+      </div>
     </main>
 
-    <!-- LÓGICA DE DATOS + REVELADO PROGRESIVO + RENDERIZADO NATIVO EN CANVAS 2D -->
+    <!-- LÓGICA DE DATOS + REVELADO PROGRESIVO + ESTADÍSTICAS FULL + RENDERIZADO NATIVO EN CANVAS 2D -->
     <script>
       let DDRAGON_VERSION = "16.23.1";
       const INICIO_TORNEO_TS = 1796007600;
@@ -1589,6 +1632,357 @@
         };
       }
 
+      // =========================================================================
+      // MODAL DE ESTADÍSTICAS FULL POR JUGADOR (static/player_stats/*.json)
+      // =========================================================================
+      const PLAYER_FULL_STATS_CACHE = {};
+
+      function getPlayerStatsCandidates(player) {
+        const rawName = String(player?.streamer || "").trim();
+        const slugUpper = getAvatarSlug(rawName);
+        const slugLower = slugUpper.toLowerCase();
+        const candidates = [
+          `/static/player_stats/${slugUpper}.json`,
+          `./player_stats/${slugUpper}.json`,
+          `/static/player_stats/${slugLower}.json`,
+          `./player_stats/${slugLower}.json`,
+        ];
+        if (rawName && rawName !== slugUpper) {
+          candidates.push(
+            `/static/player_stats/${encodeURIComponent(rawName)}.json`,
+            `./player_stats/${encodeURIComponent(rawName)}.json`
+          );
+        }
+        return [...new Set(candidates)];
+      }
+
+      async function fetchPlayerFullStats(player) {
+        const cacheKey = getAvatarSlug(player.streamer);
+        if (PLAYER_FULL_STATS_CACHE[cacheKey]) {
+          return PLAYER_FULL_STATS_CACHE[cacheKey];
+        }
+
+        for (const url of getPlayerStatsCandidates(player)) {
+          try {
+            const res = await fetch(`${url}?v=${Date.now()}`);
+            if (res.ok) {
+              const data = await res.json();
+              PLAYER_FULL_STATS_CACHE[cacheKey] = data;
+              return data;
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function closeFullStatsModal() {
+        const modal = document.getElementById("full-stats-modal");
+        if (modal) modal.classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeFullStatsModal();
+      });
+
+      async function openFullStatsModal() {
+        if (!currentPlayer) return;
+
+        const modal = document.getElementById("full-stats-modal");
+        const titleEl = document.getElementById("fs-modal-title");
+        const subEl = document.getElementById("fs-modal-subtitle");
+        const bodyEl = document.getElementById("fs-modal-body");
+
+        titleEl.textContent = `${currentPlayer.streamer} · ESTADÍSTICAS FULL`;
+        subEl.textContent = `${currentPlayer.riot_id} · ${currentPlayer.region} · ${currentPlayer.elo}`;
+        bodyEl.innerHTML = `
+          <div class="py-12 text-center text-slate-400">
+            <i class="fa-solid fa-spinner fa-spin text-2xl text-sbGold mb-2"></i>
+            <p class="text-sm font-semibold">Cargando estadísticas detalladas desde static/player_stats...</p>
+          </div>
+        `;
+
+        modal.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+
+        const fullData = await fetchPlayerFullStats(currentPlayer);
+        renderFullStatsModalContent(currentPlayer, fullData);
+      }
+
+      function renderFullStatsModalContent(basePlayer, raw) {
+        const bodyEl = document.getElementById("fs-modal-body");
+        const fmt = (n) => Number(n || 0).toLocaleString("es-AR");
+
+        if (!raw) {
+          bodyEl.innerHTML = `
+            <div class="bg-surface/80 border border-crimsonLoss/40 rounded-2xl p-6 text-center">
+              <i class="fa-solid fa-triangle-exclamation text-2xl text-crimsonLoss mb-2"></i>
+              <p class="font-display font-bold text-lg text-white">No se encontró el archivo JSON individual</p>
+              <p class="text-xs text-slate-400 mt-1">
+                Verificá que exista <code>static/player_stats/${getAvatarSlug(basePlayer.streamer)}.json</code>.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const s = raw.summary || raw.stats || raw.overview || raw;
+        const games = Number(s.games ?? basePlayer.games ?? 0);
+        const wins = Number(s.wins ?? basePlayer.wins ?? 0);
+        const losses = Number(s.losses ?? basePlayer.losses ?? 0);
+        const wr = s.wr !== undefined ? Number(s.wr).toFixed(1) : basePlayer.wr;
+        const kda = s.kda !== undefined ? Number(s.kda).toFixed(2) : basePlayer.kda;
+        const kp = Number(s.kp ?? basePlayer.kp ?? 0);
+        const kills = Number(s.totalKills ?? s.kills ?? basePlayer.totalKills ?? 0);
+        const deaths = Number(s.totalDeaths ?? s.deaths ?? basePlayer.totalDeaths ?? 0);
+        const assists = Number(s.totalAssists ?? s.assists ?? basePlayer.totalAssists ?? 0);
+        const hours = Number(s.hours ?? basePlayer.hours ?? 0);
+
+        const avgCs = s.csPerMin ?? s.cspm ?? s.avgCsPerMin ?? null;
+        const avgGold = s.goldPerMin ?? s.gpm ?? s.avgGoldPerMin ?? null;
+        const avgDmg = s.dmgPerMin ?? s.dpm ?? s.avgDamagePerMin ?? null;
+        const avgVision = s.visionScore ?? s.avgVision ?? null;
+        const soloKills = s.soloKills ?? null;
+        const pentakills = s.pentakills ?? s.pentaKills ?? null;
+        const quadrakills = s.quadrakills ?? s.quadraKills ?? null;
+        const firstBloods = s.firstBloods ?? null;
+
+        const champsList =
+          raw.champions ||
+          raw.allChampions ||
+          raw.champStats ||
+          raw.topChamps ||
+          raw.top_champions ||
+          basePlayer.top_champions ||
+          [];
+
+        const h2hList = Array.isArray(raw.h2h) ? raw.h2h : Array.isArray(raw.rivals) ? raw.rivals : [];
+        const duosList = Array.isArray(raw.duos) ? raw.duos : [];
+        const matchesList = Array.isArray(raw.matches) ? raw.matches : Array.isArray(raw.recentMatches) ? raw.recentMatches : [];
+
+        const extraBoxes = [
+          avgCs !== null && { label: "CS / Min", val: Number(avgCs).toFixed(1), color: "text-sbGold" },
+          avgGold !== null && { label: "Oro / Min", val: fmt(Math.round(avgGold)), color: "text-amber-300" },
+          avgDmg !== null && { label: "Daño / Min", val: fmt(Math.round(avgDmg)), color: "text-crimsonLoss" },
+          avgVision !== null && { label: "Visión Prom.", val: Number(avgVision).toFixed(1), color: "text-hextech" },
+          soloKills !== null && { label: "Solo Kills", val: fmt(soloKills), color: "text-emeraldWin" },
+          firstBloods !== null && { label: "First Bloods", val: fmt(firstBloods), color: "text-sbGold" },
+          quadrakills !== null && { label: "Quadrakills", val: fmt(quadrakills), color: "text-purple-300" },
+          pentakills !== null && { label: "Pentakills", val: fmt(pentakills), color: "text-sbGold" },
+        ].filter(Boolean);
+
+        bodyEl.innerHTML = `
+          <!-- 1. KPIs Principales -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-surface border border-sbGold/40 rounded-xl p-3 text-center">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">Partidas</span>
+              <span class="font-display font-extrabold text-3xl text-sbGold block my-0.5">${games}</span>
+              <span class="text-xs text-slate-300 font-semibold">${wins}V - ${losses}D</span>
+            </div>
+            <div class="bg-surface border border-emeraldWin/40 rounded-xl p-3 text-center">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">Winrate</span>
+              <span class="font-display font-extrabold text-3xl text-emeraldWin block my-0.5">${wr}%</span>
+              <span class="text-xs text-slate-300 font-semibold">${kp > 0 ? `${kp.toFixed(1)}% KP` : "SoloQ #SB6"}</span>
+            </div>
+            <div class="bg-surface border border-hextech/40 rounded-xl p-3 text-center">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">KDA Global</span>
+              <span class="font-display font-extrabold text-3xl text-hextech block my-0.5">${kda}</span>
+              <span class="text-xs text-slate-300 font-semibold">${fmt(kills)} / ${fmt(deaths)} / ${fmt(assists)}</span>
+            </div>
+            <div class="bg-surface border border-white/30 rounded-xl p-3 text-center">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">Tiempo Jugado</span>
+              <span class="font-display font-extrabold text-3xl text-white block my-0.5">${hours}h</span>
+              <span class="text-xs text-sbGold font-semibold">🔥 ${basePlayer.maxStreak}V · 💀 ${basePlayer.maxLossStreak}D</span>
+            </div>
+          </div>
+
+          ${
+            extraBoxes.length > 0
+              ? `
+            <!-- 2. Métricas Avanzadas -->
+            <div>
+              <h4 class="font-display font-bold text-base text-white tracking-wide mb-2.5">
+                📊 MÉTRICAS DE RENDIMIENTO
+              </h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${extraBoxes
+                  .map(
+                    (b) => `
+                  <div class="bg-sbDark/80 border border-slate-800 rounded-xl px-3 py-2.5 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-400">${b.label}</span>
+                    <span class="font-display font-extrabold text-xl ${b.color}">${b.val}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `
+              : ""
+          }
+
+          <!-- 3. Tabla Completa de Campeones -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h4 class="font-display font-bold text-base text-white tracking-wide">
+                👑 POOL DE CAMPEONES (${champsList.length})
+              </h4>
+              <span class="text-[11px] text-slate-400">Ordenado por partidas jugadas</span>
+            </div>
+            ${
+              champsList.length === 0
+                ? `<div class="bg-surface/60 border border-slate-800 rounded-xl p-4 text-center text-xs text-slate-400">Sin registros de campeones.</div>`
+                : `
+              <div class="bg-sbDark/80 border border-slate-800 rounded-2xl overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400 bg-surface/60">
+                      <th class="py-2.5 px-3">Campeón</th>
+                      <th class="py-2.5 px-3 text-center">Partidas</th>
+                      <th class="py-2.5 px-3 text-center">V / D</th>
+                      <th class="py-2.5 px-3 text-center">Winrate</th>
+                      <th class="py-2.5 px-3 text-right">KDA</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/70">
+                    ${[...champsList]
+                      .sort((a, b) => Number(b.games || 0) - Number(a.games || 0))
+                      .map((c) => {
+                        const cGames = Number(c.games || 0);
+                        const cWins = c.wins !== undefined ? Number(c.wins) : Math.round((cGames * Number(c.wr || 0)) / 100);
+                        const cLosses = c.losses !== undefined ? Number(c.losses) : Math.max(0, cGames - cWins);
+                        const cWr = c.wr !== undefined ? Number(c.wr).toFixed(1) : cGames > 0 ? ((cWins / cGames) * 100).toFixed(1) : "0.0";
+                        const cKda = c.kda !== undefined ? Number(c.kda).toFixed(2) : "—";
+                        const wrColor = Number(cWr) >= 55 ? "text-emeraldWin" : Number(cWr) < 45 ? "text-crimsonLoss" : "text-white";
+                        const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id || c.name}.png`;
+                        return `
+                          <tr class="hover:bg-surface/60 transition">
+                            <td class="py-2 px-3 flex items-center gap-2.5">
+                              <img
+                                src="${iconUrl}"
+                                alt="${c.name}"
+                                onerror="this.src='https://placehold.co/40x40/131720/F5C443?text=${(c.name || "?")[0]}'"
+                                class="w-7 h-7 rounded-full object-cover border border-sbGold/40 shrink-0"
+                              />
+                              <span class="font-display font-bold text-sm text-white">${c.name}</span>
+                            </td>
+                            <td class="py-2 px-3 text-center font-bold text-slate-200">${cGames}</td>
+                            <td class="py-2 px-3 text-center text-slate-400">${cWins}V - ${cLosses}D</td>
+                            <td class="py-2 px-3 text-center font-bold ${wrColor}">${cWr}%</td>
+                            <td class="py-2 px-3 text-right font-mono font-semibold text-hextech">${cKda}</td>
+                          </tr>
+                        `;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `
+            }
+          </div>
+
+          ${
+            duosList.length > 0 || h2hList.length > 0
+              ? `
+            <!-- 4. Dúos y Enfrentamientos H2H -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${
+                duosList.length > 0
+                  ? `
+                <div class="bg-sbDark/80 border border-slate-800 rounded-2xl p-3.5">
+                  <h4 class="font-display font-bold text-sm text-hextech uppercase tracking-wider mb-2.5">🤝 Dúos en #SB6</h4>
+                  <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                    ${duosList
+                      .map(
+                        (d) => `
+                      <div class="flex items-center justify-between text-xs bg-surface/80 px-3 py-2 rounded-lg">
+                        <span class="font-bold text-white truncate">${d.name || d.partner}</span>
+                        <span class="font-mono font-bold text-hextech shrink-0">${d.wins ?? 0}V - ${d.losses ?? 0}D (${d.games ?? (d.wins || 0) + (d.losses || 0)}P)</span>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+              ${
+                h2hList.length > 0
+                  ? `
+                <div class="bg-sbDark/80 border border-slate-800 rounded-2xl p-3.5">
+                  <h4 class="font-display font-bold text-sm text-sbGold uppercase tracking-wider mb-2.5">⚔️ Historial vs Otros Streamers</h4>
+                  <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                    ${h2hList
+                      .map(
+                        (r) => `
+                      <div class="flex items-center justify-between text-xs bg-surface/80 px-3 py-2 rounded-lg">
+                        <span class="font-bold text-white truncate">${r.name || r.rival}</span>
+                        <span class="font-mono font-bold ${(r.wins || 0) >= (r.losses || 0) ? "text-emeraldWin" : "text-crimsonLoss"} shrink-0">
+                          ${r.wins ?? 0}V - ${r.losses ?? 0}D
+                        </span>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+            </div>
+          `
+              : ""
+          }
+
+          ${
+            matchesList.length > 0
+              ? `
+            <!-- 5. Historial Reciente -->
+            <div>
+              <h4 class="font-display font-bold text-base text-white tracking-wide mb-2.5">
+                🕹️ ÚLTIMAS PARTIDAS (${matchesList.slice(0, 15).length})
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                ${matchesList
+                  .slice(0, 15)
+                  .map((m) => {
+                    const isWin = Boolean(m.win);
+                    const champName = m.champion || m.champ || "—";
+                    const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champName}.png`;
+                    return `
+                      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${
+                        isWin ? "bg-emeraldWin/10 border-emeraldWin/35" : "bg-crimsonLoss/10 border-crimsonLoss/35"
+                      }">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <img
+                            src="${iconUrl}"
+                            alt="${champName}"
+                            onerror="this.style.display='none'"
+                            class="w-7 h-7 rounded-full object-cover shrink-0"
+                          />
+                          <div class="min-w-0">
+                            <span class="font-display font-bold text-sm text-white block truncate">${champName}</span>
+                            <span class="text-[10px] text-slate-400">${m.kda || `${m.kills ?? 0}/${m.deaths ?? 0}/${m.assists ?? 0}`}</span>
+                          </div>
+                        </div>
+                        <span class="text-[11px] font-display font-extrabold px-2 py-0.5 rounded ${
+                          isWin ? "bg-emeraldWin/20 text-emeraldWin" : "bg-crimsonLoss/20 text-crimsonLoss"
+                        }">
+                          ${isWin ? "VICTORIA" : "DERROTA"}
+                        </span>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `
+              : ""
+          }
+        `;
+      }
+
       let hoursCategoryFilter = "ALL";
 
       function setHoursFilter(cat) {
@@ -1638,7 +2032,7 @@
         podiumEl.innerHTML = top3
           .map((p, idx) => {
             const m = medals[idx];
-            const safeName = p.streamer.replace(/'/g, "\\'");
+            const safeName = p.streamer.replace(/'/g, "\'");
             return `
               <div
                 onclick="openPlayerFromGlobal('${safeName}')"
@@ -1668,7 +2062,7 @@
           .map((p) => {
             const rank = sorted.findIndex((x) => x.streamer === p.streamer) + 1;
             const pct = Math.max(4, Math.round((Number(p.hours || 0) / maxHours) * 100));
-            const safeName = p.streamer.replace(/'/g, "\\'");
+            const safeName = p.streamer.replace(/'/g, "\'");
             const rankColor = rank === 1 ? "text-sbGold" : rank === 2 ? "text-slate-200" : rank === 3 ? "text-amber-400" : "text-slate-400";
             return `
               <div
@@ -1927,7 +2321,6 @@
             : null;
 
         return [
-          // FILA 1
           rec.highestElo && {
             icon: "👑",
             label: "Mayor Elo del Torneo",
@@ -1958,8 +2351,6 @@
             canvasColor: "#00D4FF",
             clickable: rec.mostGames.streamer,
           },
-
-          // FILA 2
           rec.longestStreak && {
             icon: "🔥",
             label: "Racha Más Larga",
@@ -1981,8 +2372,6 @@
             clickable: rec.mostDeaths.streamer,
           },
           dailyCard,
-
-          // FILA 3
           rec.h2hKing && rec.h2hKing.streamer !== "—" && {
             icon: "👹",
             label: "El Terror de #SB6",
@@ -2013,8 +2402,6 @@
             canvasColor: "#00D4FF",
             clickable: rec.nightOwl.streamer,
           },
-
-          // FILA 4
           rec.fastestStomp && rec.fastestStomp.streamer !== "—" && {
             icon: "⚡",
             label: "Stomp Más Rápido",
@@ -2045,8 +2432,6 @@
             canvasColor: "#00D4FF",
             clickable: rec.longestMatch.streamer,
           },
-
-          // FILA 5
           rec.bestWinrateDuo && {
             icon: "🚀",
             label: "Dúo Imparable (Min. 5P)",
@@ -2077,8 +2462,6 @@
             canvasColor: "#00D4FF",
             clickable: (rec.topDuo.pair || "").split("+")[0]?.trim(),
           },
-
-          // FILA 6
           rec.highestKp && rec.highestKp.streamer !== "—" && {
             icon: "🎯",
             label: "Mayor Participación (Min. 20P)",
@@ -2221,7 +2604,7 @@
         const candidateCards = getGlobalRecordCards(g);
         document.getElementById("g-records-grid").innerHTML = candidateCards
           .map((c) => {
-            const safeName = (c.clickable || "").replace(/'/g, "\\'");
+            const safeName = (c.clickable || "").replace(/'/g, "\'");
             const hasPlayer = safeName && safeName !== "—";
             return `
               <div
@@ -2498,7 +2881,7 @@
         searchDropdown.innerHTML = matches
           .map((p) => {
             const tag = p.categoria === "MOD" ? "👑 MOD SBC" : `${p.categoria} ELO`;
-            const safeStreamer = p.streamer.replace(/'/g, "\\'");
+            const safeStreamer = p.streamer.replace(/'/g, "\'");
             return `
               <button
                 type="button"
