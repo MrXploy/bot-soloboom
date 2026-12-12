@@ -3,14 +3,14 @@
   "riotId": "Predator#SB6",
   "region": "LAS",
   "category": "HIGH",
-  "elo": "Master · 571 LP",
-  "games": 171,
+  "elo": "Master · 575 LP",
+  "games": 172,
   "wins": 113,
-  "losses": 58,
+  "losses": 59,
   "remakes": 1,
-  "wr": 66.1,
-  "kda": 4.67,
-  "kp": 57.3,
+  "wr": 65.7,
+  "kda": 4.65,
+  "kp": 57.4,
   "avgKda": {
     "kills": 11.6,
     "deaths": 3.9,
@@ -18,63 +18,62 @@
     "label": "11.6 / 3.9 / 6.5"
   },
   "economy": {
-    "totalCs": 35855,
-    "avgCs": 209.7,
+    "totalCs": 36024,
+    "avgCs": 209.4,
     "csPerMin": 7.8,
-    "totalGold": 2515849,
-    "avgGold": 14713,
+    "totalGold": 2528176,
+    "avgGold": 14699,
     "goldPerMin": 546
   },
   "combat": {
-    "totalDmg": 4885883,
-    "avgDmg": 28572,
-    "dpm": 1061,
-    "totalDmgTaken": 4204306,
-    "avgDmgTaken": 24587,
-    "totalMitigated": 2890890,
-    "avgMitigated": 16906,
+    "totalDmg": 4903372,
+    "avgDmg": 28508,
+    "dpm": 1059,
+    "totalDmgTaken": 4225287,
+    "avgDmgTaken": 24566,
+    "totalMitigated": 2901822,
+    "avgMitigated": 16871,
     "totalHeal": 8468,
     "totalShield": 14619,
-    "soloKills": 519,
-    "firstBloods": 35,
-    "fbRate": 20.5,
+    "soloKills": 520,
+    "firstBloods": 36,
+    "fbRate": 20.9,
     "maxSpree": 20,
     "multikills": {
-      "double": 246,
+      "double": 247,
       "triple": 41,
       "quadra": 6,
       "penta": 1
     },
-    "skillshotsHit": 6032,
-    "skillshotsDodged": 4370,
-    "outnumberedKills": 408,
-    "timeDeadSec": 20873,
-    "avgTimeDeadSec": 122
+    "skillshotsHit": 6063,
+    "skillshotsDodged": 4386,
+    "outnumberedKills": 409,
+    "timeDeadSec": 21080,
+    "avgTimeDeadSec": 123
   },
   "visionAndObjectives": {
-    "totalVision": 4780,
-    "avgVision": 28.0,
+    "totalVision": 4802,
+    "avgVision": 27.9,
     "vspm": 1.04,
-    "wardsPlaced": 1102,
-    "wardsKilled": 911,
+    "wardsPlaced": 1104,
+    "wardsKilled": 917,
     "controlWards": 242,
     "avgControlWards": 1.4,
-    "towers": 287,
-    "plates": 1539,
-    "objDamage": 4511504,
-    "avgObjDamage": 26383,
+    "towers": 288,
+    "plates": 1543,
+    "objDamage": 4533558,
+    "avgObjDamage": 26358,
     "dragons": 207,
     "barons": 63
   },
   "streaksAndSchedule": {
     "hours": 77,
-    "avgDuration": "26:56 min",
+    "avgDuration": "26:55 min",
     "maxDailyHours": 11.0,
     "maxStreak": 13,
     "maxLossStreak": 6,
-    "currentStreak": 2,
+    "currentStreak": -1,
     "recentForm": [
-      "W",
       "W",
       "W",
       "W",
@@ -83,33 +82,34 @@
       "W",
       "L",
       "W",
-      "W"
+      "W",
+      "L"
     ],
-    "recentWr": 90.0,
+    "recentWr": 80.0,
     "nightGames": 7,
     "nightWr": 42.9,
     "timeSlots": {
       "madrugada": 7,
       "manana": 37,
       "tarde": 63,
-      "noche": 64
+      "noche": 65
     }
   },
   "roles": [
     {
       "role": "JGL",
-      "games": 116,
+      "games": 117,
       "wins": 76,
-      "wr": 65.5,
-      "pct": 67.8,
-      "kda": 4.88
+      "wr": 65.0,
+      "pct": 68.0,
+      "kda": 4.84
     },
     {
       "role": "MID",
       "games": 37,
       "wins": 25,
       "wr": 67.6,
-      "pct": 21.6,
+      "pct": 21.5,
       "kda": 3.86
     },
     {
@@ -219,6 +219,22 @@
       "vspm": 1.08
     },
     {
+      "id": "Qiyana",
+      "name": "Qiyana",
+      "games": 8,
+      "wins": 4,
+      "losses": 4,
+      "wr": 50.0,
+      "kda": 4.03,
+      "avgK": 9.1,
+      "avgD": 4.2,
+      "avgA": 8.0,
+      "csMin": 7.4,
+      "dpm": 932,
+      "gpm": 528,
+      "vspm": 0.97
+    },
+    {
       "id": "LeeSin",
       "name": "Lee Sin",
       "games": 8,
@@ -233,22 +249,6 @@
       "dpm": 852,
       "gpm": 490,
       "vspm": 1.19
-    },
-    {
-      "id": "Qiyana",
-      "name": "Qiyana",
-      "games": 7,
-      "wins": 4,
-      "losses": 3,
-      "wr": 57.1,
-      "kda": 4.5,
-      "avgK": 9.7,
-      "avgD": 4.0,
-      "avgA": 8.3,
-      "csMin": 7.5,
-      "dpm": 957,
-      "gpm": 531,
-      "vspm": 0.98
     },
     {
       "id": "Talon",
@@ -1105,6 +1105,13 @@
       "l": 1,
       "games": 1,
       "wr": 0.0
+    },
+    {
+      "name": "FIXLOL1",
+      "w": 0,
+      "l": 1,
+      "games": 1,
+      "wr": 0.0
     }
   ],
   "duos": [
@@ -1180,6 +1187,13 @@
     },
     {
       "name": "THEPROMISEXD",
+      "games": 2,
+      "w": 1,
+      "l": 1,
+      "wr": 50.0
+    },
+    {
+      "name": "JANAVI10",
       "games": 2,
       "w": 1,
       "l": 1,
@@ -1333,13 +1347,6 @@
       "wr": 100.0
     },
     {
-      "name": "JANAVI10",
-      "games": 1,
-      "w": 1,
-      "l": 0,
-      "wr": 100.0
-    },
-    {
       "name": "PANCHEETO_",
       "games": 1,
       "w": 0,
@@ -1418,6 +1425,36 @@
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "LA2_1643672892",
+      "champId": "Qiyana",
+      "champName": "Qiyana",
+      "role": "JGL",
+      "win": false,
+      "k": 5,
+      "d": 6,
+      "a": 6,
+      "cs": 169,
+      "csMin": 7.0,
+      "dmg": 17489,
+      "dpm": 720,
+      "gold": 12327,
+      "vis": 22,
+      "kp": 68.8,
+      "items": [
+        6695,
+        6699,
+        2520,
+        3158,
+        3035,
+        1036,
+        3364
+      ],
+      "duration": "24:18 min",
+      "durationSec": 1458,
+      "date": "11/12 19:06",
+      "ts": 1797026779581
+    },
     {
       "matchId": "LA2_1643667439",
       "champId": "Rengar",
@@ -1987,36 +2024,6 @@
       "durationSec": 1680,
       "date": "10/12 12:34",
       "ts": 1796916855553
-    },
-    {
-      "matchId": "LA2_1643352689",
-      "champId": "Rengar",
-      "champName": "Rengar",
-      "role": "JGL",
-      "win": false,
-      "k": 10,
-      "d": 9,
-      "a": 5,
-      "cs": 244,
-      "csMin": 8.1,
-      "dmg": 24398,
-      "dpm": 814,
-      "gold": 16403,
-      "vis": 17,
-      "kp": 50.0,
-      "items": [
-        3158,
-        3179,
-        6698,
-        3036,
-        6699,
-        6695,
-        3364
-      ],
-      "duration": "29:59 min",
-      "durationSec": 1799,
-      "date": "10/12 11:57",
-      "ts": 1796914673720
     }
   ]
 }
