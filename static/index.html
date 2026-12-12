@@ -63,6 +63,279 @@
         width: 100%;
       }
 
+      /* =========================================================
+         ANIMACIONES HEXTECH: BÓVEDA + GIRO 3D + ESPIRAL + ETAPAS
+         ========================================================= */
+      .hextech-stage-perspective {
+        perspective: 1400px;
+      }
+
+      .hextech-vault-capsule {
+        position: relative;
+        width: 100%;
+        border-radius: 18px;
+        border: 1.5px solid rgba(0, 212, 255, 0.5);
+        background: radial-gradient(circle at 50% 50%, #132536 0%, #0b111a 68%, #080c12 100%);
+        color: #ffffff;
+        cursor: pointer;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        box-shadow:
+          0 0 35px rgba(0, 212, 255, 0.14),
+          inset 0 0 50px rgba(0, 212, 255, 0.12),
+          inset 0 0 18px rgba(245, 196, 67, 0.12);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .hextech-vault-capsule:hover {
+        transform: translateY(-2px) scale(1.006);
+        border-color: #F5C443;
+        box-shadow:
+          0 0 45px rgba(0, 212, 255, 0.3),
+          0 0 25px rgba(245, 196, 67, 0.24),
+          inset 0 0 65px rgba(0, 212, 255, 0.2);
+      }
+
+      .hextech-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+        -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+        pointer-events: none;
+      }
+
+      .hextech-spiral {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 560px;
+        height: 560px;
+        margin-top: -280px;
+        margin-left: -280px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          rgba(0, 212, 255, 0.28) 45deg,
+          transparent 95deg,
+          rgba(245, 196, 67, 0.22) 150deg,
+          transparent 200deg,
+          rgba(0, 212, 255, 0.3) 265deg,
+          transparent 320deg,
+          rgba(245, 196, 67, 0.18) 350deg,
+          transparent 360deg
+        );
+        filter: blur(10px);
+        animation: spiralSpin 9s linear infinite;
+        pointer-events: none;
+      }
+
+      .hextech-spiral-secondary {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 380px;
+        height: 380px;
+        margin-top: -190px;
+        margin-left: -190px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(0, 212, 255, 0.14) 0deg 10deg,
+          transparent 10deg 30deg
+        );
+        mask-image: radial-gradient(circle, transparent 35%, black 65%, transparent 75%);
+        -webkit-mask-image: radial-gradient(circle, transparent 35%, black 65%, transparent 75%);
+        animation: spiralSpinReverse 14s linear infinite;
+        pointer-events: none;
+      }
+
+      .rune-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .rune-ring-1 {
+        width: 290px;
+        height: 290px;
+        border: 1px dashed rgba(245, 196, 67, 0.4);
+        animation: ringRotateReverse 22s linear infinite;
+      }
+
+      .rune-ring-2 {
+        width: 220px;
+        height: 220px;
+        border: 2px solid rgba(0, 212, 255, 0.45);
+        border-left-color: transparent;
+        border-right-color: transparent;
+        box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+        animation: ringRotate 7s linear infinite;
+      }
+
+      .rune-ring-3 {
+        width: 155px;
+        height: 155px;
+        border: 1.5px solid rgba(245, 196, 67, 0.55);
+        border-top-color: transparent;
+        border-bottom-color: transparent;
+        animation: ringRotateReverse 4.5s linear infinite;
+      }
+
+      .hextech-gem {
+        width: 78px;
+        height: 78px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: gemFloat 3s ease-in-out infinite;
+      }
+
+      .hextech-gem-shape {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #27f3e2 0%, #00D4FF 45%, #006680 100%);
+        border: 2px solid #F5C443;
+        transform: rotate(45deg);
+        border-radius: 10px;
+        box-shadow:
+          0 0 28px rgba(0, 212, 255, 0.8),
+          0 0 12px rgba(245, 196, 67, 0.6),
+          inset 0 0 14px rgba(255, 255, 255, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.35s ease;
+      }
+
+      .hextech-vault-capsule:hover .hextech-gem-shape {
+        transform: rotate(225deg) scale(1.08);
+      }
+
+      .hextech-gem-icon {
+        transform: rotate(-45deg);
+        color: #061018;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.35s ease;
+      }
+
+      .hextech-vault-capsule:hover .hextech-gem-icon {
+        transform: rotate(-225deg);
+      }
+
+      .hextech-shockwave {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 3px solid #00D4FF;
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .hextech-vault-capsule.is-opening {
+        pointer-events: none;
+        animation: vaultFlipOut 0.85s cubic-bezier(0.34, 1.25, 0.64, 1) forwards;
+      }
+
+      .hextech-vault-capsule.is-opening .hextech-spiral {
+        animation: spiralSpin 0.4s linear infinite;
+        filter: blur(3px) brightness(2.2);
+      }
+
+      .hextech-vault-capsule.is-opening .rune-ring-2 {
+        animation: ringRotate 0.38s linear infinite;
+      }
+
+      .hextech-vault-capsule.is-opening .hextech-shockwave {
+        animation: shockwaveExpand 0.65s ease-out forwards;
+      }
+
+      .vault-flip-in {
+        transform-style: preserve-3d;
+        animation: vaultFlipIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes spiralSpin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+
+      @keyframes spiralSpinReverse {
+        from { transform: rotate(360deg); }
+        to   { transform: rotate(0deg); }
+      }
+
+      @keyframes ringRotate {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to   { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+
+      @keyframes ringRotateReverse {
+        from { transform: translate(-50%, -50%) rotate(360deg); }
+        to   { transform: translate(-50%, -50%) rotate(0deg); }
+      }
+
+      @keyframes gemFloat {
+        0%, 100% { transform: translateY(0px); }
+        50%      { transform: translateY(-6px); }
+      }
+
+      @keyframes shockwaveExpand {
+        0% {
+          transform: translate(-50%, -50%) scale(0.5);
+          opacity: 1;
+          border-color: #ffffff;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(34);
+          opacity: 0;
+          border-color: #00D4FF;
+        }
+      }
+
+      @keyframes vaultFlipOut {
+        0% {
+          transform: rotateY(0deg) scale(1);
+          filter: brightness(1);
+          opacity: 1;
+        }
+        45% {
+          transform: rotateY(88deg) scale(1.04);
+          filter: brightness(2.3);
+          box-shadow: 0 0 90px rgba(0, 212, 255, 0.95), 0 0 60px rgba(245, 196, 67, 0.9);
+        }
+        100% {
+          transform: rotateY(180deg) scale(0.94);
+          opacity: 0;
+        }
+      }
+
+      @keyframes vaultFlipIn {
+        0% {
+          transform: rotateY(-88deg) scale(0.96);
+          opacity: 0;
+        }
+        100% {
+          transform: rotateY(0deg) scale(1);
+          opacity: 1;
+        }
+      }
+
       /* Estados de revelado progresivo */
       .stage-locked-content {
         filter: blur(11px);
@@ -80,24 +353,13 @@
         transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      @keyframes unlockPop {
-        0% {
-          opacity: 0.35;
-          transform: translateY(8px) scale(0.98);
-        }
-        100% {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
       @keyframes unlockCascade {
         0% {
-          opacity: 0.25;
-          filter: blur(8px) brightness(1.4);
-          transform: translateY(14px) scale(0.96);
+          opacity: 0.2;
+          filter: blur(10px) brightness(1.45);
+          transform: translateY(16px) scale(0.965);
         }
-        60% {
+        58% {
           opacity: 1;
           filter: blur(0) brightness(1.12);
           transform: translateY(-2px) scale(1.01);
@@ -110,16 +372,16 @@
       }
 
       .animate-unlock {
-        animation: unlockCascade 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: unlockCascade 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       @keyframes recapCardFlash {
         0% {
-          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 0 0 rgba(245, 196, 67, 0.7);
+          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 0 0 rgba(245, 196, 67, 0.75);
           border-color: rgba(245, 196, 67, 1);
         }
         40% {
-          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 38px 6px rgba(245, 196, 67, 0.45);
+          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 38px 6px rgba(0, 212, 255, 0.42);
           border-color: rgba(253, 224, 71, 1);
         }
         100% {
@@ -129,20 +391,7 @@
       }
 
       .animate-card-flash {
-        animation: recapCardFlash 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-
-      @keyframes revealBtnPulse {
-        0%, 100% {
-          box-shadow: 0 10px 25px -5px rgba(245, 196, 67, 0.28), 0 0 0 0 rgba(245, 196, 67, 0.45);
-        }
-        50% {
-          box-shadow: 0 14px 30px -5px rgba(245, 196, 67, 0.45), 0 0 18px 2px rgba(245, 196, 67, 0.3);
-        }
-      }
-
-      .btn-reveal-hero {
-        animation: revealBtnPulse 2.4s ease-in-out infinite;
+        animation: recapCardFlash 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       @keyframes cardEntrance {
@@ -416,19 +665,6 @@
             </div>
           </div>
 
-          <!-- Botón protagonista único para revelar todo en cascada -->
-          <div id="main-unlock-bar" class="mode-story mb-4">
-            <button
-              id="btn-hero-reveal"
-              type="button"
-              onclick="revealAllStages()"
-              class="btn-reveal-hero w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sbGold via-amber-300 to-sbGold text-sbDark font-display font-extrabold text-base sm:text-lg tracking-wider uppercase hover:brightness-105 active:scale-[0.985] transition flex items-center justify-center gap-2.5 cursor-pointer"
-            >
-              <i class="fa-solid fa-bolt"></i>
-              <span id="btn-next-stage-label">REVELAR RECAP COMPLETO</span>
-            </button>
-          </div>
-
           <!-- TARJETA PRINCIPAL DE RECAP (Espejo fiel del Canvas PNG) -->
           <article
             id="recap-card"
@@ -571,230 +807,280 @@
                 <span class="pointer-events-none absolute bottom-0 right-0 w-28 h-[3px] bg-sbGold"></span>
               </div>
 
-              <!-- CUERPO DE LA TARJETA (3 ETAPAS DE REVELADO) -->
-              <div id="card-body-grid" class="p-4 sm:p-5 space-y-3.5 relative z-10">
-                <!-- COLUMNA / BLOQUE IZQUIERDO: ETAPA 1 + ETAPA 2 -->
-                <div class="space-y-3.5">
-                  <!-- ETAPA 1: KPIs Y MÉTRICAS DE RENDIMIENTO -->
-                  <div class="relative rounded-2xl">
-                    <div
-                      id="stage-1-overlay"
-                      onclick="unlockUpTo(1)"
-                      class="absolute inset-0 z-20 rounded-2xl bg-sbDark/65 backdrop-blur-xs border border-sbGold/45 flex flex-col items-center justify-center cursor-pointer hover:bg-sbDark/50 transition p-3 text-center"
-                    >
-                      <span class="w-9 h-9 rounded-full bg-sbGold/20 border border-sbGold text-sbGold flex items-center justify-center mb-1.5">
-                        <i class="fa-solid fa-lock text-sm"></i>
-                      </span>
-                      <span class="font-display font-extrabold text-sm text-white tracking-wide">
-                        ETAPA 1 · PARTIDAS, WINRATE Y HORARIO
-                      </span>
-                      <span class="text-[11px] text-sbGold font-semibold">Tocá para desbloquear</span>
-                    </div>
+              <!-- CUERPO DE LA TARJETA (BÓVEDA HEXTECH + 3 ETAPAS DE REVELADO) -->
+              <div class="p-4 sm:p-5 relative z-10 hextech-stage-perspective">
+                <!-- Cápsula / Bóveda Hextech integrada (reemplaza el botón externo) -->
+                <div
+                  id="hextech-vault-capsule"
+                  role="button"
+                  tabindex="0"
+                  onclick="openHextechVault()"
+                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHextechVault();}"
+                  class="hextech-vault-capsule min-h-[360px] sm:min-h-[395px] flex flex-col items-center justify-center p-6 sm:p-8 text-center select-none"
+                >
+                  <div class="hextech-grid-bg"></div>
+                  <div class="hextech-spiral"></div>
+                  <div class="hextech-spiral-secondary"></div>
 
-                    <div id="stage-1-content" class="stage-locked-content space-y-2.5">
-                      <!-- 3 KPIs principales -->
-                      <div class="grid grid-cols-3 gap-2.5">
-                        <div class="bg-surface/95 border border-sbGold/40 rounded-xl p-2.5 text-center">
-                          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Partidas</span>
-                          <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5">
-                            0
-                          </span>
-                          <span id="stat-wl" class="block text-[11px] font-semibold text-slate-300">0V - 0D</span>
-                        </div>
+                  <div class="rune-ring rune-ring-1"></div>
+                  <div class="rune-ring rune-ring-2"></div>
+                  <div class="rune-ring rune-ring-3"></div>
 
-                        <div class="bg-surface/95 border border-emeraldWin/40 rounded-xl p-2.5 text-center">
-                          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Winrate</span>
-                          <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5">
-                            0%
-                          </span>
-                          <span id="stat-kda" class="block text-[11px] font-semibold text-slate-300">0.00 KDA</span>
-                        </div>
+                  <div class="hextech-shockwave"></div>
 
-                        <div class="bg-surface/95 border border-hextech/40 rounded-xl p-2.5 text-center">
-                          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Vicio Total</span>
-                          <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5">
-                            0h
-                          </span>
-                          <span id="stat-streak" class="block text-[11px] font-semibold text-hextech truncate">🔥 0V · 💀 0D</span>
-                        </div>
-                      </div>
-
-                      <!-- 2 Micro-tarjetas: Mejor Partida + Franja Horaria Dinámica -->
-                      <div class="grid grid-cols-2 gap-2.5">
-                        <div class="bg-surface/90 border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
-                          <div class="min-w-0">
-                            <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold block">⭐ Mejor Partida</span>
-                            <span id="stat-best-game" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block">
-                              0/0/0
-                            </span>
-                          </div>
-                          <span
-                            id="stat-best-champ"
-                            class="text-[10px] font-semibold text-slate-300 bg-sbDark px-2 py-1 rounded-md border border-slate-800 truncate max-w-[82px]"
-                          >
-                            —
-                          </span>
-                        </div>
-
-                        <div
-                          id="card-timeslot-box"
-                          class="bg-surface/90 border border-purple-400/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5"
-                        >
-                          <div class="min-w-0">
-                            <span
-                              id="stat-timeslot-title"
-                              class="text-[9px] font-bold uppercase tracking-wider text-purple-300 truncate block"
-                            >
-                              🦉 VAMPIRO NOCTURNO
-                            </span>
-                            <span id="stat-night-wr" class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block whitespace-nowrap">
-                              0P · 00-06H
-                            </span>
-                          </div>
-                          <span
-                            id="stat-pool-badge"
-                            class="text-[10px] font-semibold text-hextech bg-sbDark px-2 py-1 rounded-md border border-slate-800 shrink-0"
-                          >
-                            0 champs
-                          </span>
+                  <div class="relative z-10 flex flex-col items-center gap-2.5">
+                    <div class="hextech-gem mb-1">
+                      <div class="hextech-gem-shape">
+                        <div class="hextech-gem-icon">
+                          <i class="fa-solid fa-bolt text-2xl"></i>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  <!-- ETAPA 2: CAMPEONES MÁS JUGADOS -->
-                  <div class="relative rounded-2xl">
-                    <div
-                      id="stage-2-overlay"
-                      onclick="unlockUpTo(2)"
-                      class="absolute inset-0 z-20 rounded-2xl bg-sbDark/65 backdrop-blur-xs border border-hextech/45 flex flex-col items-center justify-center cursor-pointer hover:bg-sbDark/50 transition p-3 text-center"
-                    >
-                      <span class="w-9 h-9 rounded-full bg-hextech/20 border border-hextech text-hextech flex items-center justify-center mb-1.5">
-                        <i class="fa-solid fa-crown text-sm"></i>
-                      </span>
-                      <span class="font-display font-extrabold text-sm text-white tracking-wide">
-                        ETAPA 2 · TOP 3 CAMPEONES
-                      </span>
-                      <span class="text-[11px] text-hextech font-semibold">Tocá para revelar tus mains</span>
-                    </div>
+                    <span class="font-display font-bold text-xs tracking-[0.22em] uppercase text-hextech drop-shadow-[0_0_10px_rgba(0,212,255,0.5)]">
+                      NÚCLEO HEXTECH · ARCHIVO #SB6
+                    </span>
 
-                    <div id="stage-2-content" class="stage-locked-content">
-                      <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                          👑 Campeones Más Jugados
-                        </span>
-                        <span id="stat-kda-totals" class="text-[10px] font-semibold text-slate-400">
-                          0K / 0D / 0A
-                        </span>
-                      </div>
-                      <div id="top-champions-list" class="grid grid-cols-3 gap-2.5"></div>
-                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider uppercase text-sbGold drop-shadow-[0_0_20px_rgba(245,196,67,0.45)] leading-tight">
+                      REVELAR RECAP COMPLETO
+                    </h3>
+
+                    <p class="max-w-sm text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Tocá la cápsula para desbloquear tu winrate, horarios, top 3 campeones, dúo, némesis y logros.
+                    </p>
+
+                    <span class="mt-2 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-sbGold/20 to-hextech/20 border border-sbGold/65 font-display font-extrabold text-xs tracking-[0.16em] uppercase text-white shadow-[0_0_18px_rgba(245,196,67,0.22)]">
+                      <i class="fa-solid fa-sparkles text-sbGold"></i>
+                      <span>ABRIR CÁPSULA</span>
+                    </span>
                   </div>
                 </div>
 
-                <!-- COLUMNA / BLOQUE DERECHO: ETAPA 3 (CRUCES, DÚO, NÉMESIS Y LOGRO) -->
-                <div class="relative rounded-2xl">
-                  <div
-                    id="stage-3-overlay"
-                    onclick="unlockUpTo(3)"
-                    class="absolute inset-0 z-20 rounded-2xl bg-sbDark/65 backdrop-blur-xs border border-emeraldWin/45 flex flex-col items-center justify-center cursor-pointer hover:bg-sbDark/50 transition p-3 text-center"
-                  >
-                    <span class="w-9 h-9 rounded-full bg-emeraldWin/20 border border-emeraldWin text-emeraldWin flex items-center justify-center mb-1.5">
-                      <i class="fa-solid fa-swords text-sm"></i>
-                    </span>
-                    <span class="font-display font-extrabold text-sm text-white tracking-wide">
-                      ETAPA 3 · DÚO, NÉMESIS Y LOGRO
-                    </span>
-                    <span class="text-[11px] text-emeraldWin font-semibold">Tocá para completar tu recap</span>
+                <!-- Grilla de 3 Etapas (Se revela tras el giro 3D de la cápsula) -->
+                <div id="card-body-grid" class="hidden space-y-3.5 relative z-10">
+                  <!-- COLUMNA / BLOQUE IZQUIERDO: ETAPA 1 + ETAPA 2 -->
+                  <div class="space-y-3.5">
+                    <!-- ETAPA 1: KPIs Y MÉTRICAS DE RENDIMIENTO -->
+                    <div class="relative rounded-2xl">
+                      <div
+                        id="stage-1-overlay"
+                        onclick="unlockUpTo(1)"
+                        class="absolute inset-0 z-20 rounded-2xl bg-sbDark/65 backdrop-blur-xs border border-sbGold/45 flex flex-col items-center justify-center cursor-pointer hover:bg-sbDark/50 transition p-3 text-center"
+                      >
+                        <span class="w-9 h-9 rounded-full bg-sbGold/20 border border-sbGold text-sbGold flex items-center justify-center mb-1.5">
+                          <i class="fa-solid fa-lock text-sm"></i>
+                        </span>
+                        <span class="font-display font-extrabold text-sm text-white tracking-wide">
+                          ETAPA 1 · PARTIDAS, WINRATE Y HORARIO
+                        </span>
+                        <span class="text-[11px] text-sbGold font-semibold">Tocá para desbloquear</span>
+                      </div>
+
+                      <div id="stage-1-content" class="stage-locked-content space-y-2.5">
+                        <!-- 3 KPIs principales -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                          <div class="bg-surface/95 border border-sbGold/40 rounded-xl p-2.5 text-center">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Partidas</span>
+                            <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5">
+                              0
+                            </span>
+                            <span id="stat-wl" class="block text-[11px] font-semibold text-slate-300">0V - 0D</span>
+                          </div>
+
+                          <div class="bg-surface/95 border border-emeraldWin/40 rounded-xl p-2.5 text-center">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Winrate</span>
+                            <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5">
+                              0%
+                            </span>
+                            <span id="stat-kda" class="block text-[11px] font-semibold text-slate-300">0.00 KDA</span>
+                          </div>
+
+                          <div class="bg-surface/95 border border-hextech/40 rounded-xl p-2.5 text-center">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Vicio Total</span>
+                            <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5">
+                              0h
+                            </span>
+                            <span id="stat-streak" class="block text-[11px] font-semibold text-hextech truncate">🔥 0V · 💀 0D</span>
+                          </div>
+                        </div>
+
+                        <!-- 2 Micro-tarjetas: Mejor Partida + Franja Horaria Dinámica -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                          <div class="bg-surface/90 border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                            <div class="min-w-0">
+                              <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold block">⭐ Mejor Partida</span>
+                              <span id="stat-best-game" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block">
+                                0/0/0
+                              </span>
+                            </div>
+                            <span
+                              id="stat-best-champ"
+                              class="text-[10px] font-semibold text-slate-300 bg-sbDark px-2 py-1 rounded-md border border-slate-800 truncate max-w-[82px]"
+                            >
+                              —
+                            </span>
+                          </div>
+
+                          <div
+                            id="card-timeslot-box"
+                            class="bg-surface/90 border border-purple-400/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5"
+                          >
+                            <div class="min-w-0">
+                              <span
+                                id="stat-timeslot-title"
+                                class="text-[9px] font-bold uppercase tracking-wider text-purple-300 truncate block"
+                              >
+                                🦉 VAMPIRO NOCTURNO
+                              </span>
+                              <span id="stat-night-wr" class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block whitespace-nowrap">
+                                0P · 00-06H
+                              </span>
+                            </div>
+                            <span
+                              id="stat-pool-badge"
+                              class="text-[10px] font-semibold text-hextech bg-sbDark px-2 py-1 rounded-md border border-slate-800 shrink-0"
+                            >
+                              0 champs
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ETAPA 2: CAMPEONES MÁS JUGADOS -->
+                    <div class="relative rounded-2xl">
+                      <div
+                        id="stage-2-overlay"
+                        onclick="unlockUpTo(2)"
+                        class="absolute inset-0 z-20 rounded-2xl bg-sbDark/65 backdrop-blur-xs border border-hextech/45 flex flex-col items-center justify-center cursor-pointer hover:bg-sbDark/50 transition p-3 text-center"
+                      >
+                        <span class="w-9 h-9 rounded-full bg-hextech/20 border border-hextech text-hextech flex items-center justify-center mb-1.5">
+                          <i class="fa-solid fa-crown text-sm"></i>
+                        </span>
+                        <span class="font-display font-extrabold text-sm text-white tracking-wide">
+                          ETAPA 2 · TOP 3 CAMPEONES
+                        </span>
+                        <span class="text-[11px] text-hextech font-semibold">Tocá para revelar tus mains</span>
+                      </div>
+
+                      <div id="stage-2-content" class="stage-locked-content">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                            👑 Campeones Más Jugados
+                          </span>
+                          <span id="stat-kda-totals" class="text-[10px] font-semibold text-slate-400">
+                            0K / 0D / 0A
+                          </span>
+                        </div>
+                        <div id="top-champions-list" class="grid grid-cols-3 gap-2.5"></div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div id="stage-3-content" class="stage-locked-content space-y-2.5">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                        ⚔️ Cruces y Dúo (#SB6)
+                  <!-- COLUMNA / BLOQUE DERECHO: ETAPA 3 (CRUCES, DÚO, NÉMESIS Y LOGRO) -->
+                  <div class="relative rounded-2xl">
+                    <div
+                      id="stage-3-overlay"
+                      onclick="unlockUpTo(3)"
+                      class="absolute inset-0 z-20 rounded-2xl bg-sbDark/65 backdrop-blur-xs border border-emeraldWin/45 flex flex-col items-center justify-center cursor-pointer hover:bg-sbDark/50 transition p-3 text-center"
+                    >
+                      <span class="w-9 h-9 rounded-full bg-emeraldWin/20 border border-emeraldWin text-emeraldWin flex items-center justify-center mb-1.5">
+                        <i class="fa-solid fa-swords text-sm"></i>
                       </span>
-                      <span id="stat-sb6-record" class="text-[11px] font-bold text-sbGold">
-                        H2H Global: 0V - 0D
+                      <span class="font-display font-extrabold text-sm text-white tracking-wide">
+                        ETAPA 3 · DÚO, NÉMESIS Y LOGRO
                       </span>
+                      <span class="text-[11px] text-emeraldWin font-semibold">Tocá para completar tu recap</span>
                     </div>
 
-                    <!-- Dúo -->
-                    <div class="bg-surface/95 border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                      <div class="min-w-0">
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-hextech">
-                          🤝 Mejor Compañero / Dúo
+                    <div id="stage-3-content" class="stage-locked-content space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                          ⚔️ Cruces y Dúo (#SB6)
                         </span>
-                        <span id="duo-partner-name" class="block font-display font-extrabold text-xl sm:text-2xl text-white truncate">
-                          SIN DÚO
-                        </span>
-                      </div>
-                      <div class="flex items-center gap-2 shrink-0">
-                        <span id="duo-partner-games" class="text-xs font-bold text-slate-400"></span>
-                        <span
-                          id="duo-partner-score"
-                          class="px-2.5 py-1 rounded-lg bg-hextech/15 text-hextech font-display font-extrabold text-base"
-                        >
-                          0-0
+                        <span id="stat-sb6-record" class="text-[11px] font-bold text-sbGold">
+                          H2H Global: 0V - 0D
                         </span>
                       </div>
-                    </div>
 
-                    <!-- Víctima y Némesis -->
-                    <div class="grid grid-cols-2 gap-2.5">
-                      <div class="bg-surface/95 border border-emeraldWin/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                      <!-- Dúo -->
+                      <div class="bg-surface/95 border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                          <span class="block text-[9px] font-bold uppercase tracking-wider text-emeraldWin">🎯 Víctima Fav.</span>
-                          <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
-                            SIN CRUZAR
+                          <span class="block text-[10px] font-bold uppercase tracking-wider text-hextech">
+                            🤝 Mejor Compañero / Dúo
+                          </span>
+                          <span id="duo-partner-name" class="block font-display font-extrabold text-xl sm:text-2xl text-white truncate">
+                            SIN DÚO
                           </span>
                         </div>
-                        <span
-                          id="rival-victim-score"
-                          class="px-2 py-0.5 rounded-md bg-emeraldWin/15 text-emeraldWin font-display font-extrabold text-sm shrink-0"
-                        >
-                          0-0
-                        </span>
-                      </div>
-
-                      <div class="bg-surface/95 border border-crimsonLoss/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
-                        <div class="min-w-0">
-                          <span class="block text-[9px] font-bold uppercase tracking-wider text-crimsonLoss">💀 Tu Némesis</span>
-                          <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
-                            SIN CRUZAR
+                        <div class="flex items-center gap-2 shrink-0">
+                          <span id="duo-partner-games" class="text-xs font-bold text-slate-400"></span>
+                          <span
+                            id="duo-partner-score"
+                            class="px-2.5 py-1 rounded-lg bg-hextech/15 text-hextech font-display font-extrabold text-base"
+                          >
+                            0-0
                           </span>
                         </div>
-                        <span
-                          id="rival-nemesis-score"
-                          class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 text-crimsonLoss font-display font-extrabold text-sm shrink-0"
-                        >
-                          0-0
-                        </span>
                       </div>
-                    </div>
 
-                    <!-- Highlight / Logro y Rachas -->
-                    <div class="bg-surface/95 border border-sbGold/55 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-base shrink-0">🏆</span>
-                        <p id="card-highlight" class="text-xs font-semibold text-slate-100 leading-snug">
-                          Participante oficial de SoloBoom VI (#SB6)
-                        </p>
+                      <!-- Víctima y Némesis -->
+                      <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-surface/95 border border-emeraldWin/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                          <div class="min-w-0">
+                            <span class="block text-[9px] font-bold uppercase tracking-wider text-emeraldWin">🎯 Víctima Fav.</span>
+                            <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
+                              SIN CRUZAR
+                            </span>
+                          </div>
+                          <span
+                            id="rival-victim-score"
+                            class="px-2 py-0.5 rounded-md bg-emeraldWin/15 text-emeraldWin font-display font-extrabold text-sm shrink-0"
+                          >
+                            0-0
+                          </span>
+                        </div>
+
+                        <div class="bg-surface/95 border border-crimsonLoss/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                          <div class="min-w-0">
+                            <span class="block text-[9px] font-bold uppercase tracking-wider text-crimsonLoss">💀 Tu Némesis</span>
+                            <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
+                              SIN CRUZAR
+                            </span>
+                          </div>
+                          <span
+                            id="rival-nemesis-score"
+                            class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 text-crimsonLoss font-display font-extrabold text-sm shrink-0"
+                          >
+                            0-0
+                          </span>
+                        </div>
                       </div>
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        <span
-                          id="card-win-streak-pill"
-                          title="Racha máxima de victorias"
-                          class="px-2 py-0.5 rounded-md bg-emeraldWin/15 border border-emeraldWin/35 text-emeraldWin font-display font-extrabold text-xs"
-                        >
-                          🔥 0V
-                        </span>
-                        <span
-                          id="card-loss-streak-pill"
-                          title="Racha máxima de derrotas"
-                          class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 border border-crimsonLoss/35 text-crimsonLoss font-display font-extrabold text-xs"
-                        >
-                          💀 0D
-                        </span>
+
+                      <!-- Highlight / Logro y Rachas -->
+                      <div class="bg-surface/95 border border-sbGold/55 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="text-base shrink-0">🏆</span>
+                          <p id="card-highlight" class="text-xs font-semibold text-slate-100 leading-snug">
+                            Participante oficial de SoloBoom VI (#SB6)
+                          </p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <span
+                            id="card-win-streak-pill"
+                            title="Racha máxima de victorias"
+                            class="px-2 py-0.5 rounded-md bg-emeraldWin/15 border border-emeraldWin/35 text-emeraldWin font-display font-extrabold text-xs"
+                          >
+                            🔥 0V
+                          </span>
+                          <span
+                            id="card-loss-streak-pill"
+                            title="Racha máxima de derrotas"
+                            class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 border border-crimsonLoss/35 text-crimsonLoss font-display font-extrabold text-xs"
+                          >
+                            💀 0D
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2409,7 +2695,7 @@
       }
 
       function setRevealStage(stage, options = {}) {
-        const { silent = false, keepMainBar = false } = options;
+        const { silent = false } = options;
         if (stage === 0) {
           clearCascadeTimers();
         }
@@ -2418,6 +2704,26 @@
 
         if (!silent && revealStage > prevStage && revealStage >= 1 && revealStage <= 3) {
           playStageSound(revealStage);
+        }
+
+        const vault = document.getElementById("hextech-vault-capsule");
+        const bodyGrid = document.getElementById("card-body-grid");
+
+        if (vault && bodyGrid) {
+          if (revealStage === 0) {
+            vault.classList.remove("hidden", "is-opening");
+            bodyGrid.classList.add("hidden");
+            bodyGrid.classList.remove("vault-flip-in");
+          } else {
+            vault.classList.add("hidden");
+            vault.classList.remove("is-opening");
+            if (bodyGrid.classList.contains("hidden")) {
+              bodyGrid.classList.remove("hidden");
+              bodyGrid.classList.remove("vault-flip-in");
+              void bodyGrid.offsetWidth;
+              bodyGrid.classList.add("vault-flip-in");
+            }
+          }
         }
 
         for (let i = 1; i <= 3; i++) {
@@ -2456,32 +2762,43 @@
             btnReset.classList.add("hidden");
           }
         }
+      }
 
-        const mainBar = document.getElementById("main-unlock-bar");
-        const heroBtn = document.getElementById("btn-hero-reveal");
-        const nextLabel = document.getElementById("btn-next-stage-label");
+      function openHextechVault() {
+        const vault = document.getElementById("hextech-vault-capsule");
+        if (!vault || vault.classList.contains("is-opening") || revealStage >= 3) return;
 
-        if (mainBar && nextLabel) {
-          if (revealStage >= 3 && !keepMainBar) {
-            mainBar.classList.add("hidden");
-            if (heroBtn) {
-              heroBtn.disabled = false;
-              heroBtn.classList.remove("opacity-85", "cursor-wait");
-            }
-            nextLabel.textContent = "REVELAR RECAP COMPLETO";
-          } else if (!keepMainBar) {
-            mainBar.classList.remove("hidden");
-            if (heroBtn) {
-              heroBtn.disabled = false;
-              heroBtn.classList.remove("opacity-85", "cursor-wait");
-            }
-            nextLabel.textContent = "REVELAR RECAP COMPLETO";
-          }
+        clearCascadeTimers();
+        playStageSound(3);
+        vault.classList.add("is-opening");
+
+        const card = document.getElementById("recap-card");
+        if (card) {
+          card.classList.remove("animate-card-flash");
+          void card.offsetWidth;
+          card.classList.add("animate-card-flash");
         }
+
+        // En el punto medio del giro 3D (480ms), reemplaza la cápsula por el cuerpo y revela las 3 etapas en cascada
+        cascadeTimers.push(
+          setTimeout(() => {
+            setRevealStage(1, { silent: true });
+          }, 480)
+        );
+        cascadeTimers.push(
+          setTimeout(() => {
+            setRevealStage(2, { silent: true });
+          }, 860)
+        );
+        cascadeTimers.push(
+          setTimeout(() => {
+            setRevealStage(3, { silent: true });
+          }, 1240)
+        );
       }
 
       function advanceRevealStage() {
-        revealAllStages();
+        openHextechVault();
       }
 
       function unlockUpTo(targetStage) {
@@ -2491,65 +2808,7 @@
       }
 
       function revealAllStages() {
-        if (revealStage >= 3) return;
-        clearCascadeTimers();
-
-        // Audio principal épico desde el segundo 0
-        playStageSound(3);
-
-        // Destello dorado en el borde de la tarjeta durante los 1.5s
-        const card = document.getElementById("recap-card");
-        if (card) {
-          card.classList.remove("animate-card-flash");
-          void card.offsetWidth;
-          card.classList.add("animate-card-flash");
-        }
-
-        const heroBtn = document.getElementById("btn-hero-reveal");
-        const nextLabel = document.getElementById("btn-next-stage-label");
-        if (heroBtn && nextLabel) {
-          heroBtn.disabled = true;
-          heroBtn.classList.add("opacity-85", "cursor-wait");
-          nextLabel.textContent = "REVELANDO RECAP...";
-        }
-
-        const startStage = revealStage;
-
-        if (startStage === 0) {
-          // 200ms -> Etapa 1 | 750ms -> Etapa 2 | 1350ms -> Etapa 3 (1.5s total)
-          cascadeTimers.push(
-            setTimeout(() => {
-              setRevealStage(1, { silent: true, keepMainBar: true });
-            }, 200)
-          );
-          cascadeTimers.push(
-            setTimeout(() => {
-              setRevealStage(2, { silent: true, keepMainBar: true });
-            }, 750)
-          );
-          cascadeTimers.push(
-            setTimeout(() => {
-              setRevealStage(3, { silent: true, keepMainBar: false });
-            }, 1350)
-          );
-        } else if (startStage === 1) {
-          cascadeTimers.push(
-            setTimeout(() => {
-              setRevealStage(2, { silent: true, keepMainBar: true });
-            }, 200)
-          );
-          cascadeTimers.push(
-            setTimeout(() => {
-              setRevealStage(3, { silent: true, keepMainBar: false });
-            }, 850)
-          );
-        } else {
-          cascadeTimers.push(
-            setTimeout(() => {
-              setRevealStage(3, { silent: true, keepMainBar: false });
-            }, 250)
-          );
-        }
+        openHextechVault();
       }
 
       function getGlobalRecordCards(g) {
@@ -3073,18 +3332,18 @@
         currentMode = mode;
         const card = document.getElementById("recap-card");
         const progressBar = document.getElementById("reveal-progress-bar");
-        const unlockBar = document.getElementById("main-unlock-bar");
         const bodyGrid = document.getElementById("card-body-grid");
         const btnStory = document.getElementById("btn-mode-story");
         const btnBanner = document.getElementById("btn-mode-banner");
-        const syncedEls = [card, progressBar, unlockBar].filter(Boolean);
+        const syncedEls = [card, progressBar].filter(Boolean);
+        const hiddenPrefix = revealStage === 0 ? "hidden " : "";
 
         if (mode === "banner") {
           syncedEls.forEach((el) => {
             el.classList.remove("mode-story");
             el.classList.add("mode-banner");
           });
-          bodyGrid.className = "p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10";
+          bodyGrid.className = `${hiddenPrefix}grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10`;
 
           btnBanner.className =
             "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
@@ -3095,7 +3354,7 @@
             el.classList.remove("mode-banner");
             el.classList.add("mode-story");
           });
-          bodyGrid.className = "p-4 sm:p-5 space-y-3.5 relative z-10";
+          bodyGrid.className = `${hiddenPrefix}space-y-3.5 relative z-10`;
 
           btnStory.className =
             "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
