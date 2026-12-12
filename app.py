@@ -5,14 +5,14 @@ import time
 import requests
 from flask import Flask, request
 
-app = Flask(__name__)
-
 app = Flask(__name__, static_folder="static", static_url_path="")
+
 
 @app.route("/recap")
 def recap_page():
     return app.send_static_file("index.html")
-    
+
+
 # --- CONFIGURACIÓN Y VARIABLES DE ENTORNO ---
 API_KEY = os.environ.get("RIOT_API_KEY", "").strip()
 UPSTASH_URL = os.environ.get("UPSTASH_REDIS_REST_URL", "").strip().rstrip("/")
@@ -59,10 +59,12 @@ ALIAS_A_PUUID = {}        # streamer / aurea / riot_id (lowercase) -> puuid
 CAMPEONES = {}            # championId (int) -> nombre del campeón
 CACHE_ELO = {}            # puuid -> (dict_soloq, timestamp)
 CACHE_PARTIDA = {}        # puuid -> (dict_estado, timestamp)
+CACHE_TTL_SESION = {}     # puuid -> timestamp ultima renovacion de EXPIRE en Redis
 
-TIEMPO_CACHE_ELO = 900       # 15 minutos
+TIEMPO_CACHE_ELO = 900       # 15 minutos (ahorra API key)
 TIEMPO_CACHE_PARTIDA = 45    # 45 segundos
-INACTIVIDAD_SESION = 14400   # 4 horas sin jugar resetean la sesión
+INACTIVIDAD_SESION = 21600   # 6 horas sin actividad resetean la sesión
+INTERVALO_RENOVAR_TTL = 1800 # Renueva EXPIRE en Upstash como máximo cada 30 min
 
 
 # --- FUNCIONES DE UPSTASH REDIS (REST API) ---
@@ -81,6 +83,17 @@ def redis_cmd(*args):
     except Exception:
         pass
     return None
+
+
+def renovar_ttl_sesion(puuid):
+    """Mantiene viva la sesión en Upstash sin gastar llamadas a Riot API ni saturar Redis."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return
+    ahora = time.time()
+    if ahora - CACHE_TTL_SESION.get(puuid, 0) < INTERVALO_RENOVAR_TTL:
+        return
+    redis_cmd("EXPIRE", f"sb6:sesion:{puuid}", str(INACTIVIDAD_SESION))
+    CACHE_TTL_SESION[puuid] = ahora
 
 
 def obtener_h2h(puuid1, puuid2):
@@ -273,7 +286,7 @@ def formatear_tabla_sala(categoria):
 
 
 def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
-    """Mantiene la sesión abierta mientras juegue; se resetea tras 4hs de inactividad."""
+    """Mantiene la sesión abierta mientras juegue; se resetea tras 6hs de inactividad."""
     if not UPSTASH_URL or not UPSTASH_TOKEN:
         return ""
 
@@ -283,6 +296,7 @@ def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
     if not raw:
         snapshot = json.dumps({"w": wins_actual, "l": losses_actual})
         redis_cmd("SET", clave, snapshot, "EX", str(INACTIVIDAD_SESION))
+        CACHE_TTL_SESION[puuid] = time.time()
         return ""
 
     try:
@@ -295,6 +309,7 @@ def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
         total_s = dw + dl
 
         redis_cmd("EXPIRE", clave, str(INACTIVIDAD_SESION))
+        CACHE_TTL_SESION[puuid] = time.time()
 
         if total_s == 0:
             return ""
@@ -305,12 +320,13 @@ def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
         return ""
 
 
-def obtener_datos_soloq(puuid, plataforma):
+def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
     """Devuelve dict con categoria, elo_largo (con WR y sesión) y elo_corto (para sala)."""
     ahora = time.time()
-    if puuid in CACHE_ELO:
+    if not forzar_fresco and puuid in CACHE_ELO:
         datos_guardados, ts = CACHE_ELO[puuid]
         if ahora - ts < TIEMPO_CACHE_ELO and isinstance(datos_guardados, dict):
+            renovar_ttl_sesion(puuid)
             return datos_guardados
 
     categoria = PARTICIPANTES_PUUID.get(puuid, {}).get("categoria", "")
@@ -433,8 +449,9 @@ def check_partida():
         return "⚠️ Error de conexión con Riot Games API. Intentá de nuevo en unos segundos."
 
     if res.status_code == 404:
+        estaba_jugando = bool(CACHE_PARTIDA.get(puuid_objetivo, ({}, 0))[0].get("en_partida"))
         resolver_pendiente_jugador(puuid_objetivo, match_id_actual=None)
-        soloq = obtener_datos_soloq(puuid_objetivo, plataforma)
+        soloq = obtener_datos_soloq(puuid_objetivo, plataforma, forzar_fresco=estaba_jugando)
         estado = {
             "en_partida": False,
             "streamer": datos_objetivo["streamer"],
@@ -637,7 +654,7 @@ def check_historial():
         respuesta = respuesta[:477] + "..."
 
     return respuesta
-    
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
