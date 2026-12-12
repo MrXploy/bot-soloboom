@@ -826,43 +826,50 @@
             <p id="global-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">
               Resumen acumulado de todos los participantes · #SB6
             </p>
+          </div>
 
-            <!-- Reloj en tiempo real y Progreso del Torneo -->
-            <div class="mt-4 max-w-2xl mx-auto bg-sbDark/85 border border-sbGold/40 rounded-2xl px-4 py-3 shadow-lg">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2">
-                  <span id="sb6-status-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldWin animate-pulse"></span>
-                  <span id="sb6-day-badge" class="font-display font-extrabold text-base sm:text-lg text-sbGold tracking-wide">
-                    DÍA 12 DE 20
+          <div class="p-4 sm:p-6 space-y-5 relative z-10">
+            <!-- Línea de tiempo integrada al diseño de tarjetas (Ancho completo) -->
+            <div class="w-full bg-surface border border-sbGold/40 rounded-xl px-4 py-3.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span id="sb6-status-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldWin animate-pulse shrink-0"></span>
+                  <span id="sb6-day-badge" class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide leading-none">
+                    DÍA 12 DE 21
                   </span>
-                  <span id="sb6-phase-tag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emeraldWin/15 text-emeraldWin border border-emeraldWin/35">
+                  <span id="sb6-phase-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emeraldWin/15 text-emeraldWin border border-emeraldWin/35">
                     EN CURSO
                   </span>
                 </div>
-                <div class="font-mono text-xs sm:text-sm font-bold text-hextech flex items-center gap-1.5">
-                  <i class="fa-regular fa-clock"></i>
-                  <span id="sb6-countdown-text">Calculando...</span>
+
+                <div class="flex items-center gap-2.5">
+                  <div class="flex items-center gap-1.5 text-slate-300">
+                    <i class="fa-regular fa-clock text-xs text-sbGold"></i>
+                    <span id="sb6-countdown-text" class="font-display font-extrabold text-lg sm:text-xl text-white tabular-nums tracking-wide leading-none">
+                      Calculando...
+                    </span>
+                  </div>
+                  <span id="sb6-pct-label" class="px-2 py-0.5 rounded bg-sbGold/15 border border-sbGold/40 font-display font-extrabold text-xs sm:text-sm text-sbGold tabular-nums">
+                    0.0%
+                  </span>
                 </div>
               </div>
 
-              <!-- Barra de progreso -->
-              <div class="w-full h-2 bg-surface rounded-full overflow-hidden my-2 border border-slate-800">
+              <!-- Barra de progreso sólida acorde a la paleta SoloBoom -->
+              <div class="w-full h-2.5 bg-sbDark rounded-full overflow-hidden my-2.5 border border-slate-800/90 p-[1px]">
                 <div
                   id="sb6-progress-bar"
-                  class="h-full bg-gradient-to-r from-hextech via-sbGold to-emeraldWin rounded-full transition-all duration-500"
+                  class="h-full bg-gradient-to-r from-amber-500 to-sbGold rounded-full shadow-[0_0_12px_rgba(245,196,67,0.45)] transition-all duration-500"
                   style="width: 0%"
                 ></div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-400">
-                <span>Inicio: <strong class="text-slate-200">30/11 17:00 hs</strong> (ARG)</span>
-                <span id="sb6-pct-label" class="font-bold text-sbGold">0% completado</span>
-                <span>Cierre: <strong class="text-slate-200">20/12 18:00 hs</strong> (ARG)</span>
+              <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span>Inicio · <strong class="text-slate-200 font-semibold">30/11 17:00 ARG</strong></span>
+                <span class="hidden sm:inline text-slate-500">Duración Oficial · SoloBoom VI</span>
+                <span>Cierre · <strong class="text-slate-200 font-semibold">20/12 18:00 ARG</strong></span>
               </div>
             </div>
-          </div>
-
-          <div class="p-4 sm:p-6 space-y-6 relative z-10">
             <!-- KPIs Globales -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               <div class="bg-surface border border-sbGold/40 rounded-xl p-3.5 text-center">
@@ -2833,13 +2840,24 @@
 
         applyPlayerAvatarDOM(player);
 
-        document.getElementById("card-streamer").textContent = player.streamer;
+        const streamerEl = document.getElementById("card-streamer");
+        streamerEl.textContent = player.streamer;
+        const nameLen = (player.streamer || "").length;
+        if (nameLen >= 16) {
+          streamerEl.className = "font-display font-extrabold text-xl sm:text-[26px] text-white tracking-tight truncate leading-none";
+        } else if (nameLen >= 12) {
+          streamerEl.className = "font-display font-extrabold text-2xl sm:text-[31px] text-white tracking-tight truncate leading-none";
+        } else if (nameLen >= 9) {
+          streamerEl.className = "font-display font-extrabold text-[26px] sm:text-[35px] text-white tracking-tight truncate leading-none";
+        } else {
+          streamerEl.className = "font-display font-extrabold text-3xl sm:text-[40px] text-white tracking-tight truncate leading-none";
+        }
         document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region}</span>`;
         const eloTextEl = document.getElementById("card-elo");
         eloTextEl.textContent = player.elo;
-        eloTextEl.className = (player.elo || "").length > 16
-          ? "block font-display font-extrabold text-base sm:text-[19px] uppercase text-white leading-none my-1 whitespace-nowrap"
-          : "block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap";
+        eloTextEl.className = (player.elo || "").length > 15
+          ? "block font-display font-extrabold text-sm sm:text-[17px] uppercase text-white leading-none my-1 whitespace-nowrap"
+          : "block font-display font-extrabold text-base sm:text-[20px] uppercase text-white leading-none my-1 whitespace-nowrap";
         document.getElementById("card-lp-delta").textContent = player.lp_delta;
 
         const eloIconEl = document.getElementById("card-elo-icon");
@@ -3440,50 +3458,57 @@
         ctx.restore();
 
         const idY = badgeY + (isBanner ? 42 : 48);
-        const eloBoxW = isBanner ? 490 : 445;
+        const eloBoxW = isBanner ? 480 : 372;
         const eloBoxH = isBanner ? 116 : 130;
         const eloBoxX = innerX + innerW - eloBoxW;
         fillRoundRect(ctx, eloBoxX, idY, eloBoxW, eloBoxH, 18, "#191F2C", "rgba(245, 196, 67, 0.6)", 2);
 
         if (eloImg) {
-          drawContainImage(ctx, eloImg, eloBoxX + 62, idY + eloBoxH / 2, 100, 100);
+          drawContainImage(ctx, eloImg, eloBoxX + (isBanner ? 60 : 50), idY + eloBoxH / 2, isBanner ? 96 : 82, isBanner ? 96 : 82);
         }
 
         ctx.save();
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        const textRightX = eloBoxX + eloBoxW - 22;
-        ctx.font = "800 15px Inter, sans-serif";
+        const textRightX = eloBoxX + eloBoxW - (isBanner ? 22 : 18);
+        ctx.font = "800 14px Inter, sans-serif";
         ctx.fillStyle = "#F5C443";
         ctx.fillText("CIERRE SOLOQ", textRightX, idY + 24);
 
         const eloText = String(player.elo || "UNRANKED").toUpperCase();
-        const maxEloTextW = eloBoxW - 134;
-        let eloFontSize = isBanner ? 44 : 46;
+        const maxEloTextW = eloBoxW - (isBanner ? 130 : 108);
+        let eloFontSize = isBanner ? 44 : 40;
         ctx.font = `800 ${eloFontSize}px Rajdhani, sans-serif`;
-        while (ctx.measureText(eloText).width > maxEloTextW && eloFontSize > 28) {
+        while (ctx.measureText(eloText).width > maxEloTextW && eloFontSize > 24) {
           eloFontSize -= 2;
           ctx.font = `800 ${eloFontSize}px Rajdhani, sans-serif`;
         }
         ctx.fillStyle = "#FFFFFF";
         ctx.fillText(eloText, textRightX, idY + 66);
 
-        ctx.font = "700 17px Inter, sans-serif";
+        ctx.font = "700 16px Inter, sans-serif";
         ctx.fillStyle = "#10B981";
         ctx.fillText(player.lp_delta, textRightX, idY + 104);
 
-        const avatarR = isBanner ? 52 : 56;
-        const avatarCx = innerX + avatarR + 4;
+        const avatarR = isBanner ? 52 : 54;
+        const avatarCx = innerX + avatarR + 2;
         const avatarCy = idY + eloBoxH / 2;
         drawCircularPlayerAvatar(ctx, avatarImg, player.streamer, avatarCx, avatarCy, avatarR);
 
-        const textStartX = innerX + avatarR * 2 + 24;
-        const maxNameW = eloBoxX - textStartX - 20;
+        const textStartX = innerX + avatarR * 2 + 20;
+        const maxNameW = eloBoxX - textStartX - 18;
 
         ctx.textAlign = "left";
-        ctx.font = `800 ${isBanner ? 56 : 62}px Rajdhani, sans-serif`;
+        const streamerName = String(player.streamer || "");
+        let nameFontSize = isBanner ? 56 : 62;
+        const minNameFontSize = isBanner ? 36 : 34;
+        ctx.font = `800 ${nameFontSize}px Rajdhani, sans-serif`;
+        while (ctx.measureText(streamerName).width > maxNameW && nameFontSize > minNameFontSize) {
+          nameFontSize -= 2;
+          ctx.font = `800 ${nameFontSize}px Rajdhani, sans-serif`;
+        }
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillText(fitText(ctx, player.streamer, maxNameW), textStartX, idY + 32);
+        ctx.fillText(fitText(ctx, streamerName, maxNameW), textStartX, idY + 33);
 
         ctx.font = "600 19px Inter, sans-serif";
         ctx.fillStyle = "#94A3B8";
@@ -4185,7 +4210,7 @@
         dayEl.textContent = st.dayLabel;
         if (countEl) countEl.textContent = st.countdownLabel;
         if (barEl) barEl.style.width = `${st.pct.toFixed(2)}%`;
-        if (pctEl) pctEl.textContent = `${st.pct.toFixed(1)}% completado`;
+        if (pctEl) pctEl.textContent = `${st.pct.toFixed(1)}%`;
 
         if (phaseEl && dotEl) {
           phaseEl.textContent = st.phaseText;
