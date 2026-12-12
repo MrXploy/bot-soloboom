@@ -513,7 +513,7 @@
                       class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
                     />
                     <div class="text-right min-w-0">
-                      <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sbGold">Rango Actual</span>
+                      <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sbGold">Cierre SoloQ</span>
                       <span id="card-elo" class="block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap">
                         MASTER
                       </span>
@@ -826,6 +826,40 @@
             <p id="global-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">
               Resumen acumulado de todos los participantes · #SB6
             </p>
+
+            <!-- Reloj en tiempo real y Progreso del Torneo -->
+            <div class="mt-4 max-w-2xl mx-auto bg-sbDark/85 border border-sbGold/40 rounded-2xl px-4 py-3 shadow-lg">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span id="sb6-status-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldWin animate-pulse"></span>
+                  <span id="sb6-day-badge" class="font-display font-extrabold text-base sm:text-lg text-sbGold tracking-wide">
+                    DÍA 12 DE 20
+                  </span>
+                  <span id="sb6-phase-tag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emeraldWin/15 text-emeraldWin border border-emeraldWin/35">
+                    EN CURSO
+                  </span>
+                </div>
+                <div class="font-mono text-xs sm:text-sm font-bold text-hextech flex items-center gap-1.5">
+                  <i class="fa-regular fa-clock"></i>
+                  <span id="sb6-countdown-text">Calculando...</span>
+                </div>
+              </div>
+
+              <!-- Barra de progreso -->
+              <div class="w-full h-2 bg-surface rounded-full overflow-hidden my-2 border border-slate-800">
+                <div
+                  id="sb6-progress-bar"
+                  class="h-full bg-gradient-to-r from-hextech via-sbGold to-emeraldWin rounded-full transition-all duration-500"
+                  style="width: 0%"
+                ></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-400">
+                <span>Inicio: <strong class="text-slate-200">30/11 17:00 hs</strong> (ARG)</span>
+                <span id="sb6-pct-label" class="font-bold text-sbGold">0% completado</span>
+                <span>Cierre: <strong class="text-slate-200">20/12 18:00 hs</strong> (ARG)</span>
+              </div>
+            </div>
           </div>
 
           <div class="p-4 sm:p-6 space-y-6 relative z-10">
@@ -1091,8 +1125,12 @@
     <!-- LÓGICA DE DATOS + REVELADO PROGRESIVO + ESTADÍSTICAS FULL + RENDERIZADO NATIVO EN CANVAS 2D -->
     <script>
       let DDRAGON_VERSION = "16.23.1";
-      const INICIO_TORNEO_TS = 1796007600;
-      const DURACION_TORNEO_DIAS = 21;
+      // Fechas exactas en hora Argentina (UTC-3):
+      // Inicio: 30/11/2026 17:00:00 ART | Cierre: 20/12/2026 18:00:00 ART
+      const TORNEO_START_MS = Date.parse("2026-11-30T17:00:00-03:00");
+      const TORNEO_END_MS = Date.parse("2026-12-20T18:00:00-03:00");
+      const INICIO_TORNEO_TS = Math.floor(TORNEO_START_MS / 1000);
+      const DURACION_TORNEO_DIAS = 20;
 
       const REGION_MAP = {
         LA1: "LAN",
@@ -3803,7 +3841,8 @@
         ctx.textBaseline = "middle";
         ctx.font = "600 20px Inter, sans-serif";
         ctx.fillStyle = "#CBD5E1";
-        ctx.fillText(`Resumen acumulado de los ${fmt(g.totalPlayers)} participantes · #SB6`, W / 2, 160);
+        const clockInfo = getTournamentClockState();
+        ctx.fillText(`Resumen acumulado de los ${fmt(g.totalPlayers)} participantes · ${clockInfo.canvasSummary}`, W / 2, 160);
         ctx.restore();
 
         const boxW = W - boxX * 2;
@@ -4079,7 +4118,93 @@
         }
       }
 
+      function getTournamentClockState() {
+        const nowMs = Date.now();
+        const totalMs = Math.max(1, TORNEO_END_MS - TORNEO_START_MS);
+        const totalDays = Math.ceil(totalMs / 86400000);
+
+        if (nowMs < TORNEO_START_MS) {
+          const diff = TORNEO_START_MS - nowMs;
+          return {
+            status: "PRE",
+            dayLabel: `DÍA 0 DE ${totalDays}`,
+            phaseText: "PRÓXIMAMENTE",
+            countdownLabel: `Empieza en ${formatDurationClock(diff)}`,
+            pct: 0,
+            canvasSummary: `Empieza en ${formatDurationClock(diff)} · 30/11 17:00 ARG`,
+          };
+        }
+
+        if (nowMs >= TORNEO_END_MS) {
+          return {
+            status: "ENDED",
+            dayLabel: `DÍA ${totalDays} DE ${totalDays}`,
+            phaseText: "FINALIZADO",
+            countdownLabel: "Torneo cerrado (20/12 18:00 hs ARG)",
+            pct: 100,
+            canvasSummary: `DÍA ${totalDays}/${totalDays} · TORNEO FINALIZADO`,
+          };
+        }
+
+        const elapsedMs = nowMs - TORNEO_START_MS;
+        const remainingMs = TORNEO_END_MS - nowMs;
+        const currentDay = Math.min(totalDays, Math.floor(elapsedMs / 86400000) + 1);
+        const pct = Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100));
+
+        return {
+          status: "LIVE",
+          dayLabel: `DÍA ${currentDay} DE ${totalDays}`,
+          phaseText: "EN CURSO",
+          countdownLabel: `Quedan ${formatDurationClock(remainingMs)}`,
+          pct,
+          canvasSummary: `DÍA ${currentDay} DE ${totalDays} (${pct.toFixed(1)}%) · Quedan ${formatDurationClock(remainingMs)}`,
+        };
+      }
+
+      function formatDurationClock(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const d = Math.floor(totalSec / 86400);
+        const h = Math.floor((totalSec % 86400) / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        return d > 0 ? `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s` : `${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+      }
+
+      function updateTournamentClockUI() {
+        const dayEl = document.getElementById("sb6-day-badge");
+        if (!dayEl) return;
+
+        const st = getTournamentClockState();
+        const phaseEl = document.getElementById("sb6-phase-tag");
+        const dotEl = document.getElementById("sb6-status-dot");
+        const countEl = document.getElementById("sb6-countdown-text");
+        const barEl = document.getElementById("sb6-progress-bar");
+        const pctEl = document.getElementById("sb6-pct-label");
+
+        dayEl.textContent = st.dayLabel;
+        if (countEl) countEl.textContent = st.countdownLabel;
+        if (barEl) barEl.style.width = `${st.pct.toFixed(2)}%`;
+        if (pctEl) pctEl.textContent = `${st.pct.toFixed(1)}% completado`;
+
+        if (phaseEl && dotEl) {
+          phaseEl.textContent = st.phaseText;
+          if (st.status === "ENDED") {
+            phaseEl.className = "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sbGold/15 text-sbGold border border-sbGold/40";
+            dotEl.className = "w-2.5 h-2.5 rounded-full bg-sbGold";
+          } else if (st.status === "PRE") {
+            phaseEl.className = "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-hextech/15 text-hextech border border-hextech/40";
+            dotEl.className = "w-2.5 h-2.5 rounded-full bg-hextech animate-pulse";
+          } else {
+            phaseEl.className = "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emeraldWin/15 text-emeraldWin border border-emeraldWin/35";
+            dotEl.className = "w-2.5 h-2.5 rounded-full bg-emeraldWin animate-pulse";
+          }
+        }
+      }
+
       window.addEventListener("DOMContentLoaded", async () => {
+        updateTournamentClockUI();
+        setInterval(updateTournamentClockUI, 1000);
         await fetchLatestDDragonVersion();
         await Promise.all([loadRecapData(), loadGlobalStats(), loadAvatarsMap()]);
 
