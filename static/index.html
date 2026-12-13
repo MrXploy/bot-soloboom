@@ -606,7 +606,7 @@
               </div>
 
               <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
-              <div id="card-identity-header" class="p-3.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 border-b border-sbGold/30 relative z-20">
+              <div id="card-identity-header" class="p-3.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 relative z-20">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span
                     id="card-division-badge"
@@ -701,8 +701,6 @@
                   </div>
                 </div>
 
-                <!-- Acento dorado en la esquina inferior derecha de la línea divisoria -->
-                <span class="pointer-events-none absolute bottom-0 right-0 w-28 h-[3px] bg-sbGold"></span>
               </div>
 
               <!-- CUERPO DE LA TARJETA (BIENVENIDA SIN SPOILERS -> 5 STORIES -> TARJETA CANVAS) -->
@@ -1015,7 +1013,9 @@
                   </div>
                 </div>
 
-            <!-- Footer de Sponsors dentro del marco exterior dorado (Igual al Canvas PNG) -->
+              </div>
+
+              <!-- Footer de Sponsors dentro del marco exterior dorado (Igual al Canvas PNG) -->
             <div class="bg-sbDark/95 border-t border-sbGold/30 px-4 sm:px-6 py-3.5 relative z-10">
               <div class="flex items-center justify-between gap-2">
                 <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
@@ -1052,6 +1052,7 @@
                   />
                 </div>
               </div>
+            </div>
             </div>
           </article>
         </section>
@@ -1777,6 +1778,132 @@
         tryNext();
       }
 
+      const ARCHETYPE_TITLE_IDS = {
+        "GUARDIÁN DEL TORNEO": "participant",
+        "MAESTRO OTP": "otp",
+        "VAMPIRO NOCTURNO": "night_owl",
+        "IMPARABLE EN SOLOQ": "unstoppable",
+        IMPARABLE: "unstoppable",
+        "GUERRERO INQUEBRANTABLE": "survivor",
+        "OMNIPRESENTE DEL MAPA": "omnipresent",
+        DESEMPLEADO: "grinder",
+        "DESEMPLEADO?": "grinder",
+        "VICIOSO OFICIAL": "addict",
+        "CARREADOR LETAL": "carry",
+        "MONTAÑA RUSA": "rollercoaster",
+        "OCÉANO DE CAMPEONES": "ocean",
+        "DÚO DINÁMICO": "duo",
+        "ESTRATEGA DE SOLOQ": "competitor",
+        "SOLOQ GRINDER": "competitor",
+        "JUGADOR #SB6": "participant",
+        "GUERRERO #SB6": "participant",
+        "1V9 MACHINE": "carry",
+        "CHAMPION OCEAN": "ocean",
+        OMNIPRESENTE: "omnipresent",
+        "LANE KINGDOM": "duelist",
+        "DUO DIFF": "duo",
+        "TERROR DE #SB6": "hunter",
+        "ALBAÑIL DE TORRES": "split",
+        "MODO NUCLEAR": "nuclear",
+        COINFLIPPER: "rollercoaster",
+        TILTPROOF: "survivor",
+        UNSTOPPABLE: "unstoppable",
+        "NIGHT OWL": "night_owl",
+        "MENTAL DE ACERO": "survivor",
+      };
+
+      const ARCHETYPE_PRESENTATION = {
+        participant: {
+          atmosphere: "GUARDIÁN DEL TORNEO",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg>',
+        },
+        otp: {
+          atmosphere: "MAESTRO OTP",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 4 6 6"/><path d="m5 19 4.5-1 9.8-9.8a2.1 2.1 0 0 0-3-3L10.5 11 9 15l-4 4z"/><path d="M4 4v4M2 6h4"/></svg>',
+        },
+        carry: {
+          atmosphere: "CARREADOR LETAL",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/><circle cx="12" cy="12" r="5"/></svg>',
+        },
+        ocean: {
+          atmosphere: "OCÉANO DE CAMPEONES",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2"/><path d="M3 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2"/><path d="M3 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2"/></svg>',
+        },
+        omnipresent: {
+          atmosphere: "OMNIPRESENTE DEL MAPA",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m16 8 5-5"/></svg>',
+        },
+        duelist: {
+          atmosphere: "CARREADOR LETAL",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l10-10"/><path d="m5 5 14 14M4 4l4 1-3 3z"/></svg>',
+        },
+        duo: {
+          atmosphere: "DÚO DINÁMICO",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2"/><path d="M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6"/></svg>',
+        },
+        hunter: {
+          atmosphere: "GUARDIÁN DEL TORNEO",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="3"/><path d="m16 16 5 5"/></svg>',
+        },
+        split: {
+          atmosphere: "OMNIPRESENTE DEL MAPA",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-8h6v8M4 10h16"/></svg>',
+        },
+        grinder: {
+          atmosphere: "DESEMPLEADO",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M8 2v5l4 5 4-5V2m-8 20v-5l4-5 4 5v5"/></svg>',
+        },
+        nuclear: {
+          atmosphere: "CARREADOR LETAL",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 9 9l-7 3 7 3 3 7 3-7 7-3-7-3z"/><circle cx="12" cy="12" r="2"/></svg>',
+        },
+        rollercoaster: {
+          atmosphere: "MONTAÑA RUSA",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18c3 0 3-12 6-12s3 12 6 12 3-12 6-12"/><path d="M3 22h18"/></svg>',
+        },
+        survivor: {
+          atmosphere: "GUERRERO INQUEBRANTABLE",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>',
+        },
+        unstoppable: {
+          atmosphere: "IMPARABLE EN SOLOQ",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 3-2 4-2 4 0-5-4-9-4-9 1 5-4 7-4 12 0 4 3 7 7 7z"/></svg>',
+        },
+        night_owl: {
+          atmosphere: "VAMPIRO NOCTURNO",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/><path d="m17 3 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>',
+        },
+        addict: {
+          atmosphere: "VICIOSO OFICIAL",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h2m3 0h2m3 0h1M7 12h2m3 0h2m3 0h1M9 16h6"/></svg>',
+        },
+        competitor: {
+          atmosphere: "ESTRATEGA DE SOLOQ",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg>',
+        },
+        default: {
+          atmosphere: "ESTRATEGA DE SOLOQ",
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8z"/></svg>',
+        },
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char]);
+      }
+
+      function getArchetypePresentation(archetype, wrappedArch = null) {
+        const key = String(archetype || "").trim().toUpperCase();
+        const titleId = ARCHETYPE_TITLE_IDS[key] || (key.startsWith("OTP ") ? "otp" : "");
+        const id = String(wrappedArch?.id || titleId).toLowerCase();
+        return ARCHETYPE_PRESENTATION[id] || ARCHETYPE_PRESENTATION.default;
+      }
+
       const ARCHETYPE_DESCRIPTIONS = {
         "GUARDIÁN DEL TORNEO": {
           title: "Guardián del Torneo",
@@ -1922,7 +2049,11 @@
         const glowEl = document.getElementById("card-archetype-glow");
         const tintEl = document.getElementById("card-archetype-tint");
         const key = (player?.archetype || "").trim().toUpperCase();
-        const theme = ARCHETYPE_ATMOSPHERE[key] || ARCHETYPE_ATMOSPHERE["ESTRATEGA DE SOLOQ"];
+        const presentation = getArchetypePresentation(player?.archetype, player?.wrapped?.archetype);
+        const theme =
+          ARCHETYPE_ATMOSPHERE[key] ||
+          ARCHETYPE_ATMOSPHERE[presentation.atmosphere] ||
+          ARCHETYPE_ATMOSPHERE["ESTRATEGA DE SOLOQ"];
 
         if (card) {
           card.style.setProperty("--arch-glow", theme.glow);
@@ -2523,7 +2654,7 @@
           // Modo Historias (Slides 1..5): muestra identidad (sin Elo) y oculta Estadísticas Full para evitar spoilers
           if (welcomeStage) welcomeStage.classList.add("hidden");
           if (identityHeader) identityHeader.classList.remove("hidden");
-          if (eloBox) eloBox.classList.add("hidden");
+          if (eloBox) eloBox.classList.remove("hidden");
           if (storyStage) storyStage.classList.remove("hidden");
           if (splashBg) {
             splashBg.classList.remove("hidden");
@@ -2555,6 +2686,7 @@
         const p = currentPlayer;
         const w = p.wrapped || buildFallbackWrapped(p);
         const arch = w.archetype || buildFallbackWrapped(p).archetype;
+        const archetypePresentation = getArchetypePresentation(p.archetype, arch);
         const container = document.getElementById("inline-story-content");
         if (!container) return;
 
@@ -2598,14 +2730,17 @@
 
               <div class="anim-stagger-2 bg-surface/95 sb-tile-depth border-2 border-sbGold/65 rounded-2xl p-3.5 sm:p-4 relative overflow-hidden">
                 <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[radial-gradient(ellipse_75%_80%_at_50%_0%,rgba(245,196,67,0.14),transparent_75%)]"></div>
-                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-hextech mb-0.5">⚡ ARQUETIPO OFICIAL</div>
+                <div class="inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-hextech mb-0.5">
+                  ${archetypePresentation.icon}
+                  <span>ARQUETIPO OFICIAL</span>
+                </div>
                 <div class="font-display font-extrabold text-2xl sm:text-3xl text-sbGold tracking-wide leading-tight">
-                  ${arch.title}
+                  ${escapeHtml(arch.title)}
                 </div>
                 <div class="mt-1.5 inline-block px-2.5 py-0.5 rounded-lg bg-hextech/15 border border-hextech/40 font-mono text-[11px] font-extrabold text-hextech">
-                  ${arch.stat}
+                  ${escapeHtml(arch.stat)}
                 </div>
-                <p class="text-xs text-slate-300 mt-2 leading-relaxed max-w-md mx-auto">${arch.desc}</p>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed max-w-md mx-auto">${escapeHtml(arch.desc)}</p>
               </div>
 
               <div class="anim-stagger-3 grid grid-cols-3 gap-2 text-center">
@@ -4261,7 +4396,9 @@
             "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-display font-extrabold tracking-wider uppercase bg-sbGold/15 text-sbGold border border-sbGold/40";
         }
 
-        document.getElementById("card-archetype").textContent = `⚡ ${player.archetype}`;
+        const archetypeEl = document.getElementById("card-archetype");
+        const archetypePresentation = getArchetypePresentation(player.archetype, player.wrapped?.archetype);
+        archetypeEl.innerHTML = `${archetypePresentation.icon}<span class="truncate">${escapeHtml(player.archetype)}</span>`;
         const archInfo = getArchetypeDescription(player.archetype, player.wrapped?.archetype);
         const archTitleEl = document.getElementById("card-archetype-tooltip-title");
         const archDescEl = document.getElementById("card-archetype-tooltip-desc");
@@ -4895,8 +5032,6 @@
           ctx.moveTo(cardX, cardY + headH);
           ctx.lineTo(cardX + cardW, cardY + headH);
           ctx.stroke();
-          ctx.fillStyle = "#F5C443";
-          ctx.fillRect(cardX + cardW - 140, cardY + headH - 3, 140, 4);
           ctx.restore();
 
           const pad = 34;
@@ -5259,8 +5394,6 @@
           ctx.moveTo(cardX, cardY + headH);
           ctx.lineTo(cardX + cardW, cardY + headH);
           ctx.stroke();
-          ctx.fillStyle = "#F5C443";
-          ctx.fillRect(cardX + cardW - 180, cardY + headH - 3, 180, 4);
           ctx.restore();
 
           const innerX = cardX + 34;
