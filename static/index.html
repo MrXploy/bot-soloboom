@@ -4617,7 +4617,6 @@
                 <span style="color: #F5C443;">🏅</span> MEDALLAS & IMPACTO EN LA GRIETA
               </div>
               <div style="display: flex; align-items: center; gap: 6px;">
-                ${extras.multiSummary ? `<span style="font-size: 11px; font-weight: 700; color: #CBD5E1; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 7px;">${extras.multiSummary}</span>` : ""}
                 <span style="font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 12.5px; color: #10B981; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); padding: 2px 8px; border-radius: 7px;">🔥 ${player.maxStreak || 0}V</span>
                 <span style="font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 12.5px; color: #F43F5E; background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.35); padding: 2px 8px; border-radius: 7px;">💀 ${player.maxLossStreak || 0}D</span>
               </div>
@@ -5969,16 +5968,6 @@
           drawVectorIcon(ctx, "skull", lossPillX + 15, curY + 8, 13, "#F43F5E");
           ctx.fillStyle = "#F43F5E";
           ctx.fillText(lossStreakStr, lossPillX + 26, curY + 8);
-
-          if (extras.multiSummary) {
-            ctx.font = "700 13.5px Inter, sans-serif";
-            const mTagW = ctx.measureText(extras.multiSummary).width + 20;
-            const mTagX = winPillX - 8 - mTagW;
-            fillRoundRect(ctx, mTagX, curY - 6, mTagW, 28, 8, "rgba(255, 255, 255, 0.07)");
-            ctx.textAlign = "center";
-            ctx.fillStyle = "#CBD5E1";
-            ctx.fillText(extras.multiSummary, mTagX + mTagW / 2, curY + 8);
-          }
 
           // Fila 1: 4 Medallas Desbloqueadas
           curY += 26;
