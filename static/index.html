@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+1. En normalizePlayer(raw)
+Agregá estos campos al return (tomando el valor directo si viene en raw, o haciendo fallback a raw.wrapped?.highlights):
+
+JavaScript<!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -2119,19 +2122,20 @@
       function getRecapExtras(player) {
         const games = Math.max(1, Number(player.games || 1));
         const wr = Number(player.wr || 0);
-        const mk = player.multikills || {};
+        const hl = player.wrapped?.highlights || {};
+        const mk = player.multikills || hl.multikills || {};
 
-        const pentas = Number(player.pentakills ?? player.pentaKills ?? mk["5"] ?? mk[5] ?? 0);
-        const quadras = Number(player.quadrakills ?? player.quadraKills ?? mk["4"] ?? mk[4] ?? 0);
-        const triples = Number(player.triplekills ?? player.tripleKills ?? mk["3"] ?? mk[3] ?? 0);
-        const doubles = Number(player.doublekills ?? player.doubleKills ?? mk["2"] ?? mk[2] ?? 0);
+        const pentas = Number(player.pentakills ?? player.pentaKills ?? mk.penta ?? mk["5"] ?? mk[5] ?? 0);
+        const quadras = Number(player.quadrakills ?? player.quadraKills ?? mk.quadra ?? mk["4"] ?? mk[4] ?? 0);
+        const triples = Number(player.triplekills ?? player.tripleKills ?? mk.triple ?? mk["3"] ?? mk[3] ?? 0);
+        const doubles = Number(player.doublekills ?? player.doubleKills ?? mk.double ?? mk["2"] ?? mk[2] ?? 0);
 
-        const soloKills = Number(player.soloKills ?? player.solo_kills ?? 0);
-        const firstBloods = Number(player.firstBloods ?? player.first_bloods ?? 0);
-        const fbPct = Math.round((firstBloods / games) * 100);
-        const dpm = Math.round(Number(player.dpm ?? player.damagePerMin ?? player.dmg_per_min ?? 0));
-        const cspm = Number(player.cspm ?? player.csPerMin ?? player.cs_per_min ?? 0);
-        const visionMin = Number(player.visionPerMin ?? player.vision_per_min ?? 0);
+        const soloKills = Number(player.soloKills ?? player.solo_kills ?? hl.soloKills ?? 0);
+        const firstBloods = Number(player.firstBloods ?? player.first_bloods ?? hl.firstBloods ?? 0);
+        const fbPct = hl.fbRate !== undefined ? Math.round(Number(hl.fbRate)) : Math.round((firstBloods / games) * 100);
+        const dpm = Math.round(Number(player.dpm ?? player.damagePerMin ?? player.dmg_per_min ?? hl.dpm ?? 0));
+        const cspm = Number(player.cspm ?? player.csPerMin ?? player.cs_per_min ?? hl.csPerMin ?? 0);
+        const visionMin = Number(player.visionPerMin ?? player.vision_per_min ?? hl.vspm ?? 0);
         const maxStreak = Number(player.maxStreak ?? player.max_streak ?? 0);
         const uniqueChamps = Number(player.uniqueChamps || 0);
 
@@ -2214,6 +2218,7 @@
       }
 
       function normalizePlayer(raw) {
+        const hl = raw.wrapped?.highlights || {};
         const cat = (raw.category || raw.categoria || "HIGH").toUpperCase();
         const games = Number(raw.games || 0);
         const wins = Number(raw.wins || 0);
@@ -2327,6 +2332,13 @@
           recentForm: Array.isArray(raw.recentForm) ? raw.recentForm : [],
           recentWr: Number(raw.recentWr || 0),
           streak_label: streakBadge,
+          multikills: raw.multikills || hl.multikills || { double: 0, triple: 0, quadra: 0, penta: 0 },
+          soloKills: Number(raw.soloKills ?? raw.solo_kills ?? hl.soloKills ?? 0),
+          firstBloods: Number(raw.firstBloods ?? raw.first_bloods ?? hl.firstBloods ?? 0),
+          fbRate: Number(raw.fbRate ?? hl.fbRate ?? 0),
+          dpm: Number(raw.dpm ?? raw.damagePerMin ?? raw.dmg_per_min ?? hl.dpm ?? 0),
+          cspm: Number(raw.cspm ?? raw.csPerMin ?? raw.cs_per_min ?? hl.csPerMin ?? 0),
+          visionPerMin: Number(raw.visionPerMin ?? raw.vision_per_min ?? hl.vspm ?? 0),
           sb6_h2h: raw.h2hTotal || raw.sb6_h2h || "0V - 0D",
           duo: raw.duo || { name: "SIN DÚO", score: "0-0", games: 0 },
           victim: raw.victim || { name: "SIN CRUZAR", score: "0-0" },
