@@ -4,85 +4,86 @@
   "region": "LAN",
   "category": "HIGH",
   "elo": "Unranked",
-  "games": 3,
-  "wins": 2,
+  "games": 4,
+  "wins": 3,
   "losses": 1,
   "remakes": 0,
-  "wr": 66.7,
-  "kda": 1.72,
-  "kp": 36.2,
+  "wr": 75.0,
+  "kda": 2.0,
+  "kp": 35.5,
   "avgKda": {
-    "kills": 5.7,
-    "deaths": 6.0,
-    "assists": 4.7,
-    "label": "5.7 / 6.0 / 4.7"
+    "kills": 6.8,
+    "deaths": 5.8,
+    "assists": 4.8,
+    "label": "6.8 / 5.8 / 4.8"
   },
   "economy": {
-    "totalCs": 539,
-    "avgCs": 179.7,
-    "csPerMin": 7.6,
-    "totalGold": 30348,
-    "avgGold": 10116,
-    "goldPerMin": 431
+    "totalCs": 746,
+    "avgCs": 186.5,
+    "csPerMin": 7.7,
+    "totalGold": 42701,
+    "avgGold": 10675,
+    "goldPerMin": 438
   },
   "combat": {
-    "totalDmg": 59046,
-    "avgDmg": 19682,
-    "dpm": 838,
-    "totalDmgTaken": 73579,
-    "avgDmgTaken": 24526,
-    "totalMitigated": 61071,
-    "avgMitigated": 20357,
+    "totalDmg": 83816,
+    "avgDmg": 20954,
+    "dpm": 860,
+    "totalDmgTaken": 98127,
+    "avgDmgTaken": 24532,
+    "totalMitigated": 74786,
+    "avgMitigated": 18696,
     "totalHeal": 0,
     "totalShield": 0,
-    "soloKills": 10,
+    "soloKills": 13,
     "firstBloods": 1,
-    "fbRate": 33.3,
-    "maxSpree": 6,
+    "fbRate": 25.0,
+    "maxSpree": 8,
     "multikills": {
-      "double": 0,
-      "triple": 0,
-      "quadra": 0,
+      "double": 1,
+      "triple": 1,
+      "quadra": 1,
       "penta": 0
     },
-    "skillshotsHit": 42,
-    "skillshotsDodged": 40,
-    "outnumberedKills": 3,
-    "timeDeadSec": 522,
-    "avgTimeDeadSec": 174
+    "skillshotsHit": 74,
+    "skillshotsDodged": 161,
+    "outnumberedKills": 6,
+    "timeDeadSec": 721,
+    "avgTimeDeadSec": 180
   },
   "visionAndObjectives": {
-    "totalVision": 61,
-    "avgVision": 20.3,
-    "vspm": 0.87,
-    "wardsPlaced": 26,
-    "wardsKilled": 3,
-    "controlWards": 0,
-    "avgControlWards": 0.0,
-    "towers": 7,
-    "plates": 27,
-    "objDamage": 44148,
-    "avgObjDamage": 14716,
+    "totalVision": 95,
+    "avgVision": 23.8,
+    "vspm": 0.97,
+    "wardsPlaced": 38,
+    "wardsKilled": 4,
+    "controlWards": 1,
+    "avgControlWards": 0.2,
+    "towers": 10,
+    "plates": 40,
+    "objDamage": 59501,
+    "avgObjDamage": 14875,
     "dragons": 0,
     "barons": 0
   },
   "streaksAndSchedule": {
-    "hours": 1,
-    "avgDuration": "23:29 min",
+    "hours": 2,
+    "avgDuration": "24:22 min",
     "maxDailyHours": 0.9,
-    "maxStreak": 1,
+    "maxStreak": 2,
     "maxLossStreak": 1,
-    "currentStreak": 1,
+    "currentStreak": 2,
     "recentForm": [
       "W",
       "L",
+      "W",
       "W"
     ],
-    "recentWr": 66.7,
-    "nightGames": 1,
+    "recentWr": 75.0,
+    "nightGames": 2,
     "nightWr": 100.0,
     "timeSlots": {
-      "madrugada": 1,
+      "madrugada": 2,
       "manana": 0,
       "tarde": 0,
       "noche": 2
@@ -91,11 +92,11 @@
   "roles": [
     {
       "role": "TOP",
-      "games": 3,
-      "wins": 2,
-      "wr": 66.7,
+      "games": 4,
+      "wins": 3,
+      "wr": 75.0,
       "pct": 100.0,
-      "kda": 1.72
+      "kda": 2.0
     }
   ],
   "champions": [
@@ -132,6 +133,22 @@
       "vspm": 0.98
     },
     {
+      "id": "Kennen",
+      "name": "Kennen",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "wr": 100.0,
+      "kda": 3.0,
+      "avgK": 10.0,
+      "avgD": 5.0,
+      "avgA": 5.0,
+      "csMin": 7.7,
+      "dpm": 917,
+      "gpm": 458,
+      "vspm": 1.26
+    },
+    {
       "id": "Aatrox",
       "name": "Aatrox",
       "games": 1,
@@ -164,9 +181,46 @@
       "w": 1,
       "l": 1,
       "wr": 50.0
+    },
+    {
+      "name": "JESUSEV_",
+      "games": 1,
+      "w": 1,
+      "l": 0,
+      "wr": 100.0
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "EUW1_8074966069",
+      "champId": "Kennen",
+      "champName": "Kennen",
+      "role": "TOP",
+      "win": true,
+      "k": 10,
+      "d": 5,
+      "a": 5,
+      "cs": 207,
+      "csMin": 7.7,
+      "dmg": 24770,
+      "dpm": 917,
+      "gold": 12353,
+      "vis": 34,
+      "kp": 33.3,
+      "items": [
+        1058,
+        3146,
+        3157,
+        3020,
+        3113,
+        1058,
+        3364
+      ],
+      "duration": "27:00 min",
+      "durationSec": 1620,
+      "date": "13/12 00:56",
+      "ts": 1797134166508
+    },
     {
       "matchId": "EUW1_8065144773",
       "champId": "Jayce",
@@ -261,26 +315,26 @@
   "wrapped": {
     "archetype": {
       "id": "competitor",
-      "title": "GUERRERO #SB6",
-      "stat": "1h · 66.7% WR",
-      "desc": "Disputó 3 partidas oficiales durante SoloBoom VI.",
-      "highlight": "1 horas de grindeo en #SB6 (3 partidas)"
+      "title": "SOLOQ GRINDER",
+      "stat": "2h · 75.0% WR",
+      "desc": "Disputó 4 partidas oficiales durante SoloBoom VI.",
+      "highlight": "2 horas de grindeo en #SB6 (4 partidas)"
     },
     "badges": [
       {
         "id": "grinder_base",
         "icon": "⚡",
         "title": "ACTIVO #SB6",
-        "detail": "3 partidas jugadas"
+        "detail": "4 partidas jugadas"
       }
     ],
     "mainRole": {
       "role": "TOP",
-      "games": 3,
-      "wins": 2,
-      "wr": 66.7,
+      "games": 4,
+      "wins": 3,
+      "wr": 75.0,
       "pct": 100.0,
-      "kda": 1.72
+      "kda": 2.0
     },
     "topRivals": [
       {
@@ -307,6 +361,13 @@
         "w": 1,
         "l": 1,
         "wr": 50.0
+      },
+      {
+        "name": "JESUSEV_",
+        "games": 1,
+        "w": 1,
+        "l": 0,
+        "wr": 100.0
       }
     ],
     "soloqFallback": {
@@ -314,20 +375,20 @@
       "frequentRival": null
     },
     "highlights": {
-      "soloKills": 10,
+      "soloKills": 13,
       "firstBloods": 1,
-      "fbRate": 33.3,
+      "fbRate": 25.0,
       "multikills": {
-        "double": 0,
-        "triple": 0,
-        "quadra": 0,
+        "double": 1,
+        "triple": 1,
+        "quadra": 1,
         "penta": 0
       },
-      "dpm": 838,
-      "csPerMin": 7.6,
-      "vspm": 0.87,
-      "controlWards": 0,
-      "avgControlWards": 0.0
+      "dpm": 860,
+      "csPerMin": 7.7,
+      "vspm": 0.97,
+      "controlWards": 1,
+      "avgControlWards": 0.2
     }
   }
 }
