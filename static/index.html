@@ -493,8 +493,8 @@
                 />
               </div>
 
-              <!-- Encabezado de Identidad (Siempre visible) -->
-              <div class="p-4 sm:p-5 bg-gradient-to-b from-surface/75 to-sbCard/75 border-b border-sbGold/30 relative z-20">
+              <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
+              <div id="card-identity-header" class="p-4 sm:p-5 bg-gradient-to-b from-surface/75 to-sbCard/75 border-b border-sbGold/30 relative z-20">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span
                     id="card-division-badge"
@@ -559,7 +559,7 @@
                   </div>
 
                   <!-- Caja de Elo alineada al estilo Canvas -->
-                  <div class="shrink-0 bg-surface border border-sbGold/60 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-md max-w-full">
+                  <div id="card-elo-box" class="shrink-0 bg-surface border border-sbGold/60 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-md max-w-full">
                     <img
                       id="card-elo-icon"
                       src=""
@@ -584,8 +584,60 @@
                 <span class="pointer-events-none absolute bottom-0 right-0 w-28 h-[3px] bg-sbGold"></span>
               </div>
 
-              <!-- CUERPO DE LA TARJETA (PRIMERO LAS 5 STORIES INTEGRALMENTE -> AL FINAL LA TARJETA CANVAS) -->
+              <!-- CUERPO DE LA TARJETA (BIENVENIDA SIN SPOILERS -> 5 STORIES -> TARJETA CANVAS) -->
               <div class="p-4 sm:p-5 relative z-10 hextech-stage-perspective">
+                <!-- FASE 0: PANTALLA DE BIENVENIDA SIN SPOILERS -->
+                <div id="inline-welcome-stage" class="hidden relative flex flex-col items-center justify-center text-center min-h-[430px] sm:min-h-[460px] py-6 px-3 select-none">
+                  <div class="anim-stagger-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sbGold/15 border border-sbGold/45 text-[10.5px] font-display font-extrabold tracking-[0.18em] text-sbGold uppercase mb-5">
+                    <span>SOLOBOOM VI</span> · <span class="text-white">#SB6</span>
+                  </div>
+
+                  <!-- Foto Circular del Streamer -->
+                  <div class="anim-stagger-2 relative mb-5">
+                    <div class="absolute -inset-2 rounded-full bg-sbGold/20 blur-xl pointer-events-none"></div>
+                    <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-[3px] bg-gradient-to-b from-sbGold via-amber-400 to-amber-700 shadow-[0_0_32px_rgba(245,196,67,0.35)] mx-auto">
+                      <img
+                        id="welcome-avatar-img"
+                        src=""
+                        alt=""
+                        crossorigin="anonymous"
+                        class="hidden w-full h-full rounded-full object-cover bg-sbDark"
+                      />
+                      <div
+                        id="welcome-avatar-fallback"
+                        class="w-full h-full rounded-full bg-sbDark flex items-center justify-center font-display font-extrabold text-4xl sm:text-5xl text-sbGold select-none"
+                      >
+                        J
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Nombre del Streamer -->
+                  <h2
+                    id="welcome-streamer-name"
+                    class="anim-stagger-3 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase leading-none max-w-full truncate px-2"
+                  >
+                    JUGADOR
+                  </h2>
+
+                  <!-- Subtítulo sin spoilers -->
+                  <p class="anim-stagger-4 text-sm sm:text-base text-slate-300 font-medium mt-3 max-w-md mx-auto leading-relaxed">
+                    Así te fue en los <span class="text-sbGold font-bold">21 días de torneo</span>.
+                  </p>
+
+                  <!-- Botón para iniciar el Recap -->
+                  <div class="anim-stagger-5 mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-xs sm:max-w-md">
+                    <button
+                      type="button"
+                      onclick="startStoriesFromWelcome()"
+                      class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sbGold via-amber-400 to-sbGold hover:brightness-110 text-sbDark font-display font-extrabold text-base sm:text-lg tracking-wider uppercase shadow-[0_0_25px_rgba(245,196,67,0.45)] transition transform hover:scale-[1.02] active:scale-[0.99] flex items-center justify-center gap-2.5"
+                    >
+                      <i class="fa-solid fa-play text-sm"></i>
+                      <span>Comenzar Recap</span>
+                    </button>
+                  </div>
+                </div>
+
                 <!-- FASE 1: HISTORIAS INTERACTIVAS DENTRO DE LA MISMA TARJETA -->
                 <div id="inline-story-stage" class="relative flex flex-col justify-between min-h-[390px] sm:min-h-[420px] select-none">
                   <!-- 5 Barras de progreso + botón Pausa/Play -->
@@ -1352,6 +1404,7 @@
       // Estado del flujo integrado en la tarjeta:
       // inlineStoryFinished = false -> Muestra las 5 slides de historias dentro de #recap-card
       // inlineStoryFinished = true  -> Muestra la tarjeta final oficial (espejo del Canvas)
+      let inlineWelcomePending = true;
       let inlineStoryFinished = false;
       let inlineStoryIndex = 0;
       const INLINE_STORY_SLIDES = 5;
@@ -1425,6 +1478,8 @@
       function applyPlayerAvatarDOM(player) {
         const imgEl = document.getElementById("card-avatar-img");
         const fallbackEl = document.getElementById("card-avatar-fallback");
+        const welcomeImgEl = document.getElementById("welcome-avatar-img");
+        const welcomeFallbackEl = document.getElementById("welcome-avatar-fallback");
         if (!imgEl || !fallbackEl) return;
 
         const initials = (player.streamer || "?").trim().slice(0, 2).toUpperCase();
@@ -1432,12 +1487,22 @@
         fallbackEl.classList.remove("hidden");
         imgEl.classList.add("hidden");
 
+        if (welcomeFallbackEl) {
+          welcomeFallbackEl.textContent = initials;
+          welcomeFallbackEl.classList.remove("hidden");
+        }
+        if (welcomeImgEl) {
+          welcomeImgEl.classList.add("hidden");
+        }
+
         const candidates = getPlayerAvatarCandidates(player);
         let idx = 0;
         const tryNext = () => {
           if (idx >= candidates.length) {
             imgEl.classList.add("hidden");
             fallbackEl.classList.remove("hidden");
+            if (welcomeImgEl) welcomeImgEl.classList.add("hidden");
+            if (welcomeFallbackEl) welcomeFallbackEl.classList.remove("hidden");
             return;
           }
           const src = candidates[idx++];
@@ -1445,6 +1510,13 @@
             if (imgEl.naturalWidth > 0) {
               imgEl.classList.remove("hidden");
               fallbackEl.classList.add("hidden");
+              if (welcomeImgEl) {
+                welcomeImgEl.src = src;
+                welcomeImgEl.classList.remove("hidden");
+              }
+              if (welcomeFallbackEl) {
+                welcomeFallbackEl.classList.add("hidden");
+              }
             } else {
               tryNext();
             }
@@ -1902,7 +1974,7 @@
 
       function startInlineStoryTimer() {
         stopInlineStoryTimer();
-        if (!inlineStoryAutoplay || inlineStoryFinished || !currentPlayer) return;
+        if (!inlineStoryAutoplay || inlineWelcomePending || inlineStoryFinished || !currentPlayer) return;
         inlineStoryProgress = 0;
         const stepMs = 50;
         inlineStoryTimer = setInterval(() => {
@@ -1966,8 +2038,26 @@
         }
       }
 
-      function restartInlineStories() {
+      function showWelcomeIntroCard() {
         if (!currentPlayer) return;
+        stopInlineStoryTimer();
+        inlineWelcomePending = true;
+        inlineStoryFinished = false;
+        inlineStoryIndex = 0;
+        inlineStoryProgress = 0;
+
+        const welcomeName = document.getElementById("welcome-streamer-name");
+        if (welcomeName) {
+          welcomeName.textContent = currentPlayer.streamer;
+        }
+
+        setCardMode("story");
+        applyInlineStoryStateUI();
+      }
+
+      function startStoriesFromWelcome() {
+        if (!currentPlayer) return;
+        inlineWelcomePending = false;
         inlineStoryFinished = false;
         inlineStoryIndex = 0;
         inlineStoryProgress = 0;
@@ -1976,16 +2066,21 @@
         const playBtn = document.getElementById("inline-story-play-btn");
         if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-pause"></i>`;
 
-        // Forzar proporción vertical limpia mientras duran las historias
         setCardMode("story");
         applyInlineStoryStateUI();
         renderCurrentInlineStorySlide();
         startInlineStoryTimer();
       }
 
+      function restartInlineStories() {
+        if (!currentPlayer) return;
+        showWelcomeIntroCard();
+      }
+
       function finishInlineStories() {
         if (!currentPlayer || inlineStoryFinished) return;
         stopInlineStoryTimer();
+        inlineWelcomePending = false;
         inlineStoryFinished = true;
         playStageSound(3);
 
@@ -2007,16 +2102,44 @@
       }
 
       function applyInlineStoryStateUI() {
+        const welcomeStage = document.getElementById("inline-welcome-stage");
+        const identityHeader = document.getElementById("card-identity-header");
+        const eloBox = document.getElementById("card-elo-box");
         const storyStage = document.getElementById("inline-story-stage");
         const bodyGrid = document.getElementById("card-body-grid");
         const splashBg = document.getElementById("inline-story-bg-splash");
         const splashGrad = document.getElementById("inline-story-bg-gradient");
         const phaseBadge = document.getElementById("card-phase-badge");
+        const btnFullStats = document.getElementById("btn-full-stats");
         const btnSkip = document.getElementById("btn-skip-to-final");
         const btnReplay = document.getElementById("btn-replay-stories");
         const formatSwitch = document.getElementById("player-format-switch");
 
-        if (inlineStoryFinished) {
+        if (inlineWelcomePending && !inlineStoryFinished) {
+          // Modo Bienvenida Sin Spoilers: oculta header con arquetipo/elo/partidas y splash de campeón
+          if (welcomeStage) welcomeStage.classList.remove("hidden");
+          if (identityHeader) identityHeader.classList.add("hidden");
+          if (eloBox) eloBox.classList.add("hidden");
+          if (storyStage) storyStage.classList.add("hidden");
+          if (splashBg) splashBg.classList.add("hidden");
+          if (splashGrad) splashGrad.classList.add("hidden");
+          if (bodyGrid) bodyGrid.classList.add("hidden");
+          if (phaseBadge) {
+            phaseBadge.textContent = "PRESENTACIÓN · #SB6";
+            phaseBadge.className =
+              "text-[11px] font-bold text-sbGold px-2.5 py-0.5 rounded bg-sbGold/15 border border-sbGold/40";
+          }
+          if (btnFullStats) btnFullStats.classList.add("hidden");
+          if (btnSkip) btnSkip.classList.remove("hidden");
+          if (btnReplay) btnReplay.classList.add("hidden");
+          if (formatSwitch) {
+            formatSwitch.classList.add("hidden");
+            formatSwitch.classList.remove("sm:flex");
+          }
+        } else if (inlineStoryFinished) {
+          if (welcomeStage) welcomeStage.classList.add("hidden");
+          if (identityHeader) identityHeader.classList.remove("hidden");
+          if (eloBox) eloBox.classList.remove("hidden");
           if (storyStage) storyStage.classList.add("hidden");
           if (splashBg) splashBg.classList.add("hidden");
           if (splashGrad) splashGrad.classList.add("hidden");
@@ -2031,6 +2154,7 @@
             phaseBadge.className =
               "text-[11px] font-bold text-emeraldWin px-2.5 py-0.5 rounded bg-emeraldWin/15 border border-emeraldWin/40";
           }
+          if (btnFullStats) btnFullStats.classList.remove("hidden");
           if (btnSkip) btnSkip.classList.add("hidden");
           if (btnReplay) btnReplay.classList.remove("hidden");
           if (formatSwitch && currentMainTab === "player") {
@@ -2038,6 +2162,10 @@
             formatSwitch.classList.add("sm:flex");
           }
         } else {
+          // Modo Historias (Slides 1..5): muestra identidad (sin Elo) y oculta Estadísticas Full para evitar spoilers
+          if (welcomeStage) welcomeStage.classList.add("hidden");
+          if (identityHeader) identityHeader.classList.remove("hidden");
+          if (eloBox) eloBox.classList.add("hidden");
           if (storyStage) storyStage.classList.remove("hidden");
           if (splashBg) splashBg.classList.remove("hidden");
           if (splashGrad) splashGrad.classList.remove("hidden");
@@ -2047,6 +2175,7 @@
             phaseBadge.className =
               "text-[11px] font-bold text-sbGold px-2.5 py-0.5 rounded bg-sbGold/15 border border-sbGold/40";
           }
+          if (btnFullStats) btnFullStats.classList.add("hidden");
           if (btnSkip) btnSkip.classList.remove("hidden");
           if (btnReplay) btnReplay.classList.add("hidden");
           if (formatSwitch) {
@@ -3068,7 +3197,7 @@
           if (currentPlayer && inlineStoryFinished) {
             formatSwitch.classList.remove("hidden");
             formatSwitch.classList.add("sm:flex");
-          } else if (currentPlayer && !inlineStoryFinished && inlineStoryAutoplay) {
+          } else if (currentPlayer && !inlineWelcomePending && !inlineStoryFinished && inlineStoryAutoplay) {
             startInlineStoryTimer();
           }
         }
@@ -3160,6 +3289,13 @@
 
         if (currentMainTab === "player" && currentPlayer && !inlineStoryFinished) {
           if (document.activeElement === document.getElementById("search-input")) return;
+          if (inlineWelcomePending) {
+            if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              startStoriesFromWelcome();
+            }
+            return;
+          }
           if (e.key === "ArrowRight") nextInlineStorySlide();
           else if (e.key === "ArrowLeft") prevInlineStorySlide();
           else if (e.key === " ") {
@@ -3722,12 +3858,13 @@
         if (winPill) winPill.textContent = `🔥 ${player.maxStreak || 0}V`;
         if (lossPill) lossPill.textContent = `💀 ${player.maxLossStreak || 0}D`;
 
-        // Iniciar con las historias o ir directo al final
+        // Iniciar con pantalla de bienvenida sin spoilers o ir directo al final
         if (skipToFinal) {
+          inlineWelcomePending = false;
           inlineStoryFinished = true;
           applyInlineStoryStateUI();
         } else {
-          restartInlineStories();
+          showWelcomeIntroCard();
         }
       }
 
