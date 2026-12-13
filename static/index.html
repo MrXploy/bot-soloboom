@@ -225,50 +225,82 @@
          CAPAS DE ATMÓSFERA, PROFUNDIDAD Y DESTAQUES (#recap-card)
          ========================================================= */
       .recap-card-depth {
+        --arch-glow: rgba(245, 196, 67, 0.14);
+        --arch-accent: rgba(0, 212, 255, 0.05);
+        --arch-top-line: rgba(255, 255, 255, 0.24);
         background-color: #0B0E14;
         background-image:
-          radial-gradient(ellipse 92% 44% at 50% 0%, rgba(245, 196, 67, 0.11) 0%, rgba(0, 212, 255, 0.035) 52%, transparent 100%),
-          linear-gradient(180deg, rgba(25, 31, 44, 0.32) 0%, rgba(11, 14, 20, 0.96) 42%, #0B0E14 100%);
+          radial-gradient(ellipse 92% 46% at 50% 0%, var(--arch-glow) 0%, var(--arch-accent) 52%, transparent 100%),
+          radial-gradient(circle at 85% 92%, var(--arch-accent) 0%, transparent 55%),
+          linear-gradient(180deg, rgba(25, 31, 44, 0.34) 0%, rgba(11, 14, 20, 0.96) 44%, #0B0E14 100%);
         box-shadow:
           0 28px 80px rgba(0, 0, 0, 0.88),
           0 8px 28px rgba(0, 0, 0, 0.65),
-          inset 0 1px 0 rgba(255, 255, 255, 0.16),
-          inset 0 2px 24px rgba(245, 196, 67, 0.07);
+          inset 0 1px 0 var(--arch-top-line),
+          inset 0 2px 26px var(--arch-glow);
+      }
+
+      /* Brillo especular superior sutil en #recap-card */
+      .recap-card-depth::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+        pointer-events: none;
+        z-index: 25;
+      }
+
+      /* Textura / ruido leve SVG para evitar banding y dar acabado táctil */
+      .sb-grain-overlay {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='sbNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sbNoise)' opacity='0.55'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 160px 160px;
+        mix-blend-mode: overlay;
       }
 
       .sb-inner-shell {
-        background-color: rgba(19, 23, 32, 0.92);
+        background-color: rgba(19, 23, 32, 0.88);
         background-image:
-          radial-gradient(ellipse 85% 36% at 50% 0%, rgba(245, 196, 67, 0.065) 0%, transparent 72%),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(19, 23, 32, 0) 24%);
+          radial-gradient(ellipse 85% 38% at 50% 0%, var(--arch-glow, rgba(245, 196, 67, 0.075)) 0%, transparent 72%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(19, 23, 32, 0) 26%);
         box-shadow:
           0 14px 36px rgba(0, 0, 0, 0.52),
-          inset 0 1px 0 rgba(255, 255, 255, 0.11);
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
       }
 
       .sb-tile-depth {
-        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(11, 14, 20, 0.22) 100%);
+        position: relative;
+        background-image:
+          radial-gradient(ellipse 95% 55% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 75%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(11, 14, 20, 0.28) 100%);
         box-shadow:
-          0 6px 18px rgba(0, 0, 0, 0.34),
-          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+          0 6px 18px rgba(0, 0, 0, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
       }
 
       .elo-box-highlight {
-        background: linear-gradient(135deg, rgba(245, 196, 67, 0.18) 0%, rgba(25, 31, 44, 0.98) 52%, rgba(19, 23, 32, 0.98) 100%);
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
+          linear-gradient(135deg, rgba(245, 196, 67, 0.20) 0%, rgba(25, 31, 44, 0.96) 52%, rgba(19, 23, 32, 0.98) 100%);
         border-color: rgba(245, 196, 67, 0.9);
         box-shadow:
           0 10px 28px rgba(245, 196, 67, 0.20),
           0 4px 14px rgba(0, 0, 0, 0.6),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+          inset 0 1px 0 rgba(255, 255, 255, 0.26);
       }
 
       .champ-card-first {
-        background: linear-gradient(180deg, rgba(245, 196, 67, 0.18) 0%, rgba(25, 31, 44, 0.97) 58%, rgba(19, 23, 32, 0.98) 100%);
+        background:
+          radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 196, 67, 0.22) 0%, transparent 75%),
+          linear-gradient(180deg, rgba(245, 196, 67, 0.16) 0%, rgba(25, 31, 44, 0.97) 58%, rgba(19, 23, 32, 0.98) 100%);
         border-color: rgba(245, 196, 67, 0.9);
         box-shadow:
           0 10px 26px rgba(245, 196, 67, 0.20),
           0 4px 12px rgba(0, 0, 0, 0.45),
-          inset 0 1px 0 rgba(255, 255, 255, 0.20);
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
       }
     </style>
   </head>
@@ -497,19 +529,34 @@
             id="recap-card"
             class="mode-story recap-card-depth bg-sbDark border-2 border-sbGold/75 rounded-[28px] overflow-hidden relative"
           >
-            <!-- Capa atmosférica radial superior sutil -->
+            <!-- Capa atmosférica radial superior sutil (dinámica por arquetipo) -->
             <div
-              class="pointer-events-none select-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_78%_55%_at_50%_0%,rgba(245,196,67,0.13),rgba(0,212,255,0.03)_55%,transparent_100%)] z-0"
+              id="card-archetype-glow"
+              class="pointer-events-none select-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_82%_58%_at_50%_0%,rgba(245,196,67,0.14),rgba(0,212,255,0.04)_55%,transparent_100%)] transition-all duration-700 z-0"
             ></div>
 
-            <!-- Splash de campeón principal de fondo durante el modo Stories -->
+            <!-- Splash art del campeón #1 desenfocado de fondo (en historias y tarjeta final) -->
             <div
               id="inline-story-bg-splash"
-              class="pointer-events-none select-none absolute inset-0 bg-cover bg-center opacity-20 scale-105 transition-all duration-700 z-0"
+              class="pointer-events-none select-none absolute inset-0 bg-cover bg-center opacity-25 scale-110 blur-[6px] saturate-125 transition-all duration-700 z-0"
             ></div>
+
+            <!-- Tinte atmosférico según el arquetipo del jugador -->
+            <div
+              id="card-archetype-tint"
+              class="pointer-events-none select-none absolute inset-0 transition-all duration-700 z-0"
+              style="background: radial-gradient(circle at 50% 18%, rgba(245, 196, 67, 0.14), transparent 68%);"
+            ></div>
+
+            <!-- Gradiente de legibilidad sobre el splash desenfocado -->
             <div
               id="inline-story-bg-gradient"
-              class="pointer-events-none select-none absolute inset-0 bg-gradient-to-b from-sbDark/80 via-sbDark/85 to-sbDark/95 z-0"
+              class="pointer-events-none select-none absolute inset-0 bg-gradient-to-b from-sbDark/75 via-sbDark/82 to-sbDark/95 transition-opacity duration-500 z-0"
+            ></div>
+
+            <!-- Textura de ruido sutil sobre toda la tarjeta -->
+            <div
+              class="pointer-events-none select-none absolute inset-0 sb-grain-overlay opacity-[0.045] z-0"
             ></div>
 
             <!-- Marca de agua global de fondo -->
@@ -608,7 +655,10 @@
                           tabindex="0"
                           class="archetype-badge-wrap relative inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-lg bg-hextech/12 border border-hextech/40 hover:border-hextech text-hextech text-[10.5px] sm:text-[11px] font-bold tracking-wide cursor-help transition focus:outline-none"
                         >
-                          <span id="card-archetype" class="truncate min-w-0">⚡ ESTRATEGA DE SOLOQ</span>
+                          <span id="card-archetype" class="inline-flex items-center gap-1.5 truncate min-w-0">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8z"/></svg>
+                            <span class="truncate">ESTRATEGA DE SOLOQ</span>
+                          </span>
                           <span class="w-3.5 h-3.5 rounded-full bg-hextech/20 text-[9px] font-extrabold inline-flex items-center justify-center shrink-0">?</span>
                           <div class="archetype-tooltip" role="tooltip">
                             <span id="card-archetype-tooltip-title" class="block text-[10px] font-extrabold uppercase tracking-wider text-hextech mb-0.5">
@@ -762,7 +812,7 @@
                   </div>
                 </div>
 
-                <!-- FASE 2: TARJETA RESUMEN COMPLETA (ESPEJO DEL CANVAS OFICIAL AL FINALIZAR) -->
+<!-- FASE 2: TARJETA RESUMEN COMPLETA (ESPEJO DEL CANVAS OFICIAL AL FINALIZAR) -->
                 <div id="card-body-grid" class="hidden space-y-3.5 relative z-10">
                   <!-- COLUMNA / BLOQUE IZQUIERDO: KPIs + TOP 3 CAMPEONES -->
                   <div class="space-y-3.5">
@@ -791,7 +841,11 @@
                           <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5 tabular-nums">
                             0h
                           </span>
-                          <span id="stat-streak" class="block text-[11px] font-semibold text-hextech truncate">🔥 0V · 💀 0D</span>
+                          <span id="stat-streak" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold text-hextech truncate max-w-full">
+                            <span class="inline-flex items-center gap-0.5 text-emeraldWin"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.1 1.1-4.1 2.6-5.5-.1 1.8.8 3 2.1 3.3C11.2 7.2 11.4 4.5 12 2z"/></svg>0V</span>
+                            <span class="text-slate-500">·</span>
+                            <span class="inline-flex items-center gap-0.5 text-crimsonLoss"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3.2 5.8V19h7.6v-3.2A7 7 0 0 0 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/><path d="M10 19v2m4-2v2"/></svg>0D</span>
+                          </span>
                         </div>
                       </div>
 
@@ -799,7 +853,10 @@
                       <div class="grid grid-cols-2 gap-2.5">
                         <div class="bg-surface/90 sb-tile-depth border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
                           <div class="min-w-0">
-                            <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold block">⭐ Mejor Partida</span>
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold inline-flex items-center gap-1">
+                              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+                              <span>Mejor Partida</span>
+                            </span>
                             <span id="stat-best-game" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block">
                               0/0/0
                             </span>
@@ -819,9 +876,10 @@
                           <div class="min-w-0">
                             <span
                               id="stat-timeslot-title"
-                              class="text-[9px] font-bold uppercase tracking-wider text-purple-300 truncate block"
+                              class="text-[9px] font-bold uppercase tracking-wider text-purple-300 truncate inline-flex items-center gap-1 max-w-full"
                             >
-                              🦉 VAMPIRO NOCTURNO
+                              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                              <span class="truncate">VAMPIRO NOCTURNO</span>
                             </span>
                             <span id="stat-night-wr" class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block whitespace-nowrap">
                               0P · 00-06H
@@ -840,8 +898,9 @@
                     <!-- TOP 3 CAMPEONES -->
                     <div id="stage-2-content">
                       <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                          👑 Campeones Más Jugados
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 inline-flex items-center gap-1.5">
+                          <svg class="w-3.5 h-3.5 text-sbGold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 17z"/><path d="M4 20h16"/></svg>
+                          <span>Campeones Más Jugados</span>
                         </span>
                         <span id="stat-kda-totals" class="text-[10px] font-semibold text-slate-400">
                           0K / 0D / 0A
@@ -854,8 +913,9 @@
                   <!-- COLUMNA / BLOQUE DERECHO: CRUCES, DÚO, NÉMESIS Y LOGRO -->
                   <div id="stage-3-content" class="space-y-2.5">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                        ⚔️ Cruces y Dúo (#SB6)
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-hextech shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15 14.5 3.5z"/><path d="M3.5 3.5 9.5 3.5 21 15 15 21 3.5 9.5 3.5 3.5z"/></svg>
+                        <span>Cruces y Dúo (#SB6)</span>
                       </span>
                       <span id="stat-sb6-record" class="text-[11px] font-bold text-sbGold">
                         H2H Global: 0V - 0D
@@ -865,8 +925,9 @@
                     <!-- Dúo -->
                     <div class="bg-surface/95 sb-tile-depth border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div class="min-w-0">
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-hextech">
-                          🤝 Mejor Compañero / Dúo
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-hextech inline-flex items-center gap-1">
+                          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/><path d="M18 7l2 2-2 2"/></svg>
+                          <span>Mejor Compañero / Dúo</span>
                         </span>
                         <span id="duo-partner-name" class="block font-display font-extrabold text-xl sm:text-2xl text-white truncate">
                           SIN DÚO
@@ -887,7 +948,10 @@
                     <div class="grid grid-cols-2 gap-2.5">
                       <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
                         <div class="min-w-0">
-                          <span class="block text-[9px] font-bold uppercase tracking-wider text-emeraldWin">🎯 Víctima Fav.</span>
+                          <span class="text-[9px] font-bold uppercase tracking-wider text-emeraldWin inline-flex items-center gap-1">
+                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                            <span>Víctima Fav.</span>
+                          </span>
                           <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
                             SIN CRUZAR
                           </span>
@@ -902,7 +966,10 @@
 
                       <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
                         <div class="min-w-0">
-                          <span class="block text-[9px] font-bold uppercase tracking-wider text-crimsonLoss">💀 Tu Némesis</span>
+                          <span class="text-[9px] font-bold uppercase tracking-wider text-crimsonLoss inline-flex items-center gap-1">
+                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3.2 5.8V19h7.6v-3.2A7 7 0 0 0 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/><path d="M10 19v2m4-2v2"/></svg>
+                            <span>Tu Némesis</span>
+                          </span>
                           <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
                             SIN CRUZAR
                           </span>
@@ -918,8 +985,10 @@
 
                     <!-- Highlight / Logro y Rachas -->
                     <div class="bg-surface/95 sb-tile-depth border border-sbGold/55 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-base shrink-0">🏆</span>
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 sb-medal-crest sb-medal-gold shrink-0" aria-hidden="true">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3m8-4h3a2 2 0 0 1 0 4h-3"/><path d="M12 13v4m-4 3h8"/></svg>
+                        </span>
                         <p id="card-highlight" class="text-xs font-semibold text-slate-100 leading-snug">
                           Participante oficial de SoloBoom VI (#SB6)
                         </p>
@@ -928,23 +997,23 @@
                         <span
                           id="card-win-streak-pill"
                           title="Racha máxima de victorias"
-                          class="px-2 py-0.5 rounded-md bg-emeraldWin/15 border border-emeraldWin/35 text-emeraldWin font-display font-extrabold text-xs"
+                          class="px-2 py-0.5 rounded-md bg-emeraldWin/15 border border-emeraldWin/35 text-emeraldWin font-display font-extrabold text-xs inline-flex items-center gap-1"
                         >
-                          🔥 0V
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.1 1.1-4.1 2.6-5.5-.1 1.8.8 3 2.1 3.3C11.2 7.2 11.4 4.5 12 2z"/></svg>
+                          <span>0V</span>
                         </span>
                         <span
                           id="card-loss-streak-pill"
                           title="Racha máxima de derrotas"
-                          class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 border border-crimsonLoss/35 text-crimsonLoss font-display font-extrabold text-xs"
+                          class="px-2 py-0.5 rounded-md bg-crimsonLoss/15 border border-crimsonLoss/35 text-crimsonLoss font-display font-extrabold text-xs inline-flex items-center gap-1"
                         >
-                          💀 0D
+                          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3.2 5.8V19h7.6v-3.2A7 7 0 0 0 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/><path d="M10 19v2m4-2v2"/></svg>
+                          <span>0D</span>
                         </span>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
 
             <!-- Footer de Sponsors dentro del marco exterior dorado (Igual al Canvas PNG) -->
             <div class="bg-sbDark/95 border-t border-sbGold/30 px-4 sm:px-6 py-3.5 relative z-10">
@@ -1335,37 +1404,21 @@
 
           <!-- Pestañas Internas del Modal Full Stats -->
           <div class="px-4 sm:px-6 pt-2.5 bg-surface/65 border-b border-slate-800 flex gap-2 overflow-x-auto no-scrollbar">
-            <button
-              type="button"
-              data-fstab="overview"
-              onclick="switchFullStatsTab('overview')"
-              class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-sbGold text-sbGold whitespace-nowrap transition"
-            >
-              📊 Resumen, Combate &amp; Economía
+            <button type="button" data-fstab="overview" onclick="switchFullStatsTab('overview')" class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-sbGold text-sbGold whitespace-nowrap transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10m6 10V4m6 16v-7m4 7V8"/></svg>
+              <span>Resumen, Combate &amp; Economía</span>
             </button>
-            <button
-              type="button"
-              data-fstab="champions"
-              onclick="switchFullStatsTab('champions')"
-              class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition"
-            >
-              👑 Pool de Campeones
+            <button type="button" data-fstab="champions" onclick="switchFullStatsTab('champions')" class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 17z"/><path d="M4 20h16"/></svg>
+              <span>Pool de Campeones</span>
             </button>
-            <button
-              type="button"
-              data-fstab="social"
-              onclick="switchFullStatsTab('social')"
-              class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition"
-            >
-              ⚔️ Cruces H2H &amp; Dúos
+            <button type="button" data-fstab="social" onclick="switchFullStatsTab('social')" class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15 14.5 3.5z"/><path d="M3.5 3.5 9.5 3.5 21 15 15 21 3.5 9.5 3.5 3.5z"/></svg>
+              <span>Cruces H2H &amp; Dúos</span>
             </button>
-            <button
-              type="button"
-              data-fstab="matches"
-              onclick="switchFullStatsTab('matches')"
-              class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition"
-            >
-              🕹️ Últimas Partidas
+            <button type="button" data-fstab="matches" onclick="switchFullStatsTab('matches')" class="fs-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="4"/><path d="M6 12h4M8 10v4m7-2h.01M18 11h.01"/></svg>
+              <span>Últimas Partidas</span>
             </button>
           </div>
 
@@ -1794,6 +1847,93 @@
           title: key || "Estratega de SoloQ",
           desc: "Título asignado automáticamente según el rendimiento, horario y volumen de partidas en #SB6."
         };
+      }
+
+      const ARCHETYPE_ATMOSPHERE = {
+        "GUARDIÁN DEL TORNEO": {
+          glow: "rgba(251, 191, 36, 0.18)",
+          accent: "rgba(245, 158, 11, 0.08)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(251, 191, 36, 0.20), rgba(180, 83, 9, 0.06) 55%, transparent 78%)",
+        },
+        "MAESTRO OTP": {
+          glow: "rgba(245, 196, 67, 0.18)",
+          accent: "rgba(217, 119, 6, 0.07)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(245, 196, 67, 0.22), rgba(245, 158, 11, 0.05) 55%, transparent 78%)",
+        },
+        "VAMPIRO NOCTURNO": {
+          glow: "rgba(168, 85, 247, 0.20)",
+          accent: "rgba(99, 102, 241, 0.09)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(168, 85, 247, 0.24), rgba(67, 56, 202, 0.10) 56%, transparent 80%)",
+        },
+        "IMPARABLE EN SOLOQ": {
+          glow: "rgba(16, 185, 129, 0.19)",
+          accent: "rgba(0, 212, 255, 0.07)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.07) 56%, transparent 80%)",
+        },
+        "GUERRERO INQUEBRANTABLE": {
+          glow: "rgba(244, 63, 94, 0.18)",
+          accent: "rgba(251, 146, 60, 0.07)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(244, 63, 94, 0.21), rgba(190, 18, 60, 0.08) 56%, transparent 80%)",
+        },
+        "OMNIPRESENTE DEL MAPA": {
+          glow: "rgba(0, 212, 255, 0.19)",
+          accent: "rgba(56, 189, 248, 0.07)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(0, 212, 255, 0.22), rgba(2, 132, 199, 0.08) 56%, transparent 80%)",
+        },
+        "DESEMPLEADO": {
+          glow: "rgba(236, 72, 153, 0.19)",
+          accent: "rgba(168, 85, 247, 0.08)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.09) 56%, transparent 80%)",
+        },
+        "VICIOSO OFICIAL": {
+          glow: "rgba(249, 115, 22, 0.18)",
+          accent: "rgba(245, 196, 67, 0.07)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(249, 115, 22, 0.21), rgba(234, 88, 12, 0.07) 56%, transparent 80%)",
+        },
+        "CARREADOR LETAL": {
+          glow: "rgba(244, 63, 94, 0.19)",
+          accent: "rgba(245, 196, 67, 0.08)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(244, 63, 94, 0.21), rgba(245, 196, 67, 0.08) 56%, transparent 80%)",
+        },
+        "MONTAÑA RUSA": {
+          glow: "rgba(139, 92, 246, 0.18)",
+          accent: "rgba(244, 63, 94, 0.08)",
+          tint: "radial-gradient(circle at 35% 18%, rgba(16, 185, 129, 0.16), rgba(244, 63, 94, 0.16) 55%, transparent 80%)",
+        },
+        "OCÉANO DE CAMPEONES": {
+          glow: "rgba(20, 184, 166, 0.19)",
+          accent: "rgba(0, 212, 255, 0.08)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(20, 184, 166, 0.22), rgba(14, 165, 233, 0.08) 56%, transparent 80%)",
+        },
+        "DÚO DINÁMICO": {
+          glow: "rgba(56, 189, 248, 0.19)",
+          accent: "rgba(129, 140, 248, 0.08)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.08) 56%, transparent 80%)",
+        },
+        "ESTRATEGA DE SOLOQ": {
+          glow: "rgba(0, 212, 255, 0.15)",
+          accent: "rgba(245, 196, 67, 0.05)",
+          tint: "radial-gradient(circle at 50% 16%, rgba(0, 212, 255, 0.17), rgba(245, 196, 67, 0.06) 56%, transparent 78%)",
+        },
+      };
+
+      function applyArchetypeAtmosphere(player) {
+        const card = document.getElementById("recap-card");
+        const glowEl = document.getElementById("card-archetype-glow");
+        const tintEl = document.getElementById("card-archetype-tint");
+        const key = (player?.archetype || "").trim().toUpperCase();
+        const theme = ARCHETYPE_ATMOSPHERE[key] || ARCHETYPE_ATMOSPHERE["ESTRATEGA DE SOLOQ"];
+
+        if (card) {
+          card.style.setProperty("--arch-glow", theme.glow);
+          card.style.setProperty("--arch-accent", theme.accent);
+        }
+        if (glowEl) {
+          glowEl.style.backgroundImage = `radial-gradient(ellipse 82% 58% at 50% 0%, ${theme.glow}, ${theme.accent} 55%, transparent 100%)`;
+        }
+        if (tintEl) {
+          tintEl.style.background = theme.tint;
+        }
       }
 
       function getDynamicTimeProfile(player) {
@@ -2326,6 +2466,8 @@
           }
         };
 
+        const tintBg = document.getElementById("card-archetype-tint");
+
         if (inlineWelcomePending && !inlineStoryFinished) {
           // Modo Bienvenida Sin Spoilers: oculta header con arquetipo/elo/partidas y splash de campeón
           if (welcomeStage) welcomeStage.classList.remove("hidden");
@@ -2333,6 +2475,7 @@
           if (eloBox) eloBox.classList.add("hidden");
           if (storyStage) storyStage.classList.add("hidden");
           if (splashBg) splashBg.classList.add("hidden");
+          if (tintBg) tintBg.classList.add("hidden");
           if (splashGrad) splashGrad.classList.add("hidden");
           if (bodyGrid) bodyGrid.classList.add("hidden");
           if (phaseDot) phaseDot.className = "w-2 h-2 rounded-full bg-sbGold shrink-0";
@@ -2350,8 +2493,16 @@
           if (identityHeader) identityHeader.classList.remove("hidden");
           if (eloBox) eloBox.classList.remove("hidden");
           if (storyStage) storyStage.classList.add("hidden");
-          if (splashBg) splashBg.classList.add("hidden");
-          if (splashGrad) splashGrad.classList.add("hidden");
+          if (splashBg) {
+            splashBg.classList.remove("hidden");
+            splashBg.style.opacity = "0.18";
+          }
+          if (tintBg) tintBg.classList.remove("hidden");
+          if (splashGrad) {
+            splashGrad.classList.remove("hidden");
+            splashGrad.className =
+              "pointer-events-none select-none absolute inset-0 bg-gradient-to-b from-sbDark/78 via-sbDark/86 to-sbDark/96 transition-opacity duration-500 z-0";
+          }
           if (bodyGrid) {
             bodyGrid.className =
               currentMode === "banner"
@@ -2374,8 +2525,16 @@
           if (identityHeader) identityHeader.classList.remove("hidden");
           if (eloBox) eloBox.classList.add("hidden");
           if (storyStage) storyStage.classList.remove("hidden");
-          if (splashBg) splashBg.classList.remove("hidden");
-          if (splashGrad) splashGrad.classList.remove("hidden");
+          if (splashBg) {
+            splashBg.classList.remove("hidden");
+            splashBg.style.opacity = "0.26";
+          }
+          if (tintBg) tintBg.classList.remove("hidden");
+          if (splashGrad) {
+            splashGrad.classList.remove("hidden");
+            splashGrad.className =
+              "pointer-events-none select-none absolute inset-0 bg-gradient-to-b from-sbDark/72 via-sbDark/80 to-sbDark/94 transition-opacity duration-500 z-0";
+          }
           if (bodyGrid) bodyGrid.classList.add("hidden");
           if (phaseDot) phaseDot.className = "w-2 h-2 rounded-full bg-sbGold animate-pulse shrink-0";
           if (phaseBadge) {
@@ -4074,7 +4233,7 @@
         cardSection.classList.remove("hidden");
         cardSection.classList.add("flex");
 
-        // Establecer splash del campeón principal para el fondo de las historias
+        // Establecer splash del campeón principal para el fondo de las historias y la tarjeta final
         const topChampId = player.top_champions?.[0]?.id;
         const splashEl = document.getElementById("inline-story-bg-splash");
         if (splashEl) {
@@ -4083,6 +4242,7 @@
             : `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg`;
           splashEl.style.backgroundImage = `url('${splashUrl}')`;
         }
+        applyArchetypeAtmosphere(player);
 
         const card = document.getElementById("recap-card");
         card.classList.remove("animate-card");
