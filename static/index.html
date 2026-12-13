@@ -220,6 +220,56 @@
         opacity: 1;
         transform: translateY(0);
       }
+
+      /* =========================================================
+         CAPAS DE ATMÓSFERA, PROFUNDIDAD Y DESTAQUES (#recap-card)
+         ========================================================= */
+      .recap-card-depth {
+        background-color: #0B0E14;
+        background-image:
+          radial-gradient(ellipse 92% 44% at 50% 0%, rgba(245, 196, 67, 0.11) 0%, rgba(0, 212, 255, 0.035) 52%, transparent 100%),
+          linear-gradient(180deg, rgba(25, 31, 44, 0.32) 0%, rgba(11, 14, 20, 0.96) 42%, #0B0E14 100%);
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.88),
+          0 8px 28px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 2px 24px rgba(245, 196, 67, 0.07);
+      }
+
+      .sb-inner-shell {
+        background-color: rgba(19, 23, 32, 0.92);
+        background-image:
+          radial-gradient(ellipse 85% 36% at 50% 0%, rgba(245, 196, 67, 0.065) 0%, transparent 72%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(19, 23, 32, 0) 24%);
+        box-shadow:
+          0 14px 36px rgba(0, 0, 0, 0.52),
+          inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      }
+
+      .sb-tile-depth {
+        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(11, 14, 20, 0.22) 100%);
+        box-shadow:
+          0 6px 18px rgba(0, 0, 0, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .elo-box-highlight {
+        background: linear-gradient(135deg, rgba(245, 196, 67, 0.18) 0%, rgba(25, 31, 44, 0.98) 52%, rgba(19, 23, 32, 0.98) 100%);
+        border-color: rgba(245, 196, 67, 0.9);
+        box-shadow:
+          0 10px 28px rgba(245, 196, 67, 0.20),
+          0 4px 14px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      .champ-card-first {
+        background: linear-gradient(180deg, rgba(245, 196, 67, 0.18) 0%, rgba(25, 31, 44, 0.97) 58%, rgba(19, 23, 32, 0.98) 100%);
+        border-color: rgba(245, 196, 67, 0.9);
+        box-shadow:
+          0 10px 26px rgba(245, 196, 67, 0.20),
+          0 4px 12px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      }
     </style>
   </head>
   <body class="min-h-screen flex flex-col antialiased selection:bg-sbGold selection:text-sbDark">
@@ -250,13 +300,13 @@
           </div>
         </button>
 
-        <!-- Navegación Principal -->
-        <nav class="flex items-center bg-surface/90 p-1 rounded-lg border border-slate-800">
+        <!-- Navegación Principal (Estilo secundario para no competir con Descargar PNG) -->
+        <nav aria-label="Vistas principales" class="inline-flex items-center h-9 bg-surface/90 p-1 rounded-lg border border-slate-800 gap-1">
           <button
             id="tab-view-player"
             type="button"
             onclick="setMainTab('player')"
-            class="px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow"
+            class="h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 bg-sbGold/20 text-sbGold border border-sbGold/60 shadow-sm"
           >
             <i class="fa-solid fa-user"></i>
             <span>Recap Jugador</span>
@@ -265,7 +315,7 @@
             id="tab-view-global"
             type="button"
             onclick="setMainTab('global')"
-            class="px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white"
+            class="h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
           >
             <i class="fa-solid fa-earth-americas"></i>
             <span>Torneo Global</span>
@@ -274,21 +324,26 @@
             id="tab-view-hours"
             type="button"
             onclick="setMainTab('hours')"
-            class="px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white"
+            class="h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
           >
             <i class="fa-solid fa-clock"></i>
             <span>Top Horas</span>
           </button>
         </nav>
 
-        <!-- Controles Derecha: Formato + Sonido + Descarga PNG -->
+        <!-- Controles Derecha: Selector Segmentado de Formato + Sonido + CTA Principal Descarga PNG -->
         <div class="flex items-center gap-2">
-          <div id="player-format-switch" class="hidden items-center bg-surface/90 p-1 rounded-lg border border-slate-800">
+          <div
+            id="player-format-switch"
+            role="group"
+            aria-label="Formato de tarjeta"
+            class="hidden items-center h-9 bg-surface/90 p-1 rounded-lg border border-slate-800 gap-1"
+          >
             <button
               id="btn-mode-story"
               type="button"
               onclick="setCardMode('story')"
-              class="px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow"
+              class="h-full px-2.5 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 bg-sbGold/20 text-sbGold border border-sbGold/60 shadow-sm"
             >
               <i class="fa-solid fa-mobile-screen"></i>
               <span>Story</span>
@@ -297,7 +352,7 @@
               id="btn-mode-banner"
               type="button"
               onclick="setCardMode('banner')"
-              class="px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white"
+              class="h-full px-2.5 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
             >
               <i class="fa-solid fa-desktop"></i>
               <span>Banner</span>
@@ -309,17 +364,19 @@
             type="button"
             onclick="toggleSoundMute()"
             title="Silenciar / Activar sonidos"
-            class="w-9 h-9 rounded-lg bg-surface border border-slate-800 hover:border-sbGold/50 text-sbGold flex items-center justify-center transition"
+            class="h-9 w-9 rounded-lg bg-surface/90 border border-slate-800 hover:border-sbGold/50 hover:bg-surface text-sbGold inline-flex items-center justify-center transition shrink-0"
           >
             <i id="icon-sound-toggle" class="fa-solid fa-volume-high"></i>
           </button>
+
+          <span class="hidden sm:block h-5 w-px bg-slate-800/90" aria-hidden="true"></span>
 
           <button
             id="btn-download"
             type="button"
             onclick="downloadActivePNG()"
             disabled
-            class="px-3.5 py-2 rounded-lg bg-sbGold hover:bg-amber-300 disabled:opacity-40 disabled:pointer-events-none text-sbDark font-display font-extrabold text-sm tracking-wide transition flex items-center gap-1.5 shadow-lg shadow-sbGold/15"
+            class="h-9 px-3.5 rounded-lg bg-sbGold hover:bg-amber-300 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-sbDark font-display font-extrabold text-sm tracking-wide transition inline-flex items-center gap-1.5 shadow-lg shadow-sbGold/15 shrink-0"
           >
             <i class="fa-solid fa-download"></i>
             <span>Descargar PNG</span>
@@ -391,22 +448,25 @@
         <!-- Sección de Tarjeta del Jugador -->
         <section id="player-card-section" class="hidden flex-col items-center w-full">
           <!-- Barra superior de estado sobre la tarjeta -->
-          <div id="reveal-progress-bar" class="mode-story mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2">
+          <div id="reveal-progress-bar" class="mode-story mb-3 flex flex-wrap items-center justify-between gap-2.5 px-1">
+            <!-- Indicador de estado no interactivo (tipográfico + punto de estado) -->
+            <div class="inline-flex items-center gap-2 select-none pointer-events-none" aria-live="polite">
+              <span id="card-phase-dot" class="w-2 h-2 rounded-full bg-sbGold shrink-0"></span>
               <span
                 id="card-phase-badge"
-                class="text-[11px] font-bold text-sbGold px-2.5 py-0.5 rounded bg-sbGold/15 border border-sbGold/40"
+                class="text-[11px] font-mono font-bold uppercase tracking-wider text-sbGold"
               >
                 HISTORIA 1 / 5
               </span>
             </div>
 
-            <div class="flex items-center gap-2">
+            <!-- Grupo de acciones alineado a la derecha -->
+            <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
               <button
                 id="btn-full-stats"
                 type="button"
                 onclick="openFullStatsModal()"
-                class="text-[11px] font-bold text-hextech hover:text-cyan-300 px-2.5 py-1 rounded bg-hextech/15 border border-hextech/45 transition flex items-center gap-1.5 shadow-sm"
+                class="h-8 px-3 rounded-lg text-xs font-bold text-hextech hover:text-cyan-200 bg-hextech/12 hover:bg-hextech/20 border border-hextech/45 hover:border-hextech/80 transition inline-flex items-center gap-1.5 shadow-sm"
               >
                 <i class="fa-solid fa-chart-column"></i>
                 <span>Estadísticas Full</span>
@@ -415,7 +475,7 @@
                 id="btn-skip-to-final"
                 type="button"
                 onclick="finishInlineStories()"
-                class="text-[11px] font-bold text-sbGold hover:text-amber-300 px-2.5 py-1 rounded bg-sbGold/15 border border-sbGold/45 transition flex items-center gap-1.5"
+                class="h-8 px-3 rounded-lg text-xs font-bold text-sbGold hover:text-amber-200 bg-sbGold/12 hover:bg-sbGold/20 border border-sbGold/45 hover:border-sbGold/80 transition inline-flex items-center gap-1.5"
               >
                 <i class="fa-solid fa-forward-fast"></i>
                 <span>Ver Tarjeta Final</span>
@@ -424,7 +484,7 @@
                 id="btn-replay-stories"
                 type="button"
                 onclick="restartInlineStories()"
-                class="hidden text-[11px] font-semibold text-slate-300 hover:text-white px-2.5 py-1 rounded bg-surface border border-slate-700 hover:border-sbGold/50 transition flex items-center gap-1.5"
+                class="hidden h-8 px-3 rounded-lg text-xs font-bold text-slate-200 hover:text-white bg-surface/90 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 transition items-center gap-1.5"
               >
                 <i class="fa-solid fa-rotate-left"></i>
                 <span>Ver Historias</span>
@@ -435,8 +495,13 @@
           <!-- TARJETA PRINCIPAL DE RECAP (Arranca con las Historias adentro y termina en la Tarjeta Canvas) -->
           <article
             id="recap-card"
-            class="mode-story bg-sbDark border-2 border-sbGold/75 rounded-[28px] shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden relative"
+            class="mode-story recap-card-depth bg-sbDark border-2 border-sbGold/75 rounded-[28px] overflow-hidden relative"
           >
+            <!-- Capa atmosférica radial superior sutil -->
+            <div
+              class="pointer-events-none select-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_78%_55%_at_50%_0%,rgba(245,196,67,0.13),rgba(0,212,255,0.03)_55%,transparent_100%)] z-0"
+            ></div>
+
             <!-- Splash de campeón principal de fondo durante el modo Stories -->
             <div
               id="inline-story-bg-splash"
@@ -458,31 +523,31 @@
             </div>
 
             <!-- HERO HEADER (Igual al PNG exportado: RECAP JUGADORES + SOLOBOOM VI) -->
-            <div id="card-hero-header" class="pt-5 pb-3.5 px-4 text-center relative z-10">
+            <div id="card-hero-header" class="pt-4 pb-3 px-4 text-center relative z-10">
               <div class="inline-flex items-center justify-center gap-2 mb-1">
-                <span class="w-1.5 h-3.5 rounded-xs bg-sbGold inline-block"></span>
+                <span class="w-1.5 h-3.5 rounded-xs bg-sbGold inline-block shadow-[0_0_8px_rgba(245,196,67,0.65)]"></span>
                 <span class="font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase text-white">
                   RECAP <span class="text-sbGold">JUGADORES</span>
                 </span>
               </div>
               <div class="flex items-center justify-center gap-2.5 sm:gap-3">
-                <span class="font-display font-extrabold text-3xl sm:text-[44px] tracking-wide text-white leading-none">
+                <span class="font-display font-extrabold text-3xl sm:text-[44px] tracking-wide text-white leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
                   SOLOBOOM
                 </span>
                 <img
                   src="./logo-soloboom.png"
                   alt="SoloBoom"
                   onerror="this.style.display='none'"
-                  class="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0"
+                  class="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0 drop-shadow-[0_4px_14px_rgba(245,196,67,0.28)]"
                 />
-                <span class="font-display font-extrabold text-3xl sm:text-[44px] tracking-wide text-sbGold leading-none">
+                <span class="font-display font-extrabold text-3xl sm:text-[44px] tracking-wide text-sbGold leading-none drop-shadow-[0_2px_12px_rgba(245,196,67,0.3)]">
                   VI
                 </span>
               </div>
             </div>
 
             <!-- CONTENEDOR INTERIOR CON BORDE DORADO (Igual al rectángulo interno del Canvas) -->
-            <div class="mx-3 sm:mx-5 mb-3.5 bg-sbCard/90 border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10 shadow-inner">
+            <div class="mx-3 sm:mx-5 mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
               <!-- Marca de agua interior -->
               <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
                 <img
@@ -494,7 +559,7 @@
               </div>
 
               <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
-              <div id="card-identity-header" class="p-4 sm:p-5 bg-gradient-to-b from-surface/75 to-sbCard/75 border-b border-sbGold/30 relative z-20">
+              <div id="card-identity-header" class="p-3.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 border-b border-sbGold/30 relative z-20">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span
                     id="card-division-badge"
@@ -558,22 +623,28 @@
                     </div>
                   </div>
 
-                  <!-- Caja de Elo alineada al estilo Canvas -->
-                  <div id="card-elo-box" class="shrink-0 bg-surface border border-sbGold/60 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-md max-w-full">
-                    <img
-                      id="card-elo-icon"
-                      src=""
-                      alt="Elo"
-                      crossorigin="anonymous"
-                      onerror="this.style.display='none'"
-                      class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
-                    />
-                    <div class="text-right min-w-0">
-                      <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sbGold">Cierre SoloQ</span>
-                      <span id="card-elo" class="block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap">
+                  <!-- Caja de Elo destacada en la vista final -->
+                  <div id="card-elo-box" class="shrink-0 elo-box-highlight border rounded-2xl px-3.5 py-2.5 flex items-center gap-3 max-w-full relative overflow-hidden">
+                    <div class="relative shrink-0">
+                      <div class="pointer-events-none absolute -inset-1.5 rounded-full bg-sbGold/20 blur-md"></div>
+                      <img
+                        id="card-elo-icon"
+                        src=""
+                        alt="Elo"
+                        crossorigin="anonymous"
+                        onerror="this.style.display='none'"
+                        class="relative w-12 h-12 sm:w-[54px] sm:h-[54px] object-contain shrink-0 drop-shadow-[0_4px_12px_rgba(245,196,67,0.35)]"
+                      />
+                    </div>
+                    <div class="text-right min-w-0 relative z-10">
+                      <span class="inline-flex items-center justify-end gap-1 text-[10px] font-extrabold uppercase tracking-wider text-sbGold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sbGold inline-block"></span>
+                        <span>Cierre SoloQ</span>
+                      </span>
+                      <span id="card-elo" class="block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
                         MASTER
                       </span>
-                      <span id="card-lp-delta" class="block text-[11px] font-semibold text-emeraldWin whitespace-nowrap">
+                      <span id="card-lp-delta" class="block text-[11px] font-bold text-emeraldWin whitespace-nowrap">
                         0 partidas en #SB6
                       </span>
                     </div>
@@ -585,9 +656,9 @@
               </div>
 
               <!-- CUERPO DE LA TARJETA (BIENVENIDA SIN SPOILERS -> 5 STORIES -> TARJETA CANVAS) -->
-              <div class="p-4 sm:p-5 relative z-10 hextech-stage-perspective">
+              <div class="p-3.5 sm:p-4.5 relative z-10 hextech-stage-perspective">
                 <!-- FASE 0: PANTALLA DE BIENVENIDA SIN SPOILERS -->
-                <div id="inline-welcome-stage" class="hidden relative flex flex-col items-center justify-center text-center min-h-[430px] sm:min-h-[460px] py-6 px-3 select-none">
+                <div id="inline-welcome-stage" class="hidden relative flex flex-col items-center justify-center text-center min-h-[380px] sm:min-h-[410px] py-5 px-3 select-none">
                   <div class="anim-stagger-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sbGold/15 border border-sbGold/45 text-[10.5px] font-display font-extrabold tracking-[0.18em] text-sbGold uppercase mb-5">
                     <span>SOLOBOOM VI</span> · <span class="text-white">#SB6</span>
                   </div>
@@ -639,9 +710,9 @@
                 </div>
 
                 <!-- FASE 1: HISTORIAS INTERACTIVAS DENTRO DE LA MISMA TARJETA -->
-                <div id="inline-story-stage" class="relative flex flex-col justify-between min-h-[390px] sm:min-h-[420px] select-none">
+                <div id="inline-story-stage" class="relative flex flex-col justify-between min-h-[330px] sm:min-h-[364px] select-none">
                   <!-- 5 Barras de progreso + botón Pausa/Play -->
-                  <div class="flex items-center gap-2 mb-3.5 relative z-20">
+                  <div class="flex items-center gap-2 mb-2.5 relative z-20">
                     <div class="flex-1 grid grid-cols-5 gap-1.5" id="inline-story-bars">
                       <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div class="inline-story-fill h-full bg-sbGold w-0 transition-all duration-75"></div></div>
                       <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div class="inline-story-fill h-full bg-sbGold w-0 transition-all duration-75"></div></div>
@@ -654,26 +725,26 @@
                       type="button"
                       onclick="toggleInlineStoryAutoplay()"
                       title="Pausar / Reanudar (Espacio)"
-                      class="w-7 h-7 rounded-full bg-surface/90 border border-slate-700 hover:border-sbGold/60 flex items-center justify-center text-[11px] text-white transition shrink-0"
+                      class="w-6 h-6 rounded-full bg-surface/90 border border-slate-700 hover:border-sbGold/60 flex items-center justify-center text-[10px] text-white transition shrink-0"
                     >
                       <i class="fa-solid fa-pause"></i>
                     </button>
                   </div>
 
                   <!-- Zonas táctiles / clic izquierda y derecha dentro de la historia -->
-                  <div onclick="prevInlineStorySlide()" class="absolute inset-y-10 left-0 w-1/6 z-10 cursor-pointer" title="Anterior"></div>
-                  <div onclick="nextInlineStorySlide()" class="absolute inset-y-10 right-0 w-1/6 z-10 cursor-pointer" title="Siguiente"></div>
+                  <div onclick="prevInlineStorySlide()" class="absolute inset-y-8 left-0 w-1/6 z-10 cursor-pointer" title="Anterior"></div>
+                  <div onclick="nextInlineStorySlide()" class="absolute inset-y-8 right-0 w-1/6 z-10 cursor-pointer" title="Siguiente"></div>
 
                   <!-- Contenido de la Slide actual -->
-                  <div id="inline-story-content" class="relative z-20 flex-1 flex flex-col justify-center py-1"></div>
+                  <div id="inline-story-content" class="relative z-20 flex-1 flex flex-col justify-center py-0.5"></div>
 
                   <!-- Controles inferiores de la historia -->
-                  <div class="relative z-20 pt-3.5 mt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                  <div class="relative z-20 pt-2.5 mt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
                     <button
                       id="inline-story-prev-btn"
                       type="button"
                       onclick="prevInlineStorySlide()"
-                      class="px-3.5 py-2 rounded-xl bg-surface hover:bg-slate-800 border border-slate-700 disabled:opacity-35 disabled:pointer-events-none text-xs font-bold text-slate-200 transition"
+                      class="px-3 py-1.5 rounded-xl bg-surface hover:bg-slate-800 border border-slate-700 disabled:opacity-35 disabled:pointer-events-none text-xs font-bold text-slate-200 transition"
                     >
                       ← Anterior
                     </button>
@@ -684,7 +755,7 @@
                       id="inline-story-next-btn"
                       type="button"
                       onclick="nextInlineStorySlide()"
-                      class="px-4 py-2 rounded-xl bg-sbGold hover:bg-amber-300 text-sbDark font-display font-extrabold text-xs sm:text-sm tracking-wide transition shadow-md"
+                      class="px-3.5 py-1.5 rounded-xl bg-sbGold hover:bg-amber-300 text-sbDark font-display font-extrabold text-xs sm:text-sm tracking-wide transition shadow-md"
                     >
                       Siguiente →
                     </button>
@@ -699,25 +770,25 @@
                     <div id="stage-1-content" class="space-y-2.5">
                       <!-- 3 KPIs principales -->
                       <div class="grid grid-cols-3 gap-2.5">
-                        <div class="bg-surface/95 border border-sbGold/40 rounded-xl p-2.5 text-center">
+                        <div class="bg-surface/95 sb-tile-depth border border-sbGold/40 rounded-xl p-2.5 text-center">
                           <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Partidas</span>
-                          <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5">
+                          <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5 tabular-nums">
                             0
                           </span>
                           <span id="stat-wl" class="block text-[11px] font-semibold text-slate-300">0V - 0D</span>
                         </div>
 
-                        <div class="bg-surface/95 border border-emeraldWin/40 rounded-xl p-2.5 text-center">
+                        <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/40 rounded-xl p-2.5 text-center">
                           <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Winrate</span>
-                          <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5">
+                          <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5 tabular-nums">
                             0%
                           </span>
                           <span id="stat-kda" class="block text-[11px] font-semibold text-slate-300">0.00 KDA</span>
                         </div>
 
-                        <div class="bg-surface/95 border border-hextech/40 rounded-xl p-2.5 text-center">
+                        <div class="bg-surface/95 sb-tile-depth border border-hextech/40 rounded-xl p-2.5 text-center">
                           <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Vicio Total</span>
-                          <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5">
+                          <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5 tabular-nums">
                             0h
                           </span>
                           <span id="stat-streak" class="block text-[11px] font-semibold text-hextech truncate">🔥 0V · 💀 0D</span>
@@ -726,7 +797,7 @@
 
                       <!-- 2 Micro-tarjetas: Mejor Partida + Franja Horaria Dinámica -->
                       <div class="grid grid-cols-2 gap-2.5">
-                        <div class="bg-surface/90 border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                        <div class="bg-surface/90 sb-tile-depth border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
                           <div class="min-w-0">
                             <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold block">⭐ Mejor Partida</span>
                             <span id="stat-best-game" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight block">
@@ -743,7 +814,7 @@
 
                         <div
                           id="card-timeslot-box"
-                          class="bg-surface/90 border border-purple-400/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5"
+                          class="bg-surface/90 sb-tile-depth border border-purple-400/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5"
                         >
                           <div class="min-w-0">
                             <span
@@ -792,7 +863,7 @@
                     </div>
 
                     <!-- Dúo -->
-                    <div class="bg-surface/95 border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="bg-surface/95 sb-tile-depth border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div class="min-w-0">
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-hextech">
                           🤝 Mejor Compañero / Dúo
@@ -814,7 +885,7 @@
 
                     <!-- Víctima y Némesis -->
                     <div class="grid grid-cols-2 gap-2.5">
-                      <div class="bg-surface/95 border border-emeraldWin/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                      <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
                         <div class="min-w-0">
                           <span class="block text-[9px] font-bold uppercase tracking-wider text-emeraldWin">🎯 Víctima Fav.</span>
                           <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
@@ -829,7 +900,7 @@
                         </span>
                       </div>
 
-                      <div class="bg-surface/95 border border-crimsonLoss/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                      <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
                         <div class="min-w-0">
                           <span class="block text-[9px] font-bold uppercase tracking-wider text-crimsonLoss">💀 Tu Némesis</span>
                           <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
@@ -846,7 +917,7 @@
                     </div>
 
                     <!-- Highlight / Logro y Rachas -->
-                    <div class="bg-surface/95 border border-sbGold/55 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="bg-surface/95 sb-tile-depth border border-sbGold/55 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="text-base shrink-0">🏆</span>
                         <p id="card-highlight" class="text-xs font-semibold text-slate-100 leading-snug">
@@ -951,7 +1022,7 @@
                 <div class="flex items-center gap-2.5">
                   <span id="sb6-status-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldWin animate-pulse shrink-0"></span>
                   <span id="sb6-day-badge" class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide leading-none">
-                    DÍA 12 DE 21
+                    DÍA 1 DE 21
                   </span>
                   <span id="sb6-phase-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emeraldWin/15 text-emeraldWin border border-emeraldWin/35">
                     EN CURSO
@@ -991,31 +1062,31 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               <div class="bg-surface border border-sbGold/40 rounded-xl p-3.5 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Partidas Totales</span>
-                <span id="g-stat-matches" class="font-display font-extrabold text-3xl text-sbGold block my-1">0</span>
+                <span id="g-stat-matches" class="font-display font-extrabold text-3xl text-sbGold block my-1 tabular-nums">0</span>
                 <span id="g-stat-participations" class="text-[11px] text-slate-400 block">Partidas SoloQ</span>
               </div>
 
               <div class="bg-surface border border-emeraldWin/40 rounded-xl p-3.5 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">WR Global SB6</span>
-                <span id="g-stat-wr" class="font-display font-extrabold text-3xl text-emeraldWin block my-1">0%</span>
+                <span id="g-stat-wr" class="font-display font-extrabold text-3xl text-emeraldWin block my-1 tabular-nums">0%</span>
                 <span class="text-[11px] text-slate-400 block">Promedio participantes</span>
               </div>
 
               <div class="bg-surface border border-white/35 rounded-xl p-3.5 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Vicio Acumulado</span>
-                <span id="g-stat-hours" class="font-display font-extrabold text-3xl text-white block my-1">0h</span>
+                <span id="g-stat-hours" class="font-display font-extrabold text-3xl text-white block my-1 tabular-nums">0h</span>
                 <span class="text-[11px] text-slate-400 block">Horas de SoloQ</span>
               </div>
 
               <div class="bg-surface border border-hextech/40 rounded-xl p-3.5 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Cruces H2H</span>
-                <span id="g-stat-h2h" class="font-display font-extrabold text-3xl text-hextech block my-1">0</span>
+                <span id="g-stat-h2h" class="font-display font-extrabold text-3xl text-hextech block my-1 tabular-nums">0</span>
                 <span class="text-[11px] text-slate-400 block">Duelos entre streamers</span>
               </div>
 
               <div class="col-span-2 sm:col-span-1 bg-surface border border-crimsonLoss/35 rounded-xl p-3.5 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-crimsonLoss block">Rivales Derrotados</span>
-                <span id="g-stat-defeated" class="font-display font-extrabold text-3xl text-white block my-1">0</span>
+                <span id="g-stat-defeated" class="font-display font-extrabold text-3xl text-white block my-1 tabular-nums">0</span>
                 <span class="text-[11px] text-slate-400 block">Players únicos vencidos</span>
               </div>
             </div>
@@ -1317,8 +1388,23 @@
       // Inicio: 30/11/2026 17:00:00 ART | Cierre: 20/12/2026 18:00:00 ART
       const TORNEO_START_MS = Date.parse("2026-11-30T17:00:00-03:00");
       const TORNEO_END_MS = Date.parse("2026-12-20T18:00:00-03:00");
+      const TORNEO_START_DAY_MIDNIGHT_MS = Date.parse("2026-11-30T00:00:00-03:00");
+      const TORNEO_END_DAY_MIDNIGHT_MS = Date.parse("2026-12-20T00:00:00-03:00");
       const INICIO_TORNEO_TS = Math.floor(TORNEO_START_MS / 1000);
-      const DURACION_TORNEO_DIAS = 20;
+      // 21 días calendario oficiales (del 30/11 al 20/12 inclusive) y 20.04 días exactos (481h)
+      const TORNEO_TOTAL_DIAS_CALENDARIO =
+        Math.floor((TORNEO_END_DAY_MIDNIGHT_MS - TORNEO_START_DAY_MIDNIGHT_MS) / 86400000) + 1;
+      const DURACION_TORNEO_DIAS = (TORNEO_END_MS - TORNEO_START_MS) / 86400000;
+
+      function getChampFallbackDataUri(name) {
+        const initial =
+          String(name || "?")
+            .trim()
+            .charAt(0)
+            .toUpperCase()
+            .replace(/[^A-Z0-9?]/g, "") || "?";
+        return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23131720'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5C443' font-family='Rajdhani,sans-serif' font-weight='800' font-size='28'>${initial}</text></svg>`;
+      }
 
       const REGION_MAP = {
         LA1: "LAN",
@@ -1416,6 +1502,117 @@
       // Estado de pestañas del Modal Estadísticas Full
       let currentFullStatsTab = "overview";
       let currentFullStatsRaw = null;
+
+      // =========================================================================
+      // MICRO-INTERACCIÓN: CONTEO NUMÉRICO SUAVE (COUNT-UP) SIN AFECTAR EXPORTACIÓN
+      // =========================================================================
+      const COUNT_UP_RAFS = new WeakMap();
+
+      function animateCountUp(el, targetValue, options = {}) {
+        if (!el) return;
+        const {
+          duration = 720,
+          decimals = 0,
+          prefix = "",
+          suffix = "",
+          useLocale = false,
+          finalText = null,
+        } = options;
+
+        const numTarget = Number(targetValue);
+        const formatNum = (val) => {
+          const fixed = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+          if (!useLocale) return fixed;
+          const parts = fixed.split(".");
+          parts[0] = Number(parts[0]).toLocaleString("es-AR");
+          return parts.join(",");
+        };
+
+        const exactFinal =
+          finalText !== null ? String(finalText) : `${prefix}${formatNum(numTarget)}${suffix}`;
+
+        const prevRaf = COUNT_UP_RAFS.get(el);
+        if (prevRaf) {
+          cancelAnimationFrame(prevRaf);
+          COUNT_UP_RAFS.delete(el);
+        }
+
+        const prefersReduced =
+          typeof window !== "undefined" &&
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (prefersReduced || !Number.isFinite(numTarget) || numTarget === 0 || duration <= 0) {
+          el.textContent = exactFinal;
+          return;
+        }
+
+        const startTime = performance.now();
+        el.textContent = `${prefix}${formatNum(0)}${suffix}`;
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, Math.max(0, elapsed / duration));
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = numTarget * eased;
+
+          if (progress < 1) {
+            el.textContent = `${prefix}${formatNum(current)}${suffix}`;
+            const rafId = requestAnimationFrame(step);
+            COUNT_UP_RAFS.set(el, rafId);
+          } else {
+            el.textContent = exactFinal;
+            COUNT_UP_RAFS.delete(el);
+          }
+        };
+
+        const rafId = requestAnimationFrame(step);
+        COUNT_UP_RAFS.set(el, rafId);
+      }
+
+      function runContainerCountUps(rootEl) {
+        if (!rootEl) return;
+        const targets = rootEl.querySelectorAll("[data-countup]");
+        targets.forEach((el) => {
+          const rawTarget = Number(el.getAttribute("data-countup"));
+          const decimals = Number(el.getAttribute("data-decimals") || 0);
+          const prefix = el.getAttribute("data-prefix") || "";
+          const suffix = el.getAttribute("data-suffix") || "";
+          const useLocale = el.getAttribute("data-locale") === "true";
+          const finalText = el.hasAttribute("data-final") ? el.getAttribute("data-final") : null;
+          const duration = Number(el.getAttribute("data-duration") || 680);
+
+          animateCountUp(el, rawTarget, {
+            duration,
+            decimals,
+            prefix,
+            suffix,
+            useLocale,
+            finalText,
+          });
+        });
+      }
+
+      function triggerFinalCardCountUps(player) {
+        if (!player) return;
+        animateCountUp(document.getElementById("stat-games"), player.games, {
+          duration: 740,
+          decimals: 0,
+          finalText: String(player.games),
+        });
+        animateCountUp(document.getElementById("stat-wr"), player.wrNum, {
+          duration: 780,
+          decimals: 1,
+          suffix: "%",
+          finalText: `${player.wr}%`,
+        });
+        animateCountUp(document.getElementById("stat-hours"), player.hours, {
+          duration: 740,
+          decimals: 0,
+          suffix: "h",
+          finalText: `${player.hours}h`,
+        });
+      }
 
       function showToast(msg) {
         const el = document.getElementById("sb-toast");
@@ -1676,9 +1873,10 @@
       }
 
       function getElapsedTournamentDays() {
-        const nowSec = Math.floor(Date.now() / 1000);
-        if (nowSec <= INICIO_TORNEO_TS) return 1;
-        const days = (nowSec - INICIO_TORNEO_TS) / 86400;
+        const nowMs = Date.now();
+        if (nowMs <= TORNEO_START_MS) return 1;
+        const effectiveEndMs = Math.min(nowMs, TORNEO_END_MS);
+        const days = (effectiveEndMs - TORNEO_START_MS) / 86400000;
         return Math.max(1, Math.min(DURACION_TORNEO_DIAS, days));
       }
 
@@ -2092,6 +2290,7 @@
         }
 
         applyInlineStoryStateUI();
+        triggerFinalCardCountUps(currentPlayer);
 
         const bodyGrid = document.getElementById("card-body-grid");
         if (bodyGrid) {
@@ -2109,11 +2308,23 @@
         const bodyGrid = document.getElementById("card-body-grid");
         const splashBg = document.getElementById("inline-story-bg-splash");
         const splashGrad = document.getElementById("inline-story-bg-gradient");
+        const phaseDot = document.getElementById("card-phase-dot");
         const phaseBadge = document.getElementById("card-phase-badge");
         const btnFullStats = document.getElementById("btn-full-stats");
         const btnSkip = document.getElementById("btn-skip-to-final");
         const btnReplay = document.getElementById("btn-replay-stories");
         const formatSwitch = document.getElementById("player-format-switch");
+
+        const setActionVisible = (el, visible) => {
+          if (!el) return;
+          if (visible) {
+            el.classList.remove("hidden");
+            el.classList.add("inline-flex");
+          } else {
+            el.classList.add("hidden");
+            el.classList.remove("inline-flex");
+          }
+        };
 
         if (inlineWelcomePending && !inlineStoryFinished) {
           // Modo Bienvenida Sin Spoilers: oculta header con arquetipo/elo/partidas y splash de campeón
@@ -2124,18 +2335,16 @@
           if (splashBg) splashBg.classList.add("hidden");
           if (splashGrad) splashGrad.classList.add("hidden");
           if (bodyGrid) bodyGrid.classList.add("hidden");
+          if (phaseDot) phaseDot.className = "w-2 h-2 rounded-full bg-sbGold shrink-0";
           if (phaseBadge) {
             phaseBadge.textContent = "PRESENTACIÓN · #SB6";
             phaseBadge.className =
-              "text-[11px] font-bold text-sbGold px-2.5 py-0.5 rounded bg-sbGold/15 border border-sbGold/40";
+              "text-[11px] font-mono font-bold uppercase tracking-wider text-sbGold";
           }
-          if (btnFullStats) btnFullStats.classList.add("hidden");
-          if (btnSkip) btnSkip.classList.remove("hidden");
-          if (btnReplay) btnReplay.classList.add("hidden");
-          if (formatSwitch) {
-            formatSwitch.classList.add("hidden");
-            formatSwitch.classList.remove("sm:flex");
-          }
+          setActionVisible(btnFullStats, false);
+          setActionVisible(btnSkip, true);
+          setActionVisible(btnReplay, false);
+          setActionVisible(formatSwitch, false);
         } else if (inlineStoryFinished) {
           if (welcomeStage) welcomeStage.classList.add("hidden");
           if (identityHeader) identityHeader.classList.remove("hidden");
@@ -2149,18 +2358,16 @@
                 ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10"
                 : "space-y-3.5 relative z-10";
           }
+          if (phaseDot) phaseDot.className = "w-2 h-2 rounded-full bg-emeraldWin shrink-0";
           if (phaseBadge) {
             phaseBadge.textContent = "TARJETA OFICIAL · LISTA PARA PNG";
             phaseBadge.className =
-              "text-[11px] font-bold text-emeraldWin px-2.5 py-0.5 rounded bg-emeraldWin/15 border border-emeraldWin/40";
+              "text-[11px] font-mono font-bold uppercase tracking-wider text-emeraldWin";
           }
-          if (btnFullStats) btnFullStats.classList.remove("hidden");
-          if (btnSkip) btnSkip.classList.add("hidden");
-          if (btnReplay) btnReplay.classList.remove("hidden");
-          if (formatSwitch && currentMainTab === "player") {
-            formatSwitch.classList.remove("hidden");
-            formatSwitch.classList.add("sm:flex");
-          }
+          setActionVisible(btnFullStats, true);
+          setActionVisible(btnSkip, false);
+          setActionVisible(btnReplay, true);
+          setActionVisible(formatSwitch, currentMainTab === "player");
         } else {
           // Modo Historias (Slides 1..5): muestra identidad (sin Elo) y oculta Estadísticas Full para evitar spoilers
           if (welcomeStage) welcomeStage.classList.add("hidden");
@@ -2170,18 +2377,16 @@
           if (splashBg) splashBg.classList.remove("hidden");
           if (splashGrad) splashGrad.classList.remove("hidden");
           if (bodyGrid) bodyGrid.classList.add("hidden");
+          if (phaseDot) phaseDot.className = "w-2 h-2 rounded-full bg-sbGold animate-pulse shrink-0";
           if (phaseBadge) {
             phaseBadge.textContent = `HISTORIA ${inlineStoryIndex + 1} / ${INLINE_STORY_SLIDES}`;
             phaseBadge.className =
-              "text-[11px] font-bold text-sbGold px-2.5 py-0.5 rounded bg-sbGold/15 border border-sbGold/40";
+              "text-[11px] font-mono font-bold uppercase tracking-wider text-sbGold";
           }
-          if (btnFullStats) btnFullStats.classList.add("hidden");
-          if (btnSkip) btnSkip.classList.remove("hidden");
-          if (btnReplay) btnReplay.classList.add("hidden");
-          if (formatSwitch) {
-            formatSwitch.classList.add("hidden");
-            formatSwitch.classList.remove("sm:flex");
-          }
+          setActionVisible(btnFullStats, false);
+          setActionVisible(btnSkip, true);
+          setActionVisible(btnReplay, false);
+          setActionVisible(formatSwitch, false);
         }
         updateDownloadButtonState();
       }
@@ -2215,103 +2420,176 @@
 
         updateInlineStoryProgressBars();
 
-        const getChampImg = (id) =>
+        const getChampImg = (id, nameFallback = "?") =>
           id && id !== "—"
             ? `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${id}.png`
-            : `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/profileicon/29.png`;
+            : getChampFallbackDataUri(nameFallback);
 
-        // SLIDE 0: IDENTIDAD & ARQUETIPO
+        // SLIDE 0: IDENTIDAD & ARQUETIPO (Compacta y con profundidad)
         if (inlineStoryIndex === 0) {
+          const elapsedDays = getElapsedTournamentDays();
+          const avgGamesDay = p.games > 0 ? (p.games / elapsedDays).toFixed(1) : "0.0";
+          const avgHoursDay = p.hours > 0 ? (p.hours / elapsedDays).toFixed(1) : "0.0";
+
           container.innerHTML = `
-            <div class="text-center space-y-3.5 my-auto">
-              <div class="anim-stagger-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sbGold/15 border border-sbGold/45 text-[10px] font-display font-extrabold tracking-[0.18em] text-sbGold uppercase">
+            <div class="text-center space-y-2.5 my-auto">
+              <div class="anim-stagger-1 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sbGold/15 border border-sbGold/45 text-[10px] font-display font-extrabold tracking-[0.18em] text-sbGold uppercase">
                 <span>CAPÍTULO 1</span> · <span class="text-white">TU IDENTIDAD #SB6</span>
               </div>
 
-              <div class="anim-stagger-2 bg-surface/95 border-2 border-sbGold/60 rounded-2xl p-4 sm:p-5 shadow-xl">
-                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-hextech mb-1">⚡ ARQUETIPO OFICIAL</div>
+              <div class="anim-stagger-2 bg-surface/95 sb-tile-depth border-2 border-sbGold/65 rounded-2xl p-3.5 sm:p-4 relative overflow-hidden">
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[radial-gradient(ellipse_75%_80%_at_50%_0%,rgba(245,196,67,0.14),transparent_75%)]"></div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-hextech mb-0.5">⚡ ARQUETIPO OFICIAL</div>
                 <div class="font-display font-extrabold text-2xl sm:text-3xl text-sbGold tracking-wide leading-tight">
                   ${arch.title}
                 </div>
-                <div class="mt-2 inline-block px-3 py-1 rounded-lg bg-hextech/15 border border-hextech/40 font-mono text-xs font-extrabold text-hextech">
+                <div class="mt-1.5 inline-block px-2.5 py-0.5 rounded-lg bg-hextech/15 border border-hextech/40 font-mono text-[11px] font-extrabold text-hextech">
                   ${arch.stat}
                 </div>
-                <p class="text-xs text-slate-300 mt-3 leading-relaxed max-w-md mx-auto">${arch.desc}</p>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed max-w-md mx-auto">${arch.desc}</p>
               </div>
 
-              <div class="anim-stagger-3 grid grid-cols-3 gap-2.5 text-center">
-                <div class="bg-surface/95 rounded-xl p-3 border border-sbGold/35">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Partidas</div>
-                  <div class="font-display font-extrabold text-2xl text-sbGold">${p.games}</div>
+              <div class="anim-stagger-3 grid grid-cols-3 gap-2 text-center">
+                <div class="bg-surface/95 sb-tile-depth rounded-xl p-2.5 border border-sbGold/35">
+                  <div class="text-[9.5px] font-bold uppercase text-slate-400">Partidas</div>
+                  <div class="font-display font-extrabold text-2xl text-sbGold leading-tight tabular-nums" data-countup="${p.games}" data-final="${p.games}">${p.games}</div>
+                  <div class="text-[10px] font-mono text-slate-400">${avgGamesDay}/día</div>
                 </div>
-                <div class="bg-surface/95 rounded-xl p-3 border border-hextech/35">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Vicio Total</div>
-                  <div class="font-display font-extrabold text-2xl text-white">${p.hours}h</div>
+                <div class="bg-surface/95 sb-tile-depth rounded-xl p-2.5 border border-hextech/35">
+                  <div class="text-[9.5px] font-bold uppercase text-slate-400">Vicio Total</div>
+                  <div class="font-display font-extrabold text-2xl text-white leading-tight tabular-nums" data-countup="${p.hours}" data-suffix="h" data-final="${p.hours}h">${p.hours}h</div>
+                  <div class="text-[10px] font-mono text-slate-400">${avgHoursDay}h/día</div>
                 </div>
-                <div class="bg-surface/95 rounded-xl p-3 border border-emeraldWin/35">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Pool Champs</div>
-                  <div class="font-display font-extrabold text-2xl text-hextech">${p.uniqueChamps}</div>
+                <div class="bg-surface/95 sb-tile-depth rounded-xl p-2.5 border border-emeraldWin/35">
+                  <div class="text-[9.5px] font-bold uppercase text-slate-400">Pool Champs</div>
+                  <div class="font-display font-extrabold text-2xl text-hextech leading-tight tabular-nums" data-countup="${p.uniqueChamps}" data-final="${p.uniqueChamps}">${p.uniqueChamps}</div>
+                  <div class="text-[10px] font-mono text-slate-400">únicos</div>
                 </div>
               </div>
             </div>
           `;
         }
 
-        // SLIDE 1: RENDIMIENTO, WINRATE & RACHAS
+        // SLIDE 1: RENDIMIENTO, WINRATE, RACHAS Y FORMA RECIENTE EXPRESIVA
         else if (inlineStoryIndex === 1) {
-          const recentHtml = (p.recentForm || [])
-            .map(
-              (res) => `
-              <span class="w-6 h-6 rounded-lg flex items-center justify-center font-mono text-[11px] font-extrabold ${
-                res === "W"
-                  ? "bg-emeraldWin/20 text-emeraldWin border border-emeraldWin/50"
-                  : "bg-crimsonLoss/20 text-crimsonLoss border border-crimsonLoss/50"
-              }">
-                ${res}
-              </span>
-            `
-            )
+          const totalDecided = Math.max(1, Number(p.wins || 0) + Number(p.losses || 0));
+          const winBarPct = Math.min(96, Math.max(4, Math.round((Number(p.wins || 0) / totalDecided) * 100)));
+
+          const maxWinSt = Number(p.maxStreak || 0);
+          const maxLossSt = Number(p.maxLossStreak || 0);
+          const streakScaleMax = Math.max(maxWinSt, maxLossSt, 1);
+          const winStreakPct = maxWinSt > 0 ? Math.max(14, Math.round((maxWinSt / streakScaleMax) * 100)) : 0;
+          const lossStreakPct = maxLossSt > 0 ? Math.max(14, Math.round((maxLossSt / streakScaleMax) * 100)) : 0;
+
+          const curStreak = Number(p.currentStreak || 0);
+          const curStreakBadge =
+            curStreak > 0
+              ? `<span class="px-2 py-0.5 rounded-full bg-emeraldWin/15 border border-emeraldWin/45 text-[10px] font-mono font-extrabold text-emeraldWin">⚡ Racha activa: +${curStreak}V</span>`
+              : curStreak < 0
+              ? `<span class="px-2 py-0.5 rounded-full bg-crimsonLoss/15 border border-crimsonLoss/45 text-[10px] font-mono font-extrabold text-crimsonLoss">❄️ Racha activa: ${Math.abs(curStreak)}D</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-slate-800/90 border border-slate-700 text-[10px] font-mono font-bold text-slate-400">⚖️ Sin racha activa</span>`;
+
+          const formArr = Array.isArray(p.recentForm) ? p.recentForm : [];
+          const recentWins = formArr.filter((r) => r === "W").length;
+          const recentLosses = formArr.length - recentWins;
+          const recentWinPct = formArr.length > 0 ? Math.round((recentWins / formArr.length) * 100) : 0;
+
+          let momentumTag = { label: "⚖️ PAREJA", cls: "bg-slate-800 text-slate-300 border-slate-700" };
+          if (Number(p.recentWr) >= 65) {
+            momentumTag = { label: "🔥 EN LLAMAS", cls: "bg-emeraldWin/20 text-emeraldWin border-emeraldWin/50" };
+          } else if (Number(p.recentWr) >= 50) {
+            momentumTag = { label: "⚡ POSITIVA", cls: "bg-hextech/15 text-hextech border-hextech/45" };
+          } else if (Number(p.recentWr) < 40) {
+            momentumTag = { label: "⚠️ CUESTA ARRIBA", cls: "bg-crimsonLoss/20 text-crimsonLoss border-crimsonLoss/50" };
+          }
+
+          const recentNodesHtml = formArr
+            .map((res, idx) => {
+              const isWin = res === "W";
+              const isLatest = idx === formArr.length - 1;
+              return `
+                <div class="relative z-10 flex flex-col items-center gap-0.5">
+                  <span
+                    title="Partida ${idx + 1} de ${formArr.length}: ${isWin ? "Victoria" : "Derrota"}"
+                    class="w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-lg flex items-center justify-center font-mono text-[10.5px] font-extrabold transition ${
+                      isWin
+                        ? "bg-emeraldWin/22 text-emeraldWin border border-emeraldWin/65 shadow-[0_0_10px_rgba(16,185,129,0.22)]"
+                        : "bg-crimsonLoss/22 text-crimsonLoss border border-crimsonLoss/65 shadow-[0_0_10px_rgba(244,63,94,0.2)]"
+                    } ${isLatest ? "ring-2 ring-sbGold/85 scale-105" : ""}"
+                  >
+                    ${isWin ? "V" : "D"}
+                  </span>
+                  ${
+                    isLatest
+                      ? `<span class="text-[7.5px] font-extrabold uppercase tracking-wider text-sbGold leading-none">ÚLT</span>`
+                      : `<span class="text-[7.5px] font-mono text-slate-600 leading-none">${idx + 1}</span>`
+                  }
+                </div>
+              `;
+            })
             .join("");
 
           container.innerHTML = `
-            <div class="space-y-3 my-auto">
+            <div class="space-y-2.5 my-auto">
               <div class="anim-stagger-1 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-hextech">CAPÍTULO 2 · RENDIMIENTO EN SOLOQ</span>
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5">EL PULSO DEL TORNEO</h3>
+                <h3 class="font-display font-extrabold text-2xl sm:text-[28px] text-white leading-tight">EL PULSO DEL TORNEO</h3>
               </div>
 
-              <div class="anim-stagger-2 bg-surface/95 border border-sbGold/50 rounded-2xl p-4 text-center">
+              <!-- Bloque principal WR & KDA con barra visual V/D -->
+              <div class="anim-stagger-2 bg-surface/95 sb-tile-depth border border-sbGold/50 rounded-2xl p-3 text-center">
                 <div class="flex items-center justify-around">
                   <div>
-                    <div class="text-[10px] font-bold uppercase text-slate-400">Winrate</div>
-                    <div class="font-display font-extrabold text-4xl ${Number(p.wr) >= 50 ? "text-emeraldWin" : "text-crimsonLoss"}">${p.wr}%</div>
-                    <div class="text-xs font-semibold text-slate-300">${p.wins}V - ${p.losses}D</div>
+                    <div class="text-[9.5px] font-bold uppercase text-slate-400">Winrate</div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl leading-none my-0.5 tabular-nums ${Number(p.wr) >= 50 ? "text-emeraldWin" : "text-crimsonLoss"}" data-countup="${p.wrNum}" data-decimals="1" data-suffix="%" data-final="${p.wr}%">${p.wr}%</div>
+                    <div class="text-[11px] font-semibold text-slate-300">${p.wins}V - ${p.losses}D</div>
                   </div>
-                  <div class="h-12 w-[1px] bg-slate-800"></div>
+                  <div class="h-11 w-[1px] bg-slate-800"></div>
                   <div>
-                    <div class="text-[10px] font-bold uppercase text-slate-400">KDA Promedio</div>
-                    <div class="font-display font-extrabold text-4xl text-sbGold">${p.kda}</div>
-                    <div class="text-xs font-semibold text-slate-300">${p.avgKda?.label || `${p.totalKills}/${p.totalDeaths}/${p.totalAssists}`}</div>
+                    <div class="text-[9.5px] font-bold uppercase text-slate-400">KDA Promedio</div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-sbGold leading-none my-0.5 tabular-nums" data-countup="${p.kdaNum}" data-decimals="2" data-final="${p.kda}">${p.kda}</div>
+                    <div class="text-[11px] font-semibold text-slate-300">${p.avgKda?.label || `${p.totalKills}/${p.totalDeaths}/${p.totalAssists}`}</div>
                   </div>
                 </div>
-                <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-between text-xs">
-                  <span class="text-slate-400">Kill Participation: <strong class="text-hextech">${p.kp}%</strong></span>
-                  <span class="text-slate-400">Remakes: <strong class="text-white">${p.remakes || 0}</strong></span>
+
+                <!-- Barra visual proporción Victorias vs Derrotas -->
+                <div class="mt-2.5">
+                  <div class="w-full h-1.5 rounded-full bg-crimsonLoss/45 overflow-hidden flex">
+                    <div class="h-full bg-emeraldWin transition-all duration-500" style="width: ${winBarPct}%"></div>
+                  </div>
+                  <div class="mt-1.5 flex items-center justify-between text-[11px]">
+                    <span class="text-slate-400">KP: <strong class="text-hextech">${p.kp}%</strong></span>
+                    ${curStreakBadge}
+                    <span class="text-slate-400">Remakes: <strong class="text-white">${p.remakes || 0}</strong></span>
+                  </div>
                 </div>
               </div>
 
-              <div class="anim-stagger-3 grid grid-cols-2 gap-2.5">
-                <div class="bg-surface/95 border border-emeraldWin/40 rounded-xl p-2.5 text-center">
-                  <div class="text-[10px] font-bold uppercase text-emeraldWin">🔥 Mejor Racha</div>
-                  <div class="font-display font-extrabold text-2xl text-white mt-0.5">${p.maxStreak} Victorias</div>
+              <!-- Rachas comparativas con barras de intensidad -->
+              <div class="anim-stagger-3 grid grid-cols-2 gap-2">
+                <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/45 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase text-emeraldWin">
+                    <span>🔥 Mejor Racha</span>
+                    <span class="font-mono text-xs font-extrabold text-white tabular-nums" data-countup="${maxWinSt}" data-suffix="V" data-final="${maxWinSt}V">${maxWinSt}V</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-sbDark overflow-hidden mt-1.5 border border-slate-800/80">
+                    <div class="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emeraldWin" style="width: ${winStreakPct}%"></div>
+                  </div>
                 </div>
-                <div class="bg-surface/95 border border-crimsonLoss/40 rounded-xl p-2.5 text-center">
-                  <div class="text-[10px] font-bold uppercase text-crimsonLoss">💀 Peor Racha</div>
-                  <div class="font-display font-extrabold text-2xl text-white mt-0.5">${p.maxLossStreak} Derrotas</div>
+
+                <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/45 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase text-crimsonLoss">
+                    <span>💀 Peor Racha</span>
+                    <span class="font-mono text-xs font-extrabold text-white tabular-nums" data-countup="${maxLossSt}" data-suffix="D" data-final="${maxLossSt}D">${maxLossSt}D</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-sbDark overflow-hidden mt-1.5 border border-slate-800/80">
+                    <div class="h-full rounded-full bg-gradient-to-r from-rose-700 to-crimsonLoss" style="width: ${lossStreakPct}%"></div>
+                  </div>
                 </div>
               </div>
 
-              <div class="anim-stagger-4 bg-surface/95 border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+              <!-- Hitos rápidos de partida -->
+              <div class="anim-stagger-4 bg-surface/95 sb-tile-depth border border-slate-800 rounded-xl px-3 py-2 space-y-1 text-[11px]">
                 <div class="flex justify-between items-center">
                   <span class="text-slate-400">⭐ Mejor Partida:</span>
                   <span class="font-mono font-bold text-sbGold">${p.bestGame?.kda || "0/0/0"} (${p.bestGame?.champ || "—"})</span>
@@ -2334,11 +2612,26 @@
                 }
               </div>
 
+              <!-- Forma Reciente (recentForm) cronológica -->
               ${
-                recentHtml
-                  ? `<div class="anim-stagger-5 text-center">
-                      <div class="text-[10px] font-bold uppercase text-slate-400 mb-1.5">Últimas ${p.recentForm.length} Partidas (${p.recentWr}% WR)</div>
-                      <div class="flex justify-center gap-1 flex-wrap">${recentHtml}</div>
+                formArr.length > 0
+                  ? `<div class="anim-stagger-5 bg-surface/95 sb-tile-depth border border-slate-800/90 rounded-xl p-2.5">
+                      <div class="flex items-center justify-between gap-1.5 mb-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">📈 Forma Reciente</span>
+                          <span class="px-1.5 py-0.5 rounded border text-[9px] font-extrabold ${momentumTag.cls}">${momentumTag.label}</span>
+                        </div>
+                        <span class="font-mono text-[11px] font-extrabold text-white">${recentWins}V-${recentLosses}D <span class="text-sbGold">(${p.recentWr}%)</span></span>
+                      </div>
+
+                      <div class="relative flex items-center justify-between gap-1 px-1">
+                        <div class="pointer-events-none absolute left-3 right-3 top-3 h-[2px] bg-slate-800 z-0"></div>
+                        ${recentNodesHtml}
+                      </div>
+
+                      <div class="mt-2 w-full h-1 rounded-full bg-crimsonLoss/40 overflow-hidden flex">
+                        <div class="h-full bg-emeraldWin" style="width: ${recentWinPct}%"></div>
+                      </div>
                     </div>`
                   : ""
               }
@@ -2351,62 +2644,67 @@
           const role = w.mainRole || { role: "FILL", pct: 0, wr: 0, kda: 0 };
           const champs = (p.top_champions || []).slice(0, 4);
           const secretWeapon = p.bestWinrateChamp;
+          const totalGames = Math.max(1, Number(p.games || 0));
 
           container.innerHTML = `
-            <div class="space-y-3 my-auto">
+            <div class="space-y-2.5 my-auto">
               <div class="anim-stagger-1 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-sbGold">CAPÍTULO 3 · ARSENAL &amp; LÍNEA</span>
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5">TUS CAMPEONES INSIGNIA</h3>
+                <h3 class="font-display font-extrabold text-2xl sm:text-[28px] text-white leading-tight">TUS CAMPEONES INSIGNIA</h3>
               </div>
 
               ${
                 role && role.pct > 0
-                  ? `<div class="anim-stagger-2 bg-surface/95 border border-hextech/45 rounded-2xl p-3 flex items-center justify-between">
+                  ? `<div class="anim-stagger-2 bg-surface/95 sb-tile-depth border border-hextech/45 rounded-xl px-3 py-2 flex items-center justify-between">
                       <div>
-                        <div class="text-[10px] font-bold uppercase text-hextech">🧭 Rol / Pick Principal</div>
-                        <div class="font-display font-extrabold text-xl text-white">${role.role} <span class="text-xs font-sans font-normal text-slate-400">(${role.pct}% de tus partidas)</span></div>
+                        <div class="text-[9.5px] font-bold uppercase text-hextech">🧭 Rol / Pick Principal</div>
+                        <div class="font-display font-extrabold text-lg text-white leading-tight">${role.role} <span class="text-[11px] font-sans font-normal text-slate-400">(${role.pct}% de tus partidas)</span></div>
                       </div>
                       <div class="text-right font-mono">
-                        <div class="text-sm font-extrabold ${Number(role.wr) >= 50 ? "text-emeraldWin" : "text-crimsonLoss"}">${role.wr}% WR</div>
-                        <div class="text-[11px] text-slate-400">${role.kda} KDA</div>
+                        <div class="text-xs font-extrabold tabular-nums ${Number(role.wr) >= 50 ? "text-emeraldWin" : "text-crimsonLoss"}" data-countup="${Number(role.wr || 0)}" data-decimals="${String(role.wr).includes(".") ? 1 : 0}" data-suffix="% WR" data-final="${role.wr}% WR">${role.wr}% WR</div>
+                        <div class="text-[10.5px] text-slate-400 tabular-nums" data-countup="${Number(role.kda || 0)}" data-decimals="2" data-suffix=" KDA" data-final="${role.kda} KDA">${role.kda} KDA</div>
                       </div>
                     </div>`
                   : ""
               }
 
-              <div class="anim-stagger-3 space-y-2">
+              <div class="anim-stagger-3 space-y-1.5">
                 ${
                   champs.length > 0
                     ? champs
-                        .map(
-                          (c, i) => `
-                        <div class="bg-surface/95 border ${i === 0 ? "border-sbGold/70" : "border-slate-800"} rounded-xl p-2.5 flex items-center gap-3">
-                          <img src="${getChampImg(c.id)}" alt="${c.name}" class="w-10 h-10 rounded-full border-2 ${i === 0 ? "border-sbGold" : "border-slate-700"} object-cover" />
-                          <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between">
-                              <span class="font-display font-extrabold text-base text-white truncate">${i === 0 ? "👑 " : ""}${c.name}</span>
-                              <span class="font-mono text-xs font-extrabold ${Number(c.wr) >= 50 ? "text-emeraldWin" : "text-crimsonLoss"}">${c.wr}% WR</span>
+                        .map((c, i) => {
+                          const pickPct = Math.min(100, Math.max(6, Math.round((Number(c.games || 0) / totalGames) * 100)));
+                          return `
+                            <div class="bg-surface/95 sb-tile-depth border ${i === 0 ? "border-sbGold/75" : "border-slate-800"} rounded-xl p-2 flex items-center gap-2.5">
+                              <img src="${getChampImg(c.id, c.name)}" alt="${c.name}" crossorigin="anonymous" onerror="this.onerror=null;this.src=getChampFallbackDataUri('${(c.name || "?").replace(/'/g, "")}')" class="w-9 h-9 rounded-full border-2 ${i === 0 ? "border-sbGold" : "border-slate-700"} object-cover shrink-0" />
+                              <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between">
+                                  <span class="font-display font-extrabold text-sm sm:text-base text-white truncate">${i === 0 ? "👑 " : ""}${c.name}</span>
+                                  <span class="font-mono text-xs font-extrabold tabular-nums ${Number(c.wr) >= 50 ? "text-emeraldWin" : "text-crimsonLoss"}" data-countup="${Number(c.wr || 0)}" data-decimals="${String(c.wr).includes(".") ? 1 : 0}" data-suffix="% WR" data-final="${c.wr}% WR">${c.wr}% WR</span>
+                                </div>
+                                <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-400">
+                                  <span>${c.games}P (${pickPct}% pick)${c.wins !== undefined ? ` · ${c.wins}V` : ""}</span>
+                                  <span class="text-sbGold">${c.kda !== undefined ? `${c.kda} KDA` : `#${i + 1}`}</span>
+                                </div>
+                                <div class="w-full h-1 rounded-full bg-sbDark overflow-hidden mt-1">
+                                  <div class="h-full rounded-full ${i === 0 ? "bg-sbGold" : "bg-hextech/80"}" style="width: ${pickPct}%"></div>
+                                </div>
+                              </div>
                             </div>
-                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mt-0.5">
-                              <span>${c.games} partidas${c.wins !== undefined ? ` (${c.wins}V)` : ""}</span>
-                              <span class="text-sbGold">${c.kda !== undefined ? `${c.kda} KDA` : `#${i + 1}`}</span>
-                            </div>
-                          </div>
-                        </div>
-                      `
-                        )
+                          `;
+                        })
                         .join("")
-                    : `<div class="text-center text-xs text-slate-400 py-6">Sin datos de campeones aún</div>`
+                    : `<div class="text-center text-xs text-slate-400 py-5">Sin datos de campeones aún</div>`
                 }
               </div>
 
               ${
                 secretWeapon
-                  ? `<div class="anim-stagger-4 bg-surface/95 border border-emeraldWin/45 rounded-xl p-2.5 flex items-center gap-3">
-                      <img src="${getChampImg(secretWeapon.id)}" alt="${secretWeapon.name}" class="w-9 h-9 rounded-full border border-emeraldWin object-cover" />
-                      <div class="text-xs">
-                        <div class="text-[10px] font-bold text-emeraldWin uppercase">🎯 Arma Secreta (Mejor Winrate 5+P)</div>
-                        <div class="text-white font-bold">${secretWeapon.name}: <span class="text-emeraldWin font-mono">${secretWeapon.wr}% WR</span> en ${secretWeapon.games} partidas</div>
+                  ? `<div class="anim-stagger-4 bg-surface/95 sb-tile-depth border border-emeraldWin/45 rounded-xl p-2 flex items-center gap-2.5">
+                      <img src="${getChampImg(secretWeapon.id, secretWeapon.name)}" alt="${secretWeapon.name}" crossorigin="anonymous" onerror="this.onerror=null;this.src=getChampFallbackDataUri('${(secretWeapon.name || "?").replace(/'/g, "")}')" class="w-8 h-8 rounded-full border border-emeraldWin object-cover shrink-0" />
+                      <div class="text-xs min-w-0">
+                        <div class="text-[9.5px] font-bold text-emeraldWin uppercase">🎯 Arma Secreta (Mejor Winrate 5+P)</div>
+                        <div class="text-white font-bold truncate">${secretWeapon.name}: <span class="text-emeraldWin font-mono">${secretWeapon.wr}% WR</span> en ${secretWeapon.games} partidas</div>
                       </div>
                     </div>`
                   : ""
@@ -2415,52 +2713,96 @@
           `;
         }
 
-        // SLIDE 3: RIVALES, VÍCTIMAS & DÚOS
+        // SLIDE 3: RIVALES, VÍCTIMAS & DÚOS (Con contexto claro si duo.games < 3)
         else if (inlineStoryIndex === 3) {
           const hasSbRivals = p.victim?.name !== "SIN CRUZAR" || p.nemesis?.name !== "SIN CRUZAR";
-          const hasSbDuo = p.duo?.name !== "SIN DÚO";
+          const hasSbDuo = p.duo?.name && p.duo.name !== "SIN DÚO";
+          const duoGames = Number(p.duo?.games || 0);
+          const isLowSampleDuo = hasSbDuo && duoGames > 0 && duoGames < 3;
+
+          const duoHeaderLabel = !hasSbDuo
+            ? "🤝 COMPAÑERO / DÚO (#SB6)"
+            : duoGames === 1
+            ? "🤝 CRUCE ALIADO PUNTUAL (#SB6)"
+            : duoGames === 2
+            ? "🤝 DÚO OCASIONAL (#SB6)"
+            : "🤝 MEJOR COMPAÑERO / DÚO (#SB6)";
+
+          const duoContextNote = !hasSbDuo
+            ? ""
+            : duoGames === 1
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400/12 border border-amber-400/35 text-[10px] font-semibold text-amber-200 mt-1">Cruce puntual · 1 sola partida juntos</span>`
+            : duoGames === 2
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400/12 border border-amber-400/35 text-[10px] font-semibold text-amber-200 mt-1">Pocas partidas · Muestra chica (2P)</span>`
+            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-hextech/12 border border-hextech/35 text-[10px] font-semibold text-hextech mt-1">Dúo consolidado · ${duoGames} partidas juntos</span>`;
+
+          const duoPillText =
+            duoGames === 1
+              ? `${p.duo.score} · 1P puntual`
+              : duoGames === 2
+              ? `${p.duo.score} · 2P`
+              : `${p.duo.score} (${duoGames}P)`;
+
+          const duoScoreMatch = String(p.duo?.score || "0-0").match(/(\d+)\s*-\s*(\d+)/);
+          const duoW = duoScoreMatch ? Number(duoScoreMatch[1]) : 0;
+          const duoL = duoScoreMatch ? Number(duoScoreMatch[2]) : 0;
+          const duoTotal = duoW + duoL;
+          const duoWinBar = duoTotal > 0 ? Math.round((duoW / duoTotal) * 100) : 0;
+
           const fbAlly = w.soloqFallback?.frequentAlly;
           const fbRival = w.soloqFallback?.frequentRival;
 
           container.innerHTML = `
-            <div class="space-y-3.5 my-auto">
+            <div class="space-y-2.5 my-auto">
               <div class="anim-stagger-1 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-hextech">CAPÍTULO 4 · CRUCES EN LA GRIETA</span>
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5">RIVALES &amp; ALIADOS</h3>
-                <div class="mt-1 inline-block px-3 py-0.5 rounded-full bg-surface border border-sbGold/40 font-mono text-xs text-sbGold font-bold">
+                <h3 class="font-display font-extrabold text-2xl sm:text-[28px] text-white leading-tight">RIVALES &amp; ALIADOS</h3>
+                <div class="mt-1 inline-block px-3 py-0.5 rounded-full bg-surface sb-tile-depth border border-sbGold/40 font-mono text-xs text-sbGold font-bold">
                   Balance H2H vs #SB6: ${p.sb6_h2h}
                 </div>
               </div>
 
               <div class="anim-stagger-2 grid grid-cols-2 gap-2.5">
-                <div class="bg-surface/95 border border-emeraldWin/40 rounded-2xl p-3.5">
+                <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/40 rounded-2xl p-3">
                   <div class="text-[10px] font-bold text-emeraldWin uppercase">🎯 Víctima Favorita</div>
-                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1 truncate">${p.victim?.name || "SIN CRUZAR"}</div>
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 truncate">${p.victim?.name || "SIN CRUZAR"}</div>
                   <div class="text-xs font-mono font-bold text-emeraldWin mt-0.5">${p.victim?.score || "0-0"}</div>
                 </div>
 
-                <div class="bg-surface/95 border border-crimsonLoss/40 rounded-2xl p-3.5">
+                <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/40 rounded-2xl p-3">
                   <div class="text-[10px] font-bold text-crimsonLoss uppercase">💀 Tu Némesis</div>
-                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1 truncate">${p.nemesis?.name || "SIN CRUZAR"}</div>
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 truncate">${p.nemesis?.name || "SIN CRUZAR"}</div>
                   <div class="text-xs font-mono font-bold text-crimsonLoss mt-0.5">${p.nemesis?.score || "0-0"}</div>
                 </div>
               </div>
 
-              <div class="anim-stagger-3 bg-surface/95 border border-hextech/45 rounded-2xl p-4">
-                <div class="text-[10px] font-bold text-hextech uppercase">🤝 Mejor Compañero / Dúo (#SB6)</div>
+              <div class="anim-stagger-3 bg-surface/95 sb-tile-depth border ${isLowSampleDuo ? "border-slate-700" : "border-hextech/45"} rounded-2xl p-3.5">
+                <div class="text-[10px] font-bold ${isLowSampleDuo ? "text-slate-300" : "text-hextech"} uppercase">${duoHeaderLabel}</div>
                 ${
                   hasSbDuo
-                    ? `<div class="flex items-center justify-between mt-1">
-                        <span class="font-display font-extrabold text-2xl text-white">${p.duo.name}</span>
-                        <span class="font-mono text-sm font-extrabold text-hextech bg-hextech/15 px-2.5 py-1 rounded-lg">${p.duo.score} (${p.duo.games}P)</span>
-                      </div>`
+                    ? `<div class="flex items-center justify-between gap-2 mt-1">
+                        <div class="min-w-0">
+                          <span class="block font-display font-extrabold text-2xl text-white truncate leading-none">${p.duo.name}</span>
+                          ${duoContextNote}
+                        </div>
+                        <span class="font-mono text-xs sm:text-sm font-extrabold ${isLowSampleDuo ? "text-slate-200 bg-slate-800 border border-slate-700" : "text-hextech bg-hextech/15 border border-hextech/35"} px-2.5 py-1 rounded-lg shrink-0">
+                          ${duoPillText}
+                        </span>
+                      </div>
+                      ${
+                        duoTotal > 0
+                          ? `<div class="mt-2.5 w-full h-1.5 rounded-full bg-crimsonLoss/40 overflow-hidden flex">
+                              <div class="h-full bg-hextech" style="width: ${duoWinBar}%"></div>
+                            </div>`
+                          : ""
+                      }`
                     : `<p class="text-xs text-slate-400 mt-1">Todavía no compartiste equipo con otro participante de #SB6.</p>`
                 }
               </div>
 
               ${
                 (!hasSbRivals || !hasSbDuo) && (fbAlly || fbRival)
-                  ? `<div class="anim-stagger-4 bg-surface/90 border border-slate-700 rounded-2xl p-3.5 space-y-2">
+                  ? `<div class="anim-stagger-4 bg-surface/90 sb-tile-depth border border-slate-700 rounded-2xl p-3 space-y-1.5">
                       <div class="text-[10px] font-bold text-sbGold uppercase tracking-wider">🌐 Radar de SoloQ (Compañeros y Rivales frecuentes)</div>
                       ${
                         fbAlly
@@ -2492,21 +2834,21 @@
           const mk = hl.multikills || { double: 0, triple: 0, quadra: 0, penta: 0 };
 
           container.innerHTML = `
-            <div class="space-y-3.5 my-auto">
+            <div class="space-y-2.5 my-auto">
               <div class="anim-stagger-1 text-center">
                 <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-sbGold">CAPÍTULO 5 · LOGROS &amp; MECÁNICAS</span>
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5">MEDALLAS DESBLOQUEADAS</h3>
+                <h3 class="font-display font-extrabold text-2xl sm:text-[28px] text-white leading-tight">MEDALLAS DESBLOQUEADAS</h3>
               </div>
 
-              <div class="anim-stagger-2 grid grid-cols-2 gap-2.5">
+              <div class="anim-stagger-2 grid grid-cols-2 gap-2">
                 ${badges
                   .map(
                     (b) => `
-                  <div class="bg-surface/95 border border-sbGold/45 rounded-2xl p-3 flex items-center gap-2.5">
-                    <span class="text-2xl shrink-0">${b.icon}</span>
+                  <div class="bg-surface/95 sb-tile-depth border border-sbGold/45 rounded-xl p-2.5 flex items-center gap-2">
+                    <span class="text-xl shrink-0">${b.icon}</span>
                     <div class="min-w-0">
-                      <div class="font-display font-extrabold text-sm text-sbGold truncate">${b.title}</div>
-                      <div class="text-[11px] text-slate-300 truncate">${b.detail}</div>
+                      <div class="font-display font-extrabold text-sm text-sbGold truncate leading-tight">${b.title}</div>
+                      <div class="text-[10.5px] text-slate-300 truncate">${b.detail}</div>
                     </div>
                   </div>
                 `
@@ -2514,45 +2856,47 @@
                   .join("")}
               </div>
 
-              <div class="anim-stagger-3 bg-surface/95 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <div class="anim-stagger-3 bg-surface/95 sb-tile-depth border border-slate-800 rounded-2xl p-3 space-y-2.5">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-hextech">⚡ Estadísticas de Impacto en la Grieta</div>
-                <div class="grid grid-cols-3 gap-2 text-center">
-                  <div class="bg-sbDark/85 rounded-xl p-2 border border-slate-800">
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="bg-sbDark/85 rounded-xl p-1.5 border border-slate-800">
                     <div class="text-[9px] font-bold uppercase text-slate-400">Solo Kills</div>
-                    <div class="font-display font-extrabold text-lg text-white">${hl.soloKills ?? 0}</div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-white tabular-nums" data-countup="${Number(hl.soloKills ?? 0)}" data-final="${hl.soloKills ?? 0}">${hl.soloKills ?? 0}</div>
                   </div>
-                  <div class="bg-sbDark/85 rounded-xl p-2 border border-slate-800">
+                  <div class="bg-sbDark/85 rounded-xl p-1.5 border border-slate-800">
                     <div class="text-[9px] font-bold uppercase text-slate-400">First Bloods</div>
-                    <div class="font-display font-extrabold text-lg text-crimsonLoss">${hl.firstBloods ?? 0} <span class="text-[10px] font-mono">(${hl.fbRate ?? 0}%)</span></div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-crimsonLoss tabular-nums"><span data-countup="${Number(hl.firstBloods ?? 0)}" data-final="${hl.firstBloods ?? 0}">${hl.firstBloods ?? 0}</span> <span class="text-[10px] font-mono">(${hl.fbRate ?? 0}%)</span></div>
                   </div>
-                  <div class="bg-sbDark/85 rounded-xl p-2 border border-slate-800">
+                  <div class="bg-sbDark/85 rounded-xl p-1.5 border border-slate-800">
                     <div class="text-[9px] font-bold uppercase text-slate-400">Daño / Min</div>
-                    <div class="font-display font-extrabold text-lg text-sbGold">${hl.dpm ?? 0}</div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-sbGold tabular-nums" data-countup="${Number(hl.dpm ?? 0)}" data-final="${hl.dpm ?? 0}">${hl.dpm ?? 0}</div>
                   </div>
-                  <div class="bg-sbDark/85 rounded-xl p-2 border border-slate-800">
+                  <div class="bg-sbDark/85 rounded-xl p-1.5 border border-slate-800">
                     <div class="text-[9px] font-bold uppercase text-slate-400">CS / Min</div>
-                    <div class="font-display font-extrabold text-lg text-slate-200">${hl.csPerMin ?? 0}</div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-slate-200 tabular-nums" data-countup="${Number(hl.csPerMin ?? 0)}" data-decimals="${String(hl.csPerMin ?? "").includes(".") ? String(hl.csPerMin).split(".")[1].length : 0}" data-final="${hl.csPerMin ?? 0}">${hl.csPerMin ?? 0}</div>
                   </div>
-                  <div class="bg-sbDark/85 rounded-xl p-2 border border-slate-800">
+                  <div class="bg-sbDark/85 rounded-xl p-1.5 border border-slate-800">
                     <div class="text-[9px] font-bold uppercase text-slate-400">Pinks / Part</div>
-                    <div class="font-display font-extrabold text-lg text-purple-300">${hl.avgControlWards ?? 0}</div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-purple-300 tabular-nums" data-countup="${Number(hl.avgControlWards ?? 0)}" data-decimals="${String(hl.avgControlWards ?? "").includes(".") ? String(hl.avgControlWards).split(".")[1].length : 0}" data-final="${hl.avgControlWards ?? 0}">${hl.avgControlWards ?? 0}</div>
                   </div>
-                  <div class="bg-sbDark/85 rounded-xl p-2 border border-slate-800">
+                  <div class="bg-sbDark/85 rounded-xl p-1.5 border border-slate-800">
                     <div class="text-[9px] font-bold uppercase text-slate-400">Visión / Min</div>
-                    <div class="font-display font-extrabold text-lg text-hextech">${hl.vspm ?? 0}</div>
+                    <div class="font-display font-extrabold text-base sm:text-lg text-hextech tabular-nums" data-countup="${Number(hl.vspm ?? 0)}" data-decimals="${String(hl.vspm ?? "").includes(".") ? String(hl.vspm).split(".")[1].length : 0}" data-final="${hl.vspm ?? 0}">${hl.vspm ?? 0}</div>
                   </div>
                 </div>
 
                 <div class="pt-2 border-t border-slate-800 flex justify-around text-center font-mono text-xs">
-                  <div><span class="text-slate-400">2x:</span> <strong class="text-white">${mk.double || 0}</strong></div>
-                  <div><span class="text-slate-400">3x:</span> <strong class="text-hextech">${mk.triple || 0}</strong></div>
-                  <div><span class="text-slate-400">4x:</span> <strong class="text-amber-300">${mk.quadra || 0}</strong></div>
-                  <div><span class="text-slate-400">5x:</span> <strong class="text-sbGold">${mk.penta || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">2x:</span> <strong class="text-white tabular-nums" data-countup="${Number(mk.double || 0)}" data-final="${mk.double || 0}">${mk.double || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">3x:</span> <strong class="text-hextech tabular-nums" data-countup="${Number(mk.triple || 0)}" data-final="${mk.triple || 0}">${mk.triple || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">4x:</span> <strong class="text-amber-300 tabular-nums" data-countup="${Number(mk.quadra || 0)}" data-final="${mk.quadra || 0}">${mk.quadra || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">5x:</span> <strong class="text-sbGold tabular-nums" data-countup="${Number(mk.penta || 0)}" data-final="${mk.penta || 0}">${mk.penta || 0}</strong></div>
                 </div>
               </div>
             </div>
           `;
         }
+
+        runContainerCountUps(container);
       }
 
       // =========================================================================
@@ -2850,7 +3194,8 @@
                               <img
                                 src="${iconUrl}"
                                 alt="${c.name}"
-                                onerror="this.src='https://placehold.co/40x40/131720/F5C443?text=${(c.name || "?")[0]}'"
+                                crossorigin="anonymous"
+                                onerror="this.onerror=null;this.src=getChampFallbackDataUri('${(c.name || "?").replace(/'/g, "")}')"
                                 class="w-7 h-7 rounded-full object-cover border border-sbGold/45 shrink-0"
                               />
                               <span class="font-display font-bold text-sm text-white">${c.name}</span>
@@ -2972,7 +3317,7 @@
                         .slice(0, 7)
                         .map((id) =>
                           Number(id) > 0
-                            ? `<img src="https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/item/${id}.png" class="w-6 h-6 rounded border border-slate-700 object-cover" />`
+                            ? `<img src="https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/item/${id}.png" alt="Item ${id}" crossorigin="anonymous" onerror="this.onerror=null;this.style.visibility='hidden'" class="w-6 h-6 rounded border border-slate-700 object-cover" />`
                             : `<div class="w-6 h-6 rounded bg-sbDark/80 border border-slate-800"></div>`
                         )
                         .join("")
@@ -2988,7 +3333,8 @@
                         <img
                           src="${iconUrl}"
                           alt="${champName}"
-                          onerror="this.style.display='none'"
+                          crossorigin="anonymous"
+                          onerror="this.onerror=null;this.src=getChampFallbackDataUri('${String(champName || "?").replace(/'/g, "")}')"
                           class="w-9 h-9 rounded-full object-cover border ${
                             isWin ? "border-emeraldWin/50" : "border-crimsonLoss/50"
                           } shrink-0"
@@ -3168,14 +3514,14 @@
         const tabHours = document.getElementById("tab-view-hours");
         const formatSwitch = document.getElementById("player-format-switch");
 
-        const activeCls = "px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
-        const inactiveCls = "px-3 py-1.5 rounded-md text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white";
+        const activeCls = "h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 bg-sbGold/20 text-sbGold border border-sbGold/60 shadow-sm";
+        const inactiveCls = "h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent";
 
         viewPlayer.classList.add("hidden");
         viewGlobal.classList.add("hidden");
         viewHours.classList.add("hidden");
         formatSwitch.classList.add("hidden");
-        formatSwitch.classList.remove("sm:flex");
+        formatSwitch.classList.remove("inline-flex");
 
         tabPlayer.className = inactiveCls;
         tabGlobal.className = inactiveCls;
@@ -3196,7 +3542,7 @@
           tabPlayer.className = activeCls;
           if (currentPlayer && inlineStoryFinished) {
             formatSwitch.classList.remove("hidden");
-            formatSwitch.classList.add("sm:flex");
+            formatSwitch.classList.add("inline-flex");
           } else if (currentPlayer && !inlineWelcomePending && !inlineStoryFinished && inlineStoryAutoplay) {
             startInlineStoryTimer();
           }
@@ -3207,13 +3553,15 @@
       function resetToSearchHome() {
         stopInlineStoryTimer();
         currentPlayer = null;
+        inlineWelcomePending = true;
         inlineStoryFinished = false;
         setMainTab("player");
         document.getElementById("empty-search-state").classList.remove("hidden");
         document.getElementById("player-card-section").classList.add("hidden");
         document.getElementById("player-card-section").classList.remove("flex");
-        document.getElementById("player-format-switch").classList.add("hidden");
-        document.getElementById("player-format-switch").classList.remove("sm:flex");
+        const formatSwitch = document.getElementById("player-format-switch");
+        formatSwitch.classList.add("hidden");
+        formatSwitch.classList.remove("inline-flex");
         clearSearchInput();
         updateDownloadButtonState();
       }
@@ -3506,21 +3854,44 @@
         document.getElementById("global-subtitle").innerHTML =
           `Resumen acumulado de los <span class="text-sbGold font-bold">${fmt(g.totalPlayers)} participantes</span> · #SB6`;
 
-        document.getElementById("g-stat-matches").textContent = fmt(g.uniqueMatches || g.totalParticipations);
+        const matchesVal = Number(g.uniqueMatches || g.totalParticipations || 0);
+        animateCountUp(document.getElementById("g-stat-matches"), matchesVal, {
+          duration: 740,
+          useLocale: true,
+          finalText: fmt(matchesVal),
+        });
         document.getElementById("g-stat-participations").textContent =
           g.uniqueMatches && g.totalParticipations && g.uniqueMatches !== g.totalParticipations
             ? `${fmt(g.totalParticipations)} participaciones`
             : "Partidas SoloQ";
-        document.getElementById("g-stat-wr").textContent = `${g.globalWinrate}%`;
-        document.getElementById("g-stat-hours").textContent = `${fmt(g.totalHours)}h`;
+        animateCountUp(document.getElementById("g-stat-wr"), Number(g.globalWinrate || 0), {
+          duration: 780,
+          decimals: 1,
+          suffix: "%",
+          finalText: `${g.globalWinrate}%`,
+        });
+        animateCountUp(document.getElementById("g-stat-hours"), Number(g.totalHours || 0), {
+          duration: 740,
+          useLocale: true,
+          suffix: "h",
+          finalText: `${fmt(g.totalHours)}h`,
+        });
         const hoursSubEl = document.getElementById("g-stat-hours")?.nextElementSibling;
         if (hoursSubEl) {
           hoursSubEl.textContent = g.avgMatchDuration ? `Prom: ${g.avgMatchDuration}` : "Horas de SoloQ";
         }
-        document.getElementById("g-stat-h2h").textContent = fmt(g.totalH2H);
+        animateCountUp(document.getElementById("g-stat-h2h"), Number(g.totalH2H || 0), {
+          duration: 740,
+          useLocale: true,
+          finalText: fmt(g.totalH2H),
+        });
 
-        const defeatedVal = g.uniqueDefeated ?? g.uniqueVerdugos ?? 0;
-        document.getElementById("g-stat-defeated").textContent = fmt(defeatedVal);
+        const defeatedVal = Number(g.uniqueDefeated ?? g.uniqueVerdugos ?? 0);
+        animateCountUp(document.getElementById("g-stat-defeated"), defeatedVal, {
+          duration: 740,
+          useLocale: true,
+          finalText: fmt(defeatedVal),
+        });
 
         document.getElementById("g-stat-kills").textContent = fmt(g.totalKills || 0);
         document.getElementById("g-stat-deaths").textContent = fmt(g.totalDeaths || 0);
@@ -3615,7 +3986,7 @@
                     src="${iconUrl}"
                     alt="${c.name}"
                     crossorigin="anonymous"
-                    onerror="this.src='https://placehold.co/64x64/131720/F5C443?text=${(c.name || "?")[0]}'"
+                    onerror="this.onerror=null;this.src=getChampFallbackDataUri('${(c.name || "?").replace(/'/g, "")}')"
                     class="w-full h-full rounded-full object-cover"
                   />
                   <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-sbDark border border-sbGold text-[10px] font-display font-extrabold text-sbGold flex items-center justify-center">
@@ -3786,7 +4157,7 @@
         const nightEl = document.getElementById("stat-night-wr");
 
         if (timeBox && timeTitleEl) {
-          timeBox.className = `bg-surface/90 border ${timeProfile.borderClass} rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5`;
+          timeBox.className = `bg-surface/90 sb-tile-depth border ${timeProfile.borderClass} rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5`;
           timeTitleEl.className = `text-[9px] font-bold uppercase tracking-wider ${timeProfile.textClass} truncate block`;
           timeTitleEl.textContent = timeProfile.title;
         }
@@ -3816,26 +4187,43 @@
         } else {
           topChamps.forEach((champ, idx) => {
             const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champ.id}.png`;
-            const borderAccent = idx === 0 ? "border-sbGold/60" : "border-slate-800";
+            const isFirst = idx === 0;
+            const wrNum = Math.min(100, Math.max(0, Number(champ.wr || 0)));
             champsContainer.innerHTML += `
-              <div class="bg-surface/95 border ${borderAccent} rounded-xl p-2 text-center flex flex-col items-center">
-                <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-b from-sbGold to-amber-700 mb-1.5">
+              <div class="${
+                isFirst
+                  ? "champ-card-first sb-tile-depth border rounded-xl p-2.5 text-center flex flex-col items-center justify-between relative overflow-hidden"
+                  : "bg-surface/95 sb-tile-depth border border-slate-800 rounded-xl p-2 text-center flex flex-col items-center justify-between"
+              }">
+                ${
+                  isFirst
+                    ? `<span class="mb-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sbGold/20 border border-sbGold/50 text-[9px] font-display font-extrabold uppercase tracking-wider text-sbGold">👑 Main #1</span>`
+                    : `<span class="mb-1 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500">Top #${idx + 1}</span>`
+                }
+                <div class="relative ${
+                  isFirst
+                    ? "w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full p-[2.5px] bg-gradient-to-b from-sbGold via-amber-300 to-amber-700 shadow-[0_0_20px_rgba(245,196,67,0.35)] mb-1.5"
+                    : "w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-b from-slate-500 to-slate-700 mb-1.5"
+                }">
                   <img
                     src="${iconUrl}"
                     alt="${champ.name}"
                     crossorigin="anonymous"
-                    onerror="this.src='https://placehold.co/64x64/131720/F5C443?text=${(champ.name || "?")[0]}'"
+                    onerror="this.onerror=null;this.src=getChampFallbackDataUri('${(champ.name || "?").replace(/'/g, "")}')"
                     class="w-full h-full rounded-full object-cover"
                   />
-                  <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-sbDark border border-sbGold text-[10px] font-display font-extrabold text-sbGold flex items-center justify-center">
+                  <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-sbDark border ${isFirst ? "border-sbGold text-sbGold" : "border-slate-600 text-slate-300"} text-[10px] font-display font-extrabold flex items-center justify-center">
                     #${idx + 1}
                   </span>
                 </div>
-                <span class="font-display font-bold text-xs sm:text-sm text-white truncate w-full">${champ.name}</span>
+                <span class="font-display font-extrabold ${isFirst ? "text-sm sm:text-base text-sbGold" : "text-xs sm:text-sm text-white"} truncate w-full">${champ.name}</span>
                 <div class="flex items-center justify-center gap-1.5 text-[10px] mt-0.5">
-                  <span class="text-slate-400 font-semibold">${champ.games}P</span>
+                  <span class="text-slate-300 font-semibold">${champ.games}P</span>
                   <span class="text-slate-600">·</span>
                   <span class="text-emeraldWin font-bold">${champ.wr}%</span>
+                </div>
+                <div class="w-full h-1 rounded-full bg-sbDark/90 overflow-hidden mt-1.5">
+                  <div class="h-full rounded-full ${isFirst ? "bg-gradient-to-r from-amber-500 to-sbGold" : "bg-emeraldWin/80"}" style="width: ${wrNum}%"></div>
                 </div>
               </div>
             `;
@@ -3863,6 +4251,7 @@
           inlineWelcomePending = false;
           inlineStoryFinished = true;
           applyInlineStoryStateUI();
+          triggerFinalCardCountUps(player);
         } else {
           showWelcomeIntroCard();
         }
@@ -3878,6 +4267,11 @@
         const syncedEls = [card, progressBar].filter(Boolean);
         const hiddenPrefix = !inlineStoryFinished ? "hidden " : "";
 
+        const activeModeCls =
+          "h-full px-2.5 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 bg-sbGold/20 text-sbGold border border-sbGold/60 shadow-sm";
+        const inactiveModeCls =
+          "h-full px-2.5 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent";
+
         if (mode === "banner") {
           syncedEls.forEach((el) => {
             el.classList.remove("mode-story");
@@ -3885,10 +4279,8 @@
           });
           bodyGrid.className = `${hiddenPrefix}grid grid-cols-1 md:grid-cols-2 gap-4 items-center relative z-10`;
 
-          btnBanner.className =
-            "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
-          btnStory.className =
-            "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white";
+          btnBanner.className = activeModeCls;
+          btnStory.className = inactiveModeCls;
         } else {
           syncedEls.forEach((el) => {
             el.classList.remove("mode-banner");
@@ -3896,10 +4288,8 @@
           });
           bodyGrid.className = `${hiddenPrefix}space-y-3.5 relative z-10`;
 
-          btnStory.className =
-            "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-sbGold text-sbDark shadow";
-          btnBanner.className =
-            "px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white";
+          btnStory.className = activeModeCls;
+          btnBanner.className = inactiveModeCls;
         }
       }
 
@@ -5185,7 +5575,7 @@
             canvas = await renderHoursCanvas(assets);
             filename = `SoloBoomVI-TopHoras-${hoursCategoryFilter}.png`;
           } else {
-            if (!currentPlayer) return;
+            if (!currentPlayer || !inlineStoryFinished) return;
             canvas = await renderPlayerCanvas(currentPlayer, currentMode, assets);
             filename = `SoloBoomVI-Recap-${currentPlayer.streamer}-${currentMode}.png`;
           }
@@ -5199,8 +5589,8 @@
           console.error("Error generando la imagen PNG:", err);
           showToast("⚠️ No se pudo generar la imagen PNG");
         } finally {
-          btn.disabled = false;
           btn.innerHTML = originalHTML;
+          updateDownloadButtonState();
         }
       }
 
@@ -5223,7 +5613,7 @@
           const h = Math.floor((diff % 86400000) / 3600000);
           const m = Math.floor((diff % 3600000) / 60000);
           const s = Math.floor((diff % 60000) / 1000);
-          dayBadge.textContent = "PREVIA · DÍA 0 DE 21";
+          dayBadge.textContent = `PREVIA · DÍA 0 DE ${TORNEO_TOTAL_DIAS_CALENDARIO}`;
           if (phaseTag) {
             phaseTag.textContent = "PRÓXIMAMENTE";
             phaseTag.className = "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-hextech/15 text-hextech border border-hextech/35";
@@ -5236,7 +5626,7 @@
         }
 
         if (nowMs >= TORNEO_END_MS) {
-          dayBadge.textContent = "DÍA 21 DE 21 · FINALIZADO";
+          dayBadge.textContent = `DÍA ${TORNEO_TOTAL_DIAS_CALENDARIO} DE ${TORNEO_TOTAL_DIAS_CALENDARIO} · FINALIZADO`;
           if (phaseTag) {
             phaseTag.textContent = "COMPLETADO";
             phaseTag.className = "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sbGold/15 text-sbGold border border-sbGold/40";
@@ -5252,15 +5642,17 @@
         const remainingMs = TORNEO_END_MS - nowMs;
         const pct = Math.min(100, Math.max(0, (elapsedMs / totalDurationMs) * 100));
 
-        const startDayMidnightArg = Date.parse("2026-11-30T00:00:00-03:00");
-        const dayNum = Math.min(21, Math.max(1, Math.floor((nowMs - startDayMidnightArg) / 86400000) + 1));
+        const dayNum = Math.min(
+          TORNEO_TOTAL_DIAS_CALENDARIO,
+          Math.max(1, Math.floor((nowMs - TORNEO_START_DAY_MIDNIGHT_MS) / 86400000) + 1)
+        );
 
         const remD = Math.floor(remainingMs / 86400000);
         const remH = Math.floor((remainingMs % 86400000) / 3600000);
         const remM = Math.floor((remainingMs % 3600000) / 60000);
         const remS = Math.floor((remainingMs % 60000) / 1000);
 
-        dayBadge.textContent = `DÍA ${dayNum} DE 21`;
+        dayBadge.textContent = `DÍA ${dayNum} DE ${TORNEO_TOTAL_DIAS_CALENDARIO}`;
         if (phaseTag) {
           phaseTag.textContent = "EN CURSO";
           phaseTag.className = "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emeraldWin/15 text-emeraldWin border border-emeraldWin/35";
