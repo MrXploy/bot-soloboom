@@ -1,6 +1,3 @@
-1. En normalizePlayer(raw)
-Agregá estos campos al return (tomando el valor directo si viene en raw, o haciendo fallback a raw.wrapped?.highlights):
-
 JavaScript<!DOCTYPE html>
 <html lang="es">
   <head>
@@ -880,7 +877,7 @@ JavaScript<!DOCTYPE html>
                               class="text-[9px] font-bold uppercase tracking-wider text-purple-300 truncate inline-flex items-center gap-1 max-w-full"
                             >
                               <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                              <span class="truncate">VAMPIRO NOCTURNO</span>
+                              <span class="truncate">VAMPIRO</span>
                             </span>
                             <span id="stat-night-wr" class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block whitespace-nowrap">
                               0P · 00-06H
@@ -1757,7 +1754,7 @@ JavaScript<!DOCTYPE html>
       const ARCHETYPE_TITLE_IDS = {
         "GUARDIÁN DEL TORNEO": "participant",
         "MAESTRO OTP": "otp",
-        "VAMPIRO NOCTURNO": "night_owl",
+        "VAMPIRO": "night_owl",
         "IMPARABLE EN SOLOQ": "unstoppable",
         IMPARABLE: "unstoppable",
         "GUERRERO INQUEBRANTABLE": "survivor",
@@ -1846,7 +1843,7 @@ JavaScript<!DOCTYPE html>
           icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 3-2 4-2 4 0-5-4-9-4-9 1 5-4 7-4 12 0 4 3 7 7 7z"/></svg>',
         },
         night_owl: {
-          atmosphere: "VAMPIRO NOCTURNO",
+          atmosphere: "VAMPIRO",
           icon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/><path d="m17 3 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>',
         },
         addict: {
@@ -1889,8 +1886,8 @@ JavaScript<!DOCTYPE html>
           title: "Maestro OTP (One Trick Pony)",
           desc: "Especialista extremo: jugó el 65% o más de sus partidas con un solo campeón (mínimo 30 partidas)."
         },
-        "VAMPIRO NOCTURNO": {
-          title: "Vampiro Nocturno",
+        "VAMPIRO": {
+          title: "Vampiro",
           desc: "Búho de SoloQ: metió 40+ partidas de madrugada (00:00 a 06:00 AM) o más del 35% de su torneo en ese horario."
         },
         "IMPARABLE EN SOLOQ": {
@@ -1963,7 +1960,7 @@ JavaScript<!DOCTYPE html>
           accent: "rgba(217, 119, 6, 0.07)",
           tint: "radial-gradient(circle at 50% 16%, rgba(245, 196, 67, 0.22), rgba(245, 158, 11, 0.05) 55%, transparent 78%)",
         },
-        "VAMPIRO NOCTURNO": {
+        "VAMPIRO": {
           glow: "rgba(168, 85, 247, 0.20)",
           accent: "rgba(99, 102, 241, 0.09)",
           tint: "radial-gradient(circle at 50% 16%, rgba(168, 85, 247, 0.24), rgba(67, 56, 202, 0.10) 56%, transparent 80%)",
@@ -2047,7 +2044,7 @@ JavaScript<!DOCTYPE html>
         const slots = player.timeSlots || {};
         const profiles = {
           madrugada: {
-            title: "🦉 VAMPIRO NOCTURNO",
+            title: "🦉 VAMPIRO",
             range: "00-06H",
             textClass: "text-purple-300",
             borderClass: "border-purple-400/25",
@@ -2189,9 +2186,9 @@ JavaScript<!DOCTYPE html>
         else if (doubles > 0) pentaSub = `${doubles} Doble${doubles > 1 ? "s" : ""}`;
 
         const stats = [
-          { label: "PENTAKILLS", val: String(pentas), sub: pentaSub, color: "#F5C443" },
+          { label: "PENTAKILLS", val: String(pentas), sub: "", color: "#F5C443" },
           { label: "SOLO KILLS", val: String(soloKills), sub: "", color: "#FFFFFF" },
-          { label: "FIRST BLOODS", val: String(firstBloods), sub: firstBloods > 0 ? `${fbPct}%` : "", color: "#F43F5E" },
+          { label: "FIRST BLOODS", val: String(firstBloods), sub: "", color: "#F43F5E" },
           { label: "DAÑO / MIN", val: dpm > 0 ? String(dpm) : "—", sub: "", color: "#FBBF24" },
           { label: "CS / MIN", val: cspm > 0 ? cspm.toFixed(1) : "—", sub: "", color: "#CBD5E1" },
           { label: "VISIÓN / MIN", val: visionMin > 0 ? visionMin.toFixed(2) : "—", sub: "", color: "#00D4FF" },
@@ -2269,7 +2266,7 @@ JavaScript<!DOCTYPE html>
           } else if (maxLossStreakNum >= 11 && maxStreakNum < 8) {
             archetype = "GUERRERO INQUEBRANTABLE";
           } else if (nightGamesNum >= 40 || (games >= 25 && (nightGamesNum / Math.max(1, games)) >= 0.35)) {
-            archetype = "VAMPIRO NOCTURNO";
+            archetype = "VAMPIRO";
           } else if (games >= 40 && kpNum >= 68) {
             archetype = "OMNIPRESENTE DEL MAPA";
           } else if (games >= 20 && gamesPerDay >= 10) {
@@ -2495,7 +2492,7 @@ JavaScript<!DOCTYPE html>
         const topC = p.top_champions?.[0];
         const badges = [];
         if (p.maxStreak >= 5) badges.push({ icon: "🔥", title: `Racha ${p.maxStreak}V`, detail: `${p.maxStreak} victorias seguidas` });
-        if (p.nightGames >= 15) badges.push({ icon: "🦉", title: "Vampiro Nocturno", detail: `${p.nightGames}P de madrugada` });
+        if (p.nightGames >= 15) badges.push({ icon: "🦉", title: "Vampiro", detail: `${p.nightGames}P de madrugada` });
         if (p.uniqueChamps >= 20) badges.push({ icon: "🎭", title: "Versátil", detail: `${p.uniqueChamps} campeones` });
         if (p.duo?.games >= 5) badges.push({ icon: "🤝", title: `Dúo con ${p.duo.name}`, detail: `${p.duo.score} (${p.duo.games}P)` });
         if (badges.length === 0) {
@@ -4535,7 +4532,7 @@ JavaScript<!DOCTYPE html>
         nightEl.textContent = timeProfile.statsText;
 
         const pSlots = player.timeSlots || {};
-        const slotLabels = { madrugada: "Vampiro Nocturno (00-06)", manana: "Madrugador (06-12)", tarde: "Tarde de Vicio (12-18)", noche: "Noctámbulo (18-00)" };
+        const slotLabels = { madrugada: "Vampiro (00-06)", manana: "Madrugador (06-12)", tarde: "Tarde de Vicio (12-18)", noche: "Noctámbulo (18-00)" };
         const bestSlotEntry = Object.entries(pSlots).sort((a, b) => Number(b[1] || 0) - Number(a[1] || 0))[0];
         if (bestSlotEntry && Number(bestSlotEntry[1]) > 0) {
           nightEl.title = `Franja favorita: ${slotLabels[bestSlotEntry[0]] || bestSlotEntry[0]} (${bestSlotEntry[1]}P)`;
