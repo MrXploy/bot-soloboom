@@ -2136,61 +2136,101 @@
         const maxStreak = Number(player.maxStreak ?? player.max_streak ?? 0);
         const uniqueChamps = Number(player.uniqueChamps || 0);
 
-        const timeProfile = getDynamicTimeProfile(player);
-        const cleanTimeTitle = timeProfile.title.replace(/^[^\w\sÁÉÍÓÚÑ]+/u, "").trim();
+        // Nuevos récords generados por FINALJSON.py
+        const maxDmgObj = player.maxDmgGame || {};
+        const maxDmgVal = Number(maxDmgObj.dmg || 0);
+        const maxDmgStr = maxDmgVal > 0 ? `${(maxDmgVal / 1000).toFixed(1)}k` : "—";
+        const maxDmgSub = maxDmgObj.champ && maxDmgObj.champ !== "—" ? maxDmgObj.champ : "";
+
+        const longestObj = player.longestGame || {};
+        const longestRaw = String(longestObj.duration || "—").replace(/\s*min$/i, "");
+        const longestStr = longestRaw && longestRaw !== "0:00" ? longestRaw : "—";
+        const longestSub = longestObj.champ && longestObj.champ !== "—" ? longestObj.champ : "";
+
+        const avgDurStr = String(player.avgDuration || "—").replace(/\s*min$/i, "");
+
+        // Mapeo de iconos vectoriales para Canvas según ID de badge de FINALJSON.py
+        const BADGE_ICON_MAP = {
+          kp: "target",
+          immortal: "shield",
+          demolisher: "tower",
+          objectives: "flame",
+          hunter: "swords",
+          banker: "bolt",
+          godlike: "bolt",
+          clutch: "flame",
+          matrix: "star",
+          vision: "target",
+          night: "moon",
+          marathon: "trophy",
+          grinder_base: "bolt",
+        };
 
         let medals = [];
-        if (Array.isArray(player.medals) && player.medals.length > 0) {
-          medals = player.medals.slice(0, 4).map((m) => ({
-            icon: m.icon || "trophy",
-            emoji: m.emoji || "🏅",
-            title: String(m.title || m.name || "").toUpperCase(),
-            sub: String(m.sub || m.desc || ""),
-          }));
-        } else {
-          if (pentas > 0) {
-            medals.push({ icon: "crown", emoji: "👑", title: "PENTAKILLER", sub: `${pentas} Pentakill${pentas > 1 ? "s" : ""}` });
-          } else if (quadras > 0) {
-            medals.push({ icon: "crown", emoji: "👑", title: "QUADRAKILLER", sub: `${quadras} Quadra${quadras > 1 ? "s" : ""}` });
-          }
-          if (maxStreak >= 4) {
-            medals.push({ icon: "flame", emoji: "🔥", title: "EN RACHA", sub: `${maxStreak}V seguidas` });
-          }
-          if (soloKills >= 15) {
-            medals.push({ icon: "swords", emoji: "⚔️", title: "DUELISTA", sub: `${soloKills} solo kills` });
-          }
+        const usedTitles = new Set();
+
+        // 1) Priorizar las medallas reales calculadas en FINALJSON.py (wrapped.badges)
+        const rawBadges = Array.isArray(player.medals) && player.medals.length > 0
+          ? player.medals
+          : Array.isArray(player.wrapped?.badges)
+          ? player.wrapped.badges
+          : [];
+
+        rawBadges.forEach((b) => {
+          const title = String(b.title || b.name || "").trim().toUpperCase();
+          if (!title || usedTitles.has(title) || medals.length >= 4) return;
+          usedTitles.add(title);
           medals.push({
-            icon: "moon",
-            emoji: "🌙",
-            title: cleanTimeTitle || "NOCTÁMBULO",
-            sub: timeProfile.statsText,
+            icon: BADGE_ICON_MAP[b.id] || b.icon || "trophy",
+            emoji: b.icon || b.emoji || "🏅",
+            title,
+            sub: String(b.detail || b.sub || ""),
           });
-          if (firstBloods >= 10 && medals.length < 4) {
-            medals.push({ icon: "target", emoji: "🎯", title: "FIRST BLOOD", sub: `${firstBloods} (${fbPct}%)` });
-          }
-          if (dpm >= 750 && medals.length < 4) {
-            medals.push({ icon: "bolt", emoji: "⚡", title: "DAÑO BRUTAL", sub: `${dpm} DPM` });
-          }
-          if (medals.length < 4 && uniqueChamps >= 12) {
-            medals.push({ icon: "star", emoji: "🎭", title: "VERSÁTIL", sub: `${uniqueChamps} champs` });
-          }
-          if (medals.length < 4) {
-            medals.push({ icon: "trophy", emoji: "📈", title: wr >= 52 ? "IMPARABLE" : "GRINDER #SB6", sub: `${games}P · ${wr}% WR` });
-          }
-          medals = medals.slice(0, 4);
+        });
+
+        // 2) Completar hasta 4 medallas con hitos complementarios si faltan
+        const addFallbackMedal = (icon, emoji, title, sub) => {
+          if (medals.length >= 4 || usedTitles.has(title)) return;
+          usedTitles.add(title);
+          medals.push({ icon, emoji, title, sub });
+        };
+
+        if (pentas > 0) {
+          addFallbackMedal("crown", "👑", "PENTAKILLER", `${pentas} Pentakill${pentas > 1 ? "s" : ""}`);
+        } else if (quadras > 0) {
+          addFallbackMedal("crown", "👑", "QUADRAKILLER", `${quadras} Quadra${quadras > 1 ? "s" : ""}`);
         }
+        if (maxDmgVal >= 55000) {
+          addFallbackMedal("bolt", "💥", "BOMBARDERO", `${maxDmgStr} daño (${maxDmgSub})`);
+        }
+        if (maxStreak >= 5) {
+          addFallbackMedal("flame", "🔥", "EN RACHA", `${maxStreak}V seguidas`);
+        }
+        if (soloKills >= 15) {
+          addFallbackMedal("swords", "⚔️", "DUELISTA", `${soloKills} solo kills`);
+        }
+        if (firstBloods >= 10) {
+          addFallbackMedal("target", "🎯", "FIRST BLOOD", `${firstBloods} (${fbPct}%)`);
+        }
+        if (uniqueChamps >= 15) {
+          addFallbackMedal("star", "🎭", "VERSÁTIL", `${uniqueChamps} champs`);
+        }
+        addFallbackMedal(
+          "trophy",
+          "📈",
+          wr >= 52 ? "IMPARABLE" : "GRINDER #SB6",
+          `${games}P · ${wr}% WR`
+        );
 
-        let pentaSub = "";
-        if (quadras > 0) pentaSub = `${quadras} Quadra${quadras > 1 ? "s" : ""}`;
-        else if (triples > 0) pentaSub = `${triples} Triple${triples > 1 ? "s" : ""}`;
-        else if (doubles > 0) pentaSub = `${doubles} Doble${doubles > 1 ? "s" : ""}`;
-
+        // 8 Métricas de Impacto y Récords (2 filas de 4 en Story / 1 fila de 8 en Banner)
         const stats = [
-          { label: "PENTAKILLS", val: String(pentas), sub: "", color: "#F5C443" },
+          { label: "DAÑO MÁXIMO", val: maxDmgStr, sub: maxDmgSub, color: "#FB923C" },
+          { label: "DURACIÓN MÁX.", val: longestStr, sub: longestSub, color: "#A78BFA" },
+          { label: "PENTAKILLS", val: String(pentas), sub: quadras > 0 ? `${quadras} Quadra${quadras > 1 ? "s" : ""}` : "", color: "#F5C443" },
           { label: "SOLO KILLS", val: String(soloKills), sub: "", color: "#FFFFFF" },
-          { label: "FIRST BLOODS", val: String(firstBloods), sub: "", color: "#F43F5E" },
+          { label: "FIRST BLOODS", val: String(firstBloods), sub: firstBloods > 0 ? `${fbPct}%` : "", color: "#F43F5E" },
           { label: "DAÑO / MIN", val: dpm > 0 ? String(dpm) : "—", sub: "", color: "#FBBF24" },
-          { label: "CS / MIN", val: cspm > 0 ? cspm.toFixed(1) : "—", sub: "", color: "#CBD5E1" },
+          { label: "CS / MIN", val: cspm > 0 ? cspm.toFixed(1) : "—", sub: `Prom: ${avgDurStr}`, color: "#CBD5E1" },
           { label: "VISIÓN / MIN", val: visionMin > 0 ? visionMin.toFixed(2) : "—", sub: "", color: "#00D4FF" },
         ];
 
@@ -2317,6 +2357,7 @@
           nightWr: Number(raw.nightWr || 0).toFixed(1),
           timeSlots: raw.timeSlots || { madrugada: 0, manana: 0, tarde: 0, noche: 0 },
           bestGame: raw.bestGame || { kda: "0/0/0", champ: "—", win: false },
+          maxDmgGame: raw.maxDmgGame || { dmg: 0, dmgFormatted: "0k", dpm: 0, champ: "—", win: false },
           bestWinrateChamp: raw.bestWinrateChamp || null,
           longestGame: raw.longestGame || null,
           fastestWin: raw.fastestWin || null,
@@ -4642,11 +4683,11 @@
                 .join("")}
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px;">
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;">
               ${extras.stats
                 .map(
                   (st) => `
-                  <div style="background: rgba(11, 14, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 11px; padding: 7px 6px; text-align: center;">
+                  <div class="sb-tile-depth" style="background: rgba(11, 14, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 11px; padding: 7px 6px; text-align: center;">
                     <div style="font-size: 9px; font-weight: 700; color: #94A3B8; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                       ${st.label}
                     </div>
@@ -5462,7 +5503,7 @@
       async function renderPlayerCanvas(player, mode, assets) {
         const isBanner = mode === "banner";
         const W = isBanner ? 1600 : 1080;
-        const H = isBanner ? 920 : 1670;
+        const H = isBanner ? 920 : 1755;
 
         const canvas = document.createElement("canvas");
         canvas.width = W;
@@ -5494,7 +5535,7 @@
           const cardX = 52;
           const cardY = 178;
           const cardW = W - 104;
-          const cardH = 1326;
+          const cardH = 1410;
 
           // Contenedor interior con el splash del Main #1 encuadrado arriba
           ctx.save();
@@ -5990,29 +6031,33 @@
             ctx.fillText(fitText(ctx, m.sub, medW - 42), mx + 35, curY + 43);
           });
 
-          // Fila 2: 6 Stats de Impacto (Pentakills, Solo Kills, First Bloods, DPM, CS/min, Visión/min)
+          // Fila 2 y 3: 8 Stats de Impacto y Récords (2 filas x 4 columnas)
           curY += medH + 10;
+          const stCols = 4;
           const stGap = 10;
-          const stW = (innerW - stGap * 5) / 6;
+          const stW = (innerW - stGap * (stCols - 1)) / stCols;
           const stH = 74;
 
           extras.stats.forEach((st, idx) => {
-            const sx = innerX + idx * (stW + stGap);
-            fillDepthTile(ctx, sx, curY, stW, stH, 13, "rgba(255, 255, 255, 0.10)", 0.90);
+            const col = idx % stCols;
+            const row = Math.floor(idx / stCols);
+            const sx = innerX + col * (stW + stGap);
+            const sy = curY + row * (stH + 8);
+            fillDepthTile(ctx, sx, sy, stW, stH, 13, "rgba(255, 255, 255, 0.16)", 0.90);
 
             ctx.textAlign = "center";
             ctx.font = "700 11px Inter, sans-serif";
             ctx.fillStyle = "#94A3B8";
-            ctx.fillText(fitText(ctx, st.label, stW - 10), sx + stW / 2, curY + 19);
+            ctx.fillText(fitText(ctx, st.label, stW - 12), sx + stW / 2, sy + 18);
 
             ctx.font = "800 28px Rajdhani, sans-serif";
             ctx.fillStyle = st.color;
-            ctx.fillText(st.val, sx + stW / 2, curY + (st.sub ? 44 : 49));
+            ctx.fillText(st.val, sx + stW / 2, sy + (st.sub ? 43 : 49));
 
             if (st.sub) {
-              ctx.font = "600 11.5px Inter, sans-serif";
+              ctx.font = "600 11px Inter, sans-serif";
               ctx.fillStyle = "#94A3B8";
-              ctx.fillText(fitText(ctx, st.sub, stW - 10), sx + stW / 2, curY + 63);
+              ctx.fillText(fitText(ctx, st.sub, stW - 12), sx + stW / 2, sy + 62);
             }
           });
 
@@ -6264,13 +6309,13 @@
             ctx.fillText(fitText(ctx, m.sub, bmW - 10), mx + bmW / 2, bmTop + 35);
           });
 
-          // 6 Stats en 1 fila
+          // 8 Stats en 1 fila
           const bsTop = bmTop + 56;
           const bsGap = 8;
-          const bsW = (colW - bsGap * 5) / 6;
+          const bsW = (colW - bsGap * 7) / 8;
           bExtras.stats.forEach((st, idx) => {
             const sx = rightX + idx * (bsW + bsGap);
-            fillDepthTile(ctx, sx, bsTop, bsW, 56, 10, "rgba(255, 255, 255, 0.10)", 0.90);
+            fillDepthTile(ctx, sx, bsTop, bsW, 56, 10, "rgba(255, 255, 255, 0.16)", 0.90);
             ctx.textAlign = "center";
             ctx.font = "700 9.5px Inter, sans-serif";
             ctx.fillStyle = "#94A3B8";
