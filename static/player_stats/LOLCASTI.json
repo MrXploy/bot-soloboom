@@ -29,6 +29,13 @@
     "totalDmg": 3458487,
     "avgDmg": 26401,
     "dpm": 976,
+    "maxDmgGame": {
+      "dmg": 84664,
+      "dmgFormatted": "84.7k",
+      "dpm": 1683,
+      "champ": "Gwen",
+      "win": true
+    },
     "totalDmgTaken": 3868598,
     "avgDmgTaken": 29531,
     "totalMitigated": 3786502,
@@ -1667,28 +1674,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "5 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.1 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "504 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "381 torres · 1872 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "42V-37D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "482 Oro/min"
       }
     ],
     "mainRole": {
@@ -1809,6 +1816,7 @@
         "penta": 0
       },
       "dpm": 976,
+      "gpm": 482,
       "csPerMin": 7.5,
       "vspm": 0.9,
       "controlWards": 78,

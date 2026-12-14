@@ -29,6 +29,13 @@
     "totalDmg": 966714,
     "avgDmg": 34526,
     "dpm": 1450,
+    "maxDmgGame": {
+      "dmg": 81569,
+      "dmgFormatted": "81.6k",
+      "dpm": 2261,
+      "champ": "Vayne",
+      "win": true
+    },
     "totalDmgTaken": 716792,
     "avgDmgTaken": 25600,
     "totalMitigated": 439954,
@@ -905,28 +912,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "128 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "62.1% KP"
+        "detail": "62.1% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "49 torres · 226 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "604 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "21 kills sin morir"
       }
     ],
     "mainRole": {
@@ -955,6 +962,7 @@
         "penta": 1
       },
       "dpm": 1450,
+      "gpm": 604,
       "csPerMin": 8.0,
       "vspm": 1.01,
       "controlWards": 98,

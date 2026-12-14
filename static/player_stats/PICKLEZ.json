@@ -29,6 +29,13 @@
     "totalDmg": 2657654,
     "avgDmg": 23943,
     "dpm": 819,
+    "maxDmgGame": {
+      "dmg": 54695,
+      "dmgFormatted": "54.7k",
+      "dpm": 1667,
+      "champ": "Sivir",
+      "win": true
+    },
     "totalDmgTaken": 1877334,
     "avgDmgTaken": 16913,
     "totalMitigated": 1140101,
@@ -1191,28 +1198,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.0 muertes/part."
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "54h jugadas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "156 torres · 1008 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "457 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "16 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1327,6 +1334,7 @@
         "penta": 0
       },
       "dpm": 819,
+      "gpm": 457,
       "csPerMin": 6.9,
       "vspm": 0.99,
       "controlWards": 169,

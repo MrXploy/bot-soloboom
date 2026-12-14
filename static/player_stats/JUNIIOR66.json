@@ -29,6 +29,13 @@
     "totalDmg": 1200159,
     "avgDmg": 21055,
     "dpm": 649,
+    "maxDmgGame": {
+      "dmg": 54463,
+      "dmgFormatted": "54.5k",
+      "dpm": 1290,
+      "champ": "Jinx",
+      "win": true
+    },
     "totalDmgTaken": 1074186,
     "avgDmgTaken": 18845,
     "totalMitigated": 556126,
@@ -871,16 +878,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "73 torres · 456 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "5.5 pinks/part."
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "11 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "31 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "31.7 dodges/part."
       }
     ],
     "mainRole": {
@@ -947,6 +966,7 @@
         "penta": 0
       },
       "dpm": 649,
+      "gpm": 383,
       "csPerMin": 4.7,
       "vspm": 1.9,
       "controlWards": 314,

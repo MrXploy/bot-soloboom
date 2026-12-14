@@ -29,6 +29,13 @@
     "totalDmg": 905167,
     "avgDmg": 20572,
     "dpm": 753,
+    "maxDmgGame": {
+      "dmg": 54807,
+      "dmgFormatted": "54.8k",
+      "dpm": 1750,
+      "champ": "Sion",
+      "win": true
+    },
     "totalDmgTaken": 1165700,
     "avgDmgTaken": 26493,
     "totalMitigated": 2173449,
@@ -902,28 +909,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "2.7 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "47 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "32 torres · 264 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "24 partidas 00-06h"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "72 drakes · 20 barons"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "4V-2D vs streamers"
       }
     ],
     "mainRole": {
@@ -1010,6 +1017,7 @@
         "penta": 0
       },
       "dpm": 753,
+      "gpm": 460,
       "csPerMin": 6.7,
       "vspm": 1.07,
       "controlWards": 18,

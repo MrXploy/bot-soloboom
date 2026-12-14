@@ -29,6 +29,13 @@
     "totalDmg": 3245031,
     "avgDmg": 32778,
     "dpm": 1184,
+    "maxDmgGame": {
+      "dmg": 68421,
+      "dmgFormatted": "68.4k",
+      "dpm": 1924,
+      "champ": "Zed",
+      "win": true
+    },
     "totalDmgTaken": 2570630,
     "avgDmgTaken": 25966,
     "totalMitigated": 2061321,
@@ -1494,22 +1501,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "178 torres · 1137 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "490 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "422 solo kills"
+        "title": "CLUTCH 1VX",
+        "detail": "188 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1624,6 +1637,7 @@
         "penta": 1
       },
       "dpm": 1184,
+      "gpm": 490,
       "csPerMin": 6.6,
       "vspm": 0.76,
       "controlWards": 46,

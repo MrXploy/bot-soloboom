@@ -29,6 +29,13 @@
     "totalDmg": 3308847,
     "avgDmg": 25067,
     "dpm": 832,
+    "maxDmgGame": {
+      "dmg": 74658,
+      "dmgFormatted": "74.7k",
+      "dpm": 1848,
+      "champ": "Dr. Mundo",
+      "win": true
+    },
     "totalDmgTaken": 4965676,
     "avgDmgTaken": 37619,
     "totalMitigated": 5005680,
@@ -1141,16 +1148,10 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "351 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "43 partidas 00-06h"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "277 torres · 1563 placas"
       },
       {
         "id": "hunter",
@@ -1159,10 +1160,16 @@
         "detail": "7V-4D vs streamers"
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "66h jugadas"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "167 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1277,6 +1284,7 @@
         "penta": 0
       },
       "dpm": 832,
+      "gpm": 425,
       "csPerMin": 6.9,
       "vspm": 0.99,
       "controlWards": 7,

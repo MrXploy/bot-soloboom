@@ -29,6 +29,13 @@
     "totalDmg": 1353898,
     "avgDmg": 27078,
     "dpm": 991,
+    "maxDmgGame": {
+      "dmg": 84670,
+      "dmgFormatted": "84.7k",
+      "dpm": 1768,
+      "champ": "Briar",
+      "win": true
+    },
     "totalDmgTaken": 1152680,
     "avgDmgTaken": 23054,
     "totalMitigated": 968664,
@@ -905,16 +912,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "54 torres · 403 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "189 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "446 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "94 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -987,6 +1006,7 @@
         "penta": 0
       },
       "dpm": 991,
+      "gpm": 446,
       "csPerMin": 6.0,
       "vspm": 0.8,
       "controlWards": 36,

@@ -29,6 +29,13 @@
     "totalDmg": 3273679,
     "avgDmg": 16962,
     "dpm": 643,
+    "maxDmgGame": {
+      "dmg": 54232,
+      "dmgFormatted": "54.2k",
+      "dpm": 1859,
+      "champ": "Twisted Fate",
+      "win": true
+    },
     "totalDmgTaken": 4017579,
     "avgDmgTaken": 20816,
     "totalMitigated": 3182409,
@@ -2492,28 +2499,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "143 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "60 partidas 00-06h"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "62.2% KP"
+        "detail": "62.2% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "135 torres · 1402 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "143 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -2628,6 +2635,7 @@
         "penta": 0
       },
       "dpm": 643,
+      "gpm": 389,
       "csPerMin": 2.4,
       "vspm": 2.66,
       "controlWards": 1662,

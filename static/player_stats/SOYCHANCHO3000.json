@@ -29,6 +29,13 @@
     "totalDmg": 2751928,
     "avgDmg": 29276,
     "dpm": 987,
+    "maxDmgGame": {
+      "dmg": 111706,
+      "dmgFormatted": "111.7k",
+      "dpm": 2851,
+      "champ": "Jhin",
+      "win": true
+    },
     "totalDmgTaken": 2576899,
     "avgDmgTaken": 27414,
     "totalMitigated": 2107535,
@@ -1333,22 +1340,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "133 torres · 981 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "459 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "212 solo kills"
+        "title": "CLUTCH 1VX",
+        "detail": "150 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1449,6 +1462,7 @@
         "penta": 0
       },
       "dpm": 987,
+      "gpm": 459,
       "csPerMin": 5.5,
       "vspm": 1.33,
       "controlWards": 178,

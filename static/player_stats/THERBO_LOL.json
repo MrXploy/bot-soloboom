@@ -29,6 +29,13 @@
     "totalDmg": 1964286,
     "avgDmg": 29762,
     "dpm": 1206,
+    "maxDmgGame": {
+      "dmg": 71529,
+      "dmgFormatted": "71.5k",
+      "dpm": 2272,
+      "champ": "Kassadin",
+      "win": true
+    },
     "totalDmgTaken": 1708842,
     "avgDmgTaken": 25892,
     "totalMitigated": 1138739,
@@ -1151,28 +1158,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "5 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.4 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "279 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "102 torres · 622 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "17V-15D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "533 Oro/min"
       }
     ],
     "mainRole": {
@@ -1287,6 +1294,7 @@
         "penta": 0
       },
       "dpm": 1206,
+      "gpm": 533,
       "csPerMin": 8.1,
       "vspm": 0.77,
       "controlWards": 44,

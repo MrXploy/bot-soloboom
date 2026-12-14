@@ -29,6 +29,13 @@
     "totalDmg": 6175112,
     "avgDmg": 25837,
     "dpm": 922,
+    "maxDmgGame": {
+      "dmg": 96529,
+      "dmgFormatted": "96.5k",
+      "dpm": 2084,
+      "champ": "Aphelios",
+      "win": false
+    },
     "totalDmgTaken": 5613971,
     "avgDmgTaken": 23489,
     "totalMitigated": 3854267,
@@ -1999,35 +2006,35 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "112h jugadas",
-      "desc": "Acumuló 112h en la grieta (239 partidas · 17.7/día).",
+      "desc": "Acumuló 112h en la grieta (239 partidas · 17.2/día).",
       "highlight": "Desempleado de tiempo completo: 112h jugadas y 239 partidas en #SB6"
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "11 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "380 torres · 2286 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "502 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "291 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "82 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "353 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -2148,6 +2155,7 @@
         "penta": 0
       },
       "dpm": 922,
+      "gpm": 502,
       "csPerMin": 7.0,
       "vspm": 0.89,
       "controlWards": 245,

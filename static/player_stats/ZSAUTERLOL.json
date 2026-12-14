@@ -29,6 +29,13 @@
     "totalDmg": 5656067,
     "avgDmg": 23469,
     "dpm": 864,
+    "maxDmgGame": {
+      "dmg": 54803,
+      "dmgFormatted": "54.8k",
+      "dpm": 1159,
+      "champ": "Leblanc",
+      "win": false
+    },
     "totalDmgTaken": 5560124,
     "avgDmgTaken": 23071,
     "totalMitigated": 3710029,
@@ -1239,24 +1246,12 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "109h jugadas",
-      "desc": "Acumuló 109h en la grieta (241 partidas · 17.9/día).",
+      "desc": "Acumuló 109h en la grieta (241 partidas · 17.3/día).",
       "highlight": "Desempleado de tiempo completo: 109h jugadas y 241 partidas en #SB6"
     },
     "badges": [
-      {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
       {
         "id": "immortal",
         "icon": "🛡️",
@@ -1264,10 +1259,22 @@
         "detail": "4.0 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "475 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "282 torres · 1983 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "456 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "25 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1388,6 +1395,7 @@
         "penta": 0
       },
       "dpm": 864,
+      "gpm": 456,
       "csPerMin": 7.1,
       "vspm": 0.9,
       "controlWards": 563,

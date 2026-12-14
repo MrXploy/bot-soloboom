@@ -29,6 +29,13 @@
     "totalDmg": 2123301,
     "avgDmg": 27222,
     "dpm": 1040,
+    "maxDmgGame": {
+      "dmg": 73737,
+      "dmgFormatted": "73.7k",
+      "dpm": 1694,
+      "champ": "Jayce",
+      "win": true
+    },
     "totalDmgTaken": 2212498,
     "avgDmgTaken": 28365,
     "totalMitigated": 2902212,
@@ -961,28 +968,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "18V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.6 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "340 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "191 torres · 1082 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "4V-1D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "509 Oro/min"
       }
     ],
     "mainRole": {
@@ -1090,6 +1097,7 @@
         "penta": 1
       },
       "dpm": 1040,
+      "gpm": 509,
       "csPerMin": 8.2,
       "vspm": 1.12,
       "controlWards": 216,

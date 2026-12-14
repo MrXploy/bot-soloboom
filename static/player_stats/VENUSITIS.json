@@ -29,6 +29,13 @@
     "totalDmg": 986867,
     "avgDmg": 12816,
     "dpm": 421,
+    "maxDmgGame": {
+      "dmg": 24951,
+      "dmgFormatted": "25.0k",
+      "dpm": 554,
+      "champ": "Malzahar",
+      "win": false
+    },
     "totalDmgTaken": 1312254,
     "avgDmgTaken": 17042,
     "totalMitigated": 605764,
@@ -893,16 +900,28 @@
     },
     "badges": [
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "31 partidas 00-06h"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "36 torres · 540 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "0.0 pinks/part."
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "11 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "17 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "26.4 dodges/part."
       }
     ],
     "mainRole": {
@@ -1003,6 +1022,7 @@
         "penta": 0
       },
       "dpm": 421,
+      "gpm": 305,
       "csPerMin": 1.8,
       "vspm": 1.91,
       "controlWards": 2,

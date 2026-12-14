@@ -29,6 +29,13 @@
     "totalDmg": 2488416,
     "avgDmg": 28602,
     "dpm": 912,
+    "maxDmgGame": {
+      "dmg": 67285,
+      "dmgFormatted": "67.3k",
+      "dpm": 1563,
+      "champ": "Hwei",
+      "win": false
+    },
     "totalDmgTaken": 1644527,
     "avgDmgTaken": 18903,
     "totalMitigated": 1069313,
@@ -982,28 +989,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "116 torres · 853 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "465 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "22 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "108 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "69 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "101 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1075,6 +1082,7 @@
         "penta": 0
       },
       "dpm": 912,
+      "gpm": 465,
       "csPerMin": 6.5,
       "vspm": 0.97,
       "controlWards": 254,

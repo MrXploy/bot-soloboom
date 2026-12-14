@@ -29,6 +29,13 @@
     "totalDmg": 1653349,
     "avgDmg": 28023,
     "dpm": 1016,
+    "maxDmgGame": {
+      "dmg": 54700,
+      "dmgFormatted": "54.7k",
+      "dpm": 1424,
+      "champ": "Ahri",
+      "win": true
+    },
     "totalDmgTaken": 1306315,
     "avgDmgTaken": 22141,
     "totalMitigated": 749264,
@@ -979,28 +986,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.3 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "238 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "91 torres · 635 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "476 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "22 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1108,6 +1115,7 @@
         "penta": 1
       },
       "dpm": 1016,
+      "gpm": 476,
       "csPerMin": 7.5,
       "vspm": 1.01,
       "controlWards": 181,

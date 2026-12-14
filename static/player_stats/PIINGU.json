@@ -29,6 +29,13 @@
     "totalDmg": 2251279,
     "avgDmg": 27124,
     "dpm": 973,
+    "maxDmgGame": {
+      "dmg": 58177,
+      "dmgFormatted": "58.2k",
+      "dpm": 2096,
+      "champ": "Tristana",
+      "win": true
+    },
     "totalDmgTaken": 2255348,
     "avgDmgTaken": 27173,
     "totalMitigated": 1444873,
@@ -1217,28 +1224,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "101 torres · 668 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "494 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "16 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "113 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "27 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "105 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1267,6 +1274,7 @@
         "penta": 0
       },
       "dpm": 973,
+      "gpm": 494,
       "csPerMin": 7.1,
       "vspm": 0.74,
       "controlWards": 17,

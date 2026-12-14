@@ -29,6 +29,13 @@
     "totalDmg": 4047147,
     "avgDmg": 25454,
     "dpm": 895,
+    "maxDmgGame": {
+      "dmg": 55301,
+      "dmgFormatted": "55.3k",
+      "dpm": 1190,
+      "champ": "Katarina",
+      "win": true
+    },
     "totalDmgTaken": 3954258,
     "avgDmgTaken": 24870,
     "totalMitigated": 2571030,
@@ -1086,28 +1093,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "144 torres · 1174 placas"
       },
       {
-        "id": "streak",
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "4V-2D vs streamers"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "334 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.2 pinks/part."
+        "title": "CLUTCH 1VX",
+        "detail": "332 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1215,6 +1222,7 @@
         "penta": 1
       },
       "dpm": 895,
+      "gpm": 424,
       "csPerMin": 5.6,
       "vspm": 0.85,
       "controlWards": 356,

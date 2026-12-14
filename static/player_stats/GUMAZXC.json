@@ -29,6 +29,13 @@
     "totalDmg": 1364413,
     "avgDmg": 24365,
     "dpm": 1043,
+    "maxDmgGame": {
+      "dmg": 59672,
+      "dmgFormatted": "59.7k",
+      "dpm": 1920,
+      "champ": "Hecarim",
+      "win": true
+    },
     "totalDmgTaken": 1690148,
     "avgDmgTaken": 30181,
     "totalMitigated": 1725035,
@@ -918,16 +925,10 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "28V seguidas"
+        "id": "kp",
+        "icon": "🎯",
+        "title": "OMNIPRESENTE",
+        "detail": "61.2% KP global"
       },
       {
         "id": "immortal",
@@ -936,10 +937,16 @@
         "detail": "3.0 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "196 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "41 torres · 244 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "106 drakes · 20 barons"
       }
     ],
     "mainRole": {
@@ -1041,6 +1048,7 @@
         "penta": 2
       },
       "dpm": 1043,
+      "gpm": 585,
       "csPerMin": 9.3,
       "vspm": 0.6,
       "controlWards": 18,

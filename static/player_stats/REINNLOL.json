@@ -29,6 +29,13 @@
     "totalDmg": 3358851,
     "avgDmg": 27308,
     "dpm": 998,
+    "maxDmgGame": {
+      "dmg": 72257,
+      "dmgFormatted": "72.3k",
+      "dpm": 1697,
+      "champ": "Qiyana",
+      "win": true
+    },
     "totalDmgTaken": 2539359,
     "avgDmgTaken": 20645,
     "totalMitigated": 1692531,
@@ -1366,28 +1373,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "3 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.4 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "401 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "199 torres · 1100 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "499 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "22 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1502,6 +1509,7 @@
         "penta": 3
       },
       "dpm": 998,
+      "gpm": 499,
       "csPerMin": 7.5,
       "vspm": 1.07,
       "controlWards": 364,

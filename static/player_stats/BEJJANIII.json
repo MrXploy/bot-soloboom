@@ -29,6 +29,13 @@
     "totalDmg": 4528348,
     "avgDmg": 25729,
     "dpm": 1045,
+    "maxDmgGame": {
+      "dmg": 68210,
+      "dmgFormatted": "68.2k",
+      "dpm": 1947,
+      "champ": "Riven",
+      "win": true
+    },
     "totalDmgTaken": 3877992,
     "avgDmgTaken": 22034,
     "totalMitigated": 4740612,
@@ -1733,28 +1740,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "4 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "24V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.7 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "599 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "378 torres · 2218 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "118V-88D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "539 Oro/min"
       }
     ],
     "mainRole": {
@@ -1875,6 +1882,7 @@
         "penta": 4
       },
       "dpm": 1045,
+      "gpm": 539,
       "csPerMin": 8.6,
       "vspm": 0.89,
       "controlWards": 152,

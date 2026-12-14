@@ -29,6 +29,13 @@
     "totalDmg": 1224318,
     "avgDmg": 48973,
     "dpm": 1629,
+    "maxDmgGame": {
+      "dmg": 88767,
+      "dmgFormatted": "88.8k",
+      "dpm": 2895,
+      "champ": "Kaisa",
+      "win": true
+    },
     "totalDmgTaken": 753614,
     "avgDmgTaken": 30145,
     "totalMitigated": 512192,
@@ -833,28 +840,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "129 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "61.3% KP"
+        "detail": "61.3% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "74 torres · 390 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "633 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "21 kills sin morir"
       }
     ],
     "mainRole": {
@@ -942,6 +949,7 @@
         "penta": 1
       },
       "dpm": 1629,
+      "gpm": 633,
       "csPerMin": 9.2,
       "vspm": 0.99,
       "controlWards": 80,

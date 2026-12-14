@@ -29,6 +29,13 @@
     "totalDmg": 2840477,
     "avgDmg": 21198,
     "dpm": 793,
+    "maxDmgGame": {
+      "dmg": 62686,
+      "dmgFormatted": "62.7k",
+      "dpm": 1590,
+      "champ": "Master Yi",
+      "win": true
+    },
     "totalDmgTaken": 3156655,
     "avgDmgTaken": 23557,
     "totalMitigated": 2641055,
@@ -1341,28 +1348,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.7 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "190 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "175 torres · 912 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "211 drakes · 60 barons"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "28V-18D vs streamers"
       }
     ],
     "mainRole": {
@@ -1477,6 +1484,7 @@
         "penta": 2
       },
       "dpm": 793,
+      "gpm": 519,
       "csPerMin": 7.6,
       "vspm": 0.97,
       "controlWards": 359,

@@ -3,87 +3,94 @@
   "riotId": "Crawl#SB6",
   "region": "LAN",
   "category": "HIGH",
-  "elo": "Master · 1 LP",
-  "games": 89,
-  "wins": 65,
-  "losses": 24,
+  "elo": "Master · 10 LP",
+  "games": 92,
+  "wins": 66,
+  "losses": 26,
   "remakes": 2,
-  "wr": 73.0,
-  "kda": 4.12,
-  "kp": 58.7,
+  "wr": 71.7,
+  "kda": 4.11,
+  "kp": 58.4,
   "avgKda": {
-    "kills": 11.8,
-    "deaths": 4.9,
+    "kills": 11.7,
+    "deaths": 4.8,
     "assists": 8.2,
-    "label": "11.8 / 4.9 / 8.2"
+    "label": "11.7 / 4.8 / 8.2"
   },
   "economy": {
-    "totalCs": 18299,
-    "avgCs": 205.6,
-    "csPerMin": 7.3,
-    "totalGold": 1321770,
-    "avgGold": 14851,
-    "goldPerMin": 530
+    "totalCs": 18950,
+    "avgCs": 206.0,
+    "csPerMin": 7.4,
+    "totalGold": 1363152,
+    "avgGold": 14817,
+    "goldPerMin": 529
   },
   "combat": {
-    "totalDmg": 2633989,
-    "avgDmg": 29595,
-    "dpm": 1057,
-    "totalDmgTaken": 2434430,
-    "avgDmgTaken": 27353,
-    "totalMitigated": 1873776,
-    "avgMitigated": 21054,
+    "totalDmg": 2698610,
+    "avgDmg": 29333,
+    "dpm": 1047,
+    "maxDmgGame": {
+      "dmg": 76575,
+      "dmgFormatted": "76.6k",
+      "dpm": 1522,
+      "champ": "Talon",
+      "win": true
+    },
+    "totalDmgTaken": 2509349,
+    "avgDmgTaken": 27276,
+    "totalMitigated": 1918820,
+    "avgMitigated": 20857,
     "totalHeal": 1663,
     "totalShield": 6112,
-    "soloKills": 254,
+    "soloKills": 260,
     "firstBloods": 19,
-    "fbRate": 21.3,
+    "fbRate": 20.7,
     "maxSpree": 20,
     "multikills": {
-      "double": 139,
+      "double": 142,
       "triple": 22,
       "quadra": 3,
       "penta": 0
     },
-    "skillshotsHit": 2462,
-    "skillshotsDodged": 1915,
-    "outnumberedKills": 200,
-    "timeDeadSec": 13689,
+    "skillshotsHit": 2516,
+    "skillshotsDodged": 1962,
+    "outnumberedKills": 204,
+    "timeDeadSec": 14141,
     "avgTimeDeadSec": 154
   },
   "visionAndObjectives": {
-    "totalVision": 2312,
-    "avgVision": 26.0,
-    "vspm": 0.93,
-    "wardsPlaced": 457,
-    "wardsKilled": 436,
-    "controlWards": 72,
+    "totalVision": 2380,
+    "avgVision": 25.9,
+    "vspm": 0.92,
+    "wardsPlaced": 465,
+    "wardsKilled": 446,
+    "controlWards": 74,
     "avgControlWards": 0.8,
-    "towers": 103,
-    "plates": 498,
-    "objDamage": 2549318,
-    "avgObjDamage": 28644,
-    "dragons": 128,
-    "barons": 45
+    "towers": 110,
+    "plates": 527,
+    "objDamage": 2667219,
+    "avgObjDamage": 28992,
+    "dragons": 136,
+    "barons": 47
   },
   "streaksAndSchedule": {
-    "hours": 42,
+    "hours": 43,
     "avgDuration": "28:01 min",
     "maxDailyHours": 5.0,
     "maxStreak": 9,
     "maxLossStreak": 4,
-    "currentStreak": 2,
+    "currentStreak": -1,
     "recentForm": [
-      "L",
-      "L",
-      "W",
       "W",
       "L",
       "W",
       "L",
       "L",
       "W",
-      "W"
+      "W",
+      "L",
+      "W",
+      "L"
     ],
     "recentWr": 50.0,
     "nightGames": 21,
@@ -91,25 +98,25 @@
     "timeSlots": {
       "madrugada": 21,
       "manana": 3,
-      "tarde": 24,
+      "tarde": 27,
       "noche": 41
     }
   },
   "roles": [
     {
       "role": "JGL",
-      "games": 71,
-      "wins": 51,
-      "wr": 71.8,
-      "pct": 79.8,
-      "kda": 4.42
+      "games": 74,
+      "wins": 52,
+      "wr": 70.3,
+      "pct": 80.4,
+      "kda": 4.39
     },
     {
       "role": "ADC",
       "games": 14,
       "wins": 11,
       "wr": 78.6,
-      "pct": 15.7,
+      "pct": 15.2,
       "kda": 3.43
     },
     {
@@ -117,7 +124,7 @@
       "games": 3,
       "wins": 2,
       "wr": 66.7,
-      "pct": 3.4,
+      "pct": 3.3,
       "kda": 1.92
     },
     {
@@ -133,18 +140,34 @@
     {
       "id": "Rengar",
       "name": "Rengar",
-      "games": 32,
+      "games": 33,
       "wins": 24,
-      "losses": 8,
-      "wr": 75.0,
-      "kda": 5.55,
-      "avgK": 13.3,
+      "losses": 9,
+      "wr": 72.7,
+      "kda": 5.46,
+      "avgK": 13.1,
       "avgD": 3.6,
       "avgA": 6.6,
       "csMin": 7.7,
-      "dpm": 1084,
-      "gpm": 557,
-      "vspm": 0.98
+      "dpm": 1071,
+      "gpm": 554,
+      "vspm": 0.97
+    },
+    {
+      "id": "Talon",
+      "name": "Talon",
+      "games": 9,
+      "wins": 6,
+      "losses": 3,
+      "wr": 66.7,
+      "kda": 4.64,
+      "avgK": 14.4,
+      "avgD": 4.7,
+      "avgA": 7.2,
+      "csMin": 8.2,
+      "dpm": 1208,
+      "gpm": 565,
+      "vspm": 1.02
     },
     {
       "id": "Jayce",
@@ -161,22 +184,6 @@
       "dpm": 1142,
       "gpm": 538,
       "vspm": 1.01
-    },
-    {
-      "id": "Talon",
-      "name": "Talon",
-      "games": 8,
-      "wins": 5,
-      "losses": 3,
-      "wr": 62.5,
-      "kda": 4.4,
-      "avgK": 14.8,
-      "avgD": 5.0,
-      "avgA": 7.2,
-      "csMin": 8.0,
-      "dpm": 1266,
-      "gpm": 565,
-      "vspm": 1.03
     },
     {
       "id": "JarvanIV",
@@ -323,6 +330,22 @@
       "vspm": 0.56
     },
     {
+      "id": "Elise",
+      "name": "Elise",
+      "games": 2,
+      "wins": 1,
+      "losses": 1,
+      "wr": 50.0,
+      "kda": 3.6,
+      "avgK": 8.0,
+      "avgD": 5.0,
+      "avgA": 10.0,
+      "csMin": 7.1,
+      "dpm": 1007,
+      "gpm": 468,
+      "vspm": 0.84
+    },
+    {
       "id": "Kalista",
       "name": "Kalista",
       "games": 1,
@@ -435,22 +458,6 @@
       "vspm": 0.79
     },
     {
-      "id": "Elise",
-      "name": "Elise",
-      "games": 1,
-      "wins": 1,
-      "losses": 0,
-      "wr": 100.0,
-      "kda": 6.67,
-      "avgK": 10.0,
-      "avgD": 3.0,
-      "avgA": 10.0,
-      "csMin": 7.0,
-      "dpm": 1129,
-      "gpm": 483,
-      "vspm": 0.83
-    },
-    {
       "id": "Khazix",
       "name": "Khazix",
       "games": 1,
@@ -501,6 +508,13 @@
   ],
   "h2h": [
     {
+      "name": "FRIPLE",
+      "w": 2,
+      "l": 0,
+      "games": 2,
+      "wr": 100.0
+    },
+    {
       "name": "1FRANEX",
       "w": 2,
       "l": 0,
@@ -530,13 +544,6 @@
     },
     {
       "name": "THETYRAPH",
-      "w": 1,
-      "l": 0,
-      "games": 1,
-      "wr": 100.0
-    },
-    {
-      "name": "FRIPLE",
       "w": 1,
       "l": 0,
       "games": 1,
@@ -795,9 +802,106 @@
       "w": 0,
       "l": 1,
       "wr": 0.0
+    },
+    {
+      "name": "LOLYABOKU",
+      "games": 1,
+      "w": 0,
+      "l": 1,
+      "wr": 0.0
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "LA1_1769174684",
+      "champId": "Elise",
+      "champName": "Elise",
+      "role": "JGL",
+      "win": false,
+      "k": 6,
+      "d": 7,
+      "a": 10,
+      "cs": 238,
+      "csMin": 7.2,
+      "dmg": 29941,
+      "dpm": 905,
+      "gold": 15079,
+      "vis": 28,
+      "kp": 50.0,
+      "items": [
+        1058,
+        3100,
+        2421,
+        3020,
+        3089,
+        4645,
+        3364
+      ],
+      "duration": "33:06 min",
+      "durationSec": 1986,
+      "date": "13/12 17:54",
+      "ts": 1797195279512
+    },
+    {
+      "matchId": "LA1_1769167333",
+      "champId": "Talon",
+      "champName": "Talon",
+      "role": "JGL",
+      "win": true,
+      "k": 12,
+      "d": 2,
+      "a": 7,
+      "cs": 255,
+      "csMin": 9.0,
+      "dmg": 20656,
+      "dpm": 733,
+      "gold": 15984,
+      "vis": 25,
+      "kp": 43.2,
+      "items": [
+        6697,
+        3179,
+        2422,
+        6699,
+        6694,
+        2019,
+        3364
+      ],
+      "duration": "28:11 min",
+      "durationSec": 1691,
+      "date": "13/12 17:19",
+      "ts": 1797193180188
+    },
+    {
+      "matchId": "LA1_1769157898",
+      "champId": "Rengar",
+      "champName": "Rengar",
+      "role": "JGL",
+      "win": false,
+      "k": 5,
+      "d": 4,
+      "a": 7,
+      "cs": 158,
+      "csMin": 6.8,
+      "dmg": 14024,
+      "dpm": 607,
+      "gold": 10319,
+      "vis": 15,
+      "kp": 54.5,
+      "items": [
+        3179,
+        3077,
+        1001,
+        3814,
+        3035,
+        1018,
+        3364
+      ],
+      "duration": "23:06 min",
+      "durationSec": 1386,
+      "date": "13/12 16:50",
+      "ts": 1797191430996
+    },
     {
       "matchId": "LA1_1769082579",
       "champId": "Rengar",
@@ -1307,141 +1411,58 @@
       "durationSec": 1393,
       "date": "11/12 11:53",
       "ts": 1797000809720
-    },
-    {
-      "matchId": "LA1_1768554650",
-      "champId": "Rengar",
-      "champName": "Rengar",
-      "role": "JGL",
-      "win": true,
-      "k": 12,
-      "d": 3,
-      "a": 5,
-      "cs": 193,
-      "csMin": 6.8,
-      "dmg": 19582,
-      "dpm": 693,
-      "gold": 15073,
-      "vis": 27,
-      "kp": 50.0,
-      "items": [
-        3036,
-        6698,
-        3158,
-        0,
-        3179,
-        6695,
-        3364
-      ],
-      "duration": "28:15 min",
-      "durationSec": 1695,
-      "date": "11/12 00:11",
-      "ts": 1796958675904
-    },
-    {
-      "matchId": "LA1_1768538524",
-      "champId": "Kaisa",
-      "champName": "Kaisa",
-      "role": "ADC",
-      "win": false,
-      "k": 20,
-      "d": 7,
-      "a": 10,
-      "cs": 254,
-      "csMin": 7.0,
-      "dmg": 56933,
-      "dpm": 1571,
-      "gold": 20501,
-      "vis": 23,
-      "kp": 65.2,
-      "items": [
-        3302,
-        3157,
-        3026,
-        3124,
-        3155,
-        6672,
-        3363
-      ],
-      "duration": "36:15 min",
-      "durationSec": 2175,
-      "date": "10/12 23:23",
-      "ts": 1796955829655
-    },
-    {
-      "matchId": "LA1_1768526788",
-      "champId": "Graves",
-      "champName": "Graves",
-      "role": "JGL",
-      "win": true,
-      "k": 6,
-      "d": 6,
-      "a": 9,
-      "cs": 245,
-      "csMin": 8.4,
-      "dmg": 14638,
-      "dpm": 504,
-      "gold": 14428,
-      "vis": 46,
-      "kp": 37.5,
-      "items": [
-        6673,
-        3179,
-        3047,
-        0,
-        3036,
-        6676,
-        3364
-      ],
-      "duration": "29:02 min",
-      "durationSec": 1742,
-      "date": "10/12 22:48",
-      "ts": 1796953735339
     }
   ],
   "wrapped": {
     "archetype": {
       "id": "carry",
       "title": "1V9 MACHINE",
-      "stat": "4.12 KDA · 73.0% WR",
-      "desc": "Dominio absoluto en la grieta: 4.12 de KDA y 73.0% de winrate en 89 partidas.",
-      "highlight": "1v9 Machine: sostuvo 4.12 de KDA y 73.0% de winrate en 89 partidas"
+      "stat": "4.11 KDA · 71.7% WR",
+      "desc": "Dominio absoluto en la grieta: 4.11 de KDA y 71.7% de winrate en 92 partidas.",
+      "highlight": "1v9 Machine: sostuvo 4.11 de KDA y 71.7% de winrate en 92 partidas"
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "110 torres · 527 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "254 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "136 drakes · 47 barons"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
-        "detail": "15V-11D vs streamers"
+        "detail": "16V-11D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "529 Oro/min"
       }
     ],
     "mainRole": {
       "role": "JGL",
-      "games": 71,
-      "wins": 51,
-      "wr": 71.8,
-      "pct": 79.8,
-      "kda": 4.42
+      "games": 74,
+      "wins": 52,
+      "wr": 70.3,
+      "pct": 80.4,
+      "kda": 4.39
     },
     "topRivals": [
+      {
+        "name": "FRIPLE",
+        "w": 2,
+        "l": 0,
+        "games": 2,
+        "wr": 100.0
+      },
       {
         "name": "1FRANEX",
         "w": 2,
@@ -1455,16 +1476,16 @@
         "l": 1,
         "games": 2,
         "wr": 50.0
-      },
-      {
-        "name": "ELJOSTIV",
-        "w": 1,
-        "l": 1,
-        "games": 2,
-        "wr": 50.0
       }
     ],
     "beatenStreamers": [
+      {
+        "name": "FRIPLE",
+        "w": 2,
+        "l": 0,
+        "games": 2,
+        "wr": 100.0
+      },
       {
         "name": "1FRANEX",
         "w": 2,
@@ -1492,13 +1513,6 @@
         "l": 1,
         "games": 2,
         "wr": 50.0
-      },
-      {
-        "name": "THETYRAPH",
-        "w": 1,
-        "l": 0,
-        "games": 1,
-        "wr": 100.0
       }
     ],
     "topDuos": [
@@ -1526,22 +1540,29 @@
     ],
     "soloqFallback": {
       "frequentAlly": null,
-      "frequentRival": null
+      "frequentRival": {
+        "name": "nakano nino",
+        "games": 2,
+        "w": 1,
+        "l": 1,
+        "wr": 50.0
+      }
     },
     "highlights": {
-      "soloKills": 254,
+      "soloKills": 260,
       "firstBloods": 19,
-      "fbRate": 21.3,
+      "fbRate": 20.7,
       "multikills": {
-        "double": 139,
+        "double": 142,
         "triple": 22,
         "quadra": 3,
         "penta": 0
       },
-      "dpm": 1057,
-      "csPerMin": 7.3,
-      "vspm": 0.93,
-      "controlWards": 72,
+      "dpm": 1047,
+      "gpm": 529,
+      "csPerMin": 7.4,
+      "vspm": 0.92,
+      "controlWards": 74,
       "avgControlWards": 0.8
     }
   }

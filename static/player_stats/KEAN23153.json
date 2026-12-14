@@ -29,6 +29,13 @@
     "totalDmg": 3460471,
     "avgDmg": 30355,
     "dpm": 1131,
+    "maxDmgGame": {
+      "dmg": 82549,
+      "dmgFormatted": "82.5k",
+      "dpm": 1939,
+      "champ": "Hwei",
+      "win": false
+    },
     "totalDmgTaken": 2780828,
     "avgDmgTaken": 24393,
     "totalMitigated": 2372906,
@@ -2096,28 +2103,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "19V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.7 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "333 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "220 torres · 1417 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "32V-20D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "493 Oro/min"
       }
     ],
     "mainRole": {
@@ -2232,6 +2239,7 @@
         "penta": 1
       },
       "dpm": 1131,
+      "gpm": 493,
       "csPerMin": 7.7,
       "vspm": 0.99,
       "controlWards": 83,

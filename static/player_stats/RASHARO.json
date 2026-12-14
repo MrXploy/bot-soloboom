@@ -29,6 +29,13 @@
     "totalDmg": 2614961,
     "avgDmg": 33961,
     "dpm": 1235,
+    "maxDmgGame": {
+      "dmg": 107985,
+      "dmgFormatted": "108.0k",
+      "dpm": 2620,
+      "champ": "Ekko",
+      "win": false
+    },
     "totalDmgTaken": 2236156,
     "avgDmgTaken": 29041,
     "totalMitigated": 1496450,
@@ -1150,28 +1157,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.2 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "305 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "190 torres · 998 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "19V-10D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "515 Oro/min"
       }
     ],
     "mainRole": {
@@ -1286,6 +1293,7 @@
         "penta": 1
       },
       "dpm": 1235,
+      "gpm": 515,
       "csPerMin": 7.6,
       "vspm": 0.56,
       "controlWards": 1,

@@ -29,6 +29,13 @@
     "totalDmg": 3507403,
     "avgDmg": 30499,
     "dpm": 982,
+    "maxDmgGame": {
+      "dmg": 110094,
+      "dmgFormatted": "110.1k",
+      "dpm": 2744,
+      "champ": "Sylas",
+      "win": false
+    },
     "totalDmgTaken": 3784945,
     "avgDmgTaken": 32913,
     "totalMitigated": 3268721,
@@ -1278,28 +1285,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "215 torres · 1327 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "16 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "224 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "385 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "40 partidas 00-06h"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "60h jugadas"
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "36.2 dodges/part."
       }
     ],
     "mainRole": {
@@ -1393,6 +1400,7 @@
         "penta": 0
       },
       "dpm": 982,
+      "gpm": 423,
       "csPerMin": 5.6,
       "vspm": 0.93,
       "controlWards": 33,

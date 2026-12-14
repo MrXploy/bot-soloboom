@@ -29,6 +29,13 @@
     "totalDmg": 4891351,
     "avgDmg": 29466,
     "dpm": 1101,
+    "maxDmgGame": {
+      "dmg": 62194,
+      "dmgFormatted": "62.2k",
+      "dpm": 2180,
+      "champ": "Katarina",
+      "win": true
+    },
     "totalDmgTaken": 4445293,
     "avgDmgTaken": 26779,
     "totalMitigated": 2925703,
@@ -1607,28 +1614,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "278 torres · 1892 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "493 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "26 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "559 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "56 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "514 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1743,6 +1750,7 @@
         "penta": 1
       },
       "dpm": 1101,
+      "gpm": 493,
       "csPerMin": 6.7,
       "vspm": 0.8,
       "controlWards": 129,

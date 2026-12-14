@@ -29,6 +29,13 @@
     "totalDmg": 440075,
     "avgDmg": 29338,
     "dpm": 1001,
+    "maxDmgGame": {
+      "dmg": 59558,
+      "dmgFormatted": "59.6k",
+      "dpm": 1753,
+      "champ": "Diana",
+      "win": true
+    },
     "totalDmgTaken": 447241,
     "avgDmgTaken": 29816,
     "totalMitigated": 545174,
@@ -758,22 +765,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.6 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "49 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "42 torres · 185 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "19 drakes · 4 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "495 Oro/min"
       }
     ],
     "mainRole": {
@@ -868,6 +881,7 @@
         "penta": 0
       },
       "dpm": 1001,
+      "gpm": 495,
       "csPerMin": 7.5,
       "vspm": 0.91,
       "controlWards": 22,

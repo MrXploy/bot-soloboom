@@ -29,6 +29,13 @@
     "totalDmg": 2949736,
     "avgDmg": 19154,
     "dpm": 654,
+    "maxDmgGame": {
+      "dmg": 65539,
+      "dmgFormatted": "65.5k",
+      "dpm": 1545,
+      "champ": "Ahri",
+      "win": false
+    },
     "totalDmgTaken": 3042064,
     "avgDmgTaken": 19754,
     "totalMitigated": 1779815,
@@ -1235,28 +1242,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "108 torres · 1163 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "16 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "133 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "150 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "82 partidas 00-06h"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.4 pinks/part."
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "30.6 dodges/part."
       }
     ],
     "mainRole": {
@@ -1364,6 +1371,7 @@
         "penta": 0
       },
       "dpm": 654,
+      "gpm": 367,
       "csPerMin": 4.2,
       "vspm": 1.7,
       "controlWards": 363,

@@ -29,6 +29,13 @@
     "totalDmg": 3022794,
     "avgDmg": 26989,
     "dpm": 966,
+    "maxDmgGame": {
+      "dmg": 75523,
+      "dmgFormatted": "75.5k",
+      "dpm": 1632,
+      "champ": "Vayne",
+      "win": false
+    },
     "totalDmgTaken": 2642147,
     "avgDmgTaken": 23591,
     "totalMitigated": 2264930,
@@ -1758,28 +1765,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "4 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "240 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "166 torres · 1079 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "14V-13D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "473 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1894,6 +1901,7 @@
         "penta": 0
       },
       "dpm": 966,
+      "gpm": 473,
       "csPerMin": 6.9,
       "vspm": 0.94,
       "controlWards": 80,

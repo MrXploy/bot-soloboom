@@ -29,6 +29,13 @@
     "totalDmg": 1064935,
     "avgDmg": 21733,
     "dpm": 717,
+    "maxDmgGame": {
+      "dmg": 55083,
+      "dmgFormatted": "55.1k",
+      "dpm": 1334,
+      "champ": "Taliyah",
+      "win": true
+    },
     "totalDmgTaken": 1406999,
     "avgDmgTaken": 28714,
     "totalMitigated": 1344596,
@@ -1129,16 +1136,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "37 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "48 torres · 270 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "3.8 pinks/part."
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "63 drakes · 13 barons"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "38 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1183,6 +1202,7 @@
         "penta": 0
       },
       "dpm": 717,
+      "gpm": 427,
       "csPerMin": 6.8,
       "vspm": 1.13,
       "controlWards": 188,

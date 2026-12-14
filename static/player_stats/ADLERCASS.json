@@ -29,6 +29,13 @@
     "totalDmg": 2127621,
     "avgDmg": 13133,
     "dpm": 498,
+    "maxDmgGame": {
+      "dmg": 48588,
+      "dmgFormatted": "48.6k",
+      "dpm": 1602,
+      "champ": "Jarvan IV",
+      "win": true
+    },
     "totalDmgTaken": 3027318,
     "avgDmgTaken": 18687,
     "totalMitigated": 2987268,
@@ -2119,16 +2126,10 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "24V seguidas"
+        "id": "kp",
+        "icon": "🎯",
+        "title": "OMNIPRESENTE",
+        "detail": "63.9% KP global"
       },
       {
         "id": "immortal",
@@ -2137,10 +2138,16 @@
         "detail": "3.4 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "111 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "81 torres · 1030 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "97V-68D vs streamers"
       }
     ],
     "mainRole": {
@@ -2261,6 +2268,7 @@
         "penta": 1
       },
       "dpm": 498,
+      "gpm": 354,
       "csPerMin": 2.0,
       "vspm": 3.06,
       "controlWards": 1477,

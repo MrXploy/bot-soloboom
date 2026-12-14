@@ -29,6 +29,13 @@
     "totalDmg": 2217415,
     "avgDmg": 24638,
     "dpm": 834,
+    "maxDmgGame": {
+      "dmg": 64409,
+      "dmgFormatted": "64.4k",
+      "dpm": 1392,
+      "champ": "Naafiri",
+      "win": false
+    },
     "totalDmgTaken": 2398753,
     "avgDmgTaken": 26653,
     "totalMitigated": 1762732,
@@ -957,16 +964,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "141 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "52 torres · 388 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.8 pinks/part."
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "147 drakes · 31 barons"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "136 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1053,6 +1072,7 @@
         "penta": 0
       },
       "dpm": 834,
+      "gpm": 444,
       "csPerMin": 6.1,
       "vspm": 1.55,
       "controlWards": 250,

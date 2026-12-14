@@ -29,6 +29,13 @@
     "totalDmg": 4362630,
     "avgDmg": 25073,
     "dpm": 887,
+    "maxDmgGame": {
+      "dmg": 72313,
+      "dmgFormatted": "72.3k",
+      "dpm": 1745,
+      "champ": "Ezreal",
+      "win": true
+    },
     "totalDmgTaken": 4771257,
     "avgDmgTaken": 27421,
     "totalMitigated": 4530474,
@@ -1276,28 +1283,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.5 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "215 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "280 torres · 1496 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "215 drakes · 65 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "497 Oro/min"
       }
     ],
     "mainRole": {
@@ -1391,6 +1398,7 @@
         "penta": 2
       },
       "dpm": 887,
+      "gpm": 497,
       "csPerMin": 8.0,
       "vspm": 1.08,
       "controlWards": 549,

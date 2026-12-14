@@ -29,6 +29,13 @@
     "totalDmg": 3174626,
     "avgDmg": 31124,
     "dpm": 1124,
+    "maxDmgGame": {
+      "dmg": 76919,
+      "dmgFormatted": "76.9k",
+      "dpm": 2125,
+      "champ": "Tristana",
+      "win": false
+    },
     "totalDmgTaken": 2185574,
     "avgDmgTaken": 21427,
     "totalMitigated": 1395318,
@@ -1364,28 +1371,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "154 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "216 torres · 1322 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "19V-15D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "566 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "21 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1500,6 +1507,7 @@
         "penta": 2
       },
       "dpm": 1124,
+      "gpm": 566,
       "csPerMin": 8.5,
       "vspm": 0.88,
       "controlWards": 115,

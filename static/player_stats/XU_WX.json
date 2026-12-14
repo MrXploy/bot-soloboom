@@ -29,6 +29,13 @@
     "totalDmg": 2939977,
     "avgDmg": 32307,
     "dpm": 1226,
+    "maxDmgGame": {
+      "dmg": 77619,
+      "dmgFormatted": "77.6k",
+      "dpm": 2777,
+      "champ": "Ezreal",
+      "win": true
+    },
     "totalDmgTaken": 2439563,
     "avgDmgTaken": 26808,
     "totalMitigated": 2234153,
@@ -1571,28 +1578,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "9 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "336 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "190 torres · 1084 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "38V-30D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "582 Oro/min"
       }
     ],
     "mainRole": {
@@ -1707,6 +1714,7 @@
         "penta": 0
       },
       "dpm": 1226,
+      "gpm": 582,
       "csPerMin": 8.3,
       "vspm": 0.98,
       "controlWards": 253,

@@ -29,6 +29,13 @@
     "totalDmg": 2587447,
     "avgDmg": 31944,
     "dpm": 1130,
+    "maxDmgGame": {
+      "dmg": 62412,
+      "dmgFormatted": "62.4k",
+      "dpm": 1756,
+      "champ": "Ambessa",
+      "win": true
+    },
     "totalDmgTaken": 2371208,
     "avgDmgTaken": 29274,
     "totalMitigated": 2556254,
@@ -1443,28 +1450,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.1 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "331 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "238 torres · 1154 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "22 partidas 00-06h"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "505 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1579,6 +1586,7 @@
         "penta": 0
       },
       "dpm": 1130,
+      "gpm": 505,
       "csPerMin": 8.5,
       "vspm": 0.77,
       "controlWards": 7,

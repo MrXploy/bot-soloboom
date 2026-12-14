@@ -29,6 +29,13 @@
     "totalDmg": 3159894,
     "avgDmg": 17752,
     "dpm": 657,
+    "maxDmgGame": {
+      "dmg": 45550,
+      "dmgFormatted": "45.5k",
+      "dpm": 1210,
+      "champ": "Leblanc",
+      "win": false
+    },
     "totalDmgTaken": 3349223,
     "avgDmgTaken": 18816,
     "totalMitigated": 2123751,
@@ -2151,28 +2158,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "113 torres · 1347 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "68V-61D vs streamers"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "132 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "65 partidas 00-06h"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "5.4 pinks/part."
+        "title": "CLUTCH 1VX",
+        "detail": "104 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -2293,6 +2300,7 @@
         "penta": 0
       },
       "dpm": 657,
+      "gpm": 379,
       "csPerMin": 3.0,
       "vspm": 2.69,
       "controlWards": 970,

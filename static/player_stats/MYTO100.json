@@ -29,6 +29,13 @@
     "totalDmg": 2774170,
     "avgDmg": 26171,
     "dpm": 991,
+    "maxDmgGame": {
+      "dmg": 62721,
+      "dmgFormatted": "62.7k",
+      "dpm": 1885,
+      "champ": "Yasuo",
+      "win": true
+    },
     "totalDmgTaken": 2560269,
     "avgDmgTaken": 24153,
     "totalMitigated": 2045209,
@@ -1089,28 +1096,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "136 torres · 917 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "453 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "293 solo kills"
-      },
-      {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "31 First Bloods"
+        "title": "CLUTCH 1VX",
+        "detail": "199 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1145,6 +1152,7 @@
         "penta": 0
       },
       "dpm": 991,
+      "gpm": 453,
       "csPerMin": 6.6,
       "vspm": 0.68,
       "controlWards": 74,

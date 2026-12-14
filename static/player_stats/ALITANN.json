@@ -29,6 +29,13 @@
     "totalDmg": 4323786,
     "avgDmg": 22877,
     "dpm": 827,
+    "maxDmgGame": {
+      "dmg": 80448,
+      "dmgFormatted": "80.4k",
+      "dpm": 1839,
+      "champ": "Tristana",
+      "win": true
+    },
     "totalDmgTaken": 5050135,
     "avgDmgTaken": 26720,
     "totalMitigated": 5485790,
@@ -1899,25 +1906,13 @@
   ],
   "wrapped": {
     "archetype": {
-      "id": "grinder",
-      "title": "DESEMPLEADO?",
-      "stat": "87h jugadas",
-      "desc": "Acumuló 87h en la grieta (189 partidas · 14.0/día).",
-      "highlight": "Desempleado de tiempo completo: 87h jugadas y 189 partidas en #SB6"
+      "id": "night_owl",
+      "title": "Vampiro",
+      "stat": "47.6% de madrugada",
+      "desc": "90 partidas jugadas entre las 00:00 y las 06:00 (61.1% WR).",
+      "highlight": "Night Owl: 90 partidas de madrugada (61.1% WR)"
     },
     "badges": [
-      {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
       {
         "id": "immortal",
         "icon": "🛡️",
@@ -1925,10 +1920,22 @@
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "219 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "248 torres · 1450 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "290 drakes · 91 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "493 Oro/min"
       }
     ],
     "mainRole": {
@@ -2049,6 +2056,7 @@
         "penta": 1
       },
       "dpm": 827,
+      "gpm": 493,
       "csPerMin": 7.6,
       "vspm": 1.31,
       "controlWards": 964,

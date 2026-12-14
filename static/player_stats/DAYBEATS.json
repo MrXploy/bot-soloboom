@@ -29,6 +29,13 @@
     "totalDmg": 516517,
     "avgDmg": 25826,
     "dpm": 1007,
+    "maxDmgGame": {
+      "dmg": 63255,
+      "dmgFormatted": "63.3k",
+      "dpm": 1665,
+      "champ": "Viego",
+      "win": true
+    },
     "totalDmgTaken": 526171,
     "avgDmgTaken": 26309,
     "totalMitigated": 405496,
@@ -849,28 +856,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "49 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "62.8% KP"
+        "detail": "62.8% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "28 torres · 179 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "513 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
       }
     ],
     "mainRole": {
@@ -915,6 +922,7 @@
         "penta": 0
       },
       "dpm": 1007,
+      "gpm": 513,
       "csPerMin": 6.2,
       "vspm": 1.51,
       "controlWards": 69,

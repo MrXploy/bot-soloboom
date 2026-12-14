@@ -29,6 +29,13 @@
     "totalDmg": 6235653,
     "avgDmg": 26200,
     "dpm": 1003,
+    "maxDmgGame": {
+      "dmg": 69630,
+      "dmgFormatted": "69.6k",
+      "dpm": 2114,
+      "champ": "Talon",
+      "win": true
+    },
     "totalDmgTaken": 6101943,
     "avgDmgTaken": 25638,
     "totalMitigated": 5666806,
@@ -1758,28 +1765,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "4 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "507 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "321 torres · 1695 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "37V-32D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "509 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "28 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1900,6 +1907,7 @@
         "penta": 0
       },
       "dpm": 1003,
+      "gpm": 509,
       "csPerMin": 7.3,
       "vspm": 0.84,
       "controlWards": 143,

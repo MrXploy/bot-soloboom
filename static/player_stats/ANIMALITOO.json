@@ -29,6 +29,13 @@
     "totalDmg": 1728027,
     "avgDmg": 19862,
     "dpm": 657,
+    "maxDmgGame": {
+      "dmg": 54814,
+      "dmgFormatted": "54.8k",
+      "dpm": 1202,
+      "champ": "Jarvan IV",
+      "win": false
+    },
     "totalDmgTaken": 2927089,
     "avgDmgTaken": 33645,
     "totalMitigated": 3102945,
@@ -1003,16 +1010,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "123 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "69 torres · 436 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "3.7 pinks/part."
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "126 drakes · 37 barons"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "102 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "27.8 dodges/part."
       }
     ],
     "mainRole": {
@@ -1092,6 +1111,7 @@
         "penta": 0
       },
       "dpm": 657,
+      "gpm": 426,
       "csPerMin": 6.7,
       "vspm": 1.26,
       "controlWards": 322,

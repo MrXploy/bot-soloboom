@@ -29,6 +29,13 @@
     "totalDmg": 3315929,
     "avgDmg": 23352,
     "dpm": 920,
+    "maxDmgGame": {
+      "dmg": 57502,
+      "dmgFormatted": "57.5k",
+      "dpm": 2041,
+      "champ": "Yone",
+      "win": false
+    },
     "totalDmgTaken": 3714845,
     "avgDmgTaken": 26161,
     "totalMitigated": 3324133,
@@ -1127,28 +1134,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "7 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "20V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "391 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "220 torres · 1211 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "5V-2D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "493 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1262,6 +1269,7 @@
         "penta": 0
       },
       "dpm": 920,
+      "gpm": 493,
       "csPerMin": 8.2,
       "vspm": 0.68,
       "controlWards": 40,

@@ -29,6 +29,13 @@
     "totalDmg": 2715243,
     "avgDmg": 38243,
     "dpm": 1359,
+    "maxDmgGame": {
+      "dmg": 82588,
+      "dmgFormatted": "82.6k",
+      "dpm": 2235,
+      "champ": "Gangplank",
+      "win": false
+    },
     "totalDmgTaken": 1915916,
     "avgDmgTaken": 26985,
     "totalMitigated": 1267106,
@@ -1205,28 +1212,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "237 torres · 1174 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "564 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "427 solo kills"
-      },
-      {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "21 First Bloods"
+        "title": "CLUTCH 1VX",
+        "detail": "205 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1300,6 +1307,7 @@
         "penta": 1
       },
       "dpm": 1359,
+      "gpm": 564,
       "csPerMin": 8.4,
       "vspm": 0.74,
       "controlWards": 18,

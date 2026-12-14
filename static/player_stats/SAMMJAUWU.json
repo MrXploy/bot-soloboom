@@ -29,6 +29,13 @@
     "totalDmg": 1292640,
     "avgDmg": 21544,
     "dpm": 721,
+    "maxDmgGame": {
+      "dmg": 58411,
+      "dmgFormatted": "58.4k",
+      "dpm": 1390,
+      "champ": "Shyvana",
+      "win": false
+    },
     "totalDmgTaken": 1872250,
     "avgDmgTaken": 31204,
     "totalMitigated": 1992015,
@@ -1126,16 +1133,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "61 torres · 336 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "95 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "70 drakes · 20 barons"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "101 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1201,6 +1220,7 @@
         "penta": 0
       },
       "dpm": 721,
+      "gpm": 436,
       "csPerMin": 6.6,
       "vspm": 0.86,
       "controlWards": 79,

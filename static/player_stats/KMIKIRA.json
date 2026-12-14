@@ -29,6 +29,13 @@
     "totalDmg": 2251213,
     "avgDmg": 29237,
     "dpm": 1032,
+    "maxDmgGame": {
+      "dmg": 89251,
+      "dmgFormatted": "89.3k",
+      "dpm": 2333,
+      "champ": "Smolder",
+      "win": true
+    },
     "totalDmgTaken": 1729154,
     "avgDmgTaken": 22457,
     "totalMitigated": 1175293,
@@ -1075,28 +1082,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "74 torres · 646 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "460 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "77 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "23 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "74 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1190,6 +1197,7 @@
         "penta": 1
       },
       "dpm": 1032,
+      "gpm": 460,
       "csPerMin": 6.3,
       "vspm": 1.0,
       "controlWards": 95,

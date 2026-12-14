@@ -29,6 +29,13 @@
     "totalDmg": 6312079,
     "avgDmg": 25659,
     "dpm": 920,
+    "maxDmgGame": {
+      "dmg": 84038,
+      "dmgFormatted": "84.0k",
+      "dpm": 2232,
+      "champ": "Fiora",
+      "win": true
+    },
     "totalDmgTaken": 7560171,
     "avgDmgTaken": 30732,
     "totalMitigated": 8434924,
@@ -1884,16 +1891,10 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "884 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "666 torres · 3293 placas"
       },
       {
         "id": "hunter",
@@ -1902,10 +1903,16 @@
         "detail": "77V-76D vs streamers"
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "114h jugadas"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "472 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
       }
     ],
     "mainRole": {
@@ -2026,6 +2033,7 @@
         "penta": 0
       },
       "dpm": 920,
+      "gpm": 472,
       "csPerMin": 7.5,
       "vspm": 1.09,
       "controlWards": 506,

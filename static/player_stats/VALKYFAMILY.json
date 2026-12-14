@@ -29,6 +29,13 @@
     "totalDmg": 557640,
     "avgDmg": 34852,
     "dpm": 1202,
+    "maxDmgGame": {
+      "dmg": 75857,
+      "dmgFormatted": "75.9k",
+      "dpm": 1791,
+      "champ": "Master Yi",
+      "win": true
+    },
     "totalDmgTaken": 607712,
     "avgDmgTaken": 37982,
     "totalMitigated": 669017,
@@ -824,22 +831,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "50 torres · 236 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "91 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "513 Oro/min"
       },
       {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "5 First Bloods"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "53 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -899,6 +912,7 @@
         "penta": 1
       },
       "dpm": 1202,
+      "gpm": 513,
       "csPerMin": 6.7,
       "vspm": 0.83,
       "controlWards": 16,

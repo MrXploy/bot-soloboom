@@ -29,6 +29,13 @@
     "totalDmg": 1313732,
     "avgDmg": 10768,
     "dpm": 365,
+    "maxDmgGame": {
+      "dmg": 32794,
+      "dmgFormatted": "32.8k",
+      "dpm": 728,
+      "champ": "Zyra",
+      "win": false
+    },
     "totalDmgTaken": 2127700,
     "avgDmgTaken": 17440,
     "totalMitigated": 1104642,
@@ -964,16 +971,28 @@
     },
     "badges": [
       {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "38 torres · 541 placas"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "17 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "24.3 dodges/part."
+      },
+      {
         "id": "vision",
         "icon": "👁️",
         "title": "MAPHACK",
         "detail": "8.7 pinks/part."
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "60h jugadas"
       }
     ],
     "mainRole": {
@@ -1060,6 +1079,7 @@
         "penta": 0
       },
       "dpm": 365,
+      "gpm": 293,
       "csPerMin": 1.2,
       "vspm": 3.02,
       "controlWards": 1063,

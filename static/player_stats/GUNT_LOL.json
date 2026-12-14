@@ -29,6 +29,13 @@
     "totalDmg": 2879404,
     "avgDmg": 29382,
     "dpm": 1069,
+    "maxDmgGame": {
+      "dmg": 87489,
+      "dmgFormatted": "87.5k",
+      "dpm": 1617,
+      "champ": "Yorick",
+      "win": false
+    },
     "totalDmgTaken": 2963451,
     "avgDmgTaken": 30239,
     "totalMitigated": 2123844,
@@ -1114,22 +1121,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "312 torres · 1461 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "487 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "321 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "45 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "147 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1250,6 +1263,7 @@
         "penta": 0
       },
       "dpm": 1069,
+      "gpm": 487,
       "csPerMin": 7.9,
       "vspm": 0.9,
       "controlWards": 12,

@@ -29,6 +29,13 @@
     "totalDmg": 606167,
     "avgDmg": 27553,
     "dpm": 909,
+    "maxDmgGame": {
+      "dmg": 67446,
+      "dmgFormatted": "67.4k",
+      "dpm": 1638,
+      "champ": "Talon",
+      "win": true
+    },
     "totalDmgTaken": 737139,
     "avgDmgTaken": 33506,
     "totalMitigated": 840084,
@@ -920,10 +927,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "61 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "30 torres · 159 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "33 drakes · 15 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "496 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
       }
     ],
     "mainRole": {
@@ -973,6 +998,7 @@
         "penta": 0
       },
       "dpm": 909,
+      "gpm": 496,
       "csPerMin": 6.8,
       "vspm": 0.91,
       "controlWards": 0,

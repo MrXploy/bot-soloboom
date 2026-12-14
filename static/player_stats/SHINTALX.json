@@ -29,6 +29,13 @@
     "totalDmg": 4823833,
     "avgDmg": 24240,
     "dpm": 872,
+    "maxDmgGame": {
+      "dmg": 80109,
+      "dmgFormatted": "80.1k",
+      "dpm": 1734,
+      "champ": "Ahri",
+      "win": false
+    },
     "totalDmgTaken": 4131594,
     "avgDmgTaken": 20762,
     "totalMitigated": 2794403,
@@ -1492,29 +1499,35 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "92h jugadas",
-      "desc": "Acumuló 92h en la grieta (199 partidas · 14.7/día).",
+      "desc": "Acumuló 92h en la grieta (199 partidas · 14.3/día).",
       "highlight": "Desempleado de tiempo completo: 92h jugadas y 199 partidas en #SB6"
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "258 torres · 1844 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "199 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "542 solo kills"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "92h jugadas"
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "30.7 dodges/part."
       }
     ],
     "mainRole": {
@@ -1635,6 +1648,7 @@
         "penta": 0
       },
       "dpm": 872,
+      "gpm": 422,
       "csPerMin": 6.9,
       "vspm": 0.92,
       "controlWards": 364,

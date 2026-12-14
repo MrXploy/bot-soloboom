@@ -29,6 +29,13 @@
     "totalDmg": 4922471,
     "avgDmg": 23002,
     "dpm": 799,
+    "maxDmgGame": {
+      "dmg": 75883,
+      "dmgFormatted": "75.9k",
+      "dpm": 2079,
+      "champ": "Annie",
+      "win": false
+    },
     "totalDmgTaken": 6488647,
     "avgDmgTaken": 30321,
     "totalMitigated": 5345671,
@@ -1468,35 +1475,35 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "103h jugadas",
       "desc": "Metió 15.6h de SoloQ en un solo día (09/12) y lleva 103h en #SB6.",
       "highlight": "Desempleado de tiempo completo: metió 15.6h de SoloQ el 09/12"
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "194 torres · 1191 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "312 drakes · 64 barons"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "261 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "458 Oro/min"
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "103h jugadas"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1611,6 +1618,7 @@
         "penta": 1
       },
       "dpm": 799,
+      "gpm": 458,
       "csPerMin": 6.8,
       "vspm": 0.96,
       "controlWards": 147,

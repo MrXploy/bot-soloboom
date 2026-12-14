@@ -29,6 +29,13 @@
     "totalDmg": 3888960,
     "avgDmg": 22480,
     "dpm": 829,
+    "maxDmgGame": {
+      "dmg": 62819,
+      "dmgFormatted": "62.8k",
+      "dpm": 1956,
+      "champ": "Veigar",
+      "win": true
+    },
     "totalDmgTaken": 4235902,
     "avgDmgTaken": 24485,
     "totalMitigated": 3788423,
@@ -2035,28 +2042,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "336 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "273 torres · 1343 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "51V-44D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "479 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "21 kills sin morir"
       }
     ],
     "mainRole": {
@@ -2171,6 +2178,7 @@
         "penta": 0
       },
       "dpm": 829,
+      "gpm": 479,
       "csPerMin": 7.3,
       "vspm": 0.94,
       "controlWards": 76,

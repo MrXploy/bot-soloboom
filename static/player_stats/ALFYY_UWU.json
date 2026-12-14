@@ -29,6 +29,13 @@
     "totalDmg": 4071910,
     "avgDmg": 29294,
     "dpm": 1004,
+    "maxDmgGame": {
+      "dmg": 94636,
+      "dmgFormatted": "94.6k",
+      "dpm": 1980,
+      "champ": "Jhin",
+      "win": true
+    },
     "totalDmgTaken": 3612485,
     "avgDmgTaken": 25989,
     "totalMitigated": 2311093,
@@ -1484,28 +1491,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "329 torres · 1824 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "504 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "13 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "183 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "103 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "198 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1626,6 +1633,7 @@
         "penta": 0
       },
       "dpm": 1004,
+      "gpm": 504,
       "csPerMin": 7.3,
       "vspm": 0.81,
       "controlWards": 39,

@@ -29,6 +29,13 @@
     "totalDmg": 2465050,
     "avgDmg": 31603,
     "dpm": 1236,
+    "maxDmgGame": {
+      "dmg": 70121,
+      "dmgFormatted": "70.1k",
+      "dpm": 1730,
+      "champ": "Zoe",
+      "win": false
+    },
     "totalDmgTaken": 1558140,
     "avgDmgTaken": 19976,
     "totalMitigated": 883604,
@@ -1181,16 +1188,10 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
+        "id": "kp",
+        "icon": "🎯",
+        "title": "OMNIPRESENTE",
+        "detail": "60.1% KP global"
       },
       {
         "id": "immortal",
@@ -1199,10 +1200,16 @@
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "323 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "102 torres · 722 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "15V-14D vs streamers"
       }
     ],
     "mainRole": {
@@ -1317,6 +1324,7 @@
         "penta": 1
       },
       "dpm": 1236,
+      "gpm": 516,
       "csPerMin": 7.1,
       "vspm": 1.04,
       "controlWards": 86,

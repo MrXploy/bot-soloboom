@@ -29,6 +29,13 @@
     "totalDmg": 2456943,
     "avgDmg": 24088,
     "dpm": 824,
+    "maxDmgGame": {
+      "dmg": 85361,
+      "dmgFormatted": "85.4k",
+      "dpm": 1540,
+      "champ": "Akali",
+      "win": true
+    },
     "totalDmgTaken": 2721832,
     "avgDmgTaken": 26685,
     "totalMitigated": 2227582,
@@ -1391,28 +1398,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "205 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "195 torres · 966 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "450 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1513,6 +1520,7 @@
         "penta": 1
       },
       "dpm": 824,
+      "gpm": 450,
       "csPerMin": 6.8,
       "vspm": 0.97,
       "controlWards": 197,

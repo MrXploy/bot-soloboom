@@ -29,6 +29,13 @@
     "totalDmg": 5061601,
     "avgDmg": 32446,
     "dpm": 1242,
+    "maxDmgGame": {
+      "dmg": 76900,
+      "dmgFormatted": "76.9k",
+      "dpm": 1945,
+      "champ": "Ezreal",
+      "win": true
+    },
     "totalDmgTaken": 3677086,
     "avgDmgTaken": 23571,
     "totalMitigated": 2077368,
@@ -1841,28 +1848,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "6 Pentakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "341 torres · 1885 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "593 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "18V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "284 solo kills"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "68h jugadas"
+        "title": "CLUTCH 1VX",
+        "detail": "347 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1983,6 +1990,7 @@
         "penta": 6
       },
       "dpm": 1242,
+      "gpm": 593,
       "csPerMin": 9.1,
       "vspm": 0.73,
       "controlWards": 50,

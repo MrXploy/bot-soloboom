@@ -29,6 +29,13 @@
     "totalDmg": 965309,
     "avgDmg": 18928,
     "dpm": 590,
+    "maxDmgGame": {
+      "dmg": 53218,
+      "dmgFormatted": "53.2k",
+      "dpm": 1074,
+      "champ": "Velkoz",
+      "win": false
+    },
     "totalDmgTaken": 1167309,
     "avgDmgTaken": 22888,
     "totalMitigated": 617092,
@@ -961,16 +968,28 @@
     },
     "badges": [
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "23 partidas 00-06h"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "52 torres · 374 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.6 pinks/part."
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "12 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "24 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "40.7 dodges/part."
       }
     ],
     "mainRole": {
@@ -1021,6 +1040,7 @@
         "penta": 0
       },
       "dpm": 590,
+      "gpm": 377,
       "csPerMin": 5.2,
       "vspm": 1.52,
       "controlWards": 134,

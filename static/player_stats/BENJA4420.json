@@ -29,6 +29,13 @@
     "totalDmg": 2717389,
     "avgDmg": 21739,
     "dpm": 790,
+    "maxDmgGame": {
+      "dmg": 67146,
+      "dmgFormatted": "67.1k",
+      "dpm": 1606,
+      "champ": "Wukong",
+      "win": true
+    },
     "totalDmgTaken": 3314411,
     "avgDmgTaken": 26515,
     "totalMitigated": 3469643,
@@ -1429,22 +1436,22 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.0 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "254 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "223 torres · 1127 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "184 drakes · 43 barons"
       },
       {
         "id": "hunter",
@@ -1565,6 +1572,7 @@
         "penta": 0
       },
       "dpm": 790,
+      "gpm": 468,
       "csPerMin": 6.8,
       "vspm": 0.85,
       "controlWards": 49,

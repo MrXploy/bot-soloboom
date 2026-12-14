@@ -29,6 +29,13 @@
     "totalDmg": 1877998,
     "avgDmg": 25726,
     "dpm": 956,
+    "maxDmgGame": {
+      "dmg": 57773,
+      "dmgFormatted": "57.8k",
+      "dpm": 1446,
+      "champ": "Zaahen",
+      "win": false
+    },
     "totalDmgTaken": 1918157,
     "avgDmgTaken": 26276,
     "totalMitigated": 1429434,
@@ -1294,28 +1301,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "2.6 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "99 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "102 torres · 691 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "137 drakes · 38 barons"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "32V-16D vs streamers"
       }
     ],
     "mainRole": {
@@ -1430,6 +1437,7 @@
         "penta": 0
       },
       "dpm": 956,
+      "gpm": 536,
       "csPerMin": 8.0,
       "vspm": 1.09,
       "controlWards": 247,

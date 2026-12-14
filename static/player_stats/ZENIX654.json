@@ -29,6 +29,13 @@
     "totalDmg": 5642056,
     "avgDmg": 24424,
     "dpm": 915,
+    "maxDmgGame": {
+      "dmg": 85588,
+      "dmgFormatted": "85.6k",
+      "dpm": 1486,
+      "champ": "Jayce",
+      "win": false
+    },
     "totalDmgTaken": 5875630,
     "avgDmgTaken": 25436,
     "totalMitigated": 5688873,
@@ -2113,24 +2120,12 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "103h jugadas",
-      "desc": "Acumuló 103h en la grieta (231 partidas · 17.1/día).",
+      "desc": "Acumuló 103h en la grieta (231 partidas · 16.6/día).",
       "highlight": "Desempleado de tiempo completo: 103h jugadas y 231 partidas en #SB6"
     },
     "badges": [
-      {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "3 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
       {
         "id": "immortal",
         "icon": "🛡️",
@@ -2138,10 +2133,22 @@
         "detail": "3.6 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "439 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "267 torres · 1551 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "359 drakes · 105 barons"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "122V-112D vs streamers"
       }
     ],
     "mainRole": {
@@ -2262,6 +2269,7 @@
         "penta": 3
       },
       "dpm": 915,
+      "gpm": 519,
       "csPerMin": 7.9,
       "vspm": 0.91,
       "controlWards": 125,

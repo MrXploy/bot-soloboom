@@ -29,6 +29,13 @@
     "totalDmg": 3323947,
     "avgDmg": 27471,
     "dpm": 1056,
+    "maxDmgGame": {
+      "dmg": 65858,
+      "dmgFormatted": "65.9k",
+      "dpm": 1882,
+      "champ": "Nidalee",
+      "win": false
+    },
     "totalDmgTaken": 3671014,
     "avgDmgTaken": 30339,
     "totalMitigated": 2128036,
@@ -821,28 +828,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "20V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "343 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "61.3% KP"
+        "detail": "61.3% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "234 torres · 1498 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "207 drakes · 40 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "572 Oro/min"
       }
     ],
     "mainRole": {
@@ -929,6 +936,7 @@
         "penta": 1
       },
       "dpm": 1056,
+      "gpm": 572,
       "csPerMin": 6.9,
       "vspm": 1.14,
       "controlWards": 359,

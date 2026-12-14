@@ -29,6 +29,13 @@
     "totalDmg": 4231059,
     "avgDmg": 24743,
     "dpm": 903,
+    "maxDmgGame": {
+      "dmg": 79471,
+      "dmgFormatted": "79.5k",
+      "dpm": 1934,
+      "champ": "Sylas",
+      "win": false
+    },
     "totalDmgTaken": 5043075,
     "avgDmgTaken": 29492,
     "totalMitigated": 3501139,
@@ -1614,28 +1621,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "17V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "380 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "200 torres · 1311 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "37V-33D vs streamers"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "16 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "281 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1750,6 +1757,7 @@
         "penta": 1
       },
       "dpm": 903,
+      "gpm": 441,
       "csPerMin": 6.9,
       "vspm": 0.87,
       "controlWards": 32,

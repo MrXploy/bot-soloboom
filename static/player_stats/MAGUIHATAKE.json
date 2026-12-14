@@ -29,6 +29,13 @@
     "totalDmg": 662899,
     "avgDmg": 13529,
     "dpm": 464,
+    "maxDmgGame": {
+      "dmg": 50026,
+      "dmgFormatted": "50.0k",
+      "dpm": 916,
+      "champ": "Seraphine",
+      "win": true
+    },
     "totalDmgTaken": 864706,
     "avgDmgTaken": 17647,
     "totalMitigated": 453937,
@@ -887,10 +894,16 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "18 torres · 311 placas"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "13 kills en desventaja"
       },
       {
         "id": "vision",
@@ -976,6 +989,7 @@
         "penta": 0
       },
       "dpm": 464,
+      "gpm": 325,
       "csPerMin": 1.7,
       "vspm": 3.04,
       "controlWards": 380,

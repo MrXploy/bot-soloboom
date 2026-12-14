@@ -29,6 +29,13 @@
     "totalDmg": 2674390,
     "avgDmg": 27290,
     "dpm": 1018,
+    "maxDmgGame": {
+      "dmg": 69967,
+      "dmgFormatted": "70.0k",
+      "dpm": 1900,
+      "champ": "Ahri",
+      "win": true
+    },
     "totalDmgTaken": 2053126,
     "avgDmgTaken": 20950,
     "totalMitigated": 1095388,
@@ -1292,28 +1299,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "4 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.4 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "196 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "159 torres · 1109 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "25V-13D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "465 Oro/min"
       }
     ],
     "mainRole": {
@@ -1428,6 +1435,7 @@
         "penta": 0
       },
       "dpm": 1018,
+      "gpm": 465,
       "csPerMin": 7.4,
       "vspm": 1.15,
       "controlWards": 350,

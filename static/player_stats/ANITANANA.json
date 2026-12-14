@@ -29,6 +29,13 @@
     "totalDmg": 3840910,
     "avgDmg": 29098,
     "dpm": 995,
+    "maxDmgGame": {
+      "dmg": 71104,
+      "dmgFormatted": "71.1k",
+      "dpm": 1848,
+      "champ": "Xayah",
+      "win": false
+    },
     "totalDmgTaken": 2758985,
     "avgDmgTaken": 20901,
     "totalMitigated": 1443006,
@@ -1176,28 +1183,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "229 torres · 1353 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "521 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "37 First Bloods"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "64h jugadas"
+        "title": "CLUTCH 1VX",
+        "detail": "149 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1312,6 +1319,7 @@
         "penta": 0
       },
       "dpm": 995,
+      "gpm": 521,
       "csPerMin": 7.1,
       "vspm": 0.6,
       "controlWards": 40,

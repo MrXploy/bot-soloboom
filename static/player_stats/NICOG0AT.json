@@ -29,6 +29,13 @@
     "totalDmg": 2750767,
     "avgDmg": 25007,
     "dpm": 953,
+    "maxDmgGame": {
+      "dmg": 61077,
+      "dmgFormatted": "61.1k",
+      "dpm": 1240,
+      "champ": "Lucian",
+      "win": false
+    },
     "totalDmgTaken": 2085778,
     "avgDmgTaken": 18962,
     "totalMitigated": 1294506,
@@ -1199,22 +1206,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "118 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "177 torres · 1067 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "497 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1279,6 +1292,7 @@
         "penta": 0
       },
       "dpm": 953,
+      "gpm": 497,
       "csPerMin": 6.3,
       "vspm": 1.15,
       "controlWards": 81,

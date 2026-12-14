@@ -29,6 +29,13 @@
     "totalDmg": 5574160,
     "avgDmg": 35279,
     "dpm": 1172,
+    "maxDmgGame": {
+      "dmg": 105395,
+      "dmgFormatted": "105.4k",
+      "dpm": 2267,
+      "champ": "Heimerdinger",
+      "win": false
+    },
     "totalDmgTaken": 3420079,
     "avgDmgTaken": 21646,
     "totalMitigated": 1504241,
@@ -1091,28 +1098,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "436 torres · 2019 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "902 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "490 Oro/min"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "413 kills en desventaja"
       },
       {
         "id": "night",
         "icon": "🌙",
         "title": "NOCTÁMBULO",
-        "detail": "54 partidas 00-06h"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "79h jugadas"
+        "detail": "54P de madrugada"
       }
     ],
     "mainRole": {
@@ -1233,6 +1240,7 @@
         "penta": 0
       },
       "dpm": 1172,
+      "gpm": 490,
       "csPerMin": 8.5,
       "vspm": 0.62,
       "controlWards": 3,

@@ -29,6 +29,13 @@
     "totalDmg": 2000102,
     "avgDmg": 20409,
     "dpm": 646,
+    "maxDmgGame": {
+      "dmg": 59151,
+      "dmgFormatted": "59.2k",
+      "dpm": 1106,
+      "champ": "Mel",
+      "win": false
+    },
     "totalDmgTaken": 1892984,
     "avgDmgTaken": 19316,
     "totalMitigated": 1710753,
@@ -1133,16 +1140,22 @@
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.4 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "72 torres · 765 placas"
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "52h jugadas"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "39 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1207,6 +1220,7 @@
         "penta": 0
       },
       "dpm": 646,
+      "gpm": 360,
       "csPerMin": 4.5,
       "vspm": 1.78,
       "controlWards": 233,

@@ -29,6 +29,13 @@
     "totalDmg": 4264790,
     "avgDmg": 29824,
     "dpm": 1104,
+    "maxDmgGame": {
+      "dmg": 97762,
+      "dmgFormatted": "97.8k",
+      "dpm": 2333,
+      "champ": "Tristana",
+      "win": true
+    },
     "totalDmgTaken": 3412837,
     "avgDmgTaken": 23866,
     "totalMitigated": 2146150,
@@ -926,28 +933,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "313 torres · 1556 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "539 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "13 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "249 solo kills"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "64h jugadas"
+        "title": "CLUTCH 1VX",
+        "detail": "268 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1012,6 +1019,7 @@
         "penta": 2
       },
       "dpm": 1104,
+      "gpm": 539,
       "csPerMin": 7.6,
       "vspm": 0.44,
       "controlWards": 15,

@@ -29,6 +29,13 @@
     "totalDmg": 1590049,
     "avgDmg": 26950,
     "dpm": 953,
+    "maxDmgGame": {
+      "dmg": 63518,
+      "dmgFormatted": "63.5k",
+      "dpm": 1839,
+      "champ": "Brand",
+      "win": true
+    },
     "totalDmgTaken": 1702609,
     "avgDmgTaken": 28858,
     "totalMitigated": 1888203,
@@ -1031,16 +1038,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "143 torres · 850 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "205 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "469 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "13 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "88 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1148,6 +1167,7 @@
         "penta": 0
       },
       "dpm": 953,
+      "gpm": 469,
       "csPerMin": 7.0,
       "vspm": 0.88,
       "controlWards": 102,

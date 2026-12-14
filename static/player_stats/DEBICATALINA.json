@@ -29,6 +29,13 @@
     "totalDmg": 2118219,
     "avgDmg": 24630,
     "dpm": 809,
+    "maxDmgGame": {
+      "dmg": 87680,
+      "dmgFormatted": "87.7k",
+      "dpm": 1606,
+      "champ": "Caitlyn",
+      "win": false
+    },
     "totalDmgTaken": 1758060,
     "avgDmgTaken": 20443,
     "totalMitigated": 1126170,
@@ -1119,22 +1126,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "118 torres · 791 placas"
       },
       {
-        "id": "streak",
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "85 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "64 solo kills"
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "27.3 dodges/part."
       }
     ],
     "mainRole": {
@@ -1215,6 +1228,7 @@
         "penta": 1
       },
       "dpm": 809,
+      "gpm": 434,
       "csPerMin": 6.2,
       "vspm": 1.15,
       "controlWards": 177,

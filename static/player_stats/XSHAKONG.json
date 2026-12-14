@@ -29,6 +29,13 @@
     "totalDmg": 1214025,
     "avgDmg": 28233,
     "dpm": 996,
+    "maxDmgGame": {
+      "dmg": 61723,
+      "dmgFormatted": "61.7k",
+      "dpm": 1902,
+      "champ": "Shaco",
+      "win": true
+    },
     "totalDmgTaken": 1130540,
     "avgDmgTaken": 26292,
     "totalMitigated": 638024,
@@ -777,22 +784,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "67 torres · 338 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "86 drakes · 25 barons"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "179 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "578 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
       }
     ],
     "mainRole": {
@@ -829,6 +842,7 @@
         "penta": 1
       },
       "dpm": 996,
+      "gpm": 578,
       "csPerMin": 7.7,
       "vspm": 0.69,
       "controlWards": 0,

@@ -29,6 +29,13 @@
     "totalDmg": 1475221,
     "avgDmg": 25435,
     "dpm": 892,
+    "maxDmgGame": {
+      "dmg": 72731,
+      "dmgFormatted": "72.7k",
+      "dpm": 1784,
+      "champ": "Tryndamere",
+      "win": true
+    },
     "totalDmgTaken": 2255202,
     "avgDmgTaken": 38883,
     "totalMitigated": 1999723,
@@ -963,10 +970,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "215 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "182 torres · 855 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "473 Oro/min"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "84 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "23.5 dodges/part."
       }
     ],
     "mainRole": {
@@ -1054,6 +1079,7 @@
         "penta": 0
       },
       "dpm": 892,
+      "gpm": 473,
       "csPerMin": 8.2,
       "vspm": 0.73,
       "controlWards": 11,

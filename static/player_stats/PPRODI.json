@@ -29,6 +29,13 @@
     "totalDmg": 1878916,
     "avgDmg": 19778,
     "dpm": 683,
+    "maxDmgGame": {
+      "dmg": 50663,
+      "dmgFormatted": "50.7k",
+      "dpm": 1554,
+      "champ": "Lillia",
+      "win": false
+    },
     "totalDmgTaken": 2692755,
     "avgDmgTaken": 28345,
     "totalMitigated": 2456672,
@@ -1121,22 +1128,22 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "97 torres · 634 placas"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "68 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "134 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "32 partidas 00-06h"
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "34.1 dodges/part."
       },
       {
         "id": "vision",
@@ -1229,6 +1236,7 @@
         "penta": 0
       },
       "dpm": 683,
+      "gpm": 363,
       "csPerMin": 5.0,
       "vspm": 1.36,
       "controlWards": 231,

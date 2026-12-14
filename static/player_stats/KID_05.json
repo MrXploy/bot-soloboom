@@ -29,6 +29,13 @@
     "totalDmg": 1763220,
     "avgDmg": 17992,
     "dpm": 692,
+    "maxDmgGame": {
+      "dmg": 69882,
+      "dmgFormatted": "69.9k",
+      "dpm": 1675,
+      "champ": "Volibear",
+      "win": false
+    },
     "totalDmgTaken": 2576087,
     "avgDmgTaken": 26287,
     "totalMitigated": 3252415,
@@ -1448,28 +1455,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "124 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "33 partidas 00-06h"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "60.5% KP"
+        "detail": "60.5% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "73 torres · 682 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "108 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1578,6 +1585,7 @@
         "penta": 0
       },
       "dpm": 692,
+      "gpm": 410,
       "csPerMin": 4.0,
       "vspm": 1.78,
       "controlWards": 258,

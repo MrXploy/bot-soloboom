@@ -29,6 +29,13 @@
     "totalDmg": 4121924,
     "avgDmg": 28040,
     "dpm": 1025,
+    "maxDmgGame": {
+      "dmg": 89635,
+      "dmgFormatted": "89.6k",
+      "dpm": 1993,
+      "champ": "Aurora",
+      "win": false
+    },
     "totalDmgTaken": 3389766,
     "avgDmgTaken": 23060,
     "totalMitigated": 2430517,
@@ -1745,16 +1752,10 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "351 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "219 torres · 1476 placas"
       },
       {
         "id": "hunter",
@@ -1763,10 +1764,16 @@
         "detail": "45V-39D vs streamers"
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "67h jugadas"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "466 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "21 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1887,6 +1894,7 @@
         "penta": 0
       },
       "dpm": 1025,
+      "gpm": 466,
       "csPerMin": 7.3,
       "vspm": 0.96,
       "controlWards": 278,

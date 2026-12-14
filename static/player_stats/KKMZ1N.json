@@ -29,6 +29,13 @@
     "totalDmg": 1190369,
     "avgDmg": 32172,
     "dpm": 1169,
+    "maxDmgGame": {
+      "dmg": 84651,
+      "dmgFormatted": "84.7k",
+      "dpm": 2573,
+      "champ": "Aphelios",
+      "win": true
+    },
     "totalDmgTaken": 882483,
     "avgDmgTaken": 23851,
     "totalMitigated": 555326,
@@ -1059,28 +1066,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "67 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "85 torres · 453 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "4V-2D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "544 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1182,6 +1189,7 @@
         "penta": 1
       },
       "dpm": 1169,
+      "gpm": 544,
       "csPerMin": 7.9,
       "vspm": 0.69,
       "controlWards": 9,

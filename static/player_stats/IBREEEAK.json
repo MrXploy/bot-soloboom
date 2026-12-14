@@ -29,6 +29,13 @@
     "totalDmg": 2431707,
     "avgDmg": 31176,
     "dpm": 1067,
+    "maxDmgGame": {
+      "dmg": 94703,
+      "dmgFormatted": "94.7k",
+      "dpm": 1907,
+      "champ": "Ezreal",
+      "win": true
+    },
     "totalDmgTaken": 1915953,
     "avgDmgTaken": 24564,
     "totalMitigated": 1227532,
@@ -1180,16 +1187,10 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "4 Quadrakills"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "91 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "156 torres · 887 placas"
       },
       {
         "id": "hunter",
@@ -1198,10 +1199,16 @@
         "detail": "6V-3D vs streamers"
       },
       {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "27 First Bloods"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "494 Oro/min"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "112 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1316,6 +1323,7 @@
         "penta": 0
       },
       "dpm": 1067,
+      "gpm": 494,
       "csPerMin": 7.2,
       "vspm": 0.81,
       "controlWards": 82,

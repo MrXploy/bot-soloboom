@@ -29,6 +29,13 @@
     "totalDmg": 2246150,
     "avgDmg": 25238,
     "dpm": 938,
+    "maxDmgGame": {
+      "dmg": 67480,
+      "dmgFormatted": "67.5k",
+      "dpm": 1801,
+      "champ": "Gwen",
+      "win": false
+    },
     "totalDmgTaken": 2546296,
     "avgDmgTaken": 28610,
     "totalMitigated": 2269748,
@@ -984,28 +991,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "269 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "254 torres · 1237 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "39 partidas 00-06h"
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "7V-3D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "478 Oro/min"
       }
     ],
     "mainRole": {
@@ -1120,6 +1127,7 @@
         "penta": 0
       },
       "dpm": 938,
+      "gpm": 478,
       "csPerMin": 7.6,
       "vspm": 1.03,
       "controlWards": 120,

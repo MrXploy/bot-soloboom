@@ -29,6 +29,13 @@
     "totalDmg": 2453583,
     "avgDmg": 23592,
     "dpm": 865,
+    "maxDmgGame": {
+      "dmg": 73072,
+      "dmgFormatted": "73.1k",
+      "dpm": 1910,
+      "champ": "Ezreal",
+      "win": true
+    },
     "totalDmgTaken": 2897607,
     "avgDmgTaken": 27862,
     "totalMitigated": 2867978,
@@ -1177,22 +1184,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "127 torres · 773 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "16V seguidas"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "131 drakes · 43 barons"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "179 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "499 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "23 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1293,6 +1306,7 @@
         "penta": 1
       },
       "dpm": 865,
+      "gpm": 499,
       "csPerMin": 7.2,
       "vspm": 0.9,
       "controlWards": 137,

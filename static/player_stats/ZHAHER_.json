@@ -29,6 +29,13 @@
     "totalDmg": 2869506,
     "avgDmg": 31883,
     "dpm": 1162,
+    "maxDmgGame": {
+      "dmg": 82030,
+      "dmgFormatted": "82.0k",
+      "dpm": 2174,
+      "champ": "Karthus",
+      "win": true
+    },
     "totalDmgTaken": 2641460,
     "avgDmgTaken": 29350,
     "totalMitigated": 1659931,
@@ -1497,22 +1504,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "4 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "89 torres · 531 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "128 drakes · 43 barons"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "230 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "532 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "26 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1627,6 +1640,7 @@
         "penta": 0
       },
       "dpm": 1162,
+      "gpm": 532,
       "csPerMin": 7.9,
       "vspm": 0.91,
       "controlWards": 14,

@@ -29,6 +29,13 @@
     "totalDmg": 2390487,
     "avgDmg": 30647,
     "dpm": 1078,
+    "maxDmgGame": {
+      "dmg": 73164,
+      "dmgFormatted": "73.2k",
+      "dpm": 1979,
+      "champ": "Aurora",
+      "win": true
+    },
     "totalDmgTaken": 1703180,
     "avgDmgTaken": 21836,
     "totalMitigated": 1165504,
@@ -1582,28 +1589,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "158 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "125 torres · 711 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "12V-9D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "480 Oro/min"
       }
     ],
     "mainRole": {
@@ -1718,6 +1725,7 @@
         "penta": 1
       },
       "dpm": 1078,
+      "gpm": 480,
       "csPerMin": 7.6,
       "vspm": 1.17,
       "controlWards": 229,

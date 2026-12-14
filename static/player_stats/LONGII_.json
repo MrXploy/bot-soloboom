@@ -29,6 +29,13 @@
     "totalDmg": 4596395,
     "avgDmg": 25678,
     "dpm": 896,
+    "maxDmgGame": {
+      "dmg": 80769,
+      "dmgFormatted": "80.8k",
+      "dpm": 2079,
+      "champ": "Corki",
+      "win": true
+    },
     "totalDmgTaken": 3649371,
     "avgDmgTaken": 20388,
     "totalMitigated": 2444958,
@@ -1598,28 +1605,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "350 torres · 1955 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "503 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "232 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "70 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "199 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1734,6 +1741,7 @@
         "penta": 1
       },
       "dpm": 896,
+      "gpm": 503,
       "csPerMin": 7.9,
       "vspm": 0.81,
       "controlWards": 24,

@@ -29,6 +29,13 @@
     "totalDmg": 1174186,
     "avgDmg": 23023,
     "dpm": 832,
+    "maxDmgGame": {
+      "dmg": 53929,
+      "dmgFormatted": "53.9k",
+      "dpm": 1466,
+      "champ": "Syndra",
+      "win": false
+    },
     "totalDmgTaken": 1098887,
     "avgDmgTaken": 21547,
     "totalMitigated": 843142,
@@ -1163,16 +1170,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "53 torres · 449 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "86 solo kills"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "61 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "24.4 dodges/part."
       }
     ],
     "mainRole": {
@@ -1253,6 +1272,7 @@
         "penta": 0
       },
       "dpm": 832,
+      "gpm": 418,
       "csPerMin": 6.8,
       "vspm": 0.33,
       "controlWards": 8,

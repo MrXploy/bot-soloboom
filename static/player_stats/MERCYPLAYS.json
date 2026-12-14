@@ -29,6 +29,13 @@
     "totalDmg": 936284,
     "avgDmg": 22292,
     "dpm": 731,
+    "maxDmgGame": {
+      "dmg": 60665,
+      "dmgFormatted": "60.7k",
+      "dpm": 1408,
+      "champ": "Graves",
+      "win": true
+    },
     "totalDmgTaken": 1306811,
     "avgDmgTaken": 31115,
     "totalMitigated": 1144683,
@@ -1212,22 +1219,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "41 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "17 torres · 285 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "5V-4D vs streamers"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "44 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "28.4 dodges/part."
       }
     ],
     "mainRole": {
@@ -1336,6 +1349,7 @@
         "penta": 0
       },
       "dpm": 731,
+      "gpm": 402,
       "csPerMin": 4.7,
       "vspm": 1.3,
       "controlWards": 85,

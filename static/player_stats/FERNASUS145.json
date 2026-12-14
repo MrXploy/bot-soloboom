@@ -29,6 +29,13 @@
     "totalDmg": 1807873,
     "avgDmg": 21522,
     "dpm": 759,
+    "maxDmgGame": {
+      "dmg": 52921,
+      "dmgFormatted": "52.9k",
+      "dpm": 1276,
+      "champ": "Nasus",
+      "win": false
+    },
     "totalDmgTaken": 3070971,
     "avgDmgTaken": 36559,
     "totalMitigated": 3453472,
@@ -1120,28 +1127,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "18V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.0 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "202 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "209 torres · 1038 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "54 partidas 00-06h"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "11 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "85 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1256,6 +1263,7 @@
         "penta": 0
       },
       "dpm": 759,
+      "gpm": 428,
       "csPerMin": 6.7,
       "vspm": 1.06,
       "controlWards": 158,

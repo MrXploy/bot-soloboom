@@ -29,6 +29,13 @@
     "totalDmg": 944132,
     "avgDmg": 11951,
     "dpm": 383,
+    "maxDmgGame": {
+      "dmg": 33985,
+      "dmgFormatted": "34.0k",
+      "dpm": 834,
+      "champ": "Lux",
+      "win": false
+    },
     "totalDmgTaken": 1651837,
     "avgDmgTaken": 20909,
     "totalMitigated": 998785,
@@ -1025,10 +1032,22 @@
     },
     "badges": [
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "50 partidas 00-06h"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "34 torres · 511 placas"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "18 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "34.8 dodges/part."
       },
       {
         "id": "vision",
@@ -1071,6 +1090,7 @@
         "penta": 0
       },
       "dpm": 383,
+      "gpm": 301,
       "csPerMin": 1.4,
       "vspm": 2.32,
       "controlWards": 342,

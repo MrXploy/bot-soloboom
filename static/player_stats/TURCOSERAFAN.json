@@ -29,6 +29,13 @@
     "totalDmg": 1336886,
     "avgDmg": 28444,
     "dpm": 951,
+    "maxDmgGame": {
+      "dmg": 62332,
+      "dmgFormatted": "62.3k",
+      "dpm": 1695,
+      "champ": "Evelynn",
+      "win": false
+    },
     "totalDmgTaken": 1459303,
     "avgDmgTaken": 31049,
     "totalMitigated": 1011594,
@@ -919,16 +926,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "113 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "34 torres · 158 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "23 partidas 00-06h"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "66 drakes · 26 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "464 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1009,6 +1028,7 @@
         "penta": 0
       },
       "dpm": 951,
+      "gpm": 464,
       "csPerMin": 6.6,
       "vspm": 0.74,
       "controlWards": 2,

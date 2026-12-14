@@ -29,6 +29,13 @@
     "totalDmg": 989376,
     "avgDmg": 24131,
     "dpm": 836,
+    "maxDmgGame": {
+      "dmg": 71587,
+      "dmgFormatted": "71.6k",
+      "dpm": 1779,
+      "champ": "Vex",
+      "win": false
+    },
     "totalDmgTaken": 1137775,
     "avgDmgTaken": 27751,
     "totalMitigated": 900417,
@@ -924,28 +931,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.1 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "90 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "29 torres · 251 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "3.8 pinks/part."
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "57 drakes · 18 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "498 Oro/min"
       }
     ],
     "mainRole": {
@@ -1026,6 +1033,7 @@
         "penta": 0
       },
       "dpm": 836,
+      "gpm": 498,
       "csPerMin": 7.6,
       "vspm": 1.08,
       "controlWards": 154,

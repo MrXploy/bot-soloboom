@@ -3,14 +3,14 @@
   "riotId": "NINGUNA MIENTE#SB6",
   "region": "LAS",
   "category": "MID",
-  "elo": "Master · 78 LP",
-  "games": 166,
-  "wins": 94,
-  "losses": 72,
+  "elo": "Master · 97 LP",
+  "games": 169,
+  "wins": 96,
+  "losses": 73,
   "remakes": 3,
-  "wr": 56.6,
+  "wr": 56.8,
   "kda": 3.59,
-  "kp": 57.8,
+  "kp": 57.6,
   "avgKda": {
     "kills": 2.3,
     "deaths": 4.6,
@@ -18,26 +18,33 @@
     "label": "2.3 / 4.6 / 14.2"
   },
   "economy": {
-    "totalCs": 9099,
-    "avgCs": 54.8,
+    "totalCs": 9196,
+    "avgCs": 54.4,
     "csPerMin": 1.9,
-    "totalGold": 1537925,
-    "avgGold": 9265,
-    "goldPerMin": 325
+    "totalGold": 1561390,
+    "avgGold": 9239,
+    "goldPerMin": 324
   },
   "combat": {
-    "totalDmg": 1595732,
-    "avgDmg": 9613,
+    "totalDmg": 1620484,
+    "avgDmg": 9589,
     "dpm": 337,
-    "totalDmgTaken": 3006892,
-    "avgDmgTaken": 18114,
-    "totalMitigated": 1903334,
-    "avgMitigated": 11466,
-    "totalHeal": 675547,
-    "totalShield": 570466,
+    "maxDmgGame": {
+      "dmg": 56104,
+      "dmgFormatted": "56.1k",
+      "dpm": 1077,
+      "champ": "Master Yi",
+      "win": true
+    },
+    "totalDmgTaken": 3055410,
+    "avgDmgTaken": 18079,
+    "totalMitigated": 1943826,
+    "avgMitigated": 11502,
+    "totalHeal": 679127,
+    "totalShield": 578835,
     "soloKills": 33,
-    "firstBloods": 40,
-    "fbRate": 24.1,
+    "firstBloods": 41,
+    "fbRate": 24.3,
     "maxSpree": 15,
     "multikills": {
       "double": 40,
@@ -45,42 +52,42 @@
       "quadra": 1,
       "penta": 0
     },
-    "skillshotsHit": 4968,
-    "skillshotsDodged": 4591,
+    "skillshotsHit": 5050,
+    "skillshotsDodged": 4698,
     "outnumberedKills": 75,
-    "timeDeadSec": 20366,
-    "avgTimeDeadSec": 123
+    "timeDeadSec": 20634,
+    "avgTimeDeadSec": 122
   },
   "visionAndObjectives": {
-    "totalVision": 13318,
+    "totalVision": 13558,
     "avgVision": 80.2,
-    "vspm": 2.81,
-    "wardsPlaced": 5582,
-    "wardsKilled": 1466,
-    "controlWards": 1148,
+    "vspm": 2.82,
+    "wardsPlaced": 5677,
+    "wardsKilled": 1492,
+    "controlWards": 1170,
     "avgControlWards": 6.9,
     "towers": 81,
-    "plates": 1032,
-    "objDamage": 971087,
-    "avgObjDamage": 5850,
+    "plates": 1048,
+    "objDamage": 983420,
+    "avgObjDamage": 5819,
     "dragons": 28,
     "barons": 9
   },
   "streaksAndSchedule": {
-    "hours": 79,
-    "avgDuration": "28:31 min",
+    "hours": 80,
+    "avgDuration": "28:28 min",
     "maxDailyHours": 7.5,
     "maxStreak": 7,
     "maxLossStreak": 5,
     "currentStreak": 2,
     "recentForm": [
-      "L",
-      "W",
-      "W",
       "W",
       "L",
       "W",
       "L",
+      "L",
+      "W",
+      "W",
       "L",
       "W",
       "W"
@@ -90,26 +97,26 @@
     "nightWr": 55.3,
     "timeSlots": {
       "madrugada": 47,
-      "manana": 9,
-      "tarde": 12,
+      "manana": 10,
+      "tarde": 14,
       "noche": 98
     }
   },
   "roles": [
     {
       "role": "SUP",
-      "games": 143,
-      "wins": 81,
-      "wr": 56.6,
-      "pct": 86.1,
-      "kda": 3.78
+      "games": 146,
+      "wins": 83,
+      "wr": 56.8,
+      "pct": 86.4,
+      "kda": 3.77
     },
     {
       "role": "ADC",
       "games": 12,
       "wins": 6,
       "wr": 50.0,
-      "pct": 7.2,
+      "pct": 7.1,
       "kda": 2.49
     },
     {
@@ -117,7 +124,7 @@
       "games": 11,
       "wins": 7,
       "wr": 63.6,
-      "pct": 6.6,
+      "pct": 6.5,
       "kda": 2.88
     }
   ],
@@ -203,6 +210,22 @@
       "vspm": 0.69
     },
     {
+      "id": "Leona",
+      "name": "Leona",
+      "games": 6,
+      "wins": 5,
+      "losses": 1,
+      "wr": 83.3,
+      "kda": 4.21,
+      "avgK": 1.7,
+      "avgD": 4.7,
+      "avgA": 18.0,
+      "csMin": 1.0,
+      "dpm": 379,
+      "gpm": 319,
+      "vspm": 3.53
+    },
+    {
       "id": "Nami",
       "name": "Nami",
       "games": 6,
@@ -235,36 +258,20 @@
       "vspm": 2.34
     },
     {
-      "id": "Leona",
-      "name": "Leona",
-      "games": 5,
-      "wins": 4,
-      "losses": 1,
-      "wr": 80.0,
-      "kda": 4.29,
-      "avgK": 1.8,
-      "avgD": 4.8,
-      "avgA": 18.8,
-      "csMin": 1.0,
-      "dpm": 390,
-      "gpm": 315,
-      "vspm": 3.65
-    },
-    {
       "id": "Karma",
       "name": "Karma",
-      "games": 4,
+      "games": 5,
       "wins": 3,
-      "losses": 1,
-      "wr": 75.0,
-      "kda": 3.85,
-      "avgK": 1.5,
-      "avgD": 5.0,
-      "avgA": 17.8,
-      "csMin": 1.1,
-      "dpm": 335,
-      "gpm": 290,
-      "vspm": 3.59
+      "losses": 2,
+      "wr": 60.0,
+      "kda": 3.27,
+      "avgK": 1.2,
+      "avgD": 5.2,
+      "avgA": 15.8,
+      "csMin": 1.2,
+      "dpm": 333,
+      "gpm": 286,
+      "vspm": 3.55
     },
     {
       "id": "Milio",
@@ -329,6 +336,22 @@
       "dpm": 644,
       "gpm": 513,
       "vspm": 0.57
+    },
+    {
+      "id": "Seraphine",
+      "name": "Seraphine",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "wr": 100.0,
+      "kda": 15.0,
+      "avgK": 1.0,
+      "avgD": 1.0,
+      "avgA": 14.0,
+      "csMin": 1.2,
+      "dpm": 324,
+      "gpm": 296,
+      "vspm": 3.15
     },
     {
       "id": "Yunara",
@@ -542,6 +565,13 @@
       "wr": 100.0
     },
     {
+      "name": "BENJIPVG",
+      "w": 1,
+      "l": 0,
+      "games": 1,
+      "wr": 100.0
+    },
+    {
       "name": "THERBO_LOL",
       "w": 0,
       "l": 1,
@@ -676,6 +706,13 @@
     },
     {
       "name": "GIOVANNI_0101",
+      "w": 0,
+      "l": 1,
+      "games": 1,
+      "wr": 0.0
+    },
+    {
+      "name": "XGHOSTCC",
       "w": 0,
       "l": 1,
       "games": 1,
@@ -902,6 +939,96 @@
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "LA2_1644119121",
+      "champId": "Leona",
+      "champName": "Leona",
+      "role": "SUP",
+      "win": true,
+      "k": 1,
+      "d": 4,
+      "a": 14,
+      "cs": 24,
+      "csMin": 1.0,
+      "dmg": 7118,
+      "dpm": 305,
+      "gold": 8065,
+      "vis": 65,
+      "kp": 51.7,
+      "items": [
+        3877,
+        3190,
+        3109,
+        3047,
+        3211,
+        0,
+        3364
+      ],
+      "duration": "23:20 min",
+      "durationSec": 1400,
+      "date": "13/12 12:42",
+      "ts": 1797176565183
+    },
+    {
+      "matchId": "LA2_1644112386",
+      "champId": "Seraphine",
+      "champName": "Seraphine",
+      "role": "SUP",
+      "win": true,
+      "k": 1,
+      "d": 1,
+      "a": 14,
+      "cs": 37,
+      "csMin": 1.2,
+      "dmg": 9768,
+      "dpm": 324,
+      "gold": 8907,
+      "vis": 95,
+      "kp": 41.7,
+      "items": [
+        3869,
+        4005,
+        3158,
+        3116,
+        1052,
+        0,
+        3364
+      ],
+      "duration": "30:08 min",
+      "durationSec": 1808,
+      "date": "13/12 12:05",
+      "ts": 1797174324534
+    },
+    {
+      "matchId": "LA2_1644111485",
+      "champId": "Karma",
+      "champName": "Karma",
+      "role": "SUP",
+      "win": false,
+      "k": 0,
+      "d": 6,
+      "a": 8,
+      "cs": 36,
+      "csMin": 1.5,
+      "dmg": 7866,
+      "dpm": 324,
+      "gold": 6493,
+      "vis": 80,
+      "kp": 50.0,
+      "items": [
+        3869,
+        6617,
+        3114,
+        3113,
+        3158,
+        0,
+        3364
+      ],
+      "duration": "24:16 min",
+      "durationSec": 1456,
+      "date": "13/12 11:36",
+      "ts": 1797172578106
+    },
     {
       "matchId": "LA2_1644108029",
       "champId": "Leona",
@@ -1411,139 +1538,49 @@
       "durationSec": 1924,
       "date": "11/12 01:39",
       "ts": 1796963979341
-    },
-    {
-      "matchId": "LA2_1643541259",
-      "champId": "Soraka",
-      "champName": "Soraka",
-      "role": "SUP",
-      "win": true,
-      "k": 0,
-      "d": 4,
-      "a": 15,
-      "cs": 25,
-      "csMin": 0.9,
-      "dmg": 2707,
-      "dpm": 102,
-      "gold": 7890,
-      "vis": 87,
-      "kp": 42.9,
-      "items": [
-        3869,
-        6617,
-        3158,
-        6621,
-        3108,
-        0,
-        3364
-      ],
-      "duration": "26:31 min",
-      "durationSec": 1591,
-      "date": "11/12 00:47",
-      "ts": 1796960865225
-    },
-    {
-      "matchId": "LA2_1643528836",
-      "champId": "MasterYi",
-      "champName": "Master Yi",
-      "role": "JGL",
-      "win": true,
-      "k": 6,
-      "d": 5,
-      "a": 2,
-      "cs": 193,
-      "csMin": 8.1,
-      "dmg": 8610,
-      "dpm": 361,
-      "gold": 11277,
-      "vis": 17,
-      "kp": 20.5,
-      "items": [
-        3124,
-        6672,
-        1001,
-        3073,
-        2019,
-        2022,
-        3340
-      ],
-      "duration": "23:50 min",
-      "durationSec": 1430,
-      "date": "11/12 00:18",
-      "ts": 1796959121326
-    },
-    {
-      "matchId": "LA2_1643468554",
-      "champId": "MasterYi",
-      "champName": "Master Yi",
-      "role": "JGL",
-      "win": true,
-      "k": 7,
-      "d": 6,
-      "a": 13,
-      "cs": 271,
-      "csMin": 7.6,
-      "dmg": 23350,
-      "dpm": 651,
-      "gold": 15961,
-      "vis": 36,
-      "kp": 57.1,
-      "items": [
-        3006,
-        6672,
-        3124,
-        2019,
-        3073,
-        6333,
-        3364
-      ],
-      "duration": "35:53 min",
-      "durationSec": 2153,
-      "date": "10/12 21:19",
-      "ts": 1796948366743
     }
   ],
   "wrapped": {
     "archetype": {
       "id": "hunter",
       "title": "TERROR DE #SB6",
-      "stat": "25V - 24D H2H",
-      "desc": "Pesadilla del torneo: ganó 25 cruces directos contra otros participantes.",
-      "highlight": "Terror de #SB6: récord de 25V-24D en cruces directos del evento"
+      "stat": "26V - 25D H2H",
+      "desc": "Pesadilla del torneo: ganó 26 cruces directos contra otros participantes.",
+      "highlight": "Terror de #SB6: récord de 26V-25D en cruces directos del evento"
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "47 partidas 00-06h"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "6.9 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "81 torres · 1048 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
-        "detail": "25V-24D vs streamers"
+        "detail": "26V-25D vs streamers"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "75 kills en desventaja"
       }
     ],
     "mainRole": {
       "role": "SUP",
-      "games": 143,
-      "wins": 81,
-      "wr": 56.6,
-      "pct": 86.1,
-      "kda": 3.78
+      "games": 146,
+      "wins": 83,
+      "wr": 56.8,
+      "pct": 86.4,
+      "kda": 3.77
     },
     "topRivals": [
       {
@@ -1631,7 +1668,7 @@
     "soloqFallback": {
       "frequentAlly": null,
       "frequentRival": {
-        "name": "killa spellz",
+        "name": "michael corleone",
         "games": 2,
         "w": 2,
         "l": 0,
@@ -1640,8 +1677,8 @@
     },
     "highlights": {
       "soloKills": 33,
-      "firstBloods": 40,
-      "fbRate": 24.1,
+      "firstBloods": 41,
+      "fbRate": 24.3,
       "multikills": {
         "double": 40,
         "triple": 4,
@@ -1649,9 +1686,10 @@
         "penta": 0
       },
       "dpm": 337,
+      "gpm": 324,
       "csPerMin": 1.9,
-      "vspm": 2.81,
-      "controlWards": 1148,
+      "vspm": 2.82,
+      "controlWards": 1170,
       "avgControlWards": 6.9
     }
   }

@@ -29,6 +29,13 @@
     "totalDmg": 684267,
     "avgDmg": 34213,
     "dpm": 1164,
+    "maxDmgGame": {
+      "dmg": 71703,
+      "dmgFormatted": "71.7k",
+      "dpm": 1438,
+      "champ": "Velkoz",
+      "win": true
+    },
     "totalDmgTaken": 448825,
     "avgDmgTaken": 22441,
     "totalMitigated": 215583,
@@ -828,16 +835,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "25 torres · 183 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "40 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "463 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "12 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "18 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -903,6 +922,7 @@
         "penta": 0
       },
       "dpm": 1164,
+      "gpm": 463,
       "csPerMin": 7.0,
       "vspm": 0.6,
       "controlWards": 1,

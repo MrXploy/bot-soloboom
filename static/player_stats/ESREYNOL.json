@@ -29,6 +29,13 @@
     "totalDmg": 3196049,
     "avgDmg": 21891,
     "dpm": 758,
+    "maxDmgGame": {
+      "dmg": 76857,
+      "dmgFormatted": "76.9k",
+      "dpm": 1748,
+      "champ": "Samira",
+      "win": false
+    },
     "totalDmgTaken": 3487732,
     "avgDmgTaken": 23889,
     "totalMitigated": 2904591,
@@ -1344,28 +1351,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "179 torres · 1259 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "461 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "109 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.6 pinks/part."
+        "title": "CLUTCH 1VX",
+        "detail": "181 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1459,6 +1466,7 @@
         "penta": 0
       },
       "dpm": 758,
+      "gpm": 461,
       "csPerMin": 6.6,
       "vspm": 0.99,
       "controlWards": 375,

@@ -29,6 +29,13 @@
     "totalDmg": 2681908,
     "avgDmg": 33524,
     "dpm": 1253,
+    "maxDmgGame": {
+      "dmg": 79125,
+      "dmgFormatted": "79.1k",
+      "dpm": 2495,
+      "champ": "Gwen",
+      "win": true
+    },
     "totalDmgTaken": 2203595,
     "avgDmgTaken": 27545,
     "totalMitigated": 1533744,
@@ -909,22 +916,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "336 torres · 1309 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "562 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "29V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "388 solo kills"
+        "title": "CLUTCH 1VX",
+        "detail": "266 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1012,6 +1025,7 @@
         "penta": 1
       },
       "dpm": 1253,
+      "gpm": 562,
       "csPerMin": 8.0,
       "vspm": 0.7,
       "controlWards": 0,

@@ -29,6 +29,13 @@
     "totalDmg": 5221203,
     "avgDmg": 21575,
     "dpm": 809,
+    "maxDmgGame": {
+      "dmg": 63131,
+      "dmgFormatted": "63.1k",
+      "dpm": 1703,
+      "champ": "Lee Sin",
+      "win": true
+    },
     "totalDmgTaken": 6544191,
     "avgDmgTaken": 27042,
     "totalMitigated": 6323734,
@@ -2766,28 +2773,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "22V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "292 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "254 torres · 1500 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "4.3 pinks/part."
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "325 drakes · 60 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "464 Oro/min"
       }
     ],
     "mainRole": {
@@ -2908,6 +2915,7 @@
         "penta": 0
       },
       "dpm": 809,
+      "gpm": 464,
       "csPerMin": 6.9,
       "vspm": 1.1,
       "controlWards": 1035,

@@ -29,6 +29,13 @@
     "totalDmg": 2269019,
     "avgDmg": 24138,
     "dpm": 866,
+    "maxDmgGame": {
+      "dmg": 58847,
+      "dmgFormatted": "58.8k",
+      "dpm": 1513,
+      "champ": "Lee Sin",
+      "win": false
+    },
     "totalDmgTaken": 2962841,
     "avgDmgTaken": 31520,
     "totalMitigated": 3055349,
@@ -856,28 +863,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "15V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "144 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "66.8% KP"
+        "detail": "66.8% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "92 torres · 789 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "199 drakes · 51 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "488 Oro/min"
       }
     ],
     "mainRole": {
@@ -970,6 +977,7 @@
         "penta": 1
       },
       "dpm": 866,
+      "gpm": 488,
       "csPerMin": 6.7,
       "vspm": 1.35,
       "controlWards": 677,

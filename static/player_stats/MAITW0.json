@@ -29,6 +29,13 @@
     "totalDmg": 252701,
     "avgDmg": 5743,
     "dpm": 193,
+    "maxDmgGame": {
+      "dmg": 14505,
+      "dmgFormatted": "14.5k",
+      "dpm": 418,
+      "champ": "Leona",
+      "win": false
+    },
     "totalDmgTaken": 1046109,
     "avgDmgTaken": 23775,
     "totalMitigated": 957500,
@@ -910,16 +917,28 @@
     },
     "badges": [
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "4.1 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "8 torres · 160 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "4V-3D vs streamers"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "36.9 dodges/part."
+      },
+      {
+        "id": "vision",
+        "icon": "👁️",
+        "title": "MAPHACK",
+        "detail": "4.1 pinks/part."
       }
     ],
     "mainRole": {
@@ -1021,6 +1040,7 @@
         "penta": 0
       },
       "dpm": 193,
+      "gpm": 272,
       "csPerMin": 0.8,
       "vspm": 2.73,
       "controlWards": 180,

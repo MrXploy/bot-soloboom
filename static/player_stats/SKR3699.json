@@ -29,6 +29,13 @@
     "totalDmg": 1499108,
     "avgDmg": 24985,
     "dpm": 817,
+    "maxDmgGame": {
+      "dmg": 81024,
+      "dmgFormatted": "81.0k",
+      "dpm": 1615,
+      "champ": "Aurelion Sol",
+      "win": true
+    },
     "totalDmgTaken": 1664437,
     "avgDmgTaken": 27741,
     "totalMitigated": 1428610,
@@ -1254,16 +1261,22 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "113 torres · 635 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "106 solo kills"
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "71 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "36.5 dodges/part."
       }
     ],
     "mainRole": {
@@ -1344,6 +1357,7 @@
         "penta": 0
       },
       "dpm": 817,
+      "gpm": 424,
       "csPerMin": 6.5,
       "vspm": 0.93,
       "controlWards": 54,

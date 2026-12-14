@@ -29,6 +29,13 @@
     "totalDmg": 2013131,
     "avgDmg": 24255,
     "dpm": 866,
+    "maxDmgGame": {
+      "dmg": 48917,
+      "dmgFormatted": "48.9k",
+      "dpm": 1581,
+      "champ": "Renekton",
+      "win": true
+    },
     "totalDmgTaken": 2587810,
     "avgDmgTaken": 31178,
     "totalMitigated": 2816503,
@@ -1273,16 +1280,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "125 torres · 709 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "185 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "90 drakes · 28 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "470 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1327,6 +1346,7 @@
         "penta": 0
       },
       "dpm": 866,
+      "gpm": 470,
       "csPerMin": 6.9,
       "vspm": 1.04,
       "controlWards": 173,

@@ -29,6 +29,13 @@
     "totalDmg": 4165673,
     "avgDmg": 27587,
     "dpm": 937,
+    "maxDmgGame": {
+      "dmg": 80617,
+      "dmgFormatted": "80.6k",
+      "dpm": 2213,
+      "champ": "Xerath",
+      "win": true
+    },
     "totalDmgTaken": 2904820,
     "avgDmgTaken": 19237,
     "totalMitigated": 1819467,
@@ -1030,28 +1037,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "310 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "172 torres · 1305 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "99 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1166,6 +1173,7 @@
         "penta": 1
       },
       "dpm": 937,
+      "gpm": 431,
       "csPerMin": 6.8,
       "vspm": 0.93,
       "controlWards": 655,

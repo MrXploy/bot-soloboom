@@ -29,6 +29,13 @@
     "totalDmg": 1287954,
     "avgDmg": 24301,
     "dpm": 901,
+    "maxDmgGame": {
+      "dmg": 43262,
+      "dmgFormatted": "43.3k",
+      "dpm": 1418,
+      "champ": "Renekton",
+      "win": true
+    },
     "totalDmgTaken": 1678550,
     "avgDmgTaken": 31671,
     "totalMitigated": 2166652,
@@ -793,22 +800,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "196 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "112 torres · 604 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "73 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -853,6 +866,7 @@
         "penta": 0
       },
       "dpm": 901,
+      "gpm": 444,
       "csPerMin": 7.4,
       "vspm": 0.84,
       "controlWards": 37,

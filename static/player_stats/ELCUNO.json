@@ -29,6 +29,13 @@
     "totalDmg": 5204981,
     "avgDmg": 32736,
     "dpm": 1184,
+    "maxDmgGame": {
+      "dmg": 98833,
+      "dmgFormatted": "98.8k",
+      "dpm": 2413,
+      "champ": "Aurelion Sol",
+      "win": true
+    },
     "totalDmgTaken": 3861443,
     "avgDmgTaken": 24286,
     "totalMitigated": 2486608,
@@ -1582,28 +1589,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "15V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "399 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "63.0% KP"
+        "detail": "63.0% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "140 torres · 903 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "235 drakes · 75 barons"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "49V-37D vs streamers"
       }
     ],
     "mainRole": {
@@ -1724,6 +1731,7 @@
         "penta": 2
       },
       "dpm": 1184,
+      "gpm": 534,
       "csPerMin": 7.6,
       "vspm": 1.09,
       "controlWards": 0,

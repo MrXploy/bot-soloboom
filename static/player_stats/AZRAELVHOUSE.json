@@ -29,6 +29,13 @@
     "totalDmg": 3587938,
     "avgDmg": 29652,
     "dpm": 1074,
+    "maxDmgGame": {
+      "dmg": 86585,
+      "dmgFormatted": "86.6k",
+      "dpm": 2462,
+      "champ": "Dr. Mundo",
+      "win": true
+    },
     "totalDmgTaken": 4253113,
     "avgDmgTaken": 35150,
     "totalMitigated": 4447674,
@@ -1540,28 +1547,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "312 torres · 1709 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "468 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "509 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "66 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "222 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1676,6 +1683,7 @@
         "penta": 1
       },
       "dpm": 1074,
+      "gpm": 468,
       "csPerMin": 7.1,
       "vspm": 0.78,
       "controlWards": 14,

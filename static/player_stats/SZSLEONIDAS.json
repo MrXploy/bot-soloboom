@@ -29,6 +29,13 @@
     "totalDmg": 4723124,
     "avgDmg": 30870,
     "dpm": 1099,
+    "maxDmgGame": {
+      "dmg": 103542,
+      "dmgFormatted": "103.5k",
+      "dpm": 2031,
+      "champ": "Zed",
+      "win": false
+    },
     "totalDmgTaken": 3710856,
     "avgDmgTaken": 24254,
     "totalMitigated": 2968261,
@@ -1930,28 +1937,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "282 torres · 1815 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "493 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "492 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "49 partidas 00-06h"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "72h jugadas"
+        "title": "CLUTCH 1VX",
+        "detail": "267 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -2066,6 +2073,7 @@
         "penta": 0
       },
       "dpm": 1099,
+      "gpm": 493,
       "csPerMin": 7.3,
       "vspm": 0.55,
       "controlWards": 13,

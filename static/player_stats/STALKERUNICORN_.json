@@ -29,6 +29,13 @@
     "totalDmg": 1471319,
     "avgDmg": 21637,
     "dpm": 718,
+    "maxDmgGame": {
+      "dmg": 48808,
+      "dmgFormatted": "48.8k",
+      "dpm": 1427,
+      "champ": "Diana",
+      "win": true
+    },
     "totalDmgTaken": 1336288,
     "avgDmgTaken": 19651,
     "totalMitigated": 1132621,
@@ -936,16 +943,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "64 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "70 torres · 522 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "41 partidas 00-06h"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "12 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "58 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "29.5 dodges/part."
       }
     ],
     "mainRole": {
@@ -995,6 +1014,7 @@
         "penta": 0
       },
       "dpm": 718,
+      "gpm": 389,
       "csPerMin": 5.8,
       "vspm": 0.9,
       "controlWards": 120,

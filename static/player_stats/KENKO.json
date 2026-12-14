@@ -29,6 +29,13 @@
     "totalDmg": 788893,
     "avgDmg": 23906,
     "dpm": 764,
+    "maxDmgGame": {
+      "dmg": 95943,
+      "dmgFormatted": "95.9k",
+      "dpm": 2249,
+      "champ": "Kog'Maw",
+      "win": false
+    },
     "totalDmgTaken": 747796,
     "avgDmgTaken": 22660,
     "totalMitigated": 498542,
@@ -937,16 +944,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "25 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "28 torres · 198 placas"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "27 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "40.6 dodges/part."
       },
       {
         "id": "night",
         "icon": "🌙",
         "title": "NOCTÁMBULO",
-        "detail": "18 partidas 00-06h"
+        "detail": "18P de madrugada"
       }
     ],
     "mainRole": {
@@ -983,6 +1002,7 @@
         "penta": 0
       },
       "dpm": 764,
+      "gpm": 414,
       "csPerMin": 5.7,
       "vspm": 1.02,
       "controlWards": 64,

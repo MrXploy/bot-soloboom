@@ -29,6 +29,13 @@
     "totalDmg": 1387211,
     "avgDmg": 26174,
     "dpm": 912,
+    "maxDmgGame": {
+      "dmg": 68668,
+      "dmgFormatted": "68.7k",
+      "dpm": 1683,
+      "champ": "Draven",
+      "win": true
+    },
     "totalDmgTaken": 1112856,
     "avgDmgTaken": 20997,
     "totalMitigated": 765815,
@@ -1056,28 +1063,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "95 torres · 528 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "471 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "58 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "3.6 pinks/part."
+        "title": "CLUTCH 1VX",
+        "detail": "55 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1142,6 +1149,7 @@
         "penta": 1
       },
       "dpm": 912,
+      "gpm": 471,
       "csPerMin": 7.0,
       "vspm": 0.8,
       "controlWards": 192,

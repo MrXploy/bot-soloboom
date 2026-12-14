@@ -29,6 +29,13 @@
     "totalDmg": 3400029,
     "avgDmg": 31776,
     "dpm": 1152,
+    "maxDmgGame": {
+      "dmg": 83018,
+      "dmgFormatted": "83.0k",
+      "dpm": 2267,
+      "champ": "Sylas",
+      "win": true
+    },
     "totalDmgTaken": 3398444,
     "avgDmgTaken": 31761,
     "totalMitigated": 2462844,
@@ -937,16 +944,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "16V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "167 torres · 1015 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "410 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "480 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "21 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "246 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -989,6 +1008,7 @@
         "penta": 0
       },
       "dpm": 1152,
+      "gpm": 480,
       "csPerMin": 6.7,
       "vspm": 0.72,
       "controlWards": 15,

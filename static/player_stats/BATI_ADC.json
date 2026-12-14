@@ -3,13 +3,13 @@
   "riotId": "VOY A 200#SB6",
   "region": "LAS",
   "category": "MID",
-  "elo": "Master · 209 LP",
-  "games": 175,
-  "wins": 106,
+  "elo": "Master · 227 LP",
+  "games": 177,
+  "wins": 108,
   "losses": 69,
   "remakes": 6,
-  "wr": 60.6,
-  "kda": 2.97,
+  "wr": 61.0,
+  "kda": 2.98,
   "kp": 49.1,
   "avgKda": {
     "kills": 9.2,
@@ -18,64 +18,69 @@
     "label": "9.2 / 5.2 / 6.2"
   },
   "economy": {
-    "totalCs": 35677,
-    "avgCs": 203.9,
+    "totalCs": 36108,
+    "avgCs": 204.0,
     "csPerMin": 7.4,
-    "totalGold": 2465252,
-    "avgGold": 14087,
+    "totalGold": 2495746,
+    "avgGold": 14100,
     "goldPerMin": 514
   },
   "combat": {
-    "totalDmg": 4939931,
-    "avgDmg": 28228,
-    "dpm": 1030,
-    "totalDmgTaken": 3704476,
-    "avgDmgTaken": 21168,
-    "totalMitigated": 2654068,
-    "avgMitigated": 15166,
+    "totalDmg": 5007785,
+    "avgDmg": 28293,
+    "dpm": 1032,
+    "maxDmgGame": {
+      "dmg": 80886,
+      "dmgFormatted": "80.9k",
+      "dpm": 2211,
+      "champ": "Tristana",
+      "win": true
+    },
+    "totalDmgTaken": 3747038,
+    "avgDmgTaken": 21170,
+    "totalMitigated": 2678673,
+    "avgMitigated": 15134,
     "totalHeal": 21570,
     "totalShield": 9944,
-    "soloKills": 359,
+    "soloKills": 360,
     "firstBloods": 43,
-    "fbRate": 24.6,
+    "fbRate": 24.3,
     "maxSpree": 18,
     "multikills": {
-      "double": 224,
+      "double": 225,
       "triple": 35,
       "quadra": 7,
       "penta": 1
     },
-    "skillshotsHit": 3397,
-    "skillshotsDodged": 4227,
-    "outnumberedKills": 255,
-    "timeDeadSec": 26801,
+    "skillshotsHit": 3445,
+    "skillshotsDodged": 4254,
+    "outnumberedKills": 260,
+    "timeDeadSec": 27109,
     "avgTimeDeadSec": 153
   },
   "visionAndObjectives": {
-    "totalVision": 4299,
+    "totalVision": 4356,
     "avgVision": 24.6,
     "vspm": 0.9,
-    "wardsPlaced": 1832,
-    "wardsKilled": 498,
-    "controlWards": 62,
+    "wardsPlaced": 1854,
+    "wardsKilled": 505,
+    "controlWards": 63,
     "avgControlWards": 0.4,
-    "towers": 364,
-    "plates": 2044,
-    "objDamage": 2771262,
-    "avgObjDamage": 15836,
+    "towers": 369,
+    "plates": 2072,
+    "objDamage": 2799939,
+    "avgObjDamage": 15819,
     "dragons": 21,
     "barons": 12
   },
   "streaksAndSchedule": {
-    "hours": 80,
-    "avgDuration": "27:24 min",
+    "hours": 81,
+    "avgDuration": "27:25 min",
     "maxDailyHours": 10.3,
     "maxStreak": 7,
     "maxLossStreak": 3,
-    "currentStreak": -2,
+    "currentStreak": 2,
     "recentForm": [
-      "W",
-      "L",
       "L",
       "L",
       "W",
@@ -83,33 +88,35 @@
       "L",
       "W",
       "L",
-      "L"
+      "L",
+      "W",
+      "W"
     ],
-    "recentWr": 40.0,
+    "recentWr": 50.0,
     "nightGames": 81,
     "nightWr": 61.7,
     "timeSlots": {
       "madrugada": 81,
       "manana": 7,
       "tarde": 14,
-      "noche": 73
+      "noche": 75
     }
   },
   "roles": [
     {
       "role": "ADC",
-      "games": 104,
-      "wins": 64,
-      "wr": 61.5,
-      "pct": 59.4,
-      "kda": 2.75
+      "games": 106,
+      "wins": 66,
+      "wr": 62.3,
+      "pct": 59.9,
+      "kda": 2.77
     },
     {
       "role": "MID",
       "games": 48,
       "wins": 29,
       "wr": 60.4,
-      "pct": 27.4,
+      "pct": 27.1,
       "kda": 3.28
     },
     {
@@ -117,7 +124,7 @@
       "games": 8,
       "wins": 4,
       "wr": 50.0,
-      "pct": 4.6,
+      "pct": 4.5,
       "kda": 2.52
     },
     {
@@ -125,7 +132,7 @@
       "games": 8,
       "wins": 3,
       "wr": 37.5,
-      "pct": 4.6,
+      "pct": 4.5,
       "kda": 3.49
     },
     {
@@ -219,6 +226,22 @@
       "vspm": 0.78
     },
     {
+      "id": "Corki",
+      "name": "Corki",
+      "games": 5,
+      "wins": 4,
+      "losses": 1,
+      "wr": 80.0,
+      "kda": 2.15,
+      "avgK": 6.4,
+      "avgD": 6.6,
+      "avgA": 7.8,
+      "csMin": 7.4,
+      "dpm": 943,
+      "gpm": 457,
+      "vspm": 0.82
+    },
+    {
       "id": "Ahri",
       "name": "Ahri",
       "games": 4,
@@ -249,22 +272,6 @@
       "dpm": 1246,
       "gpm": 487,
       "vspm": 0.86
-    },
-    {
-      "id": "Corki",
-      "name": "Corki",
-      "games": 4,
-      "wins": 3,
-      "losses": 1,
-      "wr": 75.0,
-      "kda": 2.35,
-      "avgK": 7.2,
-      "avgD": 6.5,
-      "avgA": 8.0,
-      "csMin": 7.2,
-      "dpm": 997,
-      "gpm": 460,
-      "vspm": 0.82
     },
     {
       "id": "Syndra",
@@ -617,6 +624,22 @@
       "dpm": 956,
       "gpm": 470,
       "vspm": 0.79
+    },
+    {
+      "id": "Jhin",
+      "name": "Jhin",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "wr": 100.0,
+      "kda": 7.25,
+      "avgK": 13.0,
+      "avgD": 4.0,
+      "avgA": 16.0,
+      "csMin": 6.5,
+      "dpm": 1566,
+      "gpm": 594,
+      "vspm": 1.1
     },
     {
       "id": "Vex",
@@ -1080,6 +1103,13 @@
       "wr": 100.0
     },
     {
+      "name": "BRIARKING_UWU_",
+      "games": 1,
+      "w": 1,
+      "l": 0,
+      "wr": 100.0
+    },
+    {
       "name": "IMHOPE_",
       "games": 1,
       "w": 0,
@@ -1116,6 +1146,66 @@
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "LA2_1644233882",
+      "champId": "Corki",
+      "champName": "Corki",
+      "role": "ADC",
+      "win": true,
+      "k": 3,
+      "d": 7,
+      "a": 7,
+      "cs": 236,
+      "csMin": 8.3,
+      "dmg": 20989,
+      "dpm": 734,
+      "gold": 12716,
+      "vis": 24,
+      "kp": 34.5,
+      "items": [
+        1086,
+        0,
+        1036,
+        3508,
+        3031,
+        3072,
+        3340
+      ],
+      "duration": "28:36 min",
+      "durationSec": 1716,
+      "date": "13/12 20:27",
+      "ts": 1797204472595
+    },
+    {
+      "matchId": "LA2_1644226049",
+      "champId": "Jhin",
+      "champName": "Jhin",
+      "role": "ADC",
+      "win": true,
+      "k": 13,
+      "d": 4,
+      "a": 16,
+      "cs": 195,
+      "csMin": 6.5,
+      "dmg": 46865,
+      "dpm": 1566,
+      "gold": 17778,
+      "vis": 33,
+      "kp": 61.7,
+      "items": [
+        1086,
+        3072,
+        3086,
+        3095,
+        3031,
+        3036,
+        3340
+      ],
+      "duration": "29:56 min",
+      "durationSec": 1796,
+      "date": "13/12 19:53",
+      "ts": 1797202399329
+    },
     {
       "matchId": "LA2_1644096128",
       "champId": "Tristana",
@@ -1655,109 +1745,49 @@
       "durationSec": 1960,
       "date": "12/12 19:40",
       "ts": 1797115228234
-    },
-    {
-      "matchId": "LA2_1643936088",
-      "champId": "Tristana",
-      "champName": "Tristana",
-      "role": "ADC",
-      "win": false,
-      "k": 5,
-      "d": 9,
-      "a": 6,
-      "cs": 261,
-      "csMin": 7.6,
-      "dmg": 35995,
-      "dpm": 1052,
-      "gold": 15530,
-      "vis": 31,
-      "kp": 36.7,
-      "items": [
-        1086,
-        6673,
-        1036,
-        3032,
-        3031,
-        3072,
-        3340
-      ],
-      "duration": "34:12 min",
-      "durationSec": 2052,
-      "date": "12/12 18:59",
-      "ts": 1797112748246
-    },
-    {
-      "matchId": "LA2_1643921781",
-      "champId": "Tristana",
-      "champName": "Tristana",
-      "role": "ADC",
-      "win": false,
-      "k": 5,
-      "d": 5,
-      "a": 4,
-      "cs": 176,
-      "csMin": 7.1,
-      "dmg": 15076,
-      "dpm": 608,
-      "gold": 10932,
-      "vis": 19,
-      "kp": 52.9,
-      "items": [
-        1086,
-        1036,
-        1036,
-        3032,
-        3031,
-        1057,
-        3340
-      ],
-      "duration": "24:47 min",
-      "durationSec": 1487,
-      "date": "12/12 18:26",
-      "ts": 1797110805014
     }
   ],
   "wrapped": {
     "archetype": {
       "id": "ocean",
       "title": "CHAMPION OCEAN",
-      "stat": "38 campeones",
-      "desc": "No repitió nunca: sacó 38 campeones distintos durante #SB6.",
-      "highlight": "Champion Ocean: jugó 38 campeones distintos en 175 partidas"
+      "stat": "39 campeones",
+      "desc": "No repitió nunca: sacó 39 campeones distintos durante #SB6.",
+      "highlight": "Champion Ocean: jugó 39 campeones distintos en 177 partidas"
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "369 torres · 2072 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "7V seguidas"
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "19V-16D vs streamers"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "359 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "514 Oro/min"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "81 partidas 00-06h"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
       }
     ],
     "mainRole": {
       "role": "ADC",
-      "games": 104,
-      "wins": 64,
-      "wr": 61.5,
-      "pct": 59.4,
-      "kda": 2.75
+      "games": 106,
+      "wins": 66,
+      "wr": 62.3,
+      "pct": 59.9,
+      "kda": 2.77
     },
     "topRivals": [
       {
@@ -1853,19 +1883,20 @@
       }
     },
     "highlights": {
-      "soloKills": 359,
+      "soloKills": 360,
       "firstBloods": 43,
-      "fbRate": 24.6,
+      "fbRate": 24.3,
       "multikills": {
-        "double": 224,
+        "double": 225,
         "triple": 35,
         "quadra": 7,
         "penta": 1
       },
-      "dpm": 1030,
+      "dpm": 1032,
+      "gpm": 514,
       "csPerMin": 7.4,
       "vspm": 0.9,
-      "controlWards": 62,
+      "controlWards": 63,
       "avgControlWards": 0.4
     }
   }

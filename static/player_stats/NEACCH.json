@@ -29,6 +29,13 @@
     "totalDmg": 1433605,
     "avgDmg": 25151,
     "dpm": 978,
+    "maxDmgGame": {
+      "dmg": 67171,
+      "dmgFormatted": "67.2k",
+      "dpm": 2068,
+      "champ": "Hecarim",
+      "win": true
+    },
     "totalDmgTaken": 1905103,
     "avgDmgTaken": 33423,
     "totalMitigated": 2036398,
@@ -928,28 +935,28 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "6 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "78 torres · 363 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "158 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "83 drakes · 22 barons"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "5V-2D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "536 Oro/min"
       }
     ],
     "mainRole": {
@@ -1057,6 +1064,7 @@
         "penta": 0
       },
       "dpm": 978,
+      "gpm": 536,
       "csPerMin": 8.8,
       "vspm": 0.52,
       "controlWards": 1,

@@ -3,13 +3,13 @@
   "riotId": "Tato#SB6",
   "region": "LAS",
   "category": "HIGH",
-  "elo": "Master · 571 LP",
-  "games": 178,
-  "wins": 113,
+  "elo": "Master · 590 LP",
+  "games": 179,
+  "wins": 114,
   "losses": 65,
   "remakes": 6,
-  "wr": 63.5,
-  "kda": 2.86,
+  "wr": 63.7,
+  "kda": 2.87,
   "kp": 51.6,
   "avgKda": {
     "kills": 8.5,
@@ -18,90 +18,97 @@
     "label": "8.5 / 5.8 / 8.0"
   },
   "economy": {
-    "totalCs": 37454,
-    "avgCs": 210.4,
+    "totalCs": 37682,
+    "avgCs": 210.5,
     "csPerMin": 7.6,
-    "totalGold": 2426459,
-    "avgGold": 13632,
-    "goldPerMin": 491
+    "totalGold": 2440414,
+    "avgGold": 13634,
+    "goldPerMin": 490
   },
   "combat": {
-    "totalDmg": 5086680,
-    "avgDmg": 28577,
-    "dpm": 1029,
-    "totalDmgTaken": 3951874,
-    "avgDmgTaken": 22202,
-    "totalMitigated": 2208864,
-    "avgMitigated": 12409,
+    "totalDmg": 5115487,
+    "avgDmg": 28578,
+    "dpm": 1028,
+    "maxDmgGame": {
+      "dmg": 84538,
+      "dmgFormatted": "84.5k",
+      "dpm": 2900,
+      "champ": "Xayah",
+      "win": true
+    },
+    "totalDmgTaken": 3972889,
+    "avgDmgTaken": 22195,
+    "totalMitigated": 2219455,
+    "avgMitigated": 12399,
     "totalHeal": 10683,
     "totalShield": 18787,
-    "soloKills": 215,
-    "firstBloods": 31,
-    "fbRate": 17.4,
+    "soloKills": 216,
+    "firstBloods": 32,
+    "fbRate": 17.9,
     "maxSpree": 17,
     "multikills": {
-      "double": 201,
+      "double": 202,
       "triple": 33,
       "quadra": 9,
       "penta": 2
     },
-    "skillshotsHit": 7010,
-    "skillshotsDodged": 5629,
-    "outnumberedKills": 245,
-    "timeDeadSec": 29696,
+    "skillshotsHit": 7032,
+    "skillshotsDodged": 5658,
+    "outnumberedKills": 246,
+    "timeDeadSec": 29844,
     "avgTimeDeadSec": 167
   },
   "visionAndObjectives": {
-    "totalVision": 4715,
+    "totalVision": 4746,
     "avgVision": 26.5,
     "vspm": 0.95,
-    "wardsPlaced": 2040,
-    "wardsKilled": 530,
-    "controlWards": 437,
+    "wardsPlaced": 2052,
+    "wardsKilled": 534,
+    "controlWards": 440,
     "avgControlWards": 2.5,
     "towers": 290,
-    "plates": 1839,
-    "objDamage": 2901023,
-    "avgObjDamage": 16298,
-    "dragons": 31,
+    "plates": 1849,
+    "objDamage": 2915503,
+    "avgObjDamage": 16288,
+    "dragons": 32,
     "barons": 12
   },
   "streaksAndSchedule": {
-    "hours": 82,
-    "avgDuration": "27:47 min",
+    "hours": 83,
+    "avgDuration": "27:48 min",
     "maxDailyHours": 10.4,
     "maxStreak": 13,
     "maxLossStreak": 4,
-    "currentStreak": 3,
+    "currentStreak": 4,
     "recentForm": [
-      "L",
       "W",
       "W",
       "L",
       "W",
       "L",
       "L",
+      "W",
       "W",
       "W",
       "W"
     ],
-    "recentWr": 60.0,
+    "recentWr": 70.0,
     "nightGames": 31,
     "nightWr": 54.8,
     "timeSlots": {
       "madrugada": 31,
       "manana": 15,
       "tarde": 51,
-      "noche": 81
+      "noche": 82
     }
   },
   "roles": [
     {
       "role": "ADC",
-      "games": 120,
-      "wins": 78,
-      "wr": 65.0,
-      "pct": 67.4,
+      "games": 121,
+      "wins": 79,
+      "wr": 65.3,
+      "pct": 67.6,
       "kda": 3.04
     },
     {
@@ -109,7 +116,7 @@
       "games": 38,
       "wins": 21,
       "wr": 55.3,
-      "pct": 21.3,
+      "pct": 21.2,
       "kda": 2.76
     },
     {
@@ -395,6 +402,22 @@
       "vspm": 0.67
     },
     {
+      "id": "Caitlyn",
+      "name": "Caitlyn",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "wr": 66.7,
+      "kda": 2.86,
+      "avgK": 7.0,
+      "avgD": 7.0,
+      "avgA": 13.0,
+      "csMin": 7.4,
+      "dpm": 1045,
+      "gpm": 466,
+      "vspm": 1.04
+    },
+    {
       "id": "Senna",
       "name": "Senna",
       "games": 2,
@@ -409,22 +432,6 @@
       "dpm": 738,
       "gpm": 373,
       "vspm": 3.06
-    },
-    {
-      "id": "Caitlyn",
-      "name": "Caitlyn",
-      "games": 2,
-      "wins": 1,
-      "losses": 1,
-      "wr": 50.0,
-      "kda": 2.69,
-      "avgK": 8.0,
-      "avgD": 8.0,
-      "avgA": 13.5,
-      "csMin": 7.4,
-      "dpm": 1104,
-      "gpm": 475,
-      "vspm": 1.06
     },
     {
       "id": "Gnar",
@@ -872,6 +879,13 @@
     },
     {
       "name": "SAINZ13",
+      "w": 1,
+      "l": 0,
+      "games": 1,
+      "wr": 100.0
+    },
+    {
+      "name": "DARDODEUS",
       "w": 1,
       "l": 0,
       "games": 1,
@@ -1343,6 +1357,36 @@
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "LA2_1644240930",
+      "champId": "Caitlyn",
+      "champName": "Caitlyn",
+      "role": "ADC",
+      "win": true,
+      "k": 5,
+      "d": 5,
+      "a": 12,
+      "cs": 228,
+      "csMin": 7.3,
+      "dmg": 28807,
+      "dpm": 922,
+      "gold": 13955,
+      "vis": 31,
+      "kp": 40.5,
+      "items": [
+        1086,
+        6676,
+        3031,
+        3036,
+        0,
+        0,
+        3363
+      ],
+      "duration": "31:15 min",
+      "durationSec": 1875,
+      "date": "13/12 20:48",
+      "ts": 1797205681029
+    },
     {
       "matchId": "LA2_1643853923",
       "champId": "Jinx",
@@ -1912,36 +1956,6 @@
       "durationSec": 1591,
       "date": "10/12 16:12",
       "ts": 1796929925841
-    },
-    {
-      "matchId": "LA2_1643381690",
-      "champId": "Azir",
-      "champName": "Azir",
-      "role": "MID",
-      "win": true,
-      "k": 6,
-      "d": 3,
-      "a": 9,
-      "cs": 252,
-      "csMin": 8.0,
-      "dmg": 28679,
-      "dpm": 908,
-      "gold": 13274,
-      "vis": 44,
-      "kp": 57.7,
-      "items": [
-        1058,
-        3157,
-        3175,
-        4645,
-        3115,
-        0,
-        3363
-      ],
-      "duration": "31:35 min",
-      "durationSec": 1895,
-      "date": "10/12 15:31",
-      "ts": 1796927488621
     }
   ],
   "wrapped": {
@@ -1954,36 +1968,36 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "290 torres · 1849 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "44V-41D vs streamers"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "215 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "490 Oro/min"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.5 pinks/part."
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
       }
     ],
     "mainRole": {
       "role": "ADC",
-      "games": 120,
-      "wins": 78,
-      "wr": 65.0,
-      "pct": 67.4,
+      "games": 121,
+      "wins": 79,
+      "wr": 65.3,
+      "pct": 67.6,
       "kda": 3.04
     },
     "topRivals": [
@@ -2080,19 +2094,20 @@
       }
     },
     "highlights": {
-      "soloKills": 215,
-      "firstBloods": 31,
-      "fbRate": 17.4,
+      "soloKills": 216,
+      "firstBloods": 32,
+      "fbRate": 17.9,
       "multikills": {
-        "double": 201,
+        "double": 202,
         "triple": 33,
         "quadra": 9,
         "penta": 2
       },
-      "dpm": 1029,
+      "dpm": 1028,
+      "gpm": 490,
       "csPerMin": 7.6,
       "vspm": 0.95,
-      "controlWards": 437,
+      "controlWards": 440,
       "avgControlWards": 2.5
     }
   }

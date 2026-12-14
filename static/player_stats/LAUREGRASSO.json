@@ -29,6 +29,13 @@
     "totalDmg": 1945690,
     "avgDmg": 13058,
     "dpm": 455,
+    "maxDmgGame": {
+      "dmg": 47580,
+      "dmgFormatted": "47.6k",
+      "dpm": 1136,
+      "champ": "Leblanc",
+      "win": true
+    },
     "totalDmgTaken": 3125738,
     "avgDmgTaken": 20978,
     "totalMitigated": 2698515,
@@ -1521,28 +1528,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "91 partidas 00-06h"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "72 torres · 1036 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "8.6 pinks/part."
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "64 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "29.7 dodges/part."
       }
     ],
     "mainRole": {
@@ -1657,6 +1664,7 @@
         "penta": 0
       },
       "dpm": 455,
+      "gpm": 333,
       "csPerMin": 1.8,
       "vspm": 3.38,
       "controlWards": 1277,

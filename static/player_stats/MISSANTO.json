@@ -29,6 +29,13 @@
     "totalDmg": 764732,
     "avgDmg": 11083,
     "dpm": 367,
+    "maxDmgGame": {
+      "dmg": 52879,
+      "dmgFormatted": "52.9k",
+      "dpm": 1193,
+      "champ": "Miss Fortune",
+      "win": true
+    },
     "totalDmgTaken": 1416721,
     "avgDmgTaken": 20532,
     "totalMitigated": 1037930,
@@ -925,10 +932,28 @@
     },
     "badges": [
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "4.1 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "20 torres · 302 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "24 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "30.4 dodges/part."
       }
     ],
     "mainRole": {
@@ -994,6 +1019,7 @@
         "penta": 0
       },
       "dpm": 367,
+      "gpm": 314,
       "csPerMin": 2.4,
       "vspm": 2.72,
       "controlWards": 281,

@@ -29,6 +29,13 @@
     "totalDmg": 3092310,
     "avgDmg": 26430,
     "dpm": 975,
+    "maxDmgGame": {
+      "dmg": 74884,
+      "dmgFormatted": "74.9k",
+      "dpm": 1860,
+      "champ": "Zed",
+      "win": true
+    },
     "totalDmgTaken": 3635833,
     "avgDmgTaken": 31075,
     "totalMitigated": 2865458,
@@ -1547,28 +1554,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "99 torres · 712 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "309 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "169 drakes · 47 barons"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "32V-30D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "510 Oro/min"
       }
     ],
     "mainRole": {
@@ -1683,6 +1690,7 @@
         "penta": 1
       },
       "dpm": 975,
+      "gpm": 510,
       "csPerMin": 7.2,
       "vspm": 1.1,
       "controlWards": 245,

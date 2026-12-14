@@ -29,6 +29,13 @@
     "totalDmg": 3137399,
     "avgDmg": 30460,
     "dpm": 1155,
+    "maxDmgGame": {
+      "dmg": 71354,
+      "dmgFormatted": "71.4k",
+      "dpm": 2161,
+      "champ": "Sylas",
+      "win": true
+    },
     "totalDmgTaken": 2930842,
     "avgDmgTaken": 28455,
     "totalMitigated": 2256090,
@@ -1023,28 +1030,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "155 torres · 1009 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "513 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "17 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "488 solo kills"
-      },
-      {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "35 First Bloods"
+        "title": "CLUTCH 1VX",
+        "detail": "307 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1117,6 +1124,7 @@
         "penta": 1
       },
       "dpm": 1155,
+      "gpm": 513,
       "csPerMin": 7.0,
       "vspm": 0.66,
       "controlWards": 65,

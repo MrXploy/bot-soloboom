@@ -29,6 +29,13 @@
     "totalDmg": 576681,
     "avgDmg": 27461,
     "dpm": 1067,
+    "maxDmgGame": {
+      "dmg": 73824,
+      "dmgFormatted": "73.8k",
+      "dpm": 1798,
+      "champ": "Lillia",
+      "win": false
+    },
     "totalDmgTaken": 570130,
     "avgDmgTaken": 27149,
     "totalMitigated": 410802,
@@ -1096,28 +1103,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "24 torres · 168 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "451 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "59 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "3.0 pinks/part."
-      },
-      {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "6 First Bloods"
+        "title": "CLUTCH 1VX",
+        "detail": "39 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1204,6 +1211,7 @@
         "penta": 0
       },
       "dpm": 1067,
+      "gpm": 451,
       "csPerMin": 4.2,
       "vspm": 1.65,
       "controlWards": 62,

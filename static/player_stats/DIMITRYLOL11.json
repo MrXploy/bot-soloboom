@@ -29,6 +29,13 @@
     "totalDmg": 2569247,
     "avgDmg": 30955,
     "dpm": 1232,
+    "maxDmgGame": {
+      "dmg": 103569,
+      "dmgFormatted": "103.6k",
+      "dpm": 3061,
+      "champ": "Kindred",
+      "win": true
+    },
     "totalDmgTaken": 2224185,
     "avgDmgTaken": 26797,
     "totalMitigated": 2025701,
@@ -1297,16 +1304,10 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
+        "id": "kp",
+        "icon": "🎯",
+        "title": "OMNIPRESENTE",
+        "detail": "61.4% KP global"
       },
       {
         "id": "immortal",
@@ -1315,10 +1316,16 @@
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "270 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "101 torres · 665 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "105 drakes · 31 barons"
       }
     ],
     "mainRole": {
@@ -1433,6 +1440,7 @@
         "penta": 1
       },
       "dpm": 1232,
+      "gpm": 544,
       "csPerMin": 7.9,
       "vspm": 1.07,
       "controlWards": 82,

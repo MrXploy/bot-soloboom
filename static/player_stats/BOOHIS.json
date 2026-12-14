@@ -29,6 +29,13 @@
     "totalDmg": 381282,
     "avgDmg": 25419,
     "dpm": 954,
+    "maxDmgGame": {
+      "dmg": 40781,
+      "dmgFormatted": "40.8k",
+      "dpm": 1222,
+      "champ": "Ezreal",
+      "win": false
+    },
     "totalDmgTaken": 332171,
     "avgDmgTaken": 22145,
     "totalMitigated": 217378,
@@ -739,28 +746,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "22 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "62.6% KP"
+        "detail": "62.6% KP global"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "7.3 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "10 torres · 103 placas"
       },
       {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "6 First Bloods"
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "19 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "27.9 dodges/part."
       }
     ],
     "mainRole": {
@@ -797,6 +804,7 @@
         "penta": 0
       },
       "dpm": 954,
+      "gpm": 422,
       "csPerMin": 1.4,
       "vspm": 3.26,
       "controlWards": 109,

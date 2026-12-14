@@ -29,6 +29,13 @@
     "totalDmg": 777202,
     "avgDmg": 35327,
     "dpm": 1301,
+    "maxDmgGame": {
+      "dmg": 71648,
+      "dmgFormatted": "71.6k",
+      "dpm": 1821,
+      "champ": "Qiyana",
+      "win": true
+    },
     "totalDmgTaken": 620542,
     "avgDmgTaken": 28206,
     "totalMitigated": 382222,
@@ -873,22 +880,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "118 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "60.7% KP"
+        "detail": "60.7% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "31 torres · 179 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "612 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "18 kills sin morir"
       }
     ],
     "mainRole": {
@@ -925,6 +938,7 @@
         "penta": 0
       },
       "dpm": 1301,
+      "gpm": 612,
       "csPerMin": 8.1,
       "vspm": 1.21,
       "controlWards": 19,

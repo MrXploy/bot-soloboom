@@ -29,6 +29,13 @@
     "totalDmg": 2990996,
     "avgDmg": 33989,
     "dpm": 1211,
+    "maxDmgGame": {
+      "dmg": 86283,
+      "dmgFormatted": "86.3k",
+      "dpm": 2357,
+      "champ": "Quinn",
+      "win": false
+    },
     "totalDmgTaken": 2222391,
     "avgDmgTaken": 25254,
     "totalMitigated": 1194215,
@@ -1073,22 +1080,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "176 torres · 1109 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "502 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "30 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "332 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "42 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "126 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1203,6 +1216,7 @@
         "penta": 0
       },
       "dpm": 1211,
+      "gpm": 502,
       "csPerMin": 7.9,
       "vspm": 0.97,
       "controlWards": 87,

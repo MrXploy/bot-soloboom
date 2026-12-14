@@ -29,6 +29,13 @@
     "totalDmg": 618610,
     "avgDmg": 32558,
     "dpm": 1195,
+    "maxDmgGame": {
+      "dmg": 63139,
+      "dmgFormatted": "63.1k",
+      "dpm": 2316,
+      "champ": "Draven",
+      "win": true
+    },
     "totalDmgTaken": 458873,
     "avgDmgTaken": 24151,
     "totalMitigated": 371454,
@@ -838,28 +845,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "37 solo kills"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "61.9% KP"
+        "detail": "61.9% KP global"
       },
       {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "6 First Bloods"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "45 torres · 248 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "603 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
       }
     ],
     "mainRole": {
@@ -933,6 +940,7 @@
         "penta": 2
       },
       "dpm": 1195,
+      "gpm": 603,
       "csPerMin": 7.0,
       "vspm": 1.2,
       "controlWards": 21,

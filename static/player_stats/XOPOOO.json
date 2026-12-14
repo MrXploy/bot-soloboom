@@ -29,6 +29,13 @@
     "totalDmg": 1262292,
     "avgDmg": 29356,
     "dpm": 1034,
+    "maxDmgGame": {
+      "dmg": 81680,
+      "dmgFormatted": "81.7k",
+      "dpm": 2148,
+      "champ": "Graves",
+      "win": true
+    },
     "totalDmgTaken": 1405615,
     "avgDmgTaken": 32689,
     "totalMitigated": 1140842,
@@ -864,22 +871,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "67 torres · 257 placas"
       },
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "83 drakes · 14 barons"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "133 solo kills"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "570 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
       }
     ],
     "mainRole": {
@@ -937,6 +950,7 @@
         "penta": 1
       },
       "dpm": 1034,
+      "gpm": 570,
       "csPerMin": 8.5,
       "vspm": 0.72,
       "controlWards": 1,

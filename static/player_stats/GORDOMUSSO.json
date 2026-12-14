@@ -29,6 +29,13 @@
     "totalDmg": 1295826,
     "avgDmg": 28170,
     "dpm": 970,
+    "maxDmgGame": {
+      "dmg": 50099,
+      "dmgFormatted": "50.1k",
+      "dpm": 1434,
+      "champ": "Diana",
+      "win": true
+    },
     "totalDmgTaken": 1167884,
     "avgDmgTaken": 25389,
     "totalMitigated": 1242977,
@@ -1108,28 +1115,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "11V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "101 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.3 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "79 torres · 445 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "8V-2D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "458 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "13 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1238,6 +1245,7 @@
         "penta": 0
       },
       "dpm": 970,
+      "gpm": 458,
       "csPerMin": 7.7,
       "vspm": 0.96,
       "controlWards": 108,

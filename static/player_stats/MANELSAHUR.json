@@ -29,6 +29,13 @@
     "totalDmg": 6005628,
     "avgDmg": 25234,
     "dpm": 970,
+    "maxDmgGame": {
+      "dmg": 82975,
+      "dmgFormatted": "83.0k",
+      "dpm": 2461,
+      "champ": "Twitch",
+      "win": true
+    },
     "totalDmgTaken": 5021955,
     "avgDmgTaken": 21101,
     "totalMitigated": 3307623,
@@ -1993,28 +2000,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "18V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "374 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "337 torres · 2068 placas"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
         "detail": "35V-28D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "522 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "23 kills sin morir"
       }
     ],
     "mainRole": {
@@ -2135,6 +2142,7 @@
         "penta": 2
       },
       "dpm": 970,
+      "gpm": 522,
       "csPerMin": 7.7,
       "vspm": 0.71,
       "controlWards": 92,

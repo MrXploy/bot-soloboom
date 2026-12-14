@@ -29,6 +29,13 @@
     "totalDmg": 3702763,
     "avgDmg": 34605,
     "dpm": 1258,
+    "maxDmgGame": {
+      "dmg": 113246,
+      "dmgFormatted": "113.2k",
+      "dpm": 2592,
+      "champ": "Xayah",
+      "win": false
+    },
     "totalDmgTaken": 3016708,
     "avgDmgTaken": 28194,
     "totalMitigated": 1810030,
@@ -1465,28 +1472,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "238 torres · 1193 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "538 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "16 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "279 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "44 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "287 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1601,6 +1608,7 @@
         "penta": 2
       },
       "dpm": 1258,
+      "gpm": 538,
       "csPerMin": 7.5,
       "vspm": 0.78,
       "controlWards": 22,

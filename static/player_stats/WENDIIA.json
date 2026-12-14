@@ -29,6 +29,13 @@
     "totalDmg": 2427464,
     "avgDmg": 27902,
     "dpm": 952,
+    "maxDmgGame": {
+      "dmg": 65775,
+      "dmgFormatted": "65.8k",
+      "dpm": 1381,
+      "champ": "Akshan",
+      "win": false
+    },
     "totalDmgTaken": 1543433,
     "avgDmgTaken": 17741,
     "totalMitigated": 1103273,
@@ -904,28 +911,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "179 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "149 torres · 969 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "497 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "28 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1026,6 +1033,7 @@
         "penta": 2
       },
       "dpm": 952,
+      "gpm": 497,
       "csPerMin": 6.5,
       "vspm": 0.79,
       "controlWards": 22,

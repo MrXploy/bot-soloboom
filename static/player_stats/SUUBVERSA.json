@@ -29,6 +29,13 @@
     "totalDmg": 1872253,
     "avgDmg": 15867,
     "dpm": 522,
+    "maxDmgGame": {
+      "dmg": 49325,
+      "dmgFormatted": "49.3k",
+      "dpm": 1273,
+      "champ": "Miss Fortune",
+      "win": true
+    },
     "totalDmgTaken": 1791207,
     "avgDmgTaken": 15180,
     "totalMitigated": 970571,
@@ -966,28 +973,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "2 Pentakills"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.4 muertes/part."
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.2 pinks/part."
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "89 torres · 796 placas"
       },
       {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "60h jugadas"
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "43 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1074,6 +1081,7 @@
         "penta": 2
       },
       "dpm": 522,
+      "gpm": 375,
       "csPerMin": 4.1,
       "vspm": 0.99,
       "controlWards": 257,

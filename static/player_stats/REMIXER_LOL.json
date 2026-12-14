@@ -29,6 +29,13 @@
     "totalDmg": 2835026,
     "avgDmg": 23430,
     "dpm": 894,
+    "maxDmgGame": {
+      "dmg": 72738,
+      "dmgFormatted": "72.7k",
+      "dpm": 2587,
+      "champ": "Gwen",
+      "win": false
+    },
     "totalDmgTaken": 3242012,
     "avgDmgTaken": 26793,
     "totalMitigated": 3214362,
@@ -1612,28 +1619,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "304 torres · 1519 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "445 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "444 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "37 partidas 00-06h"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "53h jugadas"
+        "title": "CLUTCH 1VX",
+        "detail": "194 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1748,6 +1755,7 @@
         "penta": 0
       },
       "dpm": 894,
+      "gpm": 445,
       "csPerMin": 7.3,
       "vspm": 1.11,
       "controlWards": 201,

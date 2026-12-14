@@ -29,6 +29,13 @@
     "totalDmg": 930203,
     "avgDmg": 25839,
     "dpm": 1026,
+    "maxDmgGame": {
+      "dmg": 55830,
+      "dmgFormatted": "55.8k",
+      "dpm": 1450,
+      "champ": "Talon",
+      "win": false
+    },
     "totalDmgTaken": 1001580,
     "avgDmgTaken": 27822,
     "totalMitigated": 961681,
@@ -981,16 +988,10 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
+        "id": "kp",
+        "icon": "🎯",
+        "title": "OMNIPRESENTE",
+        "detail": "62.2% KP global"
       },
       {
         "id": "immortal",
@@ -999,10 +1000,16 @@
         "detail": "4.3 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "109 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "56 torres · 304 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "41 drakes · 11 barons"
       }
     ],
     "mainRole": {
@@ -1090,6 +1097,7 @@
         "penta": 0
       },
       "dpm": 1026,
+      "gpm": 533,
       "csPerMin": 7.1,
       "vspm": 1.05,
       "controlWards": 100,

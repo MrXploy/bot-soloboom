@@ -29,6 +29,13 @@
     "totalDmg": 2325550,
     "avgDmg": 25278,
     "dpm": 918,
+    "maxDmgGame": {
+      "dmg": 57320,
+      "dmgFormatted": "57.3k",
+      "dpm": 1293,
+      "champ": "Velkoz",
+      "win": false
+    },
     "totalDmgTaken": 3530018,
     "avgDmgTaken": 38370,
     "totalMitigated": 3289239,
@@ -1129,22 +1136,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "55 torres · 559 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "185 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "147 drakes · 32 barons"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "27 partidas 00-06h"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "479 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1259,6 +1272,7 @@
         "penta": 0
       },
       "dpm": 918,
+      "gpm": 479,
       "csPerMin": 7.0,
       "vspm": 0.8,
       "controlWards": 3,

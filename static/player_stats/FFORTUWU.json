@@ -29,6 +29,13 @@
     "totalDmg": 2107354,
     "avgDmg": 28478,
     "dpm": 1071,
+    "maxDmgGame": {
+      "dmg": 93715,
+      "dmgFormatted": "93.7k",
+      "dpm": 2238,
+      "champ": "Jayce",
+      "win": false
+    },
     "totalDmgTaken": 1828279,
     "avgDmgTaken": 24706,
     "totalMitigated": 1437219,
@@ -1516,28 +1523,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "8V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "217 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "21 partidas 00-06h"
-      },
-      {
         "id": "kp",
         "icon": "🎯",
         "title": "OMNIPRESENTE",
-        "detail": "61.7% KP"
+        "detail": "61.7% KP global"
+      },
+      {
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "89 torres · 665 placas"
+      },
+      {
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "15V-14D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "490 Oro/min"
       }
     ],
     "mainRole": {
@@ -1646,6 +1653,7 @@
         "penta": 0
       },
       "dpm": 1071,
+      "gpm": 490,
       "csPerMin": 5.7,
       "vspm": 1.33,
       "controlWards": 216,

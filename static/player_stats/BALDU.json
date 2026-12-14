@@ -29,6 +29,13 @@
     "totalDmg": 762204,
     "avgDmg": 25407,
     "dpm": 842,
+    "maxDmgGame": {
+      "dmg": 46342,
+      "dmgFormatted": "46.3k",
+      "dpm": 1091,
+      "champ": "Zed",
+      "win": false
+    },
     "totalDmgTaken": 898397,
     "avgDmgTaken": 29947,
     "totalMitigated": 830476,
@@ -1065,10 +1072,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "45 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "32 torres · 170 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "35 drakes · 8 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "486 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "11 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1097,6 +1122,7 @@
         "penta": 0
       },
       "dpm": 842,
+      "gpm": 486,
       "csPerMin": 7.0,
       "vspm": 0.92,
       "controlWards": 54,

@@ -29,6 +29,13 @@
     "totalDmg": 281254,
     "avgDmg": 18750,
     "dpm": 670,
+    "maxDmgGame": {
+      "dmg": 47049,
+      "dmgFormatted": "47.0k",
+      "dpm": 1263,
+      "champ": "Kled",
+      "win": true
+    },
     "totalDmgTaken": 463256,
     "avgDmgTaken": 30884,
     "totalMitigated": 430288,
@@ -827,10 +834,16 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "10 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "19 torres · 114 placas"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "42.1 dodges/part."
       },
       {
         "id": "vision",
@@ -885,6 +898,7 @@
         "penta": 0
       },
       "dpm": 670,
+      "gpm": 409,
       "csPerMin": 5.1,
       "vspm": 1.42,
       "controlWards": 67,

@@ -29,6 +29,13 @@
     "totalDmg": 4957047,
     "avgDmg": 29159,
     "dpm": 999,
+    "maxDmgGame": {
+      "dmg": 69877,
+      "dmgFormatted": "69.9k",
+      "dpm": 1930,
+      "champ": "Locke",
+      "win": true
+    },
     "totalDmgTaken": 4695129,
     "avgDmgTaken": 27618,
     "totalMitigated": 3313795,
@@ -1709,22 +1716,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "218 torres · 1601 placas"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "19 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "213 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "419 solo kills"
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "83h jugadas"
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "34.9 dodges/part."
       }
     ],
     "mainRole": {
@@ -1839,6 +1852,7 @@
         "penta": 0
       },
       "dpm": 999,
+      "gpm": 425,
       "csPerMin": 6.0,
       "vspm": 0.95,
       "controlWards": 180,

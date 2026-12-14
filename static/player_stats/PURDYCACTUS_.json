@@ -29,6 +29,13 @@
     "totalDmg": 2037257,
     "avgDmg": 21003,
     "dpm": 744,
+    "maxDmgGame": {
+      "dmg": 58318,
+      "dmgFormatted": "58.3k",
+      "dpm": 1827,
+      "champ": "Lee Sin",
+      "win": true
+    },
     "totalDmgTaken": 2995199,
     "avgDmgTaken": 30878,
     "totalMitigated": 3227583,
@@ -1309,16 +1316,10 @@
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "3 Quadrakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "14V seguidas"
+        "id": "kp",
+        "icon": "🎯",
+        "title": "OMNIPRESENTE",
+        "detail": "61.4% KP global"
       },
       {
         "id": "immortal",
@@ -1327,10 +1328,16 @@
         "detail": "3.9 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "114 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "100 torres · 683 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "126 drakes · 45 barons"
       }
     ],
     "mainRole": {
@@ -1445,6 +1452,7 @@
         "penta": 0
       },
       "dpm": 744,
+      "gpm": 466,
       "csPerMin": 6.2,
       "vspm": 1.52,
       "controlWards": 720,

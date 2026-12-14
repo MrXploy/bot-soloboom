@@ -29,6 +29,13 @@
     "totalDmg": 3589377,
     "avgDmg": 26786,
     "dpm": 977,
+    "maxDmgGame": {
+      "dmg": 73639,
+      "dmgFormatted": "73.6k",
+      "dpm": 1843,
+      "champ": "Xin Zhao",
+      "win": false
+    },
     "totalDmgTaken": 3992924,
     "avgDmgTaken": 29798,
     "totalMitigated": 3469507,
@@ -1440,28 +1447,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "3 Pentakills"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "13V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "4.2 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "343 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "194 torres · 993 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "218 drakes · 76 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "517 Oro/min"
       }
     ],
     "mainRole": {
@@ -1576,6 +1583,7 @@
         "penta": 3
       },
       "dpm": 977,
+      "gpm": 517,
       "csPerMin": 7.1,
       "vspm": 0.93,
       "controlWards": 140,

@@ -29,6 +29,13 @@
     "totalDmg": 827519,
     "avgDmg": 31828,
     "dpm": 1177,
+    "maxDmgGame": {
+      "dmg": 83236,
+      "dmgFormatted": "83.2k",
+      "dpm": 1793,
+      "champ": "Garen",
+      "win": true
+    },
     "totalDmgTaken": 751393,
     "avgDmgTaken": 28900,
     "totalMitigated": 795824,
@@ -973,28 +980,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "71 torres · 321 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "543 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "12 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "161 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "15 partidas 00-06h"
-      },
-      {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "9 First Bloods"
+        "title": "CLUTCH 1VX",
+        "detail": "79 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1068,6 +1075,7 @@
         "penta": 0
       },
       "dpm": 1177,
+      "gpm": 543,
       "csPerMin": 8.4,
       "vspm": 1.08,
       "controlWards": 43,

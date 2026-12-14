@@ -29,6 +29,13 @@
     "totalDmg": 2182148,
     "avgDmg": 20020,
     "dpm": 647,
+    "maxDmgGame": {
+      "dmg": 56367,
+      "dmgFormatted": "56.4k",
+      "dpm": 1177,
+      "champ": "Gragas",
+      "win": true
+    },
     "totalDmgTaken": 3064569,
     "avgDmgTaken": 28115,
     "totalMitigated": 2302724,
@@ -1089,28 +1096,28 @@
     },
     "badges": [
       {
-        "id": "streak",
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "108 torres · 702 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "155 drakes · 55 barons"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "11 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "113 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "5.7 pinks/part."
-      },
-      {
-        "id": "marathon",
-        "icon": "⏱️",
-        "title": "MARATONISTA",
-        "detail": "56h jugadas"
+        "title": "CLUTCH 1VX",
+        "detail": "150 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1211,6 +1218,7 @@
         "penta": 0
       },
       "dpm": 647,
+      "gpm": 432,
       "csPerMin": 6.0,
       "vspm": 1.21,
       "controlWards": 618,

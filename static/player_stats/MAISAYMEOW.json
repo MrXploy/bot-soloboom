@@ -29,6 +29,13 @@
     "totalDmg": 831928,
     "avgDmg": 34664,
     "dpm": 1084,
+    "maxDmgGame": {
+      "dmg": 97666,
+      "dmgFormatted": "97.7k",
+      "dpm": 2224,
+      "champ": "Ziggs",
+      "win": true
+    },
     "totalDmgTaken": 596980,
     "avgDmgTaken": 24874,
     "totalMitigated": 426256,
@@ -993,10 +1000,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "34 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "40 torres · 203 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "478 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "12 kills sin morir"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "28 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1025,6 +1050,7 @@
         "penta": 0
       },
       "dpm": 1084,
+      "gpm": 478,
       "csPerMin": 6.8,
       "vspm": 0.81,
       "controlWards": 17,

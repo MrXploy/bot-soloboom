@@ -29,6 +29,13 @@
     "totalDmg": 1445352,
     "avgDmg": 23694,
     "dpm": 795,
+    "maxDmgGame": {
+      "dmg": 73722,
+      "dmgFormatted": "73.7k",
+      "dpm": 1572,
+      "champ": "Veigar",
+      "win": true
+    },
     "totalDmgTaken": 1530444,
     "avgDmgTaken": 25089,
     "totalMitigated": 881939,
@@ -1120,16 +1127,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "91 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "73 torres · 490 placas"
+      },
+      {
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "69 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "23.9 dodges/part."
       },
       {
         "id": "night",
         "icon": "🌙",
         "title": "NOCTÁMBULO",
-        "detail": "18 partidas 00-06h"
+        "detail": "18P de madrugada"
       }
     ],
     "mainRole": {
@@ -1224,6 +1243,7 @@
         "penta": 0
       },
       "dpm": 795,
+      "gpm": 419,
       "csPerMin": 6.3,
       "vspm": 0.83,
       "controlWards": 77,

@@ -29,6 +29,13 @@
     "totalDmg": 2476698,
     "avgDmg": 28799,
     "dpm": 1059,
+    "maxDmgGame": {
+      "dmg": 62903,
+      "dmgFormatted": "62.9k",
+      "dpm": 1768,
+      "champ": "Rengar",
+      "win": true
+    },
     "totalDmgTaken": 2694767,
     "avgDmgTaken": 31334,
     "totalMitigated": 1715562,
@@ -856,16 +863,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "155 torres · 631 placas"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "369 solo kills"
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "162 drakes · 38 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "559 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "25 kills sin morir"
       }
     ],
     "mainRole": {
@@ -925,6 +944,7 @@
         "penta": 0
       },
       "dpm": 1059,
+      "gpm": 559,
       "csPerMin": 8.7,
       "vspm": 1.12,
       "controlWards": 124,

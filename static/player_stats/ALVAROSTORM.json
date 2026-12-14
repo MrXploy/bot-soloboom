@@ -29,6 +29,13 @@
     "totalDmg": 1449241,
     "avgDmg": 24154,
     "dpm": 858,
+    "maxDmgGame": {
+      "dmg": 54807,
+      "dmgFormatted": "54.8k",
+      "dpm": 1565,
+      "champ": "Gwen",
+      "win": true
+    },
     "totalDmgTaken": 1813031,
     "avgDmgTaken": 30217,
     "totalMitigated": 1892354,
@@ -865,10 +872,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "168 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "89 torres · 364 placas"
+      },
+      {
+        "id": "objectives",
+        "icon": "🐉",
+        "title": "SEÑOR DE OBJETIVOS",
+        "detail": "85 drakes · 25 barons"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "474 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
       }
     ],
     "mainRole": {
@@ -897,6 +922,7 @@
         "penta": 0
       },
       "dpm": 858,
+      "gpm": 474,
       "csPerMin": 7.2,
       "vspm": 0.75,
       "controlWards": 54,

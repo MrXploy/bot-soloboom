@@ -29,6 +29,13 @@
     "totalDmg": 4860241,
     "avgDmg": 26852,
     "dpm": 922,
+    "maxDmgGame": {
+      "dmg": 93261,
+      "dmgFormatted": "93.3k",
+      "dpm": 2182,
+      "champ": "Corki",
+      "win": true
+    },
     "totalDmgTaken": 3622652,
     "avgDmgTaken": 20015,
     "totalMitigated": 2808999,
@@ -1554,28 +1561,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
-      },
-      {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.6 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "122 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "321 torres · 1829 placas"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "492 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "15 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1690,6 +1697,7 @@
         "penta": 1
       },
       "dpm": 922,
+      "gpm": 492,
       "csPerMin": 8.2,
       "vspm": 0.82,
       "controlWards": 141,

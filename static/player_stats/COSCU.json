@@ -29,6 +29,13 @@
     "totalDmg": 729518,
     "avgDmg": 29181,
     "dpm": 945,
+    "maxDmgGame": {
+      "dmg": 65575,
+      "dmgFormatted": "65.6k",
+      "dpm": 1477,
+      "champ": "Graves",
+      "win": false
+    },
     "totalDmgTaken": 809436,
     "avgDmgTaken": 32377,
     "totalMitigated": 681243,
@@ -1065,22 +1072,28 @@
     },
     "badges": [
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "46 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "25 torres · 197 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "1.4 pinks/part."
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "471 Oro/min"
       },
       {
-        "id": "fb",
-        "icon": "🩸",
-        "title": "PRIMERA SANGRE",
-        "detail": "9 First Bloods"
+        "id": "clutch",
+        "icon": "🔥",
+        "title": "CLUTCH 1VX",
+        "detail": "41 kills en desventaja"
+      },
+      {
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "33.8 dodges/part."
       }
     ],
     "mainRole": {
@@ -1117,6 +1130,7 @@
         "penta": 0
       },
       "dpm": 945,
+      "gpm": 471,
       "csPerMin": 5.4,
       "vspm": 1.43,
       "controlWards": 34,

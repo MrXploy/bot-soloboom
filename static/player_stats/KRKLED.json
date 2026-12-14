@@ -29,6 +29,13 @@
     "totalDmg": 8660260,
     "avgDmg": 26323,
     "dpm": 1033,
+    "maxDmgGame": {
+      "dmg": 63504,
+      "dmgFormatted": "63.5k",
+      "dpm": 3078,
+      "champ": "Kled",
+      "win": true
+    },
     "totalDmgTaken": 13717989,
     "avgDmgTaken": 41696,
     "totalMitigated": 11697850,
@@ -1278,35 +1285,35 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "140h jugadas",
       "desc": "Metió 18.0h de SoloQ en un solo día (04/12) y lleva 140h en #SB6.",
       "highlight": "Desempleado de tiempo completo: metió 18.0h de SoloQ el 04/12"
     },
     "badges": [
       {
-        "id": "quadrakill",
-        "icon": "💥",
-        "title": "EXTERMINADOR",
-        "detail": "2 Quadrakills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "589 torres · 3475 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "454 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "15V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "1280 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "94 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "704 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1427,6 +1434,7 @@
         "penta": 0
       },
       "dpm": 1033,
+      "gpm": 454,
       "csPerMin": 6.2,
       "vspm": 0.72,
       "controlWards": 19,

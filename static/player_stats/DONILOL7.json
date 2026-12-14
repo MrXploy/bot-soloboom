@@ -29,6 +29,13 @@
     "totalDmg": 3217202,
     "avgDmg": 30067,
     "dpm": 1120,
+    "maxDmgGame": {
+      "dmg": 90899,
+      "dmgFormatted": "90.9k",
+      "dpm": 1806,
+      "champ": "Taliyah",
+      "win": false
+    },
     "totalDmgTaken": 2642955,
     "avgDmgTaken": 24701,
     "totalMitigated": 1722388,
@@ -1291,28 +1298,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "173 torres · 1076 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "482 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "16V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "380 solo kills"
-      },
-      {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "2.4 pinks/part."
+        "title": "CLUTCH 1VX",
+        "detail": "222 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1419,6 +1426,7 @@
         "penta": 1
       },
       "dpm": 1120,
+      "gpm": 482,
       "csPerMin": 7.3,
       "vspm": 0.94,
       "controlWards": 252,

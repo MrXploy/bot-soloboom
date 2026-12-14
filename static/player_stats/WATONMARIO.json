@@ -29,6 +29,13 @@
     "totalDmg": 2693479,
     "avgDmg": 27768,
     "dpm": 952,
+    "maxDmgGame": {
+      "dmg": 65875,
+      "dmgFormatted": "65.9k",
+      "dpm": 1419,
+      "champ": "Darius",
+      "win": false
+    },
     "totalDmgTaken": 3521384,
     "avgDmgTaken": 36303,
     "totalMitigated": 2979915,
@@ -1500,22 +1507,28 @@
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "136 torres · 932 placas"
       },
       {
-        "id": "streak",
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "10 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "9V seguidas"
+        "title": "CLUTCH 1VX",
+        "detail": "174 kills en desventaja"
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "298 solo kills"
+        "id": "matrix",
+        "icon": "🌀",
+        "title": "MODO MATRIX",
+        "detail": "31.3 dodges/part."
       }
     ],
     "mainRole": {
@@ -1609,6 +1622,7 @@
         "penta": 1
       },
       "dpm": 952,
+      "gpm": 421,
       "csPerMin": 5.9,
       "vspm": 0.9,
       "controlWards": 50,

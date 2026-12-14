@@ -29,6 +29,13 @@
     "totalDmg": 1230902,
     "avgDmg": 25120,
     "dpm": 997,
+    "maxDmgGame": {
+      "dmg": 65625,
+      "dmgFormatted": "65.6k",
+      "dpm": 1635,
+      "champ": "Sylas",
+      "win": true
+    },
     "totalDmgTaken": 1651274,
     "avgDmgTaken": 33699,
     "totalMitigated": 1320308,
@@ -1119,28 +1126,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "12V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.2 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "142 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "67 torres · 382 placas"
       },
       {
-        "id": "vision",
-        "icon": "👁️",
-        "title": "MAPHACK",
-        "detail": "3.1 pinks/part."
+        "id": "hunter",
+        "icon": "🐺",
+        "title": "CAZADOR #SB6",
+        "detail": "13V-7D vs streamers"
+      },
+      {
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "529 Oro/min"
       }
     ],
     "mainRole": {
@@ -1255,6 +1262,7 @@
         "penta": 0
       },
       "dpm": 997,
+      "gpm": 529,
       "csPerMin": 7.5,
       "vspm": 1.14,
       "controlWards": 152,

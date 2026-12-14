@@ -29,6 +29,13 @@
     "totalDmg": 4746585,
     "avgDmg": 23042,
     "dpm": 865,
+    "maxDmgGame": {
+      "dmg": 87278,
+      "dmgFormatted": "87.3k",
+      "dpm": 2034,
+      "champ": "Mel",
+      "win": true
+    },
     "totalDmgTaken": 4504657,
     "avgDmgTaken": 21867,
     "totalMitigated": 2975400,
@@ -1720,35 +1727,35 @@
   "wrapped": {
     "archetype": {
       "id": "grinder",
-      "title": "DESEMPLEADO?",
+      "title": "DESEMPLEADO",
       "stat": "91h jugadas",
-      "desc": "Acumuló 91h en la grieta (206 partidas · 15.3/día).",
+      "desc": "Acumuló 91h en la grieta (206 partidas · 14.8/día).",
       "highlight": "Desempleado de tiempo completo: 91h jugadas y 206 partidas en #SB6"
     },
     "badges": [
       {
-        "id": "pentakill",
-        "icon": "👑",
-        "title": "PENTAKILLER",
-        "detail": "1 Pentakill"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "264 torres · 2159 placas"
       },
       {
-        "id": "streak",
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "454 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "20 kills sin morir"
+      },
+      {
+        "id": "clutch",
         "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "10V seguidas"
-      },
-      {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "387 solo kills"
-      },
-      {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "70 partidas 00-06h"
+        "title": "CLUTCH 1VX",
+        "detail": "252 kills en desventaja"
       }
     ],
     "mainRole": {
@@ -1869,6 +1876,7 @@
         "penta": 1
       },
       "dpm": 865,
+      "gpm": 454,
       "csPerMin": 6.0,
       "vspm": 1.17,
       "controlWards": 212,

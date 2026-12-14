@@ -29,6 +29,13 @@
     "totalDmg": 2498798,
     "avgDmg": 26583,
     "dpm": 903,
+    "maxDmgGame": {
+      "dmg": 108608,
+      "dmgFormatted": "108.6k",
+      "dpm": 2070,
+      "champ": "Ezreal",
+      "win": false
+    },
     "totalDmgTaken": 2365904,
     "avgDmgTaken": 25169,
     "totalMitigated": 2088612,
@@ -1313,28 +1320,28 @@
     },
     "badges": [
       {
-        "id": "streak",
-        "icon": "🔥",
-        "title": "EN RACHA",
-        "detail": "6V seguidas"
-      },
-      {
         "id": "immortal",
         "icon": "🛡️",
         "title": "INMORTAL",
         "detail": "3.1 muertes/part."
       },
       {
-        "id": "duelist",
-        "icon": "⚔️",
-        "title": "DUELISTA",
-        "detail": "155 solo kills"
+        "id": "demolisher",
+        "icon": "🏗️",
+        "title": "DEMOLEDOR",
+        "detail": "125 torres · 895 placas"
       },
       {
-        "id": "night",
-        "icon": "🌙",
-        "title": "NOCTÁMBULO",
-        "detail": "32 partidas 00-06h"
+        "id": "banker",
+        "icon": "💰",
+        "title": "MAGNATE",
+        "detail": "463 Oro/min"
+      },
+      {
+        "id": "godlike",
+        "icon": "⚡",
+        "title": "IMPARABLE",
+        "detail": "14 kills sin morir"
       }
     ],
     "mainRole": {
@@ -1449,6 +1456,7 @@
         "penta": 0
       },
       "dpm": 903,
+      "gpm": 463,
       "csPerMin": 7.6,
       "vspm": 1.05,
       "controlWards": 182,
