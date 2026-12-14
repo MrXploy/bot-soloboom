@@ -3,31 +3,31 @@
   "riotId": "BX1#SB6",
   "region": "LAS",
   "category": "HIGH",
-  "elo": "Master · 882 LP",
-  "games": 251,
-  "wins": 155,
+  "elo": "Master · 902 LP",
+  "games": 253,
+  "wins": 157,
   "losses": 96,
   "remakes": 7,
-  "wr": 61.8,
-  "kda": 3.04,
+  "wr": 62.1,
+  "kda": 3.05,
   "kp": 44.9,
   "avgKda": {
     "kills": 7.5,
     "deaths": 4.3,
-    "assists": 5.4,
-    "label": "7.5 / 4.3 / 5.4"
+    "assists": 5.5,
+    "label": "7.5 / 4.3 / 5.5"
   },
   "economy": {
-    "totalCs": 61807,
-    "avgCs": 246.2,
-    "csPerMin": 9.1,
-    "totalGold": 3402102,
-    "avgGold": 13554,
-    "goldPerMin": 498
+    "totalCs": 62392,
+    "avgCs": 246.6,
+    "csPerMin": 9.0,
+    "totalGold": 3431218,
+    "avgGold": 13562,
+    "goldPerMin": 497
   },
   "combat": {
-    "totalDmg": 6965990,
-    "avgDmg": 27753,
+    "totalDmg": 7035497,
+    "avgDmg": 27808,
     "dpm": 1020,
     "maxDmgGame": {
       "dmg": 91303,
@@ -36,15 +36,15 @@
       "champ": "Jayce",
       "win": false
     },
-    "totalDmgTaken": 7511741,
-    "avgDmgTaken": 29927,
-    "totalMitigated": 6257619,
-    "avgMitigated": 24931,
+    "totalDmgTaken": 7599943,
+    "avgDmgTaken": 30039,
+    "totalMitigated": 6407367,
+    "avgMitigated": 25326,
     "totalHeal": 11088,
     "totalShield": 9760,
-    "soloKills": 737,
-    "firstBloods": 53,
-    "fbRate": 21.1,
+    "soloKills": 738,
+    "firstBloods": 54,
+    "fbRate": 21.3,
     "maxSpree": 16,
     "multikills": {
       "double": 173,
@@ -53,36 +53,34 @@
       "penta": 0
     },
     "skillshotsHit": 5111,
-    "skillshotsDodged": 5697,
+    "skillshotsDodged": 5758,
     "outnumberedKills": 382,
-    "timeDeadSec": 36904,
+    "timeDeadSec": 37293,
     "avgTimeDeadSec": 147
   },
   "visionAndObjectives": {
-    "totalVision": 5887,
-    "avgVision": 23.5,
+    "totalVision": 5926,
+    "avgVision": 23.4,
     "vspm": 0.86,
-    "wardsPlaced": 2198,
-    "wardsKilled": 454,
+    "wardsPlaced": 2217,
+    "wardsKilled": 458,
     "controlWards": 237,
     "avgControlWards": 0.9,
-    "towers": 681,
-    "plates": 3391,
-    "objDamage": 4225482,
-    "avgObjDamage": 16835,
+    "towers": 682,
+    "plates": 3411,
+    "objDamage": 4245686,
+    "avgObjDamage": 16781,
     "dragons": 17,
-    "barons": 9
+    "barons": 10
   },
   "streaksAndSchedule": {
-    "hours": 114,
-    "avgDuration": "27:13 min",
+    "hours": 115,
+    "avgDuration": "27:16 min",
     "maxDailyHours": 17.2,
     "maxStreak": 16,
     "maxLossStreak": 5,
-    "currentStreak": -1,
+    "currentStreak": 2,
     "recentForm": [
-      "L",
-      "L",
       "W",
       "W",
       "L",
@@ -90,25 +88,27 @@
       "W",
       "W",
       "W",
-      "L"
+      "L",
+      "W",
+      "W"
     ],
-    "recentWr": 60.0,
+    "recentWr": 80.0,
     "nightGames": 59,
     "nightWr": 62.7,
     "timeSlots": {
       "madrugada": 59,
-      "manana": 51,
-      "tarde": 44,
+      "manana": 52,
+      "tarde": 45,
       "noche": 97
     }
   },
   "roles": [
     {
       "role": "TOP",
-      "games": 237,
-      "wins": 146,
-      "wr": 61.6,
-      "pct": 94.4,
+      "games": 239,
+      "wins": 148,
+      "wr": 61.9,
+      "pct": 94.5,
       "kda": 2.96
     },
     {
@@ -298,6 +298,22 @@
       "vspm": 0.75
     },
     {
+      "id": "Udyr",
+      "name": "Udyr",
+      "games": 3,
+      "wins": 2,
+      "losses": 1,
+      "wr": 66.7,
+      "kda": 2.06,
+      "avgK": 2.3,
+      "avgD": 6.0,
+      "avgA": 10.0,
+      "csMin": 7.9,
+      "dpm": 987,
+      "gpm": 383,
+      "vspm": 0.58
+    },
+    {
       "id": "Ashe",
       "name": "Ashe",
       "games": 2,
@@ -456,22 +472,6 @@
       "dpm": 466,
       "gpm": 314,
       "vspm": 2.82
-    },
-    {
-      "id": "Udyr",
-      "name": "Udyr",
-      "games": 1,
-      "wins": 0,
-      "losses": 1,
-      "wr": 0.0,
-      "kda": 0.5,
-      "avgK": 0.0,
-      "avgD": 8.0,
-      "avgA": 4.0,
-      "csMin": 6.7,
-      "dpm": 985,
-      "gpm": 291,
-      "vspm": 0.67
     },
     {
       "id": "Renekton",
@@ -843,6 +843,13 @@
     },
     {
       "name": "FIXLOL1",
+      "w": 1,
+      "l": 0,
+      "games": 1,
+      "wr": 100.0
+    },
+    {
+      "name": "ITSBAAM",
       "w": 1,
       "l": 0,
       "games": 1,
@@ -1455,6 +1462,66 @@
   ],
   "recentMatches": [
     {
+      "matchId": "LA2_1644391995",
+      "champId": "Udyr",
+      "champName": "Udyr",
+      "role": "TOP",
+      "win": true,
+      "k": 3,
+      "d": 7,
+      "a": 14,
+      "cs": 313,
+      "csMin": 7.5,
+      "dmg": 36728,
+      "dpm": 880,
+      "gold": 15734,
+      "vis": 25,
+      "kp": 41.5,
+      "items": [
+        3121,
+        8010,
+        3916,
+        4633,
+        6653,
+        3111,
+        3340
+      ],
+      "duration": "41:45 min",
+      "durationSec": 2505,
+      "date": "14/12 12:22",
+      "ts": 1797261762520
+    },
+    {
+      "matchId": "LA2_1644390566",
+      "champId": "Udyr",
+      "champName": "Udyr",
+      "role": "TOP",
+      "win": true,
+      "k": 4,
+      "d": 3,
+      "a": 12,
+      "cs": 272,
+      "csMin": 9.5,
+      "dmg": 32779,
+      "dpm": 1144,
+      "gold": 13382,
+      "vis": 14,
+      "kp": 44.4,
+      "items": [
+        6653,
+        3121,
+        3111,
+        1056,
+        4633,
+        3916,
+        3340
+      ],
+      "duration": "28:39 min",
+      "durationSec": 1719,
+      "date": "14/12 11:50",
+      "ts": 1797259802413
+    },
+    {
       "matchId": "LA2_1644274650",
       "champId": "Tryndamere",
       "champName": "Tryndamere",
@@ -1993,74 +2060,14 @@
       "durationSec": 2034,
       "date": "13/12 13:05",
       "ts": 1797177911065
-    },
-    {
-      "matchId": "LA2_1644113881",
-      "champId": "Tryndamere",
-      "champName": "Tryndamere",
-      "role": "TOP",
-      "win": true,
-      "k": 4,
-      "d": 2,
-      "a": 2,
-      "cs": 241,
-      "csMin": 9.8,
-      "dmg": 13147,
-      "dpm": 534,
-      "gold": 12025,
-      "vis": 24,
-      "kp": 23.1,
-      "items": [
-        3074,
-        1086,
-        3006,
-        3046,
-        1018,
-        0,
-        3340
-      ],
-      "duration": "24:38 min",
-      "durationSec": 1478,
-      "date": "13/12 12:32",
-      "ts": 1797175935434
-    },
-    {
-      "matchId": "LA2_1644115185",
-      "champId": "Vayne",
-      "champName": "Vayne",
-      "role": "TOP",
-      "win": false,
-      "k": 0,
-      "d": 6,
-      "a": 1,
-      "cs": 179,
-      "csMin": 7.7,
-      "dmg": 6548,
-      "dpm": 282,
-      "gold": 7175,
-      "vis": 17,
-      "kp": 5.6,
-      "items": [
-        1055,
-        3008,
-        6672,
-        1052,
-        1043,
-        1037,
-        3340
-      ],
-      "duration": "23:11 min",
-      "durationSec": 1391,
-      "date": "13/12 12:02",
-      "ts": 1797174176115
     }
   ],
   "wrapped": {
     "archetype": {
       "id": "grinder",
       "title": "DESEMPLEADO",
-      "stat": "114h jugadas",
-      "desc": "Metió 17.2h de SoloQ en un solo día (13/12) y lleva 114h en #SB6.",
+      "stat": "115h jugadas",
+      "desc": "Metió 17.2h de SoloQ en un solo día (13/12) y lleva 115h en #SB6.",
       "highlight": "Desempleado de tiempo completo: metió 17.2h de SoloQ el 13/12"
     },
     "badges": [
@@ -2074,13 +2081,13 @@
         "id": "demolisher",
         "icon": "🏗️",
         "title": "DEMOLEDOR",
-        "detail": "681 torres · 3391 placas"
+        "detail": "682 torres · 3411 placas"
       },
       {
         "id": "banker",
         "icon": "💰",
         "title": "MAGNATE",
-        "detail": "498 Oro/min"
+        "detail": "497 Oro/min"
       },
       {
         "id": "godlike",
@@ -2091,10 +2098,10 @@
     ],
     "mainRole": {
       "role": "TOP",
-      "games": 237,
-      "wins": 146,
-      "wr": 61.6,
-      "pct": 94.4,
+      "games": 239,
+      "wins": 148,
+      "wr": 61.9,
+      "pct": 94.5,
       "kda": 2.96
     },
     "topRivals": [
@@ -2197,9 +2204,9 @@
       }
     },
     "highlights": {
-      "soloKills": 737,
-      "firstBloods": 53,
-      "fbRate": 21.1,
+      "soloKills": 738,
+      "firstBloods": 54,
+      "fbRate": 21.3,
       "multikills": {
         "double": 173,
         "triple": 25,
@@ -2207,8 +2214,8 @@
         "penta": 0
       },
       "dpm": 1020,
-      "gpm": 498,
-      "csPerMin": 9.1,
+      "gpm": 497,
+      "csPerMin": 9.0,
       "vspm": 0.86,
       "controlWards": 237,
       "avgControlWards": 0.9

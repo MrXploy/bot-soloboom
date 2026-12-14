@@ -3,13 +3,13 @@
   "riotId": "JO MAKOTO#SB6",
   "region": "LAS",
   "category": "HIGH",
-  "elo": "Master · 208 LP",
-  "games": 173,
-  "wins": 104,
-  "losses": 69,
+  "elo": "Master · 210 LP",
+  "games": 175,
+  "wins": 105,
+  "losses": 70,
   "remakes": 7,
-  "wr": 60.1,
-  "kda": 3.22,
+  "wr": 60.0,
+  "kda": 3.21,
   "kp": 53.9,
   "avgKda": {
     "kills": 9.1,
@@ -18,17 +18,17 @@
     "label": "9.1 / 5.3 / 8.0"
   },
   "economy": {
-    "totalCs": 36203,
-    "avgCs": 209.3,
-    "csPerMin": 7.4,
-    "totalGold": 2524527,
-    "avgGold": 14593,
-    "goldPerMin": 513
+    "totalCs": 36593,
+    "avgCs": 209.1,
+    "csPerMin": 7.3,
+    "totalGold": 2549201,
+    "avgGold": 14567,
+    "goldPerMin": 512
   },
   "combat": {
-    "totalDmg": 5170881,
-    "avgDmg": 29889,
-    "dpm": 1050,
+    "totalDmg": 5224474,
+    "avgDmg": 29854,
+    "dpm": 1049,
     "maxDmgGame": {
       "dmg": 79638,
       "dmgFormatted": "79.6k",
@@ -36,53 +36,51 @@
       "champ": "Smolder",
       "win": true
     },
-    "totalDmgTaken": 3568254,
-    "avgDmgTaken": 20626,
-    "totalMitigated": 2314637,
-    "avgMitigated": 13379,
+    "totalDmgTaken": 3605822,
+    "avgDmgTaken": 20605,
+    "totalMitigated": 2331031,
+    "avgMitigated": 13320,
     "totalHeal": 8424,
     "totalShield": 12209,
-    "soloKills": 185,
+    "soloKills": 186,
     "firstBloods": 49,
-    "fbRate": 28.3,
+    "fbRate": 28.0,
     "maxSpree": 17,
     "multikills": {
-      "double": 208,
+      "double": 210,
       "triple": 34,
       "quadra": 6,
       "penta": 2
     },
-    "skillshotsHit": 12246,
-    "skillshotsDodged": 4921,
-    "outnumberedKills": 220,
-    "timeDeadSec": 25550,
+    "skillshotsHit": 12396,
+    "skillshotsDodged": 5015,
+    "outnumberedKills": 224,
+    "timeDeadSec": 25954,
     "avgTimeDeadSec": 148
   },
   "visionAndObjectives": {
-    "totalVision": 5897,
-    "avgVision": 34.1,
-    "vspm": 1.2,
-    "wardsPlaced": 2748,
-    "wardsKilled": 729,
-    "controlWards": 657,
+    "totalVision": 5935,
+    "avgVision": 33.9,
+    "vspm": 1.19,
+    "wardsPlaced": 2773,
+    "wardsKilled": 734,
+    "controlWards": 662,
     "avgControlWards": 3.8,
-    "towers": 313,
-    "plates": 1970,
-    "objDamage": 3141157,
-    "avgObjDamage": 18157,
+    "towers": 318,
+    "plates": 1990,
+    "objDamage": 3176739,
+    "avgObjDamage": 18153,
     "dragons": 26,
     "barons": 19
   },
   "streaksAndSchedule": {
-    "hours": 82,
-    "avgDuration": "28:28 min",
+    "hours": 83,
+    "avgDuration": "28:27 min",
     "maxDailyHours": 10.5,
     "maxStreak": 8,
     "maxLossStreak": 6,
-    "currentStreak": -1,
+    "currentStreak": 1,
     "recentForm": [
-      "W",
-      "W",
       "L",
       "W",
       "L",
@@ -90,14 +88,16 @@
       "W",
       "W",
       "W",
-      "L"
+      "L",
+      "L",
+      "W"
     ],
-    "recentWr": 60.0,
+    "recentWr": 50.0,
     "nightGames": 38,
     "nightWr": 55.3,
     "timeSlots": {
       "madrugada": 38,
-      "manana": 21,
+      "manana": 23,
       "tarde": 47,
       "noche": 67
     }
@@ -105,18 +105,18 @@
   "roles": [
     {
       "role": "ADC",
-      "games": 147,
-      "wins": 91,
-      "wr": 61.9,
-      "pct": 85.0,
-      "kda": 3.42
+      "games": 149,
+      "wins": 92,
+      "wr": 61.7,
+      "pct": 85.1,
+      "kda": 3.4
     },
     {
       "role": "SUP",
       "games": 10,
       "wins": 7,
       "wr": 70.0,
-      "pct": 5.8,
+      "pct": 5.7,
       "kda": 2.43
     },
     {
@@ -146,6 +146,22 @@
   ],
   "champions": [
     {
+      "id": "Jhin",
+      "name": "Jhin",
+      "games": 18,
+      "wins": 14,
+      "losses": 4,
+      "wr": 77.8,
+      "kda": 5.09,
+      "avgK": 9.1,
+      "avgD": 3.8,
+      "avgA": 10.2,
+      "csMin": 7.8,
+      "dpm": 987,
+      "gpm": 511,
+      "vspm": 1.04
+    },
+    {
       "id": "Kaisa",
       "name": "Kaisa",
       "games": 18,
@@ -160,22 +176,6 @@
       "dpm": 1158,
       "gpm": 568,
       "vspm": 1.15
-    },
-    {
-      "id": "Jhin",
-      "name": "Jhin",
-      "games": 17,
-      "wins": 14,
-      "losses": 3,
-      "wr": 82.4,
-      "kda": 5.56,
-      "avgK": 9.5,
-      "avgD": 3.6,
-      "avgA": 10.5,
-      "csMin": 7.8,
-      "dpm": 1010,
-      "gpm": 518,
-      "vspm": 1.05
     },
     {
       "id": "Xayah",
@@ -244,18 +244,18 @@
     {
       "id": "Ezreal",
       "name": "Ezreal",
-      "games": 9,
-      "wins": 5,
+      "games": 10,
+      "wins": 6,
       "losses": 4,
-      "wr": 55.6,
-      "kda": 2.96,
-      "avgK": 9.8,
+      "wr": 60.0,
+      "kda": 3.03,
+      "avgK": 9.6,
       "avgD": 5.8,
-      "avgA": 7.3,
-      "csMin": 7.1,
-      "dpm": 1195,
-      "gpm": 516,
-      "vspm": 1.0
+      "avgA": 8.0,
+      "csMin": 7.0,
+      "dpm": 1211,
+      "gpm": 515,
+      "vspm": 0.96
     },
     {
       "id": "Lucian",
@@ -985,6 +985,66 @@
   ],
   "recentMatches": [
     {
+      "matchId": "LA2_1644389709",
+      "champId": "Ezreal",
+      "champName": "Ezreal",
+      "role": "ADC",
+      "win": true,
+      "k": 8,
+      "d": 6,
+      "a": 14,
+      "cs": 223,
+      "csMin": 6.8,
+      "dmg": 43454,
+      "dpm": 1331,
+      "gold": 16678,
+      "vis": 22,
+      "kp": 53.7,
+      "items": [
+        1086,
+        3042,
+        3161,
+        6694,
+        1036,
+        3078,
+        3363
+      ],
+      "duration": "32:39 min",
+      "durationSec": 1959,
+      "date": "14/12 11:51",
+      "ts": 1797259911664
+    },
+    {
+      "matchId": "LA2_1644386885",
+      "champId": "Jhin",
+      "champName": "Jhin",
+      "role": "ADC",
+      "win": false,
+      "k": 2,
+      "d": 7,
+      "a": 5,
+      "cs": 167,
+      "csMin": 7.5,
+      "dmg": 10139,
+      "dpm": 453,
+      "gold": 7996,
+      "vis": 16,
+      "kp": 50.0,
+      "items": [
+        1120,
+        3095,
+        2055,
+        3031,
+        0,
+        0,
+        3363
+      ],
+      "duration": "22:22 min",
+      "durationSec": 1342,
+      "date": "14/12 11:25",
+      "ts": 1797258314193
+    },
+    {
       "matchId": "LA2_1644334041",
       "champId": "Lucian",
       "champName": "Lucian",
@@ -1523,82 +1583,22 @@
       "durationSec": 2008,
       "date": "09/12 17:35",
       "ts": 1796848558735
-    },
-    {
-      "matchId": "LA2_1643108207",
-      "champId": "Jhin",
-      "champName": "Jhin",
-      "role": "ADC",
-      "win": true,
-      "k": 4,
-      "d": 0,
-      "a": 6,
-      "cs": 155,
-      "csMin": 8.1,
-      "dmg": 17258,
-      "dpm": 903,
-      "gold": 9025,
-      "vis": 18,
-      "kp": 43.5,
-      "items": [
-        1120,
-        3095,
-        0,
-        3035,
-        1036,
-        0,
-        3363
-      ],
-      "duration": "19:07 min",
-      "durationSec": 1147,
-      "date": "09/12 13:21",
-      "ts": 1796833313593
-    },
-    {
-      "matchId": "LA2_1643101447",
-      "champId": "Ziggs",
-      "champName": "Ziggs",
-      "role": "ADC",
-      "win": true,
-      "k": 5,
-      "d": 7,
-      "a": 20,
-      "cs": 195,
-      "csMin": 6.2,
-      "dmg": 27729,
-      "dpm": 878,
-      "gold": 13877,
-      "vis": 34,
-      "kp": 56.8,
-      "items": [
-        6655,
-        3089,
-        0,
-        1082,
-        4645,
-        3070,
-        3363
-      ],
-      "duration": "31:36 min",
-      "durationSec": 1896,
-      "date": "09/12 12:43",
-      "ts": 1796830984753
     }
   ],
   "wrapped": {
     "archetype": {
       "id": "split",
       "title": "ALBAÑIL DE TORRES",
-      "stat": "313 torres · 1970 placas",
-      "desc": "Vivió tirando estructuras: demolió 313 torres y 1970 placas en el reto.",
-      "highlight": "Albañil de torres: tiró 313 torres y 1970 placas en #SB6"
+      "stat": "318 torres · 1990 placas",
+      "desc": "Vivió tirando estructuras: demolió 318 torres y 1990 placas en el reto.",
+      "highlight": "Albañil de torres: tiró 318 torres y 1990 placas en #SB6"
     },
     "badges": [
       {
         "id": "demolisher",
         "icon": "🏗️",
         "title": "DEMOLEDOR",
-        "detail": "313 torres · 1970 placas"
+        "detail": "318 torres · 1990 placas"
       },
       {
         "id": "hunter",
@@ -1610,7 +1610,7 @@
         "id": "banker",
         "icon": "💰",
         "title": "MAGNATE",
-        "detail": "513 Oro/min"
+        "detail": "512 Oro/min"
       },
       {
         "id": "godlike",
@@ -1621,11 +1621,11 @@
     ],
     "mainRole": {
       "role": "ADC",
-      "games": 147,
-      "wins": 91,
-      "wr": 61.9,
-      "pct": 85.0,
-      "kda": 3.42
+      "games": 149,
+      "wins": 92,
+      "wr": 61.7,
+      "pct": 85.1,
+      "kda": 3.4
     },
     "topRivals": [
       {
@@ -1721,20 +1721,20 @@
       }
     },
     "highlights": {
-      "soloKills": 185,
+      "soloKills": 186,
       "firstBloods": 49,
-      "fbRate": 28.3,
+      "fbRate": 28.0,
       "multikills": {
-        "double": 208,
+        "double": 210,
         "triple": 34,
         "quadra": 6,
         "penta": 2
       },
-      "dpm": 1050,
-      "gpm": 513,
-      "csPerMin": 7.4,
-      "vspm": 1.2,
-      "controlWards": 657,
+      "dpm": 1049,
+      "gpm": 512,
+      "csPerMin": 7.3,
+      "vspm": 1.19,
+      "controlWards": 662,
       "avgControlWards": 3.8
     }
   }
