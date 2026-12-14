@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+c:\Users\Xploy\Desktop\bot-soloboom\static\index.html<!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -849,7 +849,7 @@
 
                       <!-- 2 Micro-tarjetas: Mejor Partida + Franja Horaria Dinámica -->
                       <div class="grid grid-cols-2 gap-2.5">
-                        <div class="bg-surface/90 sb-tile-depth border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                        <div class="bg-surface/90 sb-tile-depth border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                           <div class="min-w-0">
                             <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold inline-flex items-center gap-1">
                               <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
@@ -859,12 +859,21 @@
                               0/0/0
                             </span>
                           </div>
-                          <span
-                            id="stat-best-champ"
-                            class="text-[10px] font-semibold text-slate-300 bg-sbDark px-2 py-1 rounded-md border border-slate-800 truncate max-w-[82px]"
-                          >
-                            —
-                          </span>
+                          <div class="inline-flex items-center gap-1.5 bg-sbDark px-2 py-1 rounded-full border border-slate-800 shrink-0 max-w-[115px]">
+                            <img
+                              id="stat-best-champ-icon"
+                              src=""
+                              alt=""
+                              crossorigin="anonymous"
+                              class="hidden w-5 h-5 rounded-full object-cover border border-sbGold/70 shrink-0"
+                            />
+                            <span
+                              id="stat-best-champ"
+                              class="text-[10px] font-semibold text-slate-200 truncate"
+                            >
+                              —
+                            </span>
+                          </div>
                         </div>
 
                         <div
@@ -4470,6 +4479,28 @@
         return match ? match[1] : null;
       }
 
+      function normalizeDDragonChampId(rawId, rawName) {
+        const val = String(rawId || rawName || "").trim();
+        if (!val || val === "—") return "";
+        const special = {
+          wukong: "MonkeyKing",
+          "nunu & willump": "Nunu",
+          "renata glasc": "Renata",
+          "bel'veth": "Belveth",
+          "cho'gath": "Chogath",
+          "kai'sa": "Kaisa",
+          "kha'zix": "Khazix",
+          "kog'maw": "KogMaw",
+          "rek'sai": "RekSai",
+          "vel'koz": "Velkoz",
+          "k'sante": "KSante",
+          leblanc: "Leblanc",
+        };
+        const key = val.toLowerCase();
+        if (special[key]) return special[key];
+        return val.replace(/[^a-zA-Z0-9]/g, "");
+      }
+
       function renderPlayerCard(player, skipToFinal = false) {
         if (!player) return;
         currentPlayer = player;
@@ -4559,6 +4590,19 @@
         const bg = player.bestGame || { kda: "0/0/0", champ: "—" };
         document.getElementById("stat-best-game").textContent = bg.kda || "0/0/0";
         document.getElementById("stat-best-champ").textContent = bg.champ || "—";
+
+        const bestChampIconEl = document.getElementById("stat-best-champ-icon");
+        const bestChampId = normalizeDDragonChampId(bg.champId || bg.id, bg.champ);
+        if (bestChampIconEl) {
+          if (bestChampId) {
+            bestChampIconEl.src = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${bestChampId}.png`;
+            bestChampIconEl.alt = bg.champ || bestChampId;
+            bestChampIconEl.classList.remove("hidden");
+            bestChampIconEl.onerror = () => bestChampIconEl.classList.add("hidden");
+          } else {
+            bestChampIconEl.classList.add("hidden");
+          }
+        }
 
         const timeProfile = getDynamicTimeProfile(player);
         const timeBox = document.getElementById("card-timeslot-box");
@@ -5523,11 +5567,15 @@
           : null;
         const top3 = (player.top_champions || []).slice(0, 3);
         const topChampId = top3[0]?.id || "Aatrox";
+        const bestChampId = normalizeDDragonChampId(player.bestGame?.champId || player.bestGame?.id, player.bestGame?.champ);
 
-        const [eloImg, avatarImg, splashImg, ...champImgs] = await Promise.all([
+        const [eloImg, avatarImg, splashImg, bestChampImg, ...champImgs] = await Promise.all([
           loadImageSafe(eloUrl),
           loadFirstValidImage(getPlayerAvatarCandidates(player)),
           loadFirstValidImage(getChampSplashCandidates(topChampId)),
+          bestChampId
+            ? loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${bestChampId}.png`)
+            : Promise.resolve(null),
           ...top3.map((c) => loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id}.png`)),
         ]);
 
@@ -5749,12 +5797,37 @@
           ctx.fillText(bg.kda || "0/0/0", innerX + 18, curY + 55);
 
           ctx.font = "600 14px Inter, sans-serif";
-          const champPillText = fitText(ctx, bg.champ || "—", 130);
-          const champPillW = ctx.measureText(champPillText).width + 24;
-          fillRoundRect(ctx, innerX + microW - champPillW - 16, curY + 22, champPillW, 36, 10, "rgba(11, 14, 20, 0.88)", "#1E293B", 1.5);
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#CBD5E1";
-          ctx.fillText(champPillText, innerX + microW - champPillW / 2 - 16, curY + 40);
+          const champPillText = fitText(ctx, bg.champ || "—", 105);
+          const hasBestIcon = Boolean(bestChampImg && bestChampImg.naturalWidth);
+          const iconDia = hasBestIcon ? 26 : 0;
+          const iconGap = hasBestIcon ? 7 : 0;
+          const champPillW = ctx.measureText(champPillText).width + iconDia + iconGap + 22;
+          const pillX = innerX + microW - champPillW - 16;
+          const pillY = curY + 21;
+
+          fillRoundRect(ctx, pillX, pillY, champPillW, 38, 19, "rgba(11, 14, 20, 0.88)", "#1E293B", 1.5);
+
+          if (hasBestIcon) {
+            const icx = pillX + 20;
+            const icy = pillY + 19;
+            const ir = 13;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(icx, icy, ir, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(bestChampImg, icx - ir, icy - ir, ir * 2, ir * 2);
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(icx, icy, ir, 0, Math.PI * 2);
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "rgba(245, 196, 67, 0.8)";
+            ctx.stroke();
+          }
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#E2E8F0";
+          ctx.fillText(champPillText, pillX + (hasBestIcon ? 39 : 12), pillY + 19);
 
           const m2X = innerX + microW + gap;
           fillDepthTile(ctx, m2X, curY, microW, microH, 16, timeProfile.canvasBorder, 0.82);
