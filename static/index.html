@@ -48,6 +48,12 @@
         color: #F8FAFC;
       }
 
+      @media (max-width: 639px) {
+        #player-format-switch {
+          display: none !important;
+        }
+      }
+
       .font-display {
         font-family: "Rajdhani", sans-serif;
       }
@@ -307,25 +313,25 @@
   <body class="min-h-screen flex flex-col antialiased selection:bg-sbGold selection:text-sbDark">
     <!-- BARRA SUPERIOR -->
     <header class="sticky top-0 z-40 bg-sbDark/90 backdrop-blur-md border-b border-slate-800/80">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="max-w-6xl mx-auto px-2 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-1 sm:gap-x-2 gap-y-2.5">
         <!-- Marca -->
         <button
           type="button"
           onclick="resetToSearchHome()"
-          class="flex items-center gap-2.5 text-left group shrink-0"
+          class="flex items-center gap-1.5 sm:gap-2.5 text-left group shrink-0"
         >
           <img
             src="./logo-soloboom.png"
             alt="SoloBoom VI"
             onerror="this.style.display='none'"
-            class="w-8 h-8 object-contain"
+            class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
           />
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-display font-extrabold text-lg sm:text-xl tracking-wide text-white group-hover:text-sbGold transition">
+              <span class="font-display font-extrabold text-base sm:text-xl tracking-wide text-white group-hover:text-sbGold transition">
                 SOLOBOOM <span class="text-sbGold">VI</span>
               </span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sbGold/15 text-sbGold border border-sbGold/35">
+              <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-sbGold/15 text-sbGold border border-sbGold/35">
                 #SB6
               </span>
             </div>
@@ -333,12 +339,12 @@
         </button>
 
         <!-- Navegación Principal (Estilo secundario para no competir con Descargar PNG) -->
-        <nav aria-label="Vistas principales" class="inline-flex items-center h-9 bg-surface/90 p-1 rounded-lg border border-slate-800 gap-1">
+        <nav aria-label="Vistas principales" class="order-3 w-full sm:order-none sm:w-auto inline-flex items-center h-9 bg-surface/90 p-1 rounded-lg border border-slate-800 gap-1">
           <button
             id="tab-view-player"
             type="button"
             onclick="setMainTab('player')"
-            class="h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 bg-sbGold/20 text-sbGold border border-sbGold/60 shadow-sm"
+            class="h-full flex-1 sm:flex-none px-2 sm:px-3 rounded-md text-[10px] sm:text-xs font-bold transition inline-flex items-center justify-center gap-1.5 bg-sbGold/20 text-sbGold border border-sbGold/60 shadow-sm"
           >
             <i class="fa-solid fa-user"></i>
             <span>Recap Jugador</span>
@@ -347,7 +353,7 @@
             id="tab-view-global"
             type="button"
             onclick="setMainTab('global')"
-            class="h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+            class="h-full flex-1 sm:flex-none px-2 sm:px-3 rounded-md text-[10px] sm:text-xs font-bold transition inline-flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
           >
             <i class="fa-solid fa-earth-americas"></i>
             <span>Torneo Global</span>
@@ -356,7 +362,7 @@
             id="tab-view-hours"
             type="button"
             onclick="setMainTab('hours')"
-            class="h-full px-3 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+            class="h-full flex-1 sm:flex-none px-2 sm:px-3 rounded-md text-[10px] sm:text-xs font-bold transition inline-flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
           >
             <i class="fa-solid fa-clock"></i>
             <span>Top Horas</span>
@@ -364,7 +370,7 @@
         </nav>
 
         <!-- Controles Derecha: Selector Segmentado de Formato + Sonido + CTA Principal Descarga PNG -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
           <div
             id="player-format-switch"
             role="group"
@@ -408,7 +414,7 @@
             type="button"
             onclick="downloadActivePNG()"
             disabled
-            class="h-9 px-3.5 rounded-lg bg-sbGold hover:bg-amber-300 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-sbDark font-display font-extrabold text-sm tracking-wide transition inline-flex items-center gap-1.5 shadow-lg shadow-sbGold/15 shrink-0"
+            class="h-9 px-2 sm:px-3.5 rounded-lg bg-sbGold hover:bg-amber-300 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-[11px] sm:text-sm font-display font-extrabold tracking-wide transition inline-flex items-center gap-1.5 shadow-lg shadow-sbGold/15 shrink-0"
           >
             <i class="fa-solid fa-download"></i>
             <span>Descargar PNG</span>
@@ -418,7 +424,7 @@
     </header>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+    <main class="flex-1 w-full max-w-6xl mx-auto px-2 sm:px-6 py-6 sm:py-8">
       <!-- =================================================================== -->
       <!-- VISTA 1: RECAP INDIVIDUAL POR JUGADOR (STORIES -> TARJETA CANVAS)   -->
       <!-- =================================================================== -->
@@ -594,7 +600,7 @@
             </div>
 
             <!-- CONTENEDOR INTERIOR CON BORDE DORADO (Igual al rectángulo interno del Canvas) -->
-            <div class="mx-3 sm:mx-5 mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
+            <div class="mx-2 sm:mx-5 mb-2.5 sm:mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
               <!-- Marca de agua interior -->
               <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
                 <img
@@ -606,7 +612,7 @@
               </div>
 
               <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
-              <div id="card-identity-header" class="p-3.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 relative z-20">
+              <div id="card-identity-header" class="p-2.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 relative z-20">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span
                     id="card-division-badge"
@@ -617,7 +623,7 @@
                   <span class="text-[11px] font-mono font-bold text-slate-400">SOLOBOOM VI · #SB6</span>
                 </div>
 
-                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <div class="min-w-0 flex-1 flex items-center gap-3.5">
                     <!-- Avatar Circular del Streamer -->
                     <div
@@ -642,11 +648,11 @@
                     <div class="min-w-0 flex-1">
                       <h2
                         id="card-streamer"
-                        class="font-display font-extrabold text-3xl sm:text-[40px] text-white tracking-tight truncate leading-none"
+                        class="font-display font-extrabold text-3xl sm:text-[40px] text-white tracking-tight break-words sm:truncate leading-tight sm:leading-none"
                       >
                         JUGADOR
                       </h2>
-                      <p id="card-riotid" class="text-xs sm:text-[13px] text-slate-400 mt-1 truncate">
+                      <p id="card-riotid" class="text-xs sm:text-[13px] text-slate-400 mt-1 break-words sm:truncate">
                         Riot ID · <span class="text-white font-semibold">LAS</span>
                       </p>
                       <div class="mt-2.5">
@@ -674,7 +680,7 @@
                   </div>
 
                   <!-- Caja de Elo destacada en la vista final -->
-                  <div id="card-elo-box" class="shrink-0 elo-box-highlight border rounded-2xl px-3.5 py-2.5 flex items-center gap-3 max-w-full relative overflow-hidden">
+                  <div id="card-elo-box" class="w-full sm:w-auto justify-between sm:justify-end shrink-0 elo-box-highlight border rounded-2xl px-3.5 py-2.5 flex items-center gap-3 max-w-full relative overflow-hidden">
                     <div class="relative shrink-0">
                       <div class="pointer-events-none absolute -inset-1.5 rounded-full bg-sbGold/20 blur-md"></div>
                       <img
@@ -704,7 +710,7 @@
               </div>
 
               <!-- CUERPO DE LA TARJETA (BIENVENIDA SIN SPOILERS -> 5 STORIES -> TARJETA CANVAS) -->
-              <div class="p-3.5 sm:p-4.5 relative z-10 hextech-stage-perspective">
+              <div class="p-2.5 sm:p-4.5 relative z-10 hextech-stage-perspective">
                 <!-- FASE 0: PANTALLA DE BIENVENIDA SIN SPOILERS -->
                 <div id="inline-welcome-stage" class="hidden relative flex flex-col items-center justify-center text-center min-h-[380px] sm:min-h-[410px] py-5 px-3 select-none">
                   <div class="anim-stagger-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sbGold/15 border border-sbGold/45 text-[10.5px] font-display font-extrabold tracking-[0.18em] text-sbGold uppercase mb-5">
@@ -817,8 +823,8 @@
                     <!-- KPIs Y MÉTRICAS DE RENDIMIENTO -->
                     <div id="stage-1-content" class="space-y-2.5">
                       <!-- 3 KPIs principales -->
-                      <div class="grid grid-cols-3 gap-2.5">
-                        <div class="bg-surface/95 sb-tile-depth border border-sbGold/40 rounded-xl p-2.5 text-center">
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <div class="bg-surface/95 sb-tile-depth border border-sbGold/40 rounded-xl p-2 sm:p-2.5 text-center">
                           <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Partidas</span>
                           <span id="stat-games" class="block font-display font-extrabold text-2xl sm:text-3xl text-sbGold leading-tight my-0.5 tabular-nums">
                             0
@@ -826,7 +832,7 @@
                           <span id="stat-wl" class="block text-[11px] font-semibold text-slate-300">0V - 0D</span>
                         </div>
 
-                        <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/40 rounded-xl p-2.5 text-center">
+                        <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/40 rounded-xl p-2 sm:p-2.5 text-center">
                           <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Winrate</span>
                           <span id="stat-wr" class="block font-display font-extrabold text-2xl sm:text-3xl text-emeraldWin leading-tight my-0.5 tabular-nums">
                             0%
@@ -834,7 +840,7 @@
                           <span id="stat-kda" class="block text-[11px] font-semibold text-slate-300">0.00 KDA</span>
                         </div>
 
-                        <div class="bg-surface/95 sb-tile-depth border border-hextech/40 rounded-xl p-2.5 text-center">
+                        <div class="col-span-2 sm:col-span-1 bg-surface/95 sb-tile-depth border border-hextech/40 rounded-xl p-2 sm:p-2.5 text-center">
                           <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Vicio Total</span>
                           <span id="stat-hours" class="block font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight my-0.5 tabular-nums">
                             0h
@@ -848,7 +854,7 @@
                       </div>
 
                       <!-- 2 Micro-tarjetas: Mejor Partida + Franja Horaria Dinámica -->
-                      <div class="grid grid-cols-2 gap-2.5">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div class="bg-surface/90 sb-tile-depth border border-sbGold/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                           <div class="min-w-0">
                             <span class="text-[9px] font-bold uppercase tracking-wider text-sbGold inline-flex items-center gap-1">
@@ -913,7 +919,7 @@
                           0K / 0D / 0A
                         </span>
                       </div>
-                      <div id="top-champions-list" class="grid grid-cols-3 gap-2.5"></div>
+                      <div id="top-champions-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
                     </div>
                   </div>
 
@@ -952,14 +958,14 @@
                     </div>
 
                     <!-- Víctima y Némesis -->
-                    <div class="grid grid-cols-2 gap-2.5">
-                      <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/35 rounded-xl px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
                         <div class="min-w-0">
                           <span class="text-[9px] font-bold uppercase tracking-wider text-emeraldWin inline-flex items-center gap-1">
                             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                             <span>Víctima Fav.</span>
                           </span>
-                          <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
+                          <span id="rival-victim-name" class="block font-display font-extrabold text-base sm:text-xl text-white break-words leading-tight">
                             SIN CRUZAR
                           </span>
                         </div>
@@ -971,13 +977,13 @@
                         </span>
                       </div>
 
-                      <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/35 rounded-xl px-3 py-2 flex items-center justify-between gap-1.5">
+                      <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/35 rounded-xl px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
                         <div class="min-w-0">
                           <span class="text-[9px] font-bold uppercase tracking-wider text-crimsonLoss inline-flex items-center gap-1">
                             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3.2 5.8V19h7.6v-3.2A7 7 0 0 0 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/><path d="M10 19v2m4-2v2"/></svg>
                             <span>Tu Némesis</span>
                           </span>
-                          <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-xl text-white truncate">
+                          <span id="rival-nemesis-name" class="block font-display font-extrabold text-base sm:text-xl text-white break-words leading-tight">
                             SIN CRUZAR
                           </span>
                         </div>
@@ -998,14 +1004,14 @@
               </div>
 
               <!-- Footer de Sponsors dentro del marco exterior dorado (Igual al Canvas PNG) -->
-            <div class="bg-sbDark/95 border-t border-sbGold/30 px-4 sm:px-6 py-3.5 relative z-10">
+            <div class="bg-sbDark/95 border-t border-sbGold/30 px-2 sm:px-6 py-3.5 relative z-10">
               <div class="flex items-center justify-between gap-2">
-                <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
+                <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
                   <img
                     src="./redbull.png"
                     alt="Red Bull"
                     onerror="this.outerHTML='<svg class='w-full max-w-[84px] h-auto' viewBox='0 0 120 44' fill='none'><path d='M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z' fill='#E11D48'/><path d='M51 17l6 3-4 4-5-3 3-4z' fill='#E11D48'/><path d='M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z' fill='#E11D48'/><path d='M69 17l-6 3 4 4 5-3-3-4z' fill='#E11D48'/><text x='60' y='40' text-anchor='middle' fill='#E11D48' font-family='Inter, sans-serif' font-weight='900' font-size='11.5' letter-spacing='0.5'>Red Bull</text></svg>'"
-                    class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[96px] w-auto object-contain"
+                    class="max-h-9 sm:max-h-10 max-w-full w-auto object-contain"
                   />
                 </div>
 
@@ -1013,7 +1019,7 @@
                   <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 bg-sbDark text-[8px] uppercase tracking-[0.22em] text-sbGold font-bold whitespace-nowrap">
                     Presentado por
                   </span>
-                  <div class="h-11 px-4 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
+                  <div class="h-11 px-2 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
                     <div class="flex items-center gap-1.5">
                       <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2L2 22h5.2l4.8-10.2L16.8 22H22L12 2zm0 11.5L9.2 19h5.6L12 13.5z" />
@@ -1025,12 +1031,12 @@
                   </div>
                 </div>
 
-                <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
+                <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
                   <img
                     src="./bonoxs.webp"
                     alt="BONOXS"
                     onerror="this.outerHTML='<svg class='w-full max-w-[86px] h-auto' viewBox='0 0 210 42' fill='none'><text x='105' y='31' text-anchor='middle' fill='#EEFF00' font-family='Rajdhani, sans-serif' font-weight='800' font-size='33' letter-spacing='3'>BONOXS</text></svg>'"
-                    class="max-h-5 sm:max-h-6 max-w-[84px] sm:max-w-[96px] w-auto object-contain"
+                    class="max-h-5 sm:max-h-6 max-w-full w-auto object-contain"
                   />
                 </div>
               </div>
@@ -1216,14 +1222,14 @@
           </div>
 
           <!-- Footer Sponsors -->
-          <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-4 relative z-10">
+          <div class="bg-sbDark/95 border-t border-slate-800/90 px-2 sm:px-4 py-4 relative z-10">
             <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
-              <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
+            <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
                 <img
                   src="./redbull.png"
                   alt="Red Bull"
                   onerror="this.outerHTML='<svg class='w-full max-w-[88px] h-auto' viewBox='0 0 120 44' fill='none'><path d='M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z' fill='#E11D48'/><path d='M51 17l6 3-4 4-5-3 3-4z' fill='#E11D48'/><path d='M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z' fill='#E11D48'/><path d='M69 17l-6 3 4 4 5-3-3-4z' fill='#E11D48'/><text x='60' y='40' text-anchor='middle' fill='#E11D48' font-family='Inter, sans-serif' font-weight='900' font-size='11.5' letter-spacing='0.5'>Red Bull</text></svg>'"
-                  class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[94px] w-auto object-contain"
+                  class="max-h-9 sm:max-h-10 max-w-full w-auto object-contain"
                 />
               </div>
 
@@ -1231,7 +1237,7 @@
                 <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 bg-sbDark text-[8px] uppercase tracking-[0.22em] text-sbGold font-bold whitespace-nowrap">
                   Presentado por
                 </span>
-                <div class="h-11 px-4 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
+                <div class="h-11 px-2 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
                   <div class="flex items-center gap-1.5">
                     <svg class="w-5 h-5 sm:w-6 sm:h-6 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2L2 22h5.2l4.8-10.2L16.8 22H22L12 2zm0 11.5L9.2 19h5.6L12 13.5z" />
@@ -1243,12 +1249,12 @@
                 </div>
               </div>
 
-              <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
+              <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
                 <img
                   src="./bonoxs.webp"
                   alt="BONOXS"
                   onerror="this.outerHTML='<svg class='w-full max-w-[86px] sm:max-w-[98px] h-auto' viewBox='0 0 210 42' fill='none'><text x='105' y='31' text-anchor='middle' fill='#EEFF00' font-family='Rajdhani, sans-serif' font-weight='800' font-size='33' letter-spacing='3'>BONOXS</text></svg>'"
-                  class="max-h-5 sm:max-h-6 max-w-[86px] sm:max-w-[98px] w-auto object-contain"
+                  class="max-h-5 sm:max-h-6 max-w-full w-auto object-contain"
                 />
               </div>
             </div>
@@ -1314,14 +1320,14 @@
           </div>
 
           <!-- Footer Sponsors -->
-          <div class="bg-sbDark/95 border-t border-slate-800/90 px-4 py-4 relative z-10">
+          <div class="bg-sbDark/95 border-t border-slate-800/90 px-2 sm:px-4 py-4 relative z-10">
             <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
-              <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
+              <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
                 <img
                   src="./redbull.png"
                   alt="Red Bull"
                   onerror="this.outerHTML='<svg class='w-full max-w-[88px] h-auto' viewBox='0 0 120 44' fill='none'><path d='M22 22c9-6 21-6 33-1l-4 5c-11-3-20-2-29 2l0-6z' fill='#E11D48'/><path d='M51 17l6 3-4 4-5-3 3-4z' fill='#E11D48'/><path d='M98 22c-9-6-21-6-33-1l4 5c11-3 20-2 29 2l0-6z' fill='#E11D48'/><path d='M69 17l-6 3 4 4 5-3-3-4z' fill='#E11D48'/><text x='60' y='40' text-anchor='middle' fill='#E11D48' font-family='Inter, sans-serif' font-weight='900' font-size='11.5' letter-spacing='0.5'>Red Bull</text></svg>'"
-                  class="max-h-9 sm:max-h-10 max-w-[84px] sm:max-w-[94px] w-auto object-contain"
+                  class="max-h-9 sm:max-h-10 max-w-full w-auto object-contain"
                 />
               </div>
 
@@ -1329,7 +1335,7 @@
                 <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 bg-sbDark text-[8px] uppercase tracking-[0.22em] text-sbGold font-bold whitespace-nowrap">
                   Presentado por
                 </span>
-                <div class="h-11 px-4 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
+                <div class="h-11 px-2 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
                   <div class="flex items-center gap-1.5">
                     <svg class="w-5 h-5 sm:w-6 sm:h-6 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2L2 22h5.2l4.8-10.2L16.8 22H22L12 2zm0 11.5L9.2 19h5.6L12 13.5z" />
@@ -1341,12 +1347,12 @@
                 </div>
               </div>
 
-              <div class="w-[88px] sm:w-[104px] h-11 flex items-center justify-center shrink-0">
+              <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
                 <img
                   src="./bonoxs.webp"
                   alt="BONOXS"
                   onerror="this.outerHTML='<svg class='w-full max-w-[86px] sm:max-w-[98px] h-auto' viewBox='0 0 210 42' fill='none'><text x='105' y='31' text-anchor='middle' fill='#EEFF00' font-family='Rajdhani, sans-serif' font-weight='800' font-size='33' letter-spacing='3'>BONOXS</text></svg>'"
-                  class="max-h-5 sm:max-h-6 max-w-[86px] sm:max-w-[98px] w-auto object-contain"
+                  class="max-h-5 sm:max-h-6 max-w-full w-auto object-contain"
                 />
               </div>
             </div>
@@ -2926,7 +2932,7 @@
                 <div class="relative z-10 flex flex-col items-center gap-0.5">
                   <span
                     title="Partida ${idx + 1} de ${formArr.length}: ${isWin ? "Victoria" : "Derrota"}"
-                    class="w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-lg flex items-center justify-center font-mono text-[10.5px] font-extrabold transition ${
+                    class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg flex items-center justify-center font-mono text-[10.5px] font-extrabold transition ${
                       isWin
                         ? "bg-emeraldWin/22 text-emeraldWin border border-emeraldWin/65 shadow-[0_0_10px_rgba(16,185,129,0.22)]"
                         : "bg-crimsonLoss/22 text-crimsonLoss border border-crimsonLoss/65 shadow-[0_0_10px_rgba(244,63,94,0.2)]"
@@ -3177,16 +3183,16 @@
                 </div>
               </div>
 
-              <div class="anim-stagger-2 grid grid-cols-2 gap-2.5">
+              <div class="anim-stagger-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/40 rounded-2xl p-3">
                   <div class="text-[10px] font-bold text-emeraldWin uppercase">🎯 Víctima Favorita</div>
-                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 truncate">${p.victim?.name || "SIN CRUZAR"}</div>
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 break-words leading-tight">${p.victim?.name || "SIN CRUZAR"}</div>
                   <div class="text-xs font-mono font-bold text-emeraldWin mt-0.5">${p.victim?.score || "0-0"}</div>
                 </div>
 
                 <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/40 rounded-2xl p-3">
                   <div class="text-[10px] font-bold text-crimsonLoss uppercase">💀 Tu Némesis</div>
-                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 truncate">${p.nemesis?.name || "SIN CRUZAR"}</div>
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 break-words leading-tight">${p.nemesis?.name || "SIN CRUZAR"}</div>
                   <div class="text-xs font-mono font-bold text-crimsonLoss mt-0.5">${p.nemesis?.score || "0-0"}</div>
                 </div>
               </div>
@@ -3744,7 +3750,7 @@
                         ? "bg-emeraldWin/10 border-emeraldWin/40 hover:border-emeraldWin/75"
                         : "bg-crimsonLoss/10 border-crimsonLoss/40 hover:border-crimsonLoss/75"
                     }">
-                      <div class="flex items-center gap-3 min-w-[180px]">
+                      <div class="flex items-center gap-3 min-w-0 w-full sm:w-auto sm:min-w-[180px] sm:flex-1">
                         <img
                           src="${iconUrl}"
                           alt="${champName}"
@@ -3760,7 +3766,8 @@
                         </div>
                       </div>
 
-                      <div class="flex items-center gap-4 font-mono text-xs">
+                      <div class="flex flex-wrap items-center justify-between gap-3 w-full sm:flex-1">
+                        <div class="flex items-center gap-4 font-mono text-xs">
                         <div>
                           <div class="font-bold text-white">${kdaStr}</div>
                           ${m.kp !== undefined ? `<div class="text-[10px] text-hextech">${m.kp}% KP</div>` : ""}
@@ -3775,7 +3782,8 @@
                         }
                       </div>
 
-                      ${itemsHtml ? `<div class="flex items-center gap-1">${itemsHtml}</div>` : ""}
+                      ${itemsHtml ? `<div class="flex flex-wrap items-center gap-1">${itemsHtml}</div>` : ""}
+                      </div>
 
                       <span class="text-[10px] font-display font-extrabold px-2 py-0.5 rounded border shrink-0 ${
                         isWin
@@ -4554,13 +4562,13 @@
         streamerEl.textContent = player.streamer;
         const nameLen = (player.streamer || "").length;
         if (nameLen >= 16) {
-          streamerEl.className = "font-display font-extrabold text-xl sm:text-[26px] text-white tracking-tight truncate leading-none";
+          streamerEl.className = "font-display font-extrabold text-xl sm:text-[26px] text-white tracking-tight break-words sm:truncate leading-tight sm:leading-none";
         } else if (nameLen >= 12) {
-          streamerEl.className = "font-display font-extrabold text-2xl sm:text-[31px] text-white tracking-tight truncate leading-none";
+          streamerEl.className = "font-display font-extrabold text-2xl sm:text-[31px] text-white tracking-tight break-words sm:truncate leading-tight sm:leading-none";
         } else if (nameLen >= 9) {
-          streamerEl.className = "font-display font-extrabold text-[26px] sm:text-[35px] text-white tracking-tight truncate leading-none";
+          streamerEl.className = "font-display font-extrabold text-[26px] sm:text-[35px] text-white tracking-tight break-words sm:truncate leading-tight sm:leading-none";
         } else {
-          streamerEl.className = "font-display font-extrabold text-3xl sm:text-[40px] text-white tracking-tight truncate leading-none";
+          streamerEl.className = "font-display font-extrabold text-3xl sm:text-[40px] text-white tracking-tight break-words sm:truncate leading-tight sm:leading-none";
         }
         document.getElementById("card-riotid").innerHTML = `${player.riot_id} · <span class="text-white font-semibold">${player.region}</span>`;
         const eloTextEl = document.getElementById("card-elo");
@@ -4636,7 +4644,7 @@
         champsContainer.innerHTML = "";
         const topChamps = (player.top_champions || []).slice(0, 3);
         if (topChamps.length === 0) {
-          champsContainer.innerHTML = `<div class="col-span-3 text-center text-xs text-slate-400 py-4 bg-surface/50 rounded-xl border border-slate-800">Sin partidas rankeds registradas en #SB6</div>`;
+          champsContainer.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-4 bg-surface/50 rounded-xl border border-slate-800">Sin partidas rankeds registradas en #SB6</div>`;
         } else {
           topChamps.forEach((champ, idx) => {
             const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champ.id}.png`;
@@ -4645,18 +4653,13 @@
             champsContainer.innerHTML += `
               <div class="${
                 isFirst
-                  ? "champ-card-first sb-tile-depth border rounded-xl p-2.5 text-center flex flex-col items-center justify-between relative overflow-hidden"
-                  : "bg-surface/95 sb-tile-depth border border-slate-800 rounded-xl p-2 text-center flex flex-col items-center justify-between"
+                  ? "champ-card-first sb-tile-depth border rounded-xl p-2.5 text-left sm:text-center flex flex-row sm:flex-col items-center justify-start sm:justify-between gap-3 sm:gap-0 relative overflow-hidden"
+                  : "bg-surface/95 sb-tile-depth border border-slate-800 rounded-xl p-2 text-left sm:text-center flex flex-row sm:flex-col items-center justify-start sm:justify-between gap-3 sm:gap-0"
               }">
-                ${
-                  isFirst
-                    ? `<span class="mb-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sbGold/20 border border-sbGold/50 text-[9px] font-display font-extrabold uppercase tracking-wider text-sbGold">👑 Main #1</span>`
-                    : `<span class="mb-1 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500">Top #${idx + 1}</span>`
-                }
                 <div class="relative ${
                   isFirst
-                    ? "w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full p-[2.5px] bg-gradient-to-b from-sbGold via-amber-300 to-amber-700 shadow-[0_0_20px_rgba(245,196,67,0.35)] mb-1.5"
-                    : "w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-b from-slate-500 to-slate-700 mb-1.5"
+                    ? "w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full p-[2.5px] bg-gradient-to-b from-sbGold via-amber-300 to-amber-700 shadow-[0_0_20px_rgba(245,196,67,0.35)] shrink-0 sm:mb-1.5"
+                    : "w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-b from-slate-500 to-slate-700 shrink-0 sm:mb-1.5"
                 }">
                   <img
                     src="${iconUrl}"
@@ -4669,14 +4672,17 @@
                     #${idx + 1}
                   </span>
                 </div>
-                <span class="font-display font-extrabold ${isFirst ? "text-sm sm:text-base text-sbGold" : "text-xs sm:text-sm text-white"} truncate w-full">${champ.name}</span>
-                <div class="flex items-center justify-center gap-1.5 text-[10px] mt-0.5">
-                  <span class="text-slate-300 font-semibold">${champ.games}P</span>
-                  <span class="text-slate-600">·</span>
-                  <span class="text-emeraldWin font-bold">${champ.wr}%</span>
-                </div>
-                <div class="w-full h-1 rounded-full bg-sbDark/90 overflow-hidden mt-1.5">
-                  <div class="h-full rounded-full ${isFirst ? "bg-gradient-to-r from-amber-500 to-sbGold" : "bg-emeraldWin/80"}" style="width: ${wrNum}%"></div>
+                <div class="min-w-0 flex-1 w-full">
+                  <span class="mb-1 ${isFirst ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sbGold/20 border border-sbGold/50 text-sbGold" : "block text-slate-500"} text-[9px] font-mono font-bold uppercase tracking-wider">${isFirst ? "👑 Main #1" : `Top #${idx + 1}`}</span>
+                  <span class="block font-display font-extrabold ${isFirst ? "text-sm sm:text-base text-sbGold" : "text-xs sm:text-sm text-white"} break-words sm:truncate w-full">${champ.name}</span>
+                  <div class="flex items-center justify-start sm:justify-center gap-1.5 text-[10px] mt-0.5">
+                    <span class="text-slate-300 font-semibold">${champ.games}P</span>
+                    <span class="text-slate-600">·</span>
+                    <span class="text-emeraldWin font-bold">${champ.wr}%</span>
+                  </div>
+                  <div class="w-full h-1 rounded-full bg-sbDark/90 overflow-hidden mt-1.5">
+                    <div class="h-full rounded-full ${isFirst ? "bg-gradient-to-r from-amber-500 to-sbGold" : "bg-emeraldWin/80"}" style="width: ${wrNum}%"></div>
+                  </div>
                 </div>
               </div>
             `;
