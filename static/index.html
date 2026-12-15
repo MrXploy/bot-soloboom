@@ -5329,18 +5329,17 @@
         // 1. Splash art nítido en el fondo exterior
         if (splashImg && splashImg.naturalWidth) {
           ctx.save();
-          ctx.globalAlpha = 0.46;
+          ctx.globalAlpha = 0.44;
           if ("filter" in ctx) ctx.filter = "saturate(124%) contrast(106%)";
-          drawCoverImage(ctx, splashImg, 0, 0, W, H * 0.72, 0.22);
+          drawCoverImage(ctx, splashImg, 0, 0, W, H, 0.25);
           ctx.restore();
         }
 
         // 2. Gradiente oscuro suave arriba y sólido abajo
         const legGrad = ctx.createLinearGradient(0, 0, 0, H);
-        legGrad.addColorStop(0, "rgba(11, 14, 20, 0.40)");
-        legGrad.addColorStop(0.45, "rgba(11, 14, 20, 0.78)");
-        legGrad.addColorStop(0.85, "rgba(11, 14, 20, 0.95)");
-        legGrad.addColorStop(1, "rgba(11, 14, 20, 0.98)");
+        legGrad.addColorStop(0, "rgba(11, 14, 20, 0.38)");
+        legGrad.addColorStop(0.5, "rgba(11, 14, 20, 0.72)");
+        legGrad.addColorStop(1, "rgba(11, 14, 20, 0.88)");
         ctx.fillStyle = legGrad;
         ctx.fillRect(0, 0, W, H);
 
@@ -5421,69 +5420,78 @@
       }
 
       function drawSponsorsFooter(ctx, W, H, footerH, assets) {
-        const topY = H - footerH;
+        const y0 = H - footerH;
 
         ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         roundRectPath(ctx, 15.5, 15.5, W - 31, H - 31, 32.5);
         ctx.clip();
 
-        ctx.fillStyle = "rgba(11, 14, 20, 0.96)";
-        ctx.fillRect(14, topY, W - 28, footerH - 14);
+        const grad = ctx.createLinearGradient(0, y0, 0, H);
+        grad.addColorStop(0, "rgba(8, 11, 17, 0.94)");
+        grad.addColorStop(1, "rgba(6, 9, 14, 1)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(14, y0, W - 28, footerH - 14);
 
-        ctx.strokeStyle = "rgba(245, 196, 67, 0.35)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(245, 196, 67, 0.22)";
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(14, topY);
-        ctx.lineTo(W - 14, topY);
+        ctx.moveTo(14, y0);
+        ctx.lineTo(W - 14, y0);
         ctx.stroke();
-        ctx.restore();
 
-        const centerY = topY + footerH / 2 + 2;
-        const leftCenterX = W * 0.19;
-        const rightCenterX = W * 0.81;
+        const centerY = y0 + footerH * 0.54;
+        const sideW = Math.min(200, W * 0.18);
+        const sideH = Math.min(82, footerH * 0.62);
 
-        if (!drawContainImage(ctx, assets.redbull, leftCenterX, centerY, 175, 70)) {
+        if (!drawContainImage(ctx, assets.redbull, W * 0.19, centerY, sideW, sideH)) {
           ctx.save();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = "900 28px Inter, sans-serif";
           ctx.fillStyle = "#E11D48";
-          ctx.fillText("Red Bull", leftCenterX, centerY);
+          ctx.fillText("Red Bull", W * 0.19, centerY);
           ctx.restore();
         }
 
-        const boxW = 286;
-        const boxH = 70;
+        const boxW = Math.min(315, W * 0.30);
+        const boxH = Math.min(86, footerH * 0.64);
+        const boxX = W / 2 - boxW / 2;
+        const boxY = centerY - boxH / 2 + 5;
         fillRoundRect(
           ctx,
-          W / 2 - boxW / 2,
-          centerY - boxH / 2 + 4,
+          boxX,
+          boxY,
           boxW,
           boxH,
           18,
-          "rgba(245, 196, 67, 0.11)",
-          "rgba(245, 196, 67, 0.5)",
-          2
+          "rgba(245, 196, 67, 0.08)",
+          "rgba(245, 196, 67, 0.55)",
+          1.8
         );
-        fillRoundRect(ctx, W / 2 - 96, centerY - boxH / 2 - 9, 192, 24, 6, "#0B0E14");
+        const pillW = 148;
+        const pillH = 22;
+        fillRoundRect(ctx, W / 2 - pillW / 2, boxY - pillH / 2, pillW, pillH, 6, "#080B11", "rgba(245, 196, 67, 0.35)", 1);
         ctx.save();
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = "800 14px Inter, sans-serif";
+        ctx.font = "800 12px Inter, sans-serif";
         ctx.fillStyle = "#F5C443";
-        ctx.fillText("PRESENTADO POR", W / 2, centerY - boxH / 2 + 3);
+        ctx.fillText("PRESENTADO POR", W / 2, boxY);
         ctx.restore();
-        drawAureaMark(ctx, W / 2, centerY + 6, 28, 36);
+        drawAureaMark(ctx, W / 2, boxY + boxH * 0.54, 28, 36);
 
-        if (!drawContainImage(ctx, assets.bonoxs, rightCenterX, centerY, 185, 50)) {
+        if (!drawContainImage(ctx, assets.bonoxs, W * 0.81, centerY, sideW, sideH)) {
           ctx.save();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = "800 38px Rajdhani, sans-serif";
           ctx.fillStyle = "#EEFF00";
-          ctx.fillText("BONOXS", rightCenterX, centerY);
+          ctx.fillText("BONOXS", W * 0.81, centerY);
           ctx.restore();
         }
+        ctx.restore();
       }
 
       function drawCircularPlayerAvatar(ctx, img, name, cx, cy, radius) {
@@ -5657,7 +5665,7 @@
       async function renderPlayerCanvas(player, mode, assets) {
         const isBanner = mode === "banner";
         const W = isBanner ? 1600 : 1080;
-        const H = isBanner ? 920 : 1755;
+        const H = isBanner ? 920 : 1640;
 
         const canvas = document.createElement("canvas");
         canvas.width = W;
@@ -5693,7 +5701,7 @@
           const cardX = 52;
           const cardY = 178;
           const cardW = W - 104;
-          const cardH = 1410;
+          const cardH = 1295;
 
           // Contenedor interior con el splash del Main #1 encuadrado arriba
           ctx.save();
@@ -5705,18 +5713,18 @@
 
           if (splashImg && splashImg.naturalWidth) {
             ctx.save();
-            ctx.globalAlpha = 0.68;
+            ctx.globalAlpha = 0.58;
             if ("filter" in ctx) ctx.filter = "saturate(126%) contrast(108%)";
-            drawCoverImage(ctx, splashImg, cardX, cardY, cardW, cardH * 0.64, 0.22);
+            drawCoverImage(ctx, splashImg, cardX, cardY, cardW, cardH, 0.25);
             ctx.restore();
           }
 
           // Fundido vertical suave arriba para que luzca el campeón y sólido abajo
           const innerFade = ctx.createLinearGradient(0, cardY, 0, cardY + cardH);
-          innerFade.addColorStop(0, "rgba(15, 20, 30, 0.20)");
-          innerFade.addColorStop(0.26, "rgba(17, 22, 34, 0.46)");
-          innerFade.addColorStop(0.58, "rgba(19, 23, 32, 0.84)");
-          innerFade.addColorStop(1, "rgba(19, 23, 32, 0.96)");
+          innerFade.addColorStop(0, "rgba(15, 20, 30, 0.22)");
+          innerFade.addColorStop(0.35, "rgba(17, 22, 34, 0.54)");
+          innerFade.addColorStop(0.72, "rgba(19, 23, 32, 0.78)");
+          innerFade.addColorStop(1, "rgba(19, 23, 32, 0.86)");
           ctx.fillStyle = innerFade;
           ctx.fillRect(cardX, cardY, cardW, cardH);
 
