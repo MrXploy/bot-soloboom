@@ -2169,16 +2169,16 @@
           kp: "target",
           immortal: "shield",
           demolisher: "tower",
-          objectives: "flame",
+          objectives: "dragon",
           hunter: "swords",
-          banker: "bolt",
+          banker: "coin",
           godlike: "bolt",
           clutch: "flame",
           matrix: "star",
-          vision: "target",
+          vision: "eye",
           night: "moon",
-          marathon: "trophy",
-          grinder_base: "bolt",
+          marathon: "clock",
+          grinder_base: "trophy",
         };
 
         let medals = [];
@@ -4701,6 +4701,27 @@
 
         const extras = getRecapExtras(player);
 
+        function getMedalSvgHtml(iconType) {
+          const iconClass = "w-4 h-4 text-sbGold shrink-0";
+          const icons = {
+            tower: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 4v4l2 2v9h8v-9l2-2V4"/><path d="M4 21h16M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M9 4v2m6-2v2"/></svg>`,
+            coin: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11"/></svg>`,
+            bolt: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8z"/></svg>`,
+            flame: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1.5 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.1 1.1-4.1 2.6-5.5-.1 1.8.8 3 2.1 3.3C11.2 7.2 11.4 4.5 12 2z"/></svg>`,
+            shield: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>`,
+            swords: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 3.5 6 0 0 6-11.5 11.5-6-6L14.5 3.5z"/><path d="m3.5 3.5 6 0 11.5 11.5-6 6-11.5-11.5 0-6z"/></svg>`,
+            target: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>`,
+            eye: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+            moon: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/></svg>`,
+            clock: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+            star: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>`,
+            crown: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 17z"/><path d="M4 20h16"/></svg>`,
+            trophy: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg>`,
+            dragon: `<svg class="${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9-2-4 6 2 3-4 3 4 6-2-2 6 2 3-5 1-4 6-3-5-5-1 3-4z"/><path d="M14 11h.01"/></svg>`,
+          };
+          return Object.prototype.hasOwnProperty.call(icons, iconType) ? icons[iconType] : icons.trophy;
+        }
+
         const bottomExtrasHTML = `
           <div style="margin-top: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap;">
@@ -4719,7 +4740,9 @@
                 .map(
                   (m) => `
                   <div class="sb-tile-depth" style="display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 12px; border: 1px solid rgba(245, 196, 67, 0.35); background: rgba(20, 26, 38, 0.9);">
-                    <span style="font-size: 14px; flex-shrink: 0;">${m.emoji}</span>
+                    <div style="width: 26px; height: 26px; border-radius: 8px; background: rgba(245, 196, 67, 0.12); border: 1px solid rgba(245, 196, 67, 0.32); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      ${getMedalSvgHtml(m.icon)}
+                    </div>
                     <div style="min-width: 0; flex: 1;">
                       <div style="font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 12.5px; color: #F5C443; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                         ${m.title}
@@ -5084,6 +5107,80 @@
           ctx.moveTo(cx + r * 0.62, cy);
           ctx.lineTo(cx + r, cy);
           ctx.stroke();
+        } else if (type === "tower") {
+          ctx.beginPath();
+          ctx.moveTo(cx - r * 0.65, cy - r * 0.85);
+          ctx.lineTo(cx + r * 0.65, cy - r * 0.85);
+          ctx.lineTo(cx + r * 0.55, cy - r * 0.42);
+          ctx.lineTo(cx + r * 0.38, cy - r * 0.25);
+          ctx.lineTo(cx + r * 0.45, cy + r * 0.85);
+          ctx.lineTo(cx - r * 0.45, cy + r * 0.85);
+          ctx.lineTo(cx - r * 0.38, cy - r * 0.25);
+          ctx.lineTo(cx - r * 0.55, cy - r * 0.42);
+          ctx.closePath();
+          ctx.moveTo(cx - r * 0.72, cy + r * 0.85);
+          ctx.lineTo(cx + r * 0.72, cy + r * 0.85);
+          ctx.moveTo(cx - r * 0.22, cy - r * 0.85);
+          ctx.lineTo(cx - r * 0.22, cy - r * 0.62);
+          ctx.moveTo(cx + r * 0.22, cy - r * 0.85);
+          ctx.lineTo(cx + r * 0.22, cy - r * 0.62);
+          ctx.stroke();
+        } else if (type === "coin") {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.85, 0, Math.PI * 2);
+          ctx.moveTo(cx, cy - r * 0.55);
+          ctx.lineTo(cx, cy + r * 0.55);
+          ctx.moveTo(cx + r * 0.26, cy - r * 0.28);
+          ctx.quadraticCurveTo(cx - r * 0.32, cy - r * 0.35, cx, cy);
+          ctx.quadraticCurveTo(cx + r * 0.32, cy + r * 0.35, cx - r * 0.26, cy + r * 0.28);
+          ctx.stroke();
+        } else if (type === "shield") {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - r * 0.88);
+          ctx.lineTo(cx + r * 0.75, cy - r * 0.52);
+          ctx.lineTo(cx + r * 0.75, cy + r * 0.05);
+          ctx.quadraticCurveTo(cx + r * 0.72, cy + r * 0.62, cx, cy + r * 0.92);
+          ctx.quadraticCurveTo(cx - r * 0.72, cy + r * 0.62, cx - r * 0.75, cy + r * 0.05);
+          ctx.lineTo(cx - r * 0.75, cy - r * 0.52);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (type === "eye") {
+          ctx.beginPath();
+          ctx.moveTo(cx - r * 0.92, cy);
+          ctx.quadraticCurveTo(cx, cy - r * 0.72, cx + r * 0.92, cy);
+          ctx.quadraticCurveTo(cx, cy + r * 0.72, cx - r * 0.92, cy);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.28, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (type === "clock") {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.85, 0, Math.PI * 2);
+          ctx.moveTo(cx, cy - r * 0.45);
+          ctx.lineTo(cx, cy);
+          ctx.lineTo(cx + r * 0.35, cy + r * 0.22);
+          ctx.stroke();
+        } else if (type === "dragon") {
+          ctx.beginPath();
+          ctx.moveTo(cx - r * 0.55, cy - r * 0.05);
+          ctx.lineTo(cx - r * 0.95, cy - r * 0.75);
+          ctx.lineTo(cx - r * 0.2, cy - r * 0.5);
+          ctx.lineTo(cx, cy - r * 0.95);
+          ctx.lineTo(cx + r * 0.2, cy - r * 0.45);
+          ctx.lineTo(cx + r * 0.82, cy - r * 0.65);
+          ctx.lineTo(cx + r * 0.55, cy - r * 0.05);
+          ctx.lineTo(cx + r * 0.95, cy + r * 0.18);
+          ctx.lineTo(cx + r * 0.48, cy + r * 0.4);
+          ctx.lineTo(cx + r * 0.15, cy + r * 0.9);
+          ctx.lineTo(cx - r * 0.2, cy + r * 0.45);
+          ctx.lineTo(cx - r * 0.7, cy + r * 0.35);
+          ctx.lineTo(cx - r * 0.35, cy + r * 0.05);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx + r * 0.35, cy - r * 0.12, Math.max(1, r * 0.07), 0, Math.PI * 2);
+          ctx.fill();
         } else if (type === "skull") {
           ctx.beginPath();
           ctx.arc(cx, cy - r * 0.12, r * 0.72, Math.PI * 0.82, Math.PI * 2.18);
@@ -6106,15 +6203,16 @@
             const mx = innerX + idx * (medW + medGap);
             fillDepthTile(ctx, mx, curY, medW, medH, 13, "rgba(245, 196, 67, 0.36)", 0.92);
 
-            drawVectorIcon(ctx, m.icon, mx + 20, curY + medH / 2, 17, "#F5C443");
+            fillRoundRect(ctx, mx + 9, curY + 13, 36, 36, 9, "rgba(245, 196, 67, 0.12)", "rgba(245, 196, 67, 0.32)", 1);
+            drawVectorIcon(ctx, m.icon, mx + 27, curY + medH / 2, 17, "#F5C443");
             ctx.textAlign = "left";
             ctx.font = "800 16.5px Rajdhani, sans-serif";
             ctx.fillStyle = "#F5C443";
-            ctx.fillText(fitText(ctx, m.title, medW - 42), mx + 35, curY + 22);
+            ctx.fillText(fitText(ctx, m.title, medW - 60), mx + 53, curY + 22);
 
             ctx.font = "500 13.5px Inter, sans-serif";
             ctx.fillStyle = "#CBD5E1";
-            ctx.fillText(fitText(ctx, m.sub, medW - 42), mx + 35, curY + 43);
+            ctx.fillText(fitText(ctx, m.sub, medW - 60), mx + 53, curY + 43);
           });
 
           // Fila 2 y 3: 8 Stats de Impacto y Récords (2 filas x 4 columnas)
