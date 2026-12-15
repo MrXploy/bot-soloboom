@@ -601,16 +601,6 @@
 
             <!-- CONTENEDOR INTERIOR CON BORDE DORADO (Igual al rectángulo interno del Canvas) -->
             <div class="mx-2 sm:mx-5 mb-2.5 sm:mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
-              <!-- Marca de agua interior -->
-              <img
-                src="./logo-soloboom.png"
-                alt=""
-                aria-hidden="true"
-                onerror="this.style.display='none'"
-                class="absolute left-[52%] top-[49%] -translate-x-1/2 -translate-y-1/2 w-[62%] max-w-[460px] object-contain pointer-events-none select-none z-[2]"
-                style="opacity: 0.20; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));"
-              />
-
               <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
               <div id="card-identity-header" class="p-2.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 relative z-20">
                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -1015,20 +1005,12 @@
                   />
                 </div>
 
-                <div class="relative flex items-center justify-center shrink-0">
-                  <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 bg-sbDark text-[8px] uppercase tracking-[0.22em] text-sbGold font-bold whitespace-nowrap">
-                    Presentado por
-                  </span>
-                  <div class="h-11 px-2 sm:px-5 rounded-xl bg-sbGold/10 border border-sbGold/45 shadow-[0_0_24px_rgba(245,196,67,0.16)] flex items-center justify-center">
-                    <div class="flex items-center gap-1.5">
-                      <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sbGold shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L2 22h5.2l4.8-10.2L16.8 22H22L12 2zm0 11.5L9.2 19h5.6L12 13.5z" />
-                      </svg>
-                      <span class="font-display font-extrabold text-xl sm:text-2xl text-sbGold tracking-tight leading-none">
-                        Aurea.gg
-                      </span>
-                    </div>
-                  </div>
+                <div class="flex items-center justify-center shrink-0">
+                  <img
+                    src="./logoaurea.png"
+                    alt="SoloBoom VI - Aurea.gg"
+                    class="h-[58px] sm:h-[68px] w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                  />
                 </div>
 
                 <div class="flex-1 min-w-0 max-w-[96px] h-11 flex items-center justify-center">
@@ -5292,32 +5274,6 @@
         return true;
       }
 
-      function drawAureaMark(ctx, cx, cy, size, fontSize) {
-        ctx.save();
-        ctx.textBaseline = "middle";
-        ctx.font = `800 ${fontSize}px Rajdhani, sans-serif`;
-        const label = "Aurea.gg";
-        const textW = ctx.measureText(label).width;
-        const gap = size * 0.35;
-        const totalW = size + gap + textW;
-        const startX = cx - totalW / 2;
-
-        ctx.fillStyle = "#F5C443";
-        ctx.beginPath();
-        ctx.moveTo(startX + size * 0.5, cy - size * 0.48);
-        ctx.lineTo(startX + size, cy + size * 0.48);
-        ctx.lineTo(startX + size * 0.74, cy + size * 0.48);
-        ctx.lineTo(startX + size * 0.5, cy - size * 0.02);
-        ctx.lineTo(startX + size * 0.26, cy + size * 0.48);
-        ctx.lineTo(startX, cy + size * 0.48);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.textAlign = "left";
-        ctx.fillText(label, startX + size + gap, cy + 2);
-        ctx.restore();
-      }
-
       function drawCardBackdrop(ctx, W, H, logoImg = null, splashImg = null, archGlow = "rgba(245, 196, 67, 0.16)") {
         ctx.fillStyle = "#0B0E14";
         ctx.fillRect(0, 0, W, H);
@@ -5441,54 +5397,33 @@
         ctx.lineTo(W - 14, y0);
         ctx.stroke();
 
-        const centerY = y0 + footerH * 0.54;
+        const centerY = y0 + footerH * 0.52;
         const sideW = Math.min(200, W * 0.18);
         const sideH = Math.min(82, footerH * 0.62);
 
-        if (!drawContainImage(ctx, assets.redbull, W * 0.19, centerY, sideW, sideH)) {
+        if (!drawContainImage(ctx, assets.redbull, W * 0.18, centerY, sideW, sideH)) {
           ctx.save();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = "900 28px Inter, sans-serif";
           ctx.fillStyle = "#E11D48";
-          ctx.fillText("Red Bull", W * 0.19, centerY);
+          ctx.fillText("Red Bull", W * 0.18, centerY);
           ctx.restore();
         }
 
-        const boxW = Math.min(315, W * 0.30);
-        const boxH = Math.min(86, footerH * 0.64);
-        const boxX = W / 2 - boxW / 2;
-        const boxY = centerY - boxH / 2 + 5;
-        fillRoundRect(
-          ctx,
-          boxX,
-          boxY,
-          boxW,
-          boxH,
-          18,
-          "rgba(245, 196, 67, 0.08)",
-          "rgba(245, 196, 67, 0.55)",
-          1.8
-        );
-        const pillW = 148;
-        const pillH = 22;
-        fillRoundRect(ctx, W / 2 - pillW / 2, boxY - pillH / 2, pillW, pillH, 6, "#080B11", "rgba(245, 196, 67, 0.35)", 1);
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = "800 12px Inter, sans-serif";
-        ctx.fillStyle = "#F5C443";
-        ctx.fillText("PRESENTADO POR", W / 2, boxY);
-        ctx.restore();
-        drawAureaMark(ctx, W / 2, boxY + boxH * 0.54, 28, 36);
+        if (assets.aurea && assets.aurea.naturalWidth) {
+          const badgeW = Math.min(370, W * 0.35);
+          const badgeH = Math.min(126, footerH * 0.86);
+          drawContainImage(ctx, assets.aurea, W / 2, centerY - 2, badgeW, badgeH);
+        }
 
-        if (!drawContainImage(ctx, assets.bonoxs, W * 0.81, centerY, sideW, sideH)) {
+        if (!drawContainImage(ctx, assets.bonoxs, W * 0.82, centerY, sideW, sideH)) {
           ctx.save();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = "800 38px Rajdhani, sans-serif";
           ctx.fillStyle = "#EEFF00";
-          ctx.fillText("BONOXS", W * 0.81, centerY);
+          ctx.fillText("BONOXS", W * 0.82, centerY);
           ctx.restore();
         }
         ctx.restore();
@@ -5733,15 +5668,6 @@
           shellRad.addColorStop(1, "rgba(19, 23, 32, 0)");
           ctx.fillStyle = shellRad;
           ctx.fillRect(cardX, cardY, cardW, cardH * 0.4);
-
-          if (assets.soloboom && assets.soloboom.naturalWidth) {
-            ctx.save();
-            ctx.globalAlpha = 0.22;
-            if ("filter" in ctx) ctx.filter = "saturate(120%) contrast(112%)";
-            const wmSize = Math.min(cardW * 0.68, 580);
-            drawContainImage(ctx, assets.soloboom, cardX + cardW / 2 + 18, cardY + cardH * 0.49, wmSize, wmSize);
-            ctx.restore();
-          }
 
           // Header de identidad translúcido
           const headH = 262;
@@ -6287,16 +6213,6 @@
 
           const headH = 190;
           const bodyTop = cardY + headH + 22;
-          const bodyH = cardY + cardH - bodyTop;
-
-          if (assets.soloboom && assets.soloboom.naturalWidth) {
-            ctx.save();
-            ctx.globalAlpha = 0.22;
-            if ("filter" in ctx) ctx.filter = "saturate(120%) contrast(112%)";
-            const wmSize = Math.min(bodyH * 0.78, 480);
-            drawContainImage(ctx, assets.soloboom, W * 0.50 + 16, bodyTop + bodyH * 0.49, wmSize, wmSize);
-            ctx.restore();
-          }
 
           ctx.fillStyle = "rgba(15, 20, 30, 0.28)";
           ctx.fillRect(cardX, cardY, cardW, headH);
@@ -6787,12 +6703,13 @@
             await document.fonts.ready;
           }
 
-          const [soloboom, redbull, bonoxs] = await Promise.all([
+          const [soloboom, redbull, aurea, bonoxs] = await Promise.all([
             loadImageSafe("./logo-soloboom.png"),
             loadImageSafe("./redbull.png"),
+            loadImageSafe("./logoaurea.png"),
             loadImageSafe("./bonoxs.webp"),
           ]);
-          const assets = { soloboom, redbull, bonoxs };
+          const assets = { soloboom, redbull, aurea, bonoxs };
 
           let canvas;
           let filename = "SoloBoomVI-Recap.png";
