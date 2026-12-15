@@ -560,6 +560,18 @@
               class="pointer-events-none select-none absolute inset-0 bg-gradient-to-b from-sbDark/75 via-sbDark/82 to-sbDark/95 transition-opacity duration-500 z-0"
             ></div>
 
+            <img
+              id="recap-card-bg-splash"
+              src=""
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[center_22%] opacity-[0.35] z-0"
+            />
+            <div
+              class="pointer-events-none select-none absolute inset-0 z-0"
+              style="background: linear-gradient(180deg, rgba(11,14,20,0.42) 0%, rgba(11,14,20,0.85) 100%);"
+            ></div>
+
             <!-- Textura de ruido sutil sobre toda la tarjeta -->
             <div
               class="pointer-events-none select-none absolute inset-0 sb-grain-overlay opacity-[0.045] z-0"
@@ -601,6 +613,18 @@
 
             <!-- CONTENEDOR INTERIOR CON BORDE DORADO (Igual al rectángulo interno del Canvas) -->
             <div class="mx-2 sm:mx-5 mb-2.5 sm:mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
+              <img
+                id="recap-inner-bg-splash"
+                src=""
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[center_22%] opacity-[0.48] saturate-125 z-0"
+              />
+              <div
+                class="pointer-events-none select-none absolute inset-0 z-0"
+                style="background: linear-gradient(180deg, rgba(15,20,30,0.22) 0%, rgba(17,22,34,0.56) 40%, rgba(19,23,32,0.84) 100%);"
+              ></div>
+
               <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
               <div id="card-identity-header" class="p-2.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 relative z-20">
                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -4504,12 +4528,14 @@
         // Establecer splash del campeón principal para el fondo de las historias y la tarjeta final
         const topChampId = player.top_champions?.[0]?.id;
         const splashEl = document.getElementById("inline-story-bg-splash");
+        const splashUrl = topChampId
+          ? `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${topChampId}_0.jpg`
+          : `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg`;
         if (splashEl) {
-          const splashUrl = topChampId
-            ? `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${topChampId}_0.jpg`
-            : `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg`;
           splashEl.style.backgroundImage = `url('${splashUrl}')`;
         }
+        document.getElementById("recap-card-bg-splash").src = splashUrl;
+        document.getElementById("recap-inner-bg-splash").src = splashUrl;
         applyArchetypeAtmosphere(player);
 
         const card = document.getElementById("recap-card");
