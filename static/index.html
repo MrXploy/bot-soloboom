@@ -602,14 +602,14 @@
             <!-- CONTENEDOR INTERIOR CON BORDE DORADO (Igual al rectángulo interno del Canvas) -->
             <div class="mx-2 sm:mx-5 mb-2.5 sm:mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
               <!-- Marca de agua interior -->
-              <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-[2] overflow-hidden">
-                <img
-                  src="./logo-soloboom.png"
-                  alt=""
-                  onerror="this.style.display='none'"
-                  class="w-80 sm:w-[440px] max-w-[78%] object-contain opacity-20"
-                />
-              </div>
+              <img
+                src="./logo-soloboom.png"
+                alt=""
+                aria-hidden="true"
+                onerror="this.style.display='none'"
+                class="absolute left-[52%] top-[49%] -translate-x-1/2 -translate-y-1/2 w-[62%] max-w-[460px] object-contain pointer-events-none select-none z-[2]"
+                style="opacity: 0.20; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));"
+              />
 
               <!-- Encabezado de Identidad (Oculto durante la bienvenida para evitar spoilers) -->
               <div id="card-identity-header" class="p-2.5 sm:p-4.5 bg-gradient-to-b from-surface/80 via-surface/55 to-sbCard/80 relative z-20">
@@ -4988,12 +4988,12 @@
       }
 
       // Replica .sb-tile-depth (degradado vertical + luz radial + borde superior iluminado)
-      function fillDepthTile(ctx, x, y, w, h, r, borderStyle, baseAlpha = 0.94, topGlowColor = "rgba(255, 255, 255, 0.05)") {
+      function fillDepthTile(ctx, x, y, w, h, r, borderStyle, baseAlpha = 0.94, topGlowColor = "rgba(255, 255, 255, 0.05)", baseFillStyle = null) {
         ctx.save();
         roundRectPath(ctx, x, y, w, h, r);
         ctx.clip();
 
-        ctx.fillStyle = `rgba(25, 31, 44, ${baseAlpha})`;
+        ctx.fillStyle = baseFillStyle || `rgba(25, 31, 44, ${baseAlpha})`;
         ctx.fillRect(x, y, w, h);
 
         const rad = ctx.createRadialGradient(x + w * 0.5, y, 4, x + w * 0.5, y, Math.max(w * 0.65, h * 0.9));
@@ -5738,7 +5738,8 @@
             ctx.save();
             ctx.globalAlpha = 0.22;
             if ("filter" in ctx) ctx.filter = "saturate(120%) contrast(112%)";
-            drawContainImage(ctx, assets.soloboom, cardX + cardW / 2, cardY + cardH * 0.56, 560, 560);
+            const wmSize = Math.min(cardW * 0.68, 580);
+            drawContainImage(ctx, assets.soloboom, cardX + cardW / 2 + 18, cardY + cardH * 0.49, wmSize, wmSize);
             ctx.restore();
           }
 
@@ -6029,7 +6030,7 @@
                 ctx.fillStyle = "#F5C443";
                 ctx.fillText("MAIN #1", pillX + 30, pillY + pillH / 2 + 0.5);
               } else {
-                fillDepthTile(ctx, cxBox, curY, champBoxW, champBoxH, 18, "#1E293B", 0.74);
+                fillDepthTile(ctx, cxBox, curY, champBoxW, champBoxH, 18, "#1E293B", 0.76, undefined, "rgba(22, 27, 38, 0.76)");
                 ctx.textAlign = "center";
                 ctx.font = "700 13px monospace";
                 ctx.fillStyle = "#64748B";
@@ -6104,7 +6105,7 @@
           curY += 18;
 
           const duoH = 88;
-          fillDepthTile(ctx, innerX, curY, innerW, duoH, 18, "rgba(0, 212, 255, 0.38)", 0.74);
+          fillDepthTile(ctx, innerX, curY, innerW, duoH, 18, "rgba(0, 212, 255, 0.38)", 0.76, undefined, "rgba(22, 27, 38, 0.76)");
           drawVectorIcon(ctx, "duo", innerX + 28, curY + 27, 15, "#00D4FF");
           ctx.textAlign = "left";
           ctx.font = "700 14px Inter, sans-serif";
@@ -6284,16 +6285,19 @@
           ctx.fillStyle = bFade;
           ctx.fillRect(cardX, cardY, cardW, cardH);
 
+          const headH = 190;
+          const bodyTop = cardY + headH + 22;
+          const bodyH = cardY + cardH - bodyTop;
+
           if (assets.soloboom && assets.soloboom.naturalWidth) {
             ctx.save();
             ctx.globalAlpha = 0.22;
             if ("filter" in ctx) ctx.filter = "saturate(120%) contrast(112%)";
-            const wmSize = Math.min(cardH * 0.64, 480);
-            drawContainImage(ctx, assets.soloboom, cardX + cardW / 2, cardY + cardH * 0.64, wmSize, wmSize);
+            const wmSize = Math.min(bodyH * 0.78, 480);
+            drawContainImage(ctx, assets.soloboom, W * 0.50 + 16, bodyTop + bodyH * 0.49, wmSize, wmSize);
             ctx.restore();
           }
 
-          const headH = 190;
           ctx.fillStyle = "rgba(15, 20, 30, 0.28)";
           ctx.fillRect(cardX, cardY, cardW, headH);
           ctx.strokeStyle = "rgba(245, 196, 67, 0.32)";
@@ -6354,8 +6358,6 @@
 
           const colGap = 24;
           const colW = (innerW - colGap) / 2;
-          const bodyTop = cardY + headH + 22;
-
           const kpiW = (colW - 24) / 3;
           const kpiH = 136;
           [
@@ -6411,7 +6413,7 @@
           top3.forEach((c, idx) => {
             const cxBox = innerX + idx * (cBoxW + 12);
             const isFirst = idx === 0;
-            fillDepthTile(ctx, cxBox, champTop, cBoxW, cBoxH, 16, isFirst ? "rgba(245, 196, 67, 0.9)" : "#1E293B", isFirst ? 0.90 : 0.74);
+            fillDepthTile(ctx, cxBox, champTop, cBoxW, cBoxH, 16, isFirst ? "rgba(245, 196, 67, 0.9)" : "#1E293B", isFirst ? 0.90 : 0.76, undefined, isFirst ? null : "rgba(22, 27, 38, 0.76)");
             drawCircularChampIcon(ctx, champImgs[idx], c.name, cxBox + cBoxW / 2, champTop + 62, isFirst ? 42 : 38, idx + 1);
             ctx.textAlign = "center";
             ctx.font = "700 22px Rajdhani, sans-serif";
@@ -6436,7 +6438,7 @@
           ctx.fillText(`H2H Global: ${player.sb6_h2h}`, rightX + colW, bodyTop + 8);
 
           const duoY = bodyTop + 24;
-          fillDepthTile(ctx, rightX, duoY, colW, 118, 16, "rgba(0, 212, 255, 0.38)", 0.74);
+          fillDepthTile(ctx, rightX, duoY, colW, 118, 16, "rgba(0, 212, 255, 0.38)", 0.76, undefined, "rgba(22, 27, 38, 0.76)");
           ctx.textAlign = "left";
           ctx.font = "700 13px Inter, sans-serif";
           ctx.fillStyle = "#00D4FF";
