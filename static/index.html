@@ -602,12 +602,12 @@
             <!-- CONTENEDOR INTERIOR CON BORDE DORADO (Igual al rectángulo interno del Canvas) -->
             <div class="mx-2 sm:mx-5 mb-2.5 sm:mb-3.5 sb-inner-shell border-2 border-sbGold/70 rounded-2xl overflow-hidden relative z-10">
               <!-- Marca de agua interior -->
-              <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
+              <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-[2] overflow-hidden">
                 <img
                   src="./logo-soloboom.png"
                   alt=""
                   onerror="this.style.display='none'"
-                  class="w-72 sm:w-88 max-w-[72%] object-contain opacity-[0.045]"
+                  class="w-80 sm:w-[440px] max-w-[78%] object-contain opacity-20"
                 />
               </div>
 
@@ -936,7 +936,7 @@
                     </div>
 
                     <!-- Dúo -->
-                    <div class="bg-surface/95 sb-tile-depth border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="bg-surface/75 backdrop-blur-[2px] sb-tile-depth border border-hextech/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div class="min-w-0">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-hextech inline-flex items-center gap-1">
                           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/><path d="M18 7l2 2-2 2"/></svg>
@@ -959,7 +959,7 @@
 
                     <!-- Víctima y Némesis -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/35 rounded-xl px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
+                      <div class="bg-surface/75 backdrop-blur-[2px] sb-tile-depth border border-emeraldWin/35 rounded-xl px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
                         <div class="min-w-0">
                           <span class="text-[9px] font-bold uppercase tracking-wider text-emeraldWin inline-flex items-center gap-1">
                             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
@@ -977,7 +977,7 @@
                         </span>
                       </div>
 
-                      <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/35 rounded-xl px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
+                      <div class="bg-surface/75 backdrop-blur-[2px] sb-tile-depth border border-crimsonLoss/35 rounded-xl px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
                         <div class="min-w-0">
                           <span class="text-[9px] font-bold uppercase tracking-wider text-crimsonLoss inline-flex items-center gap-1">
                             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3.2 5.8V19h7.6v-3.2A7 7 0 0 0 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/><path d="M10 19v2m4-2v2"/></svg>
@@ -3096,7 +3096,7 @@
                         .map((c, i) => {
                           const pickPct = Math.min(100, Math.max(6, Math.round((Number(c.games || 0) / totalGames) * 100)));
                           return `
-                            <div class="bg-surface/95 sb-tile-depth border ${i === 0 ? "border-sbGold/75" : "border-slate-800"} rounded-xl p-2 flex items-center gap-2.5">
+                            <div class="${i === 0 ? "bg-surface/95" : "bg-surface/75 backdrop-blur-[2px]"} sb-tile-depth border ${i === 0 ? "border-sbGold/75" : "border-slate-800"} rounded-xl p-2 flex items-center gap-2.5">
                               <img src="${getChampImg(c.id, c.name)}" alt="${c.name}" crossorigin="anonymous" onerror="this.onerror=null;this.src=getChampFallbackDataUri('${(c.name || "?").replace(/'/g, "")}')" class="w-9 h-9 rounded-full border-2 ${i === 0 ? "border-sbGold" : "border-slate-700"} object-cover shrink-0" />
                               <div class="flex-1 min-w-0">
                                 <div class="flex items-center justify-between">
@@ -3184,20 +3184,20 @@
               </div>
 
               <div class="anim-stagger-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="bg-surface/95 sb-tile-depth border border-emeraldWin/40 rounded-2xl p-3">
+                <div class="bg-surface/75 backdrop-blur-[2px] sb-tile-depth border border-emeraldWin/40 rounded-2xl p-3">
                   <div class="text-[10px] font-bold text-emeraldWin uppercase">🎯 Víctima Favorita</div>
                   <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 break-words leading-tight">${p.victim?.name || "SIN CRUZAR"}</div>
                   <div class="text-xs font-mono font-bold text-emeraldWin mt-0.5">${p.victim?.score || "0-0"}</div>
                 </div>
 
-                <div class="bg-surface/95 sb-tile-depth border border-crimsonLoss/40 rounded-2xl p-3">
+                <div class="bg-surface/75 backdrop-blur-[2px] sb-tile-depth border border-crimsonLoss/40 rounded-2xl p-3">
                   <div class="text-[10px] font-bold text-crimsonLoss uppercase">💀 Tu Némesis</div>
                   <div class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5 break-words leading-tight">${p.nemesis?.name || "SIN CRUZAR"}</div>
                   <div class="text-xs font-mono font-bold text-crimsonLoss mt-0.5">${p.nemesis?.score || "0-0"}</div>
                 </div>
               </div>
 
-              <div class="anim-stagger-3 bg-surface/95 sb-tile-depth border ${isLowSampleDuo ? "border-slate-700" : "border-hextech/45"} rounded-2xl p-3.5">
+              <div class="anim-stagger-3 bg-surface/75 backdrop-blur-[2px] sb-tile-depth border ${isLowSampleDuo ? "border-slate-700" : "border-hextech/45"} rounded-2xl p-3.5">
                 <div class="text-[10px] font-bold ${isLowSampleDuo ? "text-slate-300" : "text-hextech"} uppercase">${duoHeaderLabel}</div>
                 ${
                   hasSbDuo
@@ -4654,7 +4654,7 @@
               <div class="${
                 isFirst
                   ? "champ-card-first sb-tile-depth border rounded-xl p-2.5 text-left sm:text-center flex flex-row sm:flex-col items-center justify-start sm:justify-between gap-3 sm:gap-0 relative overflow-hidden"
-                  : "bg-surface/95 sb-tile-depth border border-slate-800 rounded-xl p-2 text-left sm:text-center flex flex-row sm:flex-col items-center justify-start sm:justify-between gap-3 sm:gap-0"
+                  : "bg-surface/75 backdrop-blur-[2px] sb-tile-depth border border-slate-800 rounded-xl p-2 text-left sm:text-center flex flex-row sm:flex-col items-center justify-start sm:justify-between gap-3 sm:gap-0"
               }">
                 <div class="relative ${
                   isFirst
@@ -5736,7 +5736,8 @@
 
           if (assets.soloboom && assets.soloboom.naturalWidth) {
             ctx.save();
-            ctx.globalAlpha = 0.045;
+            ctx.globalAlpha = 0.22;
+            if ("filter" in ctx) ctx.filter = "saturate(120%) contrast(112%)";
             drawContainImage(ctx, assets.soloboom, cardX + cardW / 2, cardY + cardH * 0.56, 560, 560);
             ctx.restore();
           }
@@ -6028,7 +6029,7 @@
                 ctx.fillStyle = "#F5C443";
                 ctx.fillText("MAIN #1", pillX + 30, pillY + pillH / 2 + 0.5);
               } else {
-                fillDepthTile(ctx, cxBox, curY, champBoxW, champBoxH, 18, "#1E293B", 0.88);
+                fillDepthTile(ctx, cxBox, curY, champBoxW, champBoxH, 18, "#1E293B", 0.74);
                 ctx.textAlign = "center";
                 ctx.font = "700 13px monospace";
                 ctx.fillStyle = "#64748B";
@@ -6103,7 +6104,7 @@
           curY += 18;
 
           const duoH = 88;
-          fillDepthTile(ctx, innerX, curY, innerW, duoH, 18, "rgba(0, 212, 255, 0.38)", 0.90);
+          fillDepthTile(ctx, innerX, curY, innerW, duoH, 18, "rgba(0, 212, 255, 0.38)", 0.74);
           drawVectorIcon(ctx, "duo", innerX + 28, curY + 27, 15, "#00D4FF");
           ctx.textAlign = "left";
           ctx.font = "700 14px Inter, sans-serif";
@@ -6134,7 +6135,7 @@
           const rivalW = (innerW - gap) / 2;
           const rivalH = 84;
 
-          fillDepthTile(ctx, innerX, curY, rivalW, rivalH, 18, "rgba(16, 185, 129, 0.38)", 0.90);
+          fillDepthTile(ctx, innerX, curY, rivalW, rivalH, 18, "rgba(16, 185, 129, 0.38)", 0.74);
           drawVectorIcon(ctx, "target", innerX + 24, curY + 25, 14, "#10B981");
           ctx.textAlign = "left";
           ctx.font = "700 13px Inter, sans-serif";
@@ -6153,7 +6154,7 @@
           ctx.fillText(vicScore, innerX + rivalW - vicW / 2 - 16, curY + 42);
 
           const nemX = innerX + rivalW + gap;
-          fillDepthTile(ctx, nemX, curY, rivalW, rivalH, 18, "rgba(244, 63, 94, 0.38)", 0.90);
+          fillDepthTile(ctx, nemX, curY, rivalW, rivalH, 18, "rgba(244, 63, 94, 0.38)", 0.74);
           drawVectorIcon(ctx, "skull", nemX + 24, curY + 25, 14, "#F43F5E");
           ctx.textAlign = "left";
           ctx.font = "700 13px Inter, sans-serif";
@@ -6283,6 +6284,15 @@
           ctx.fillStyle = bFade;
           ctx.fillRect(cardX, cardY, cardW, cardH);
 
+          if (assets.soloboom && assets.soloboom.naturalWidth) {
+            ctx.save();
+            ctx.globalAlpha = 0.22;
+            if ("filter" in ctx) ctx.filter = "saturate(120%) contrast(112%)";
+            const wmSize = Math.min(cardH * 0.64, 480);
+            drawContainImage(ctx, assets.soloboom, cardX + cardW / 2, cardY + cardH * 0.64, wmSize, wmSize);
+            ctx.restore();
+          }
+
           const headH = 190;
           ctx.fillStyle = "rgba(15, 20, 30, 0.28)";
           ctx.fillRect(cardX, cardY, cardW, headH);
@@ -6401,7 +6411,7 @@
           top3.forEach((c, idx) => {
             const cxBox = innerX + idx * (cBoxW + 12);
             const isFirst = idx === 0;
-            fillDepthTile(ctx, cxBox, champTop, cBoxW, cBoxH, 16, isFirst ? "rgba(245, 196, 67, 0.9)" : "#1E293B", 0.90);
+            fillDepthTile(ctx, cxBox, champTop, cBoxW, cBoxH, 16, isFirst ? "rgba(245, 196, 67, 0.9)" : "#1E293B", isFirst ? 0.90 : 0.74);
             drawCircularChampIcon(ctx, champImgs[idx], c.name, cxBox + cBoxW / 2, champTop + 62, isFirst ? 42 : 38, idx + 1);
             ctx.textAlign = "center";
             ctx.font = "700 22px Rajdhani, sans-serif";
@@ -6426,7 +6436,7 @@
           ctx.fillText(`H2H Global: ${player.sb6_h2h}`, rightX + colW, bodyTop + 8);
 
           const duoY = bodyTop + 24;
-          fillDepthTile(ctx, rightX, duoY, colW, 118, 16, "rgba(0, 212, 255, 0.38)", 0.86);
+          fillDepthTile(ctx, rightX, duoY, colW, 118, 16, "rgba(0, 212, 255, 0.38)", 0.74);
           ctx.textAlign = "left";
           ctx.font = "700 13px Inter, sans-serif";
           ctx.fillStyle = "#00D4FF";
@@ -6445,7 +6455,7 @@
 
           const rivY = duoY + 134;
           const rW = (colW - 14) / 2;
-          fillDepthTile(ctx, rightX, rivY, rW, 118, 16, "rgba(16, 185, 129, 0.38)", 0.88);
+          fillDepthTile(ctx, rightX, rivY, rW, 118, 16, "rgba(16, 185, 129, 0.38)", 0.74);
           ctx.textAlign = "left";
           ctx.font = "700 13px Inter, sans-serif";
           ctx.fillStyle = "#10B981";
@@ -6458,7 +6468,7 @@
           ctx.fillText(player.victim?.score || "0-0", rightX + rW - 18, rivY + 78);
 
           const r2X = rightX + rW + 14;
-          fillDepthTile(ctx, r2X, rivY, rW, 118, 16, "rgba(244, 63, 94, 0.38)", 0.88);
+          fillDepthTile(ctx, r2X, rivY, rW, 118, 16, "rgba(244, 63, 94, 0.38)", 0.74);
           ctx.textAlign = "left";
           ctx.font = "700 13px Inter, sans-serif";
           ctx.fillStyle = "#F43F5E";
