@@ -4,31 +4,31 @@
   "region": "LAS",
   "category": "HIGH",
   "elo": "Grandmaster · 931 LP",
-  "games": 213,
-  "wins": 137,
-  "losses": 76,
+  "games": 215,
+  "wins": 138,
+  "losses": 77,
   "remakes": 4,
-  "wr": 64.3,
-  "kda": 2.91,
+  "wr": 64.2,
+  "kda": 2.9,
   "kp": 60.1,
   "avgKda": {
     "kills": 7.1,
-    "deaths": 6.6,
+    "deaths": 6.7,
     "assists": 12.2,
-    "label": "7.1 / 6.6 / 12.2"
+    "label": "7.1 / 6.7 / 12.2"
   },
   "economy": {
-    "totalCs": 28873,
-    "avgCs": 135.6,
+    "totalCs": 29387,
+    "avgCs": 136.7,
     "csPerMin": 5.0,
-    "totalGold": 2556488,
-    "avgGold": 12002,
-    "goldPerMin": 442
+    "totalGold": 2589768,
+    "avgGold": 12045,
+    "goldPerMin": 443
   },
   "combat": {
-    "totalDmg": 4913831,
-    "avgDmg": 23070,
-    "dpm": 850,
+    "totalDmg": 4989965,
+    "avgDmg": 23209,
+    "dpm": 853,
     "maxDmgGame": {
       "dmg": 68373,
       "dmgFormatted": "68.4k",
@@ -36,53 +36,51 @@
       "champ": "Zeri",
       "win": true
     },
-    "totalDmgTaken": 5469761,
-    "avgDmgTaken": 25680,
-    "totalMitigated": 3240689,
-    "avgMitigated": 15215,
+    "totalDmgTaken": 5534288,
+    "avgDmgTaken": 25741,
+    "totalMitigated": 3264456,
+    "avgMitigated": 15184,
     "totalHeal": 857888,
     "totalShield": 455362,
-    "soloKills": 286,
+    "soloKills": 289,
     "firstBloods": 59,
-    "fbRate": 27.7,
+    "fbRate": 27.4,
     "maxSpree": 18,
     "multikills": {
-      "double": 179,
+      "double": 181,
       "triple": 32,
       "quadra": 5,
       "penta": 1
     },
-    "skillshotsHit": 16357,
-    "skillshotsDodged": 7935,
-    "outnumberedKills": 231,
-    "timeDeadSec": 39454,
-    "avgTimeDeadSec": 185
+    "skillshotsHit": 16489,
+    "skillshotsDodged": 8052,
+    "outnumberedKills": 234,
+    "timeDeadSec": 39997,
+    "avgTimeDeadSec": 186
   },
   "visionAndObjectives": {
-    "totalVision": 8459,
-    "avgVision": 39.7,
-    "vspm": 1.46,
-    "wardsPlaced": 4065,
-    "wardsKilled": 698,
-    "controlWards": 363,
+    "totalVision": 8487,
+    "avgVision": 39.5,
+    "vspm": 1.45,
+    "wardsPlaced": 4081,
+    "wardsKilled": 702,
+    "controlWards": 364,
     "avgControlWards": 1.7,
-    "towers": 258,
-    "plates": 2029,
-    "objDamage": 2032028,
-    "avgObjDamage": 9540,
+    "towers": 262,
+    "plates": 2053,
+    "objDamage": 2058821,
+    "avgObjDamage": 9576,
     "dragons": 14,
     "barons": 11
   },
   "streaksAndSchedule": {
-    "hours": 96,
-    "avgDuration": "27:09 min",
+    "hours": 97,
+    "avgDuration": "27:12 min",
     "maxDailyHours": 11.6,
     "maxStreak": 12,
     "maxLossStreak": 5,
-    "currentStreak": 1,
+    "currentStreak": -1,
     "recentForm": [
-      "L",
-      "L",
       "W",
       "L",
       "W",
@@ -90,42 +88,44 @@
       "W",
       "L",
       "L",
-      "W"
+      "W",
+      "W",
+      "L"
     ],
-    "recentWr": 40.0,
+    "recentWr": 50.0,
     "nightGames": 42,
     "nightWr": 47.6,
     "timeSlots": {
       "madrugada": 42,
-      "manana": 58,
-      "tarde": 52,
+      "manana": 59,
+      "tarde": 53,
       "noche": 61
     }
   },
   "roles": [
     {
+      "role": "ADC",
+      "games": 85,
+      "wins": 51,
+      "wr": 60.0,
+      "pct": 39.5,
+      "kda": 2.76
+    },
+    {
       "role": "SUP",
       "games": 84,
       "wins": 55,
       "wr": 65.5,
-      "pct": 39.4,
+      "pct": 39.1,
       "kda": 3.33
     },
     {
-      "role": "ADC",
-      "games": 84,
-      "wins": 50,
-      "wr": 59.5,
-      "pct": 39.4,
-      "kda": 2.76
-    },
-    {
       "role": "MID",
-      "games": 25,
+      "games": 26,
       "wins": 22,
-      "wr": 88.0,
-      "pct": 11.7,
-      "kda": 2.86
+      "wr": 84.6,
+      "pct": 12.1,
+      "kda": 2.78
     },
     {
       "role": "JGL",
@@ -226,6 +226,22 @@
       "vspm": 2.79
     },
     {
+      "id": "Samira",
+      "name": "Samira",
+      "games": 7,
+      "wins": 6,
+      "losses": 1,
+      "wr": 85.7,
+      "kda": 3.02,
+      "avgK": 16.1,
+      "avgD": 7.7,
+      "avgA": 7.1,
+      "csMin": 7.5,
+      "dpm": 1249,
+      "gpm": 610,
+      "vspm": 0.45
+    },
+    {
       "id": "Zeri",
       "name": "Zeri",
       "games": 7,
@@ -272,22 +288,6 @@
       "dpm": 877,
       "gpm": 463,
       "vspm": 1.16
-    },
-    {
-      "id": "Samira",
-      "name": "Samira",
-      "games": 6,
-      "wins": 5,
-      "losses": 1,
-      "wr": 83.3,
-      "kda": 3.0,
-      "avgK": 17.5,
-      "avgD": 8.0,
-      "avgA": 6.5,
-      "csMin": 7.4,
-      "dpm": 1263,
-      "gpm": 622,
-      "vspm": 0.43
     },
     {
       "id": "MissFortune",
@@ -338,6 +338,22 @@
       "vspm": 0.62
     },
     {
+      "id": "Syndra",
+      "name": "Syndra",
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "wr": 75.0,
+      "kda": 3.08,
+      "avgK": 11.5,
+      "avgD": 6.2,
+      "avgA": 7.8,
+      "csMin": 8.3,
+      "dpm": 1376,
+      "gpm": 550,
+      "vspm": 0.58
+    },
+    {
       "id": "Zoe",
       "name": "Zoe",
       "games": 4,
@@ -368,22 +384,6 @@
       "dpm": 704,
       "gpm": 408,
       "vspm": 0.76
-    },
-    {
-      "id": "Syndra",
-      "name": "Syndra",
-      "games": 3,
-      "wins": 3,
-      "losses": 0,
-      "wr": 100.0,
-      "kda": 4.31,
-      "avgK": 11.7,
-      "avgD": 4.3,
-      "avgA": 7.0,
-      "csMin": 8.5,
-      "dpm": 1462,
-      "gpm": 572,
-      "vspm": 0.7
     },
     {
       "id": "Ahri",
@@ -1135,6 +1135,13 @@
       "wr": 50.0
     },
     {
+      "name": "BLUEBLUEXSZ",
+      "w": 1,
+      "l": 1,
+      "games": 2,
+      "wr": 50.0
+    },
+    {
       "name": "23MATEO_",
       "w": 1,
       "l": 1,
@@ -1436,13 +1443,6 @@
       "wr": 0.0
     },
     {
-      "name": "BLUEBLUEXSZ",
-      "w": 0,
-      "l": 1,
-      "games": 1,
-      "wr": 0.0
-    },
-    {
       "name": "ANIE",
       "w": 0,
       "l": 1,
@@ -1479,6 +1479,13 @@
     },
     {
       "name": "UKYO16",
+      "w": 0,
+      "l": 1,
+      "games": 1,
+      "wr": 0.0
+    },
+    {
+      "name": "MARTXD1",
       "w": 0,
       "l": 1,
       "games": 1,
@@ -1614,6 +1621,13 @@
     },
     {
       "name": "TOMNAM",
+      "games": 2,
+      "w": 1,
+      "l": 1,
+      "wr": 50.0
+    },
+    {
+      "name": "DINASTIK_LOL",
       "games": 2,
       "w": 1,
       "l": 1,
@@ -1851,13 +1865,6 @@
       "wr": 100.0
     },
     {
-      "name": "DINASTIK_LOL",
-      "games": 1,
-      "w": 0,
-      "l": 1,
-      "wr": 0.0
-    },
-    {
       "name": "RELAXA1_",
       "games": 1,
       "w": 0,
@@ -1940,9 +1947,76 @@
       "w": 0,
       "l": 1,
       "wr": 0.0
+    },
+    {
+      "name": "AZMEYN",
+      "games": 1,
+      "w": 0,
+      "l": 1,
+      "wr": 0.0
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "LA2_1645113858",
+      "champId": "Syndra",
+      "champName": "Syndra",
+      "role": "MID",
+      "win": false,
+      "k": 11,
+      "d": 12,
+      "a": 10,
+      "cs": 303,
+      "csMin": 8.1,
+      "dmg": 45198,
+      "dpm": 1205,
+      "gold": 18947,
+      "vis": 13,
+      "kp": 60.0,
+      "items": [
+        3152,
+        3171,
+        3157,
+        2503,
+        3135,
+        3089,
+        3363
+      ],
+      "duration": "37:30 min",
+      "durationSec": 2250,
+      "date": "17/12 12:01",
+      "ts": 1797519699132
+    },
+    {
+      "matchId": "LA2_1645113283",
+      "champId": "Samira",
+      "champName": "Samira",
+      "role": "ADC",
+      "win": true,
+      "k": 8,
+      "d": 6,
+      "a": 11,
+      "cs": 211,
+      "csMin": 8.0,
+      "dmg": 30936,
+      "dpm": 1167,
+      "gold": 14333,
+      "vis": 15,
+      "kp": 55.9,
+      "items": [
+        1055,
+        3031,
+        6697,
+        6676,
+        6673,
+        0,
+        3363
+      ],
+      "duration": "26:31 min",
+      "durationSec": 1591,
+      "date": "17/12 11:27",
+      "ts": 1797517626008
+    },
     {
       "matchId": "LA2_1645086713",
       "champId": "Samira",
@@ -2482,66 +2556,6 @@
       "durationSec": 426,
       "date": "16/12 10:55",
       "ts": 1797429318912
-    },
-    {
-      "matchId": "LA2_1644644835",
-      "champId": "Veigar",
-      "champName": "Veigar",
-      "role": "ADC",
-      "win": true,
-      "k": 6,
-      "d": 3,
-      "a": 7,
-      "cs": 169,
-      "csMin": 8.5,
-      "dmg": 22047,
-      "dpm": 1108,
-      "gold": 10266,
-      "vis": 7,
-      "kp": 54.2,
-      "items": [
-        3152,
-        3040,
-        1058,
-        1058,
-        1082,
-        1056,
-        3363
-      ],
-      "duration": "19:54 min",
-      "durationSec": 1194,
-      "date": "15/12 13:32",
-      "ts": 1797352356535
-    },
-    {
-      "matchId": "LA2_1644642403",
-      "champId": "Veigar",
-      "champName": "Veigar",
-      "role": "ADC",
-      "win": true,
-      "k": 7,
-      "d": 8,
-      "a": 8,
-      "cs": 200,
-      "csMin": 7.4,
-      "dmg": 25586,
-      "dpm": 944,
-      "gold": 12750,
-      "vis": 14,
-      "kp": 37.5,
-      "items": [
-        3152,
-        3040,
-        4629,
-        1058,
-        1056,
-        0,
-        3363
-      ],
-      "duration": "27:07 min",
-      "durationSec": 1627,
-      "date": "15/12 12:56",
-      "ts": 1797350211677
     }
   ],
   "wrapped": {
@@ -2550,7 +2564,7 @@
       "title": "CHAMPION OCEAN",
       "stat": "49 campeones",
       "desc": "No repitió nunca: sacó 49 campeones distintos durante #SB6.",
-      "highlight": "Champion Ocean: jugó 49 campeones distintos en 213 partidas"
+      "highlight": "Champion Ocean: jugó 49 campeones distintos en 215 partidas"
     },
     "badges": [
       {
@@ -2563,7 +2577,7 @@
         "id": "demolisher",
         "icon": "🏗️",
         "title": "DEMOLEDOR",
-        "detail": "258 torres · 2029 placas"
+        "detail": "262 torres · 2053 placas"
       },
       {
         "id": "godlike",
@@ -2575,16 +2589,16 @@
         "id": "clutch",
         "icon": "🔥",
         "title": "CLUTCH 1VX",
-        "detail": "231 kills en desventaja"
+        "detail": "234 kills en desventaja"
       }
     ],
     "mainRole": {
-      "role": "SUP",
-      "games": 84,
-      "wins": 55,
-      "wr": 65.5,
-      "pct": 39.4,
-      "kda": 3.33
+      "role": "ADC",
+      "games": 85,
+      "wins": 51,
+      "wr": 60.0,
+      "pct": 39.5,
+      "kda": 2.76
     },
     "topRivals": [
       {
@@ -2686,20 +2700,20 @@
       }
     },
     "highlights": {
-      "soloKills": 286,
+      "soloKills": 289,
       "firstBloods": 59,
-      "fbRate": 27.7,
+      "fbRate": 27.4,
       "multikills": {
-        "double": 179,
+        "double": 181,
         "triple": 32,
         "quadra": 5,
         "penta": 1
       },
-      "dpm": 850,
-      "gpm": 442,
+      "dpm": 853,
+      "gpm": 443,
       "csPerMin": 5.0,
-      "vspm": 1.46,
-      "controlWards": 363,
+      "vspm": 1.45,
+      "controlWards": 364,
       "avgControlWards": 1.7
     }
   }
