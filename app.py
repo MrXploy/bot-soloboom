@@ -11,6 +11,24 @@ TZ_ARG = timezone(timedelta(hours=-3))
 RECAP_ACTIVACION_TS = datetime(2026, 12, 20, 16, 0, 0, tzinfo=TZ_ARG).timestamp()
 RECAP_SUFIJO = " | Obtené tu Recap no oficial acá: https://bot-soloboom.pages.dev/"
 
+# Cierre del evento: domingo 20/12/2026 a las 17:00 hs ARG
+EVENTO_FIN_TS = datetime(2026, 12, 20, 17, 0, 0, tzinfo=TZ_ARG).timestamp()
+
+
+def formatear_tiempo_restante(ahora):
+    restante = int(EVENTO_FIN_TS - ahora)
+    if restante <= 0:
+        return "Evento finalizado"
+    dias = restante // 86400
+    horas = (restante % 86400) // 3600
+    minutos = (restante % 3600) // 60
+    if dias > 0:
+        return f"{dias}d{horas}hs Restantes"
+    if horas > 0:
+        return f"{horas}hs{minutos}m Restantes"
+    return f"{minutos}m Restantes"
+
+
 app = Flask(__name__, static_folder="static", static_url_path="")
 
 
@@ -387,8 +405,10 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
 
 def formatear_respuesta_partida(estado, ahora, ts_guardado):
     tag_cat = formatear_tag_categoria(estado.get("categoria"))
+    sufijo_tiempo = f" | ⏳ {formatear_tiempo_restante(ahora)}"
     sufijo_recap = RECAP_SUFIJO if ahora >= RECAP_ACTIVACION_TS else ""
-    limite = 480 - len(sufijo_recap)
+    sufijo_final = sufijo_tiempo + sufijo_recap
+    limite = 480 - len(sufijo_final)
 
     if not estado["en_partida"]:
         respuesta = f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
@@ -414,7 +434,7 @@ def formatear_respuesta_partida(estado, ahora, ts_guardado):
     if len(respuesta) > limite:
         respuesta = respuesta[:limite - 3] + "..."
 
-    return respuesta + sufijo_recap
+    return respuesta + sufijo_final
 
 
 # --- RUTAS FLASK ---
@@ -510,10 +530,8 @@ def check_partida():
         enemigos = []
         for otro in jugadores_sb6_en_sala:
             if otro["puuid"] != jugador["puuid"] and otro["team_id"] != jugador["team_id"]:
-                wins_yo, wins_rival = obtener_h2h(jugador["puuid"], otro["puuid"])
-                texto_h2h = f" · H2H {wins_yo}-{wins_rival}" if (wins_yo > 0 or wins_rival > 0) else ""
                 tabla_otro = formatear_tabla_sala(otro.get("categoria"))
-                enemigos.append(f"@{otro['streamer']}{tabla_otro} [{otro['champ']} · {otro['elo_corto']}{texto_h2h}]")
+                enemigos.append(f"@{otro['streamer']}{tabla_otro} [{otro['champ']} · {otro['elo_corto']}]")
 
         estado_j = {
             "en_partida": True,
