@@ -1118,7 +1118,7 @@
               <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 <span>Inicio · <strong class="text-slate-200 font-semibold">30/11 17:00 ARG</strong></span>
                 <span class="hidden sm:inline text-slate-500">Duración Oficial · SoloBoom VI</span>
-                <span>Cierre · <strong class="text-slate-200 font-semibold">20/12 18:00 ARG</strong></span>
+                <span>Cierre · <strong class="text-slate-200 font-semibold">20/12 17:00 ARG</strong></span>
               </div>
             </div>
 
@@ -1433,13 +1433,13 @@
     <script>
       let DDRAGON_VERSION = "16.23.1";
       // Fechas exactas en hora Argentina (UTC-3):
-      // Inicio: 30/11/2026 17:00:00 ART | Cierre: 20/12/2026 18:00:00 ART
+      // Inicio: 30/11/2026 17:00:00 ART | Cierre: 20/12/2026 17:00:00 ART
       const TORNEO_START_MS = Date.parse("2026-11-30T17:00:00-03:00");
-      const TORNEO_END_MS = Date.parse("2026-12-20T18:00:00-03:00");
+      const TORNEO_END_MS = Date.parse("2026-12-20T17:00:00-03:00");
       const TORNEO_START_DAY_MIDNIGHT_MS = Date.parse("2026-11-30T00:00:00-03:00");
       const TORNEO_END_DAY_MIDNIGHT_MS = Date.parse("2026-12-20T00:00:00-03:00");
       const INICIO_TORNEO_TS = Math.floor(TORNEO_START_MS / 1000);
-      // 21 días calendario oficiales (del 30/11 al 20/12 inclusive) y 20.04 días exactos (481h)
+      // 21 días calendario oficiales (del 30/11 al 20/12 inclusive) y 20 días exactos (481h)
       const TORNEO_TOTAL_DIAS_CALENDARIO =
         Math.floor((TORNEO_END_DAY_MIDNIGHT_MS - TORNEO_START_DAY_MIDNIGHT_MS) / 86400000) + 1;
       const DURACION_TORNEO_DIAS = (TORNEO_END_MS - TORNEO_START_MS) / 86400000;
@@ -6806,7 +6806,7 @@
             phaseTag.className = "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sbGold/15 text-sbGold border border-sbGold/40";
           }
           if (statusDot) statusDot.className = "w-2.5 h-2.5 rounded-full bg-sbGold shrink-0";
-          countdownEl.textContent = "Torneo finalizado · 20/12 18:00 ARG";
+          countdownEl.textContent = "Torneo finalizado · 20/12 17:00 ARG";
           barEl.style.width = "100%";
           pctEl.textContent = "100%";
           return;
