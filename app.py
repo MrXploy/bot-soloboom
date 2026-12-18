@@ -3,7 +3,13 @@ import json
 import os
 import time
 import requests
+from datetime import datetime, timezone, timedelta
 from flask import Flask, request
+
+# Horario de Argentina (UTC-3): domingo 20/12/2026 a las 16:00 hs
+TZ_ARG = timezone(timedelta(hours=-3))
+RECAP_ACTIVACION_TS = datetime(2026, 12, 20, 16, 0, 0, tzinfo=TZ_ARG).timestamp()
+RECAP_SUFIJO = " | Obtené tu Recap no oficial acá: https://bot-soloboom.pages.dev/"
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 
@@ -381,32 +387,34 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
 
 def formatear_respuesta_partida(estado, ahora, ts_guardado):
     tag_cat = formatear_tag_categoria(estado.get("categoria"))
+    sufijo_recap = RECAP_SUFIJO if ahora >= RECAP_ACTIVACION_TS else ""
+    limite = 480 - len(sufijo_recap)
 
     if not estado["en_partida"]:
-        return f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
-
-    segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
-    duracion_min = max(0, segundos_totales // 60)
-
-    respuesta = (
-        f"🟢 @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) "
-        f"jugando {estado['champ_principal']} ({duracion_min}m)."
-    )
-
-    if not estado["aliados"] and not estado["enemigos"]:
-        respuesta += " Sin otros #SB6 en sala."
+        respuesta = f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
     else:
-        partes = []
-        if estado["aliados"]:
-            partes.append(f"Aliados: {', '.join(estado['aliados'])}")
-        if estado["enemigos"]:
-            partes.append(f"Vs: {', '.join(estado['enemigos'])}")
-        respuesta += " | " + " // ".join(partes)
+        segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
+        duracion_min = max(0, segundos_totales // 60)
 
-    if len(respuesta) > 480:
-        respuesta = respuesta[:477] + "..."
+        respuesta = (
+            f"🟢 @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) "
+            f"jugando {estado['champ_principal']} ({duracion_min}m)."
+        )
 
-    return respuesta
+        if not estado["aliados"] and not estado["enemigos"]:
+            respuesta += " Sin otros #SB6 en sala."
+        else:
+            partes = []
+            if estado["aliados"]:
+                partes.append(f"Aliados: {', '.join(estado['aliados'])}")
+            if estado["enemigos"]:
+                partes.append(f"Vs: {', '.join(estado['enemigos'])}")
+            respuesta += " | " + " // ".join(partes)
+
+    if len(respuesta) > limite:
+        respuesta = respuesta[:limite - 3] + "..."
+
+    return respuesta + sufijo_recap
 
 
 # --- RUTAS FLASK ---
