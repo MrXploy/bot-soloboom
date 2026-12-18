@@ -9,7 +9,7 @@ from flask import Flask, request
 # Horario de Argentina (UTC-3): domingo 20/12/2026 a las 16:00 hs
 TZ_ARG = timezone(timedelta(hours=-3))
 RECAP_ACTIVACION_TS = datetime(2026, 12, 20, 16, 0, 0, tzinfo=TZ_ARG).timestamp()
-RECAP_SUFIJO = " | Obtené tu Recap no oficial acá: https://bot-soloboom.pages.dev/"
+RECAP_SUFIJO = " | Obtené tu Recap acá (A Partir 17:30 hs: https://bot-soloboom.pages.dev"
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 
