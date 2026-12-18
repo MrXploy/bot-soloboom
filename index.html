@@ -2256,9 +2256,9 @@
         ];
 
         const multiParts = [];
-        if (triples > 0) multiParts.push(`3x: ${triples}`);
-        if (quadras > 0) multiParts.push(`4x: ${quadras}`);
-        if (pentas > 0) multiParts.push(`5x: ${pentas}`);
+        if (triples > 0) multiParts.push(`Triples: ${triples}`);
+        if (quadras > 0) multiParts.push(`Quadras: ${quadras}`);
+        if (pentas > 0) multiParts.push(`Pentas: ${pentas}`);
 
         return {
           medals,
@@ -3313,10 +3313,10 @@
                 </div>
 
                 <div class="pt-2 border-t border-slate-800 flex justify-around text-center font-mono text-xs">
-                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">2x:</span> <strong class="text-white tabular-nums" data-countup="${Number(mk.double || 0)}" data-final="${mk.double || 0}">${mk.double || 0}</strong></div>
-                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">3x:</span> <strong class="text-hextech tabular-nums" data-countup="${Number(mk.triple || 0)}" data-final="${mk.triple || 0}">${mk.triple || 0}</strong></div>
-                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">4x:</span> <strong class="text-amber-300 tabular-nums" data-countup="${Number(mk.quadra || 0)}" data-final="${mk.quadra || 0}">${mk.quadra || 0}</strong></div>
-                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">5x:</span> <strong class="text-sbGold tabular-nums" data-countup="${Number(mk.penta || 0)}" data-final="${mk.penta || 0}">${mk.penta || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">Dobles:</span> <strong class="text-white tabular-nums" data-countup="${Number(mk.double || 0)}" data-final="${mk.double || 0}">${mk.double || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">Triples:</span> <strong class="text-hextech tabular-nums" data-countup="${Number(mk.triple || 0)}" data-final="${mk.triple || 0}">${mk.triple || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">Quadras:</span> <strong class="text-amber-300 tabular-nums" data-countup="${Number(mk.quadra || 0)}" data-final="${mk.quadra || 0}">${mk.quadra || 0}</strong></div>
+                  <div class="px-2 py-0.5 rounded bg-sbDark/70"><span class="text-slate-400">Pentas:</span> <strong class="text-sbGold tabular-nums" data-countup="${Number(mk.penta || 0)}" data-final="${mk.penta || 0}">${mk.penta || 0}</strong></div>
                 </div>
               </div>
             </div>
