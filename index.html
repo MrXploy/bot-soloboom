@@ -709,7 +709,7 @@
                     <div class="text-right min-w-0 relative z-10">
                       <span class="inline-flex items-center justify-end gap-1 text-[10px] font-extrabold uppercase tracking-wider text-sbGold">
                         <span class="w-1.5 h-1.5 rounded-full bg-sbGold inline-block"></span>
-                        <span>Cierre SoloQ</span>
+                        <span>Rango SoloQ</span>
                       </span>
                       <span id="card-elo" class="block font-display font-extrabold text-lg sm:text-[22px] uppercase text-white leading-none my-1 whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
                         MASTER
@@ -5565,7 +5565,7 @@
         ctx.fillRect(x, y, w, h);
 
         // Luz radial detrás del icono de liga
-        const emblemGlow = ctx.createRadialGradient(x + 48, y + h / 2, 4, x + 48, y + h / 2, 54);
+        const emblemGlow = ctx.createRadialGradient(x + 64, y + h / 2, 4, x + 64, y + h / 2, 54);
         emblemGlow.addColorStop(0, "rgba(245, 196, 67, 0.28)");
         emblemGlow.addColorStop(1, "rgba(245, 196, 67, 0)");
         ctx.fillStyle = emblemGlow;
@@ -5587,20 +5587,20 @@
 
         if (eloImg) {
           ctx.save();
-          ctx.shadowColor = "rgba(245, 196, 67, 0.35)";
-          ctx.shadowBlur = 14;
-          drawContainImage(ctx, eloImg, x + 48, y + h / 2, 74, 74);
+          ctx.shadowColor = "rgba(245, 196, 67, 0.5)";
+          ctx.shadowBlur = 22;
+          drawContainImage(ctx, eloImg, x + 64, y + h / 2, 112, 112);
           ctx.restore();
         }
 
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         const textRight = x + w - 18;
-        const textMaxW = eloImg ? w - 102 : w - 36;
+        const textMaxW = eloImg ? w - 134 : w - 36;
 
         // Puntito dorado + CIERRE SOLOQ
         ctx.font = "800 13.5px Inter, sans-serif";
-        const label = "CIERRE SOLOQ";
+        const label = "RANGO SOLOQ";
         const labelW = ctx.measureText(label).width;
         ctx.fillStyle = "#F5C443";
         ctx.beginPath();
@@ -5763,9 +5763,9 @@
 
           // Caja de Elo destacada
           const eloBoxW = 304;
-          const eloBoxH = 120;
+          const eloBoxH = 124;
           const eloBoxX = innerX + innerW - eloBoxW;
-          const eloBoxY = cardY + 86;
+          const eloBoxY = cardY + 84;
           drawEloHighlightBox(ctx, eloBoxX, eloBoxY, eloBoxW, eloBoxH, eloImg, player.elo, player.lp_delta);
 
           // Avatar Circular
@@ -6288,9 +6288,9 @@
           ctx.restore();
 
           const eloBoxW = 315;
-          const eloBoxH = 112;
+          const eloBoxH = 124;
           const eloBoxX = innerX + innerW - eloBoxW;
-          const eloBoxY = cardY + 46;
+          const eloBoxY = cardY + 56;
           drawEloHighlightBox(ctx, eloBoxX, eloBoxY, eloBoxW, eloBoxH, eloImg, player.elo, player.lp_delta);
 
           ctx.textAlign = "center";
