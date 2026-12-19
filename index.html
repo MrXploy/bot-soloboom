@@ -4107,11 +4107,80 @@
       }
 
       function formatStandingsElo(tier, rank, lp) {
-        const cleanTier = String(tier || "").replaceAll("_", " ");
-        if (!cleanTier) return "Unranked";
-        const apex = ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(cleanTier.toUpperCase());
+        if (!tier) return '<span class="text-slate-500">Unranked</span>';
+
+        const cleanTier = String(tier).toUpperCase();
+        const apex = ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(cleanTier);
         const title = apex ? cleanTier : `${cleanTier} ${rank || ""}`.trim();
-        return `${escapeStandingsHtml(title)} <span class="text-amber-300 font-bold">${escapeStandingsHtml(lp)} LP</span>`;
+        const iconUrl = `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/${encodeURIComponent(cleanTier.toLowerCase())}.svg`;
+
+        return `
+          <div class="flex items-center gap-2">
+            <img src="${escapeStandingsHtml(iconUrl)}" alt="${escapeStandingsHtml(cleanTier)}" onerror="this.style.display='none'" class="w-6 h-6 object-contain shrink-0 drop-shadow-[0_0_6px_rgba(245,158,11,0.25)]">
+            <span>${escapeStandingsHtml(title)} <span class="text-amber-300 font-bold">${escapeStandingsHtml(lp)} LP</span></span>
+          </div>
+        `;
+      }
+
+      function getStandingsAvatar(p) {
+        const list = typeof PLAYERS_DATA !== "undefined" ? PLAYERS_DATA : [];
+        const norm = (value) => String(value || "").trim().toLowerCase().replace(/\s+/g, "");
+
+        const puuidKey = norm(p.puuid);
+        const riotKey = norm(p.riot_id);
+
+        let match = puuidKey
+          ? list.find((player) => norm(player.puuid) === puuidKey)
+          : null;
+
+        if (!match && riotKey) {
+          match = list.find((player) => norm(player.riot_id || player.riotId) === riotKey);
+        }
+
+        return match?.avatar
+          || match?.photo
+          || match?.profileIcon
+          || match?.img
+          || getPlayerAvatarCandidates(match || p)[0]
+          || "";
+      }
+
+      function parseFallbackElo(eloStr) {
+        const raw = String(eloStr || "").trim();
+        if (!raw || raw.toLowerCase().includes("unranked")) {
+          return { tier: "", rank: "", lp: 0 };
+        }
+
+        const [left, right] = raw.split("·").map((part) => part.trim());
+        const parts = (left || "").split(/\s+/);
+        const tier = (parts[0] || "").toUpperCase();
+        const rank = parts[1] || "";
+        const lpMatch = (right || "").match(/(\d+)/);
+        const lp = lpMatch ? parseInt(lpMatch[1], 10) : 0;
+        return { tier, rank, lp };
+      }
+
+      function calcEloScore(tier, rank, lp) {
+        const normalizedTier = String(tier || "").toUpperCase();
+        const baseMap = {
+          IRON: 0,
+          BRONZE: 400,
+          SILVER: 800,
+          GOLD: 1200,
+          PLATINUM: 1600,
+          EMERALD: 2000,
+          DIAMOND: 2400,
+          MASTER: 2800,
+          GRANDMASTER: 2800,
+          CHALLENGER: 2800,
+        };
+        const rankBonusMap = { IV: 0, III: 100, II: 200, I: 300 };
+
+        if (!Object.prototype.hasOwnProperty.call(baseMap, normalizedTier)) return -1;
+        const isApex = ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(normalizedTier);
+        const rankBonus = isApex ? 0 : (rankBonusMap[String(rank || "").toUpperCase()] ?? 0);
+
+        return baseMap[normalizedTier] + rankBonus + (Number(lp) || 0);
       }
 
       function renderStandingsTable() {
@@ -4143,12 +4212,46 @@
           });
         });
 
+        const norm = (value) => String(value || "").trim().toLowerCase().replace(/\s+/g, "");
+        const seenRiotIds = new Set(rows.map((row) => norm(row.riot_id)));
+        const localList = typeof PLAYERS_DATA !== "undefined" ? PLAYERS_DATA : [];
+        localList.forEach((player) => {
+          const riotId = player.riotId || player.riot_id || "";
+          const riotKey = norm(riotId);
+          if (!riotKey || seenRiotIds.has(riotKey)) return;
+
+          const server = String(player.region || player.sv || "").toUpperCase();
+          const category = String(player.category || player.categoria || "").toUpperCase();
+          if (standingsServer !== "ALL" && server !== standingsServer) return;
+          if (standingsCat !== "ALL" && category !== standingsCat) return;
+
+          const { tier, rank, lp } = parseFallbackElo(player.elo);
+          rows.push({
+            streamer: player.streamer || "",
+            riot_id: riotId,
+            sv: server,
+            categoria: category,
+            tier,
+            rank,
+            lp,
+            wins: player.wins || 0,
+            losses: player.losses || 0,
+            score: calcEloScore(tier, rank, lp),
+            isLive: false,
+          });
+          seenRiotIds.add(riotKey);
+        });
+
         const filteredRows = query
           ? rows.filter((player) =>
               player.streamer.toLowerCase().includes(query) || player.riot_id.toLowerCase().includes(query)
             )
           : rows;
-        filteredRows.sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+        filteredRows.sort((a, b) => {
+          const scoreA = (a.score != null && a.score > 0) ? a.score : calcEloScore(a.tier, a.rank, a.lp);
+          const scoreB = (b.score != null && b.score > 0) ? b.score : calcEloScore(b.tier, b.rank, b.lp);
+          return scoreB - scoreA;
+        });
 
         if (updatedEl) {
           updatedEl.textContent = maxTimestamp
@@ -4161,9 +4264,9 @@
           return;
         }
 
-        tbody.innerHTML = filteredRows.map((player, index) => {
-          const wins = Number(player.wins || 0);
-          const losses = Number(player.losses || 0);
+        tbody.innerHTML = filteredRows.map((p, index) => {
+          const wins = Number(p.wins || 0);
+          const losses = Number(p.losses || 0);
           const total = wins + losses;
           const winrate = total > 0 ? Math.round((wins / total) * 100) : 0;
           const winrateClass = winrate >= 55 ? "text-emerald-400" : winrate < 48 ? "text-rose-400" : "text-slate-200";
@@ -4175,18 +4278,30 @@
               : position === 3
                 ? "text-amber-600 font-bold"
                 : "text-slate-500";
+          const avatar = getStandingsAvatar(p);
+          const avatarHtml = avatar
+            ? `<img src="${escapeStandingsHtml(avatar)}" alt="${escapeStandingsHtml(p.streamer || "")}" onerror="this.style.display='none'" class="w-8 h-8 rounded-full object-cover border border-amber-500/40 shrink-0">`
+            : `<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-amber-300 shrink-0">${escapeStandingsHtml((p.streamer || "?")[0].toUpperCase())}</div>`;
+          const srcBadge = p.isLive === false
+            ? '<span class="ml-1.5 text-[9px] px-1 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700" title="Snapshot de player_stats">RECAP</span>'
+            : "";
           return `
             <tr class="hover:bg-amber-500/5 transition-colors">
               <td class="py-2.5 px-3 text-center ${positionClass}">#${position}</td>
               <td class="py-2.5 px-3">
-                <div class="font-bold text-slate-100 leading-tight">${escapeStandingsHtml(player.streamer || "-")}</div>
-                <div class="text-[11px] text-slate-400">${escapeStandingsHtml(player.riot_id)}</div>
+                <div class="flex items-center gap-2.5">
+                  ${avatarHtml}
+                  <div>
+                    <div class="font-bold text-slate-100 leading-tight uppercase">${escapeStandingsHtml(p.streamer || "-")}${srcBadge}</div>
+                    <div class="text-[11px] text-slate-400">${escapeStandingsHtml(p.riot_id)}</div>
+                  </div>
+                </div>
               </td>
               <td class="py-2.5 px-2 text-center">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">${escapeStandingsHtml(player.sv)}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20 ml-1">${escapeStandingsHtml(player.categoria)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">${escapeStandingsHtml(p.sv)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20 ml-1">${escapeStandingsHtml(p.categoria)}</span>
               </td>
-              <td class="py-2.5 px-3 text-slate-200 font-medium">${formatStandingsElo(player.tier, player.rank, Number(player.lp || 0))}</td>
+              <td class="py-2.5 px-3 text-slate-200 font-medium">${formatStandingsElo(p.tier, p.rank, Number(p.lp || 0))}</td>
               <td class="py-2.5 px-2 text-center text-slate-300">
                 <span class="text-emerald-400">${wins}V</span> / <span class="text-rose-400">${losses}D</span>
               </td>
