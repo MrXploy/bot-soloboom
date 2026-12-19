@@ -4,7 +4,7 @@ import os
 import time
 import requests
 from datetime import datetime, timezone, timedelta
-from flask import Flask, request
+from flask import Flask, jsonify, make_response, request
 
 # Horario de Argentina (UTC-3): domingo 20/12/2026 a las 16:00 hs
 TZ_ARG = timezone(timedelta(hours=-3))
@@ -744,12 +744,10 @@ def check_historial():
 
 @app.route("/tabla_elo")
 def tabla_elo():
-    headers_cors = {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-    }
     if not UPSTASH_URL or not UPSTASH_TOKEN:
-        return json.dumps({}), 200, headers_cors
+        response = make_response(jsonify({}))
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        return response
 
     raw_hash = redis_cmd("HGETALL", "sb6:tabla_elo") or []
     grupos = {}  # { "LAN": { "HIGH": [...], "MID": [...], ... }, ... }
@@ -771,7 +769,9 @@ def tabla_elo():
         for cat in grupos[sv]:
             grupos[sv][cat].sort(key=lambda x: x.get("score", -1), reverse=True)
 
-    return json.dumps(grupos), 200, headers_cors
+    response = make_response(jsonify(grupos))
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
 
 
 if __name__ == "__main__":
