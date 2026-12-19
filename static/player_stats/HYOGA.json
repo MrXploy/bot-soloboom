@@ -3,31 +3,31 @@
   "riotId": "popular monster#SB6",
   "region": "BR",
   "category": "HIGH",
-  "elo": "Challenger · 2442 LP",
-  "games": 349,
+  "elo": "Challenger · 2382 LP",
+  "games": 351,
   "wins": 223,
-  "losses": 126,
+  "losses": 128,
   "remakes": 5,
-  "wr": 63.9,
-  "kda": 3.29,
+  "wr": 63.5,
+  "kda": 3.28,
   "kp": 56.9,
   "avgKda": {
     "kills": 10.6,
-    "deaths": 5.1,
+    "deaths": 5.2,
     "assists": 6.3,
-    "label": "10.6 / 5.1 / 6.3"
+    "label": "10.6 / 5.2 / 6.3"
   },
   "economy": {
-    "totalCs": 71310,
+    "totalCs": 71708,
     "avgCs": 204.3,
     "csPerMin": 7.9,
-    "totalGold": 4796092,
-    "avgGold": 13742,
-    "goldPerMin": 530
+    "totalGold": 4819878,
+    "avgGold": 13732,
+    "goldPerMin": 529
   },
   "combat": {
-    "totalDmg": 9208655,
-    "avgDmg": 26386,
+    "totalDmg": 9265272,
+    "avgDmg": 26397,
     "dpm": 1018,
     "maxDmgGame": {
       "dmg": 76222,
@@ -36,13 +36,13 @@
       "champ": "Kindred",
       "win": true
     },
-    "totalDmgTaken": 8505812,
+    "totalDmgTaken": 8554485,
     "avgDmgTaken": 24372,
-    "totalMitigated": 4846667,
-    "avgMitigated": 13887,
-    "totalHeal": 750674,
+    "totalMitigated": 4870665,
+    "avgMitigated": 13877,
+    "totalHeal": 753760,
     "totalShield": 111,
-    "soloKills": 678,
+    "soloKills": 679,
     "firstBloods": 56,
     "fbRate": 16.0,
     "maxSpree": 23,
@@ -52,37 +52,35 @@
       "quadra": 13,
       "penta": 2
     },
-    "skillshotsHit": 9907,
-    "skillshotsDodged": 8529,
-    "outnumberedKills": 614,
-    "timeDeadSec": 53767,
+    "skillshotsHit": 9958,
+    "skillshotsDodged": 8599,
+    "outnumberedKills": 615,
+    "timeDeadSec": 54228,
     "avgTimeDeadSec": 154
   },
   "visionAndObjectives": {
-    "totalVision": 10503,
+    "totalVision": 10573,
     "avgVision": 30.1,
     "vspm": 1.16,
-    "wardsPlaced": 2122,
-    "wardsKilled": 1467,
-    "controlWards": 849,
+    "wardsPlaced": 2138,
+    "wardsKilled": 1477,
+    "controlWards": 854,
     "avgControlWards": 2.4,
     "towers": 356,
     "plates": 1969,
-    "objDamage": 11402985,
-    "avgObjDamage": 32673,
-    "dragons": 581,
-    "barons": 148
+    "objDamage": 11455610,
+    "avgObjDamage": 32637,
+    "dragons": 582,
+    "barons": 149
   },
   "streaksAndSchedule": {
-    "hours": 151,
-    "avgDuration": "25:55 min",
+    "hours": 152,
+    "avgDuration": "25:56 min",
     "maxDailyHours": 11.4,
     "maxStreak": 32,
     "maxLossStreak": 8,
-    "currentStreak": 1,
+    "currentStreak": -2,
     "recentForm": [
-      "W",
-      "W",
       "L",
       "W",
       "L",
@@ -90,13 +88,15 @@
       "W",
       "W",
       "L",
-      "W"
+      "W",
+      "L",
+      "L"
     ],
-    "recentWr": 60.0,
-    "nightGames": 93,
-    "nightWr": 66.7,
+    "recentWr": 40.0,
+    "nightGames": 95,
+    "nightWr": 65.3,
     "timeSlots": {
-      "madrugada": 93,
+      "madrugada": 95,
       "manana": 61,
       "tarde": 92,
       "noche": 103
@@ -105,11 +105,11 @@
   "roles": [
     {
       "role": "JGL",
-      "games": 340,
+      "games": 342,
       "wins": 220,
-      "wr": 64.7,
+      "wr": 64.3,
       "pct": 97.4,
-      "kda": 3.34
+      "kda": 3.33
     },
     {
       "role": "TOP",
@@ -148,18 +148,34 @@
     {
       "id": "Kindred",
       "name": "Kindred",
-      "games": 289,
+      "games": 290,
       "wins": 195,
-      "losses": 94,
-      "wr": 67.5,
-      "kda": 3.42,
+      "losses": 95,
+      "wr": 67.2,
+      "kda": 3.4,
       "avgK": 11.2,
       "avgD": 5.1,
       "avgA": 6.1,
       "csMin": 8.0,
-      "dpm": 1065,
-      "gpm": 540,
+      "dpm": 1063,
+      "gpm": 539,
       "vspm": 1.17
+    },
+    {
+      "id": "Zyra",
+      "name": "Zyra",
+      "games": 10,
+      "wins": 6,
+      "losses": 4,
+      "wr": 60.0,
+      "kda": 3.62,
+      "avgK": 7.9,
+      "avgD": 4.8,
+      "avgA": 9.5,
+      "csMin": 8.3,
+      "dpm": 1047,
+      "gpm": 493,
+      "vspm": 1.18
     },
     {
       "id": "Naafiri",
@@ -176,22 +192,6 @@
       "dpm": 844,
       "gpm": 504,
       "vspm": 1.02
-    },
-    {
-      "id": "Zyra",
-      "name": "Zyra",
-      "games": 9,
-      "wins": 6,
-      "losses": 3,
-      "wr": 66.7,
-      "kda": 3.86,
-      "avgK": 8.1,
-      "avgD": 4.7,
-      "avgA": 9.9,
-      "csMin": 8.3,
-      "dpm": 1006,
-      "gpm": 497,
-      "vspm": 1.16
     },
     {
       "id": "MonkeyKing",
@@ -411,9 +411,9 @@
     {
       "name": "CRAWL2R",
       "w": 4,
-      "l": 7,
-      "games": 11,
-      "wr": 36.4
+      "l": 8,
+      "games": 12,
+      "wr": 33.3
     },
     {
       "name": "KOGUDO",
@@ -425,9 +425,9 @@
     {
       "name": "MARLON547",
       "w": 3,
-      "l": 6,
-      "games": 9,
-      "wr": 33.3
+      "l": 7,
+      "games": 10,
+      "wr": 30.0
     },
     {
       "name": "XAM",
@@ -500,6 +500,13 @@
       "wr": 25.0
     },
     {
+      "name": "KINGCHOCOBO_",
+      "w": 2,
+      "l": 1,
+      "games": 3,
+      "wr": 66.7
+    },
+    {
       "name": "ELZEKING",
       "w": 1,
       "l": 2,
@@ -508,13 +515,6 @@
     },
     {
       "name": "PNAME",
-      "w": 2,
-      "l": 0,
-      "games": 2,
-      "wr": 100.0
-    },
-    {
-      "name": "KINGCHOCOBO_",
       "w": 2,
       "l": 0,
       "games": 2,
@@ -573,10 +573,10 @@
     },
     {
       "name": "MARLON547",
-      "games": 10,
+      "games": 11,
       "w": 6,
-      "l": 4,
-      "wr": 60.0
+      "l": 5,
+      "wr": 54.5
     },
     {
       "name": "CRISTALSZINHA",
@@ -591,6 +591,13 @@
       "w": 2,
       "l": 5,
       "wr": 28.6
+    },
+    {
+      "name": "KINGCHOCOBO_",
+      "games": 6,
+      "w": 5,
+      "l": 1,
+      "wr": 83.3
     },
     {
       "name": "XAM",
@@ -614,11 +621,11 @@
       "wr": 50.0
     },
     {
-      "name": "KINGCHOCOBO_",
+      "name": "KOGUDO",
       "games": 5,
-      "w": 5,
-      "l": 0,
-      "wr": 100.0
+      "w": 2,
+      "l": 3,
+      "wr": 40.0
     },
     {
       "name": "STRENSH",
@@ -626,13 +633,6 @@
       "w": 4,
       "l": 0,
       "wr": 100.0
-    },
-    {
-      "name": "KOGUDO",
-      "games": 4,
-      "w": 2,
-      "l": 2,
-      "wr": 50.0
     },
     {
       "name": "NICKLINK",
@@ -713,6 +713,66 @@
     }
   ],
   "recentMatches": [
+    {
+      "matchId": "BR1_3315941075",
+      "champId": "Zyra",
+      "champName": "Zyra",
+      "role": "JGL",
+      "win": false,
+      "k": 6,
+      "d": 6,
+      "a": 6,
+      "cs": 222,
+      "csMin": 7.8,
+      "dmg": 39135,
+      "dpm": 1373,
+      "gold": 13034,
+      "vis": 37,
+      "kp": 54.5,
+      "items": [
+        3020,
+        3135,
+        4645,
+        3802,
+        6653,
+        1082,
+        3364
+      ],
+      "duration": "28:30 min",
+      "durationSec": 1710,
+      "date": "19/12 04:49",
+      "ts": 1797666554632
+    },
+    {
+      "matchId": "BR1_3315929867",
+      "champId": "Kindred",
+      "champName": "Kindred",
+      "role": "JGL",
+      "win": false,
+      "k": 4,
+      "d": 10,
+      "a": 8,
+      "cs": 176,
+      "csMin": 6.1,
+      "dmg": 17482,
+      "dpm": 610,
+      "gold": 10752,
+      "vis": 33,
+      "kp": 40.0,
+      "items": [
+        3036,
+        1038,
+        3006,
+        1037,
+        6676,
+        0,
+        3364
+      ],
+      "duration": "28:40 min",
+      "durationSec": 1720,
+      "date": "19/12 04:02",
+      "ts": 1797663751802
+    },
     {
       "matchId": "BR1_3315790472",
       "champId": "Kindred",
@@ -1252,66 +1312,6 @@
       "durationSec": 654,
       "date": "17/12 18:43",
       "ts": 1797543783266
-    },
-    {
-      "matchId": "BR1_3315433298",
-      "champId": "Chogath",
-      "champName": "Chogath",
-      "role": "JGL",
-      "win": false,
-      "k": 4,
-      "d": 5,
-      "a": 3,
-      "cs": 103,
-      "csMin": 5.4,
-      "dmg": 14355,
-      "dpm": 758,
-      "gold": 7455,
-      "vis": 14,
-      "kp": 63.6,
-      "items": [
-        3152,
-        4633,
-        0,
-        0,
-        0,
-        3158,
-        3364
-      ],
-      "duration": "18:57 min",
-      "durationSec": 1137,
-      "date": "17/12 18:19",
-      "ts": 1797542342282
-    },
-    {
-      "matchId": "BR1_3315418997",
-      "champId": "Kindred",
-      "champName": "Kindred",
-      "role": "JGL",
-      "win": true,
-      "k": 12,
-      "d": 4,
-      "a": 2,
-      "cs": 118,
-      "csMin": 6.9,
-      "dmg": 20040,
-      "dpm": 1178,
-      "gold": 9819,
-      "vis": 22,
-      "kp": 53.8,
-      "items": [
-        3031,
-        0,
-        1036,
-        6676,
-        3006,
-        0,
-        3364
-      ],
-      "duration": "17:01 min",
-      "durationSec": 1021,
-      "date": "17/12 17:44",
-      "ts": 1797540297699
     }
   ],
   "wrapped": {
@@ -1333,28 +1333,28 @@
         "id": "objectives",
         "icon": "🐉",
         "title": "SEÑOR DE OBJETIVOS",
-        "detail": "581 drakes · 148 barons"
+        "detail": "582 drakes · 149 barons"
       },
       {
         "id": "hunter",
         "icon": "🐺",
         "title": "CAZADOR #SB6",
-        "detail": "78V-69D vs streamers"
+        "detail": "78V-72D vs streamers"
       },
       {
         "id": "banker",
         "icon": "💰",
         "title": "MAGNATE",
-        "detail": "530 Oro/min"
+        "detail": "529 Oro/min"
       }
     ],
     "mainRole": {
       "role": "JGL",
-      "games": 340,
+      "games": 342,
       "wins": 220,
-      "wr": 64.7,
+      "wr": 64.3,
       "pct": 97.4,
-      "kda": 3.34
+      "kda": 3.33
     },
     "topRivals": [
       {
@@ -1404,9 +1404,9 @@
       {
         "name": "CRAWL2R",
         "w": 4,
-        "l": 7,
-        "games": 11,
-        "wr": 36.4
+        "l": 8,
+        "games": 12,
+        "wr": 33.3
       },
       {
         "name": "KOGUDO",
@@ -1433,10 +1433,10 @@
       },
       {
         "name": "MARLON547",
-        "games": 10,
+        "games": 11,
         "w": 6,
-        "l": 4,
-        "wr": 60.0
+        "l": 5,
+        "wr": 54.5
       }
     ],
     "soloqFallback": {
@@ -1456,7 +1456,7 @@
       }
     },
     "highlights": {
-      "soloKills": 678,
+      "soloKills": 679,
       "firstBloods": 56,
       "fbRate": 16.0,
       "multikills": {
@@ -1466,10 +1466,10 @@
         "penta": 2
       },
       "dpm": 1018,
-      "gpm": 530,
+      "gpm": 529,
       "csPerMin": 7.9,
       "vspm": 1.16,
-      "controlWards": 849,
+      "controlWards": 854,
       "avgControlWards": 2.4
     }
   }
