@@ -4275,6 +4275,11 @@
         ].filter(Boolean);
       }
 
+      function fixMilesEsAR(str) {
+        if (typeof str !== "string") return Number(str || 0).toLocaleString("es-AR");
+        return str.replace(/(\d),(\d{3})\b/g, "$1.$2");
+      }
+
       function renderGlobalStats() {
         if (!GLOBAL_STATS) return;
         const g = GLOBAL_STATS;
@@ -4328,7 +4333,7 @@
         document.getElementById("g-stat-peak-hour").textContent = g.peakSchedule?.label || "—";
         const peakDetailEl = document.getElementById("g-stat-peak-detail");
         if (peakDetailEl) {
-          peakDetailEl.textContent = g.peakSchedule?.detail || "Distribución de partidas del torneo";
+          peakDetailEl.textContent = fixMilesEsAR(g.peakSchedule?.detail || "Distribución de partidas del torneo");
         }
 
         const hourlyWrapper = document.getElementById("g-hourly-wrapper");
@@ -4450,7 +4455,7 @@
                   <span class="font-display font-extrabold text-base sm:text-lg text-white truncate block mt-0.5">
                     ${c.title}
                   </span>
-                  <span class="text-xs text-slate-300 font-medium block truncate">${c.sub}</span>
+                  <span class="text-xs text-slate-300 font-medium block truncate">${fixMilesEsAR(c.sub)}</span>
                 </div>
                 ${hasPlayer ? `<i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 shrink-0"></i>` : ""}
               </div>
@@ -6477,9 +6482,9 @@
         return canvas;
       }
 
-      async function renderGlobalCanvas(g, assets) {
+      async function renderGlobalCanvasPart1(g, assets) {
         const W = 1360;
-        const H = 1520;
+        const H = 1480;
         const canvas = document.createElement("canvas");
         canvas.width = W;
         canvas.height = H;
@@ -6503,11 +6508,11 @@
 
         const padX = 52;
         const innerW = W - padX * 2;
-        let curY = 206;
+        let curY = 204;
 
         const kpiGap = 16;
         const kpiW = (innerW - kpiGap * 4) / 5;
-        const kpiH = 142;
+        const kpiH = 140;
         const topKpis = [
           { label: "PARTIDAS TOTALES", val: fmt(g.uniqueMatches || g.totalParticipations), sub: "Partidas SoloQ", color: "#F5C443", border: "rgba(245, 196, 67, 0.45)" },
           { label: "WR GLOBAL SB6", val: `${g.globalWinrate}%`, sub: "Promedio", color: "#10B981", border: "rgba(16, 185, 129, 0.45)" },
@@ -6533,26 +6538,153 @@
 
         curY += kpiH + 16;
 
-        const subH = 98;
+        const subH = 104;
         fillRoundRect(ctx, padX, curY, innerW, subH, 18, "rgba(19, 23, 32, 0.92)", "#1E293B", 1.5);
         const subW = innerW / 4;
         [
-          { label: "🩸 KILLS TOTALES", val: fmt(g.totalKills || 0), color: "#10B981" },
-          { label: "💀 MUERTES TOTALES", val: fmt(g.totalDeaths || 0), color: "#F43F5E" },
-          { label: "🎭 POOL GLOBAL", val: g.uniqueChampsPlayed ? `${g.uniqueChampsPlayed} champs` : "—", color: "#F5C443" },
-          { label: "⚡ HORA PICO", val: g.peakSchedule?.label || "—", color: "#00D4FF" },
+          { label: "🩸 KILLS TOTALES", val: fmt(g.totalKills || 0), color: "#10B981", sub: "" },
+          { label: "💀 MUERTES TOTALES", val: fmt(g.totalDeaths || 0), color: "#F43F5E", sub: "" },
+          { label: "🎭 POOL GLOBAL", val: g.uniqueChampsPlayed ? `${g.uniqueChampsPlayed} champs` : "—", color: "#F5C443", sub: "" },
+          { label: "⚡ HORA PICO", val: g.peakSchedule?.label || "—", color: "#00D4FF", sub: fixMilesEsAR(g.peakSchedule?.detail || "") },
         ].forEach((s, idx) => {
           const sx = padX + idx * subW + subW / 2;
           ctx.textAlign = "center";
           ctx.font = "700 13px Inter, sans-serif";
           ctx.fillStyle = "#94A3B8";
-          ctx.fillText(s.label, sx, curY + 28);
+          ctx.fillText(s.label, sx, curY + 26);
           ctx.font = "800 32px Rajdhani, sans-serif";
           ctx.fillStyle = s.color;
-          ctx.fillText(fitText(ctx, s.val, subW - 24), sx, curY + 66);
+          ctx.fillText(fitText(ctx, s.val, subW - 24), sx, curY + (s.sub ? 60 : 66));
+          if (s.sub) {
+            ctx.font = "600 12.5px Inter, sans-serif";
+            ctx.fillStyle = "#94A3B8";
+            ctx.fillText(fitText(ctx, s.sub, subW - 20), sx, curY + 86);
+          }
         });
 
-        curY += subH + 34;
+        curY += subH + 26;
+
+        const hourly = Array.isArray(g.hourlyBreakdown) ? g.hourlyBreakdown : [];
+        if (hourly.length > 0) {
+          const chartBoxH = 250;
+          fillRoundRect(ctx, padX, curY, innerW, chartBoxH, 20, "rgba(19, 23, 32, 0.90)", "#1E293B", 1.5);
+
+          ctx.textAlign = "left";
+          ctx.font = "800 21px Rajdhani, sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText("📊 DISTRIBUCIÓN HORARIA 24H (HORA ARGENTINA)", padX + 24, curY + 34);
+
+          const peakTxt = `🔥 Pico: ${g.peakSchedule?.label || "—"}`;
+          ctx.font = "700 14px Inter, sans-serif";
+          const pillW = ctx.measureText(peakTxt).width + 28;
+          fillRoundRect(ctx, padX + innerW - pillW - 24, curY + 18, pillW, 30, 8, "rgba(245, 196, 67, 0.14)", "rgba(245, 196, 67, 0.45)", 1.3);
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#F5C443";
+          ctx.fillText(peakTxt, padX + innerW - 24 - pillW / 2, curY + 33);
+
+          const barsAreaX = padX + 24;
+          const barsAreaW = innerW - 48;
+          const barsAreaY = curY + 62;
+          const barsAreaH = 142;
+          const maxPart = Math.max(1, ...hourly.map((h) => Number(h.participations || 0)));
+          const bGap = 8;
+          const bW = (barsAreaW - bGap * (hourly.length - 1)) / hourly.length;
+
+          hourly.forEach((h, i) => {
+            const pctH = Math.max(0.06, Number(h.participations || 0) / maxPart);
+            const bh = barsAreaH * pctH;
+            const bx = barsAreaX + i * (bW + bGap);
+            const by = barsAreaY + (barsAreaH - bh);
+            const isNight = h.hour >= 0 && h.hour <= 5;
+            const bGrad = ctx.createLinearGradient(0, by, 0, by + bh);
+            if (isNight) {
+              bGrad.addColorStop(0, "#00D4FF");
+              bGrad.addColorStop(1, "#6366F1");
+            } else {
+              bGrad.addColorStop(0, "#F5C443");
+              bGrad.addColorStop(1, "#D97706");
+            }
+            fillRoundRect(ctx, bx, by, bW, bh, 6, bGrad);
+          });
+
+          ctx.strokeStyle = "#1E293B";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(barsAreaX, barsAreaY + barsAreaH + 2);
+          ctx.lineTo(barsAreaX + barsAreaW, barsAreaY + barsAreaH + 2);
+          ctx.stroke();
+
+          ctx.font = "600 13px monospace";
+          ctx.fillStyle = "#64748B";
+          ctx.textAlign = "left";
+          ctx.fillText("00:00", barsAreaX, curY + chartBoxH - 18);
+          ctx.textAlign = "center";
+          ctx.fillText("06:00", barsAreaX + barsAreaW * 0.25, curY + chartBoxH - 18);
+          ctx.fillText("12:00", barsAreaX + barsAreaW * 0.5, curY + chartBoxH - 18);
+          ctx.fillText("18:00", barsAreaX + barsAreaW * 0.75, curY + chartBoxH - 18);
+          ctx.textAlign = "right";
+          ctx.fillText("23:00", barsAreaX + barsAreaW, curY + chartBoxH - 18);
+
+          curY += chartBoxH + 26;
+        }
+
+        const slots = Array.isArray(g.timeSlots) ? g.timeSlots : [];
+        if (slots.length > 0) {
+          ctx.textAlign = "left";
+          ctx.font = "800 21px Rajdhani, sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText("🕒 ACTIVIDAD POR FRANJA HORARIA", padX, curY);
+          curY += 16;
+
+          const sGap = 16;
+          const sW = (innerW - sGap * 3) / 4;
+          const sH = 128;
+          const maxPct = Math.max(...slots.map((s) => Number(s.pct || 0)), 1);
+          const slotMeta = {
+            madrugada: { icon: "🦉", short: "Madrugada", range: "00:00 - 05:59", bar: "#818CF8", text: "#A5B4FC" },
+            manana: { icon: "🌅", short: "Mañana", range: "06:00 - 11:59", bar: "#FBBF24", text: "#FCD34D" },
+            tarde: { icon: "☀️", short: "Tarde", range: "12:00 - 17:59", bar: "#F5C443", text: "#F5C443" },
+            noche: { icon: "🌙", short: "Noche", range: "18:00 - 23:59", bar: "#00D4FF", text: "#00D4FF" },
+          };
+
+          slots.slice(0, 4).forEach((s, idx) => {
+            const meta = slotMeta[s.id] || { icon: "🕒", short: s.label || s.id, range: "", bar: "#00D4FF", text: "#00D4FF" };
+            const pct = Number(s.pct || 0);
+            const isDominant = pct === maxPct && pct > 0;
+            const sx = padX + idx * (sW + sGap);
+            fillRoundRect(ctx, sx, curY, sW, sH, 16, "rgba(25, 31, 44, 0.96)", isDominant ? "rgba(0, 212, 255, 0.72)" : "#1E293B", 1.8);
+
+            ctx.textAlign = "left";
+            ctx.font = "700 16px Inter, sans-serif";
+            ctx.fillStyle = meta.text;
+            ctx.fillText(`${meta.icon} ${meta.short}`, sx + 18, curY + 28);
+
+            ctx.textAlign = "right";
+            ctx.font = "800 22px Rajdhani, sans-serif";
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(`${pct}%`, sx + sW - 18, curY + 28);
+
+            ctx.textAlign = "left";
+            ctx.font = "500 13px Inter, sans-serif";
+            ctx.fillStyle = "#94A3B8";
+            ctx.fillText(meta.range, sx + 18, curY + 52);
+
+            const pBarW = sW - 36;
+            fillRoundRect(ctx, sx + 18, curY + 68, pBarW, 9, 4.5, "#0B0E14");
+            fillRoundRect(ctx, sx + 18, curY + 68, Math.max(12, (pct / maxPct) * pBarW), 9, 4.5, meta.bar);
+
+            ctx.textAlign = "left";
+            ctx.font = "700 15px Inter, sans-serif";
+            ctx.fillStyle = "#E2E8F0";
+            ctx.fillText(`${fmt(s.participations ?? s.matches ?? 0)}P`, sx + 18, curY + 104);
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#10B981";
+            ctx.fillText(`${s.wr ?? 0}% WR`, sx + sW - 18, curY + 104);
+          });
+
+          curY += sH + 30;
+        }
 
         ctx.textAlign = "left";
         ctx.font = "800 22px Rajdhani, sans-serif";
@@ -6561,53 +6693,74 @@
         curY += 16;
 
         const cW = (innerW - kpiGap * 4) / 5;
-        const cH = 186;
+        const cH = 196;
         top5.forEach((c, idx) => {
           const cxBox = padX + idx * (cW + kpiGap);
           fillRoundRect(ctx, cxBox, curY, cW, cH, 18, "rgba(25, 31, 44, 0.96)", idx === 0 ? "rgba(245, 196, 67, 0.68)" : "#1E293B", 1.5);
-          drawCircularChampIcon(ctx, champImgs[idx], c.name, cxBox + cW / 2, curY + 62, 40, idx + 1);
+          drawCircularChampIcon(ctx, champImgs[idx], c.name, cxBox + cW / 2, curY + 66, 44, idx + 1);
           ctx.textAlign = "center";
-          ctx.font = "700 22px Rajdhani, sans-serif";
+          ctx.font = "700 24px Rajdhani, sans-serif";
           ctx.fillStyle = "#FFFFFF";
-          ctx.fillText(fitText(ctx, c.name, cW - 20), cxBox + cW / 2, curY + 130);
-          ctx.font = "700 15px Inter, sans-serif";
+          ctx.fillText(fitText(ctx, c.name, cW - 20), cxBox + cW / 2, curY + 138);
+          ctx.font = "700 16px Inter, sans-serif";
           ctx.fillStyle = "#10B981";
-          ctx.fillText(`${fmt(c.games)}P · ${c.wr}%`, cxBox + cW / 2, curY + 158);
+          ctx.fillText(`${fmt(c.games)}P · ${c.wr}%`, cxBox + cW / 2, curY + 168);
         });
 
-        curY += cH + 34;
+        drawSponsorsFooter(ctx, W, H, 140, assets);
+        return canvas;
+      }
 
-        ctx.textAlign = "left";
-        ctx.font = "800 22px Rajdhani, sans-serif";
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillText("🏅 HALL OF FAME · RÉCORDS DEL EVENTO", padX, curY);
-        curY += 16;
+      async function renderGlobalCanvasPart2(g, assets) {
+        const W = 1360;
+        const H = 1120;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        drawCardBackdrop(ctx, W, H, assets.soloboom);
+        drawHeroTitle(ctx, W, 54, "HALL OF FAME", "· #SB6", assets.soloboom, 68);
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.font = "600 21px Inter, sans-serif";
+        ctx.fillStyle = "#CBD5E1";
+        ctx.fillText("Récords oficiales del evento · SoloBoom VI", W / 2, 168);
+        ctx.restore();
+
+        const padX = 52;
+        const innerW = W - padX * 2;
+        const curY = 208;
 
         const records = getGlobalRecordCards(g).slice(0, 15);
         const rCols = 3;
-        const rGap = 14;
+        const rGap = 18;
         const rW = (innerW - rGap * (rCols - 1)) / rCols;
-        const rH = 98;
+        const rH = 132;
 
         records.forEach((rec, idx) => {
           const row = Math.floor(idx / rCols);
           const col = idx % rCols;
           const rx = padX + col * (rW + rGap);
           const ry = curY + row * (rH + rGap);
-          fillRoundRect(ctx, rx, ry, rW, rH, 16, "rgba(25, 31, 44, 0.96)", rec.canvasBorder, 1.5);
+          fillRoundRect(ctx, rx, ry, rW, rH, 18, "rgba(25, 31, 44, 0.96)", rec.canvasBorder, 1.8);
+
           ctx.textAlign = "left";
-          ctx.font = "700 12px Inter, sans-serif";
+          ctx.font = "700 15px Inter, sans-serif";
           ctx.fillStyle = rec.canvasColor;
-          ctx.fillText(fitText(ctx, `${rec.icon} ${rec.label.toUpperCase()}`, rW - 28), rx + 16, ry + 24);
-          ctx.font = "800 25px Rajdhani, sans-serif";
+          ctx.fillText(fitText(ctx, `${rec.icon} ${rec.label.toUpperCase()}`, rW - 36), rx + 20, ry + 32);
+
+          ctx.font = "800 32px Rajdhani, sans-serif";
           ctx.fillStyle = "#FFFFFF";
-          ctx.fillText(fitText(ctx, rec.title, rW - 28), rx + 16, ry + 54);
-          ctx.font = "600 14px Inter, sans-serif";
+          ctx.fillText(fitText(ctx, rec.title, rW - 36), rx + 20, ry + 72);
+
+          ctx.font = "600 18px Inter, sans-serif";
           ctx.fillStyle = "#CBD5E1";
-          ctx.fillText(fitText(ctx, rec.sub, rW - 28), rx + 16, ry + 80);
+          ctx.fillText(fitText(ctx, fixMilesEsAR(rec.sub), rW - 36), rx + 20, ry + 106);
         });
 
-        drawSponsorsFooter(ctx, W, H, 144, assets);
+        drawSponsorsFooter(ctx, W, H, 136, assets);
         return canvas;
       }
 
@@ -6742,8 +6895,21 @@
 
           if (currentMainTab === "global") {
             if (!GLOBAL_STATS) return;
-            canvas = await renderGlobalCanvas(GLOBAL_STATS, assets);
-            filename = "SoloBoomVI-TorneoGlobal.png";
+            const canvas1 = await renderGlobalCanvasPart1(GLOBAL_STATS, assets);
+            const link1 = document.createElement("a");
+            link1.download = "SoloBoomVI-Global-1-Actividad.png";
+            link1.href = canvas1.toDataURL("image/png");
+            link1.click();
+
+            await new Promise((resolve) => setTimeout(resolve, 450));
+
+            const canvas2 = await renderGlobalCanvasPart2(GLOBAL_STATS, assets);
+            const link2 = document.createElement("a");
+            link2.download = "SoloBoomVI-Global-2-HallOfFame.png";
+            link2.href = canvas2.toDataURL("image/png");
+            link2.click();
+            showToast("✅ 2 imágenes PNG descargadas para Twitter");
+            return;
           } else if (currentMainTab === "hours") {
             if (PLAYERS_DATA.length === 0) return;
             canvas = await renderHoursCanvas(assets);
