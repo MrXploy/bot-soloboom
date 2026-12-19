@@ -2926,10 +2926,7 @@
 
         updateInlineStoryProgressBars();
 
-        const getChampImg = (id, nameFallback = "?") =>
-          id && id !== "—"
-            ? `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${id}.png`
-            : getChampFallbackDataUri(nameFallback);
+        const getChampImg = (id, nameFallback = "?") => getDDragonChampIcon(id, nameFallback);
 
         // SLIDE 0: IDENTIDAD & ARQUETIPO (Compacta y con profundidad)
         if (inlineStoryIndex === 0) {
@@ -3695,8 +3692,7 @@
                         const cWr = c.wr !== undefined ? Number(c.wr).toFixed(1) : cGames > 0 ? ((cWins / cGames) * 100).toFixed(1) : "0.0";
                         const cKda = c.kda !== undefined ? Number(c.kda).toFixed(2) : "—";
                         const wrColor = Number(cWr) >= 55 ? "text-emeraldWin" : Number(cWr) < 45 ? "text-crimsonLoss" : "text-white";
-                        const champKey = c.id || c.champId || c.name;
-                        const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champKey}.png`;
+                        const iconUrl = getDDragonChampIcon(c.id || c.champId, c.name);
                         return `
                           <tr class="hover:bg-surface/70 transition">
                             <td class="py-2.5 px-3.5 flex items-center gap-2.5">
@@ -3814,8 +3810,7 @@
                 .map((m) => {
                   const isWin = Boolean(m.win);
                   const champName = m.champion || m.champName || m.champ || "—";
-                  const champIconKey = m.champId || m.champion || m.champ || champName;
-                  const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champIconKey}.png`;
+                  const iconUrl = getDDragonChampIcon(m.champId || m.champion || m.champ, champName);
                   const kVal = m.k ?? m.kills ?? 0;
                   const dVal = m.d ?? m.deaths ?? 0;
                   const aVal = m.a ?? m.assists ?? 0;
@@ -4829,7 +4824,7 @@
         champsBox.innerHTML = (g.topChamps || [])
           .slice(0, 5)
           .map((c, idx) => {
-            const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id}.png`;
+            const iconUrl = getDDragonChampIcon(c.id, c.name);
             const border = idx === 0 ? "border-sbGold/70" : "border-slate-800";
             return `
               <div class="bg-surface/95 border ${border} rounded-xl p-3 text-center flex flex-col items-center">
@@ -4921,22 +4916,40 @@
         if (!val || val === "—") return "";
         const special = {
           wukong: "MonkeyKing",
+          monkeyking: "MonkeyKing",
           "nunu & willump": "Nunu",
+          nunu: "Nunu",
           "renata glasc": "Renata",
+          renata: "Renata",
           "bel'veth": "Belveth",
+          belveth: "Belveth",
           "cho'gath": "Chogath",
+          chogath: "Chogath",
           "kai'sa": "Kaisa",
+          kaisa: "Kaisa",
           "kha'zix": "Khazix",
+          khazix: "Khazix",
           "kog'maw": "KogMaw",
+          kogmaw: "KogMaw",
           "rek'sai": "RekSai",
+          reksai: "RekSai",
           "vel'koz": "Velkoz",
+          velkoz: "Velkoz",
           "k'sante": "KSante",
+          ksante: "KSante",
           leblanc: "Leblanc",
           fiddlesticks: "Fiddlesticks",
         };
         const key = val.toLowerCase();
         if (special[key]) return special[key];
         return val.replace(/[^a-zA-Z0-9]/g, "");
+      }
+
+      function getDDragonChampIcon(rawId, rawName) {
+        const id = normalizeDDragonChampId(rawId, rawName);
+        return id
+          ? `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${id}.png`
+          : getChampFallbackDataUri(rawName || "?");
       }
 
       function renderPlayerCard(player, skipToFinal = false) {
@@ -4950,7 +4963,10 @@
         cardSection.classList.add("flex");
 
         // Establecer splash del campeón principal para el fondo de las historias y la tarjeta final
-        const topChampId = player.top_champions?.[0]?.id;
+        const topChampId = normalizeDDragonChampId(
+          player.top_champions?.[0]?.id,
+          player.top_champions?.[0]?.name
+        );
         const splashEl = document.getElementById("inline-story-bg-splash");
         const splashUrl = topChampId
           ? `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${topChampId}_0.jpg`
@@ -5079,7 +5095,7 @@
           champsContainer.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-4 bg-surface/50 rounded-xl border border-slate-800">Sin partidas rankeds registradas en #SB6</div>`;
         } else {
           topChamps.forEach((champ, idx) => {
-            const iconUrl = `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${champ.id}.png`;
+            const iconUrl = getDDragonChampIcon(champ.id, champ.name);
             const isFirst = idx === 0;
             const wrNum = Math.min(100, Math.max(0, Number(champ.wr || 0)));
             champsContainer.innerHTML += `
@@ -6082,7 +6098,7 @@
           ? `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/${slug}.png`
           : null;
         const top3 = (player.top_champions || []).slice(0, 3);
-        const topChampId = top3[0]?.id || "Aatrox";
+        const topChampId = normalizeDDragonChampId(top3[0]?.id, top3[0]?.name) || "Aatrox";
         const bestChampId = normalizeDDragonChampId(player.bestGame?.champId || player.bestGame?.id, player.bestGame?.champ);
 
         const [eloImg, avatarImg, splashImg, bestChampImg, ...champImgs] = await Promise.all([
@@ -6092,7 +6108,7 @@
           bestChampId
             ? loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${bestChampId}.png`)
             : Promise.resolve(null),
-          ...top3.map((c) => loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id}.png`)),
+          ...top3.map((c) => loadImageSafe(getDDragonChampIcon(c.id, c.name))),
         ]);
 
         const archKey = (player.archetype || "").trim().toUpperCase();
@@ -6932,7 +6948,7 @@
 
         const top5 = (g.topChamps || []).slice(0, 5);
         const champImgs = await Promise.all(
-          top5.map((c) => loadImageSafe(`https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.id}.png`))
+          top5.map((c) => loadImageSafe(getDDragonChampIcon(c.id, c.name)))
         );
 
         drawCardBackdrop(ctx, W, H, assets.soloboom);
