@@ -9,7 +9,7 @@ from flask import Flask, jsonify, make_response, request
 # Horario de Argentina (UTC-3): domingo 20/12/2026 a las 16:00 hs
 TZ_ARG = timezone(timedelta(hours=-3))
 RECAP_ACTIVACION_TS = datetime(2026, 12, 19, 17, 0, 0, tzinfo=TZ_ARG).timestamp()
-RECAP_SUFIJO = " | Mirá tu Recap (en vivo) acá: https://bot-soloboom.pages.dev "
+RECAP_SUFIJO = " | Mirá tu Recap (Actualiza cada 6hs) acá: https://bot-soloboom.pages.dev "
 
 # Cierre del evento: domingo 20/12/2026 a las 17:00 hs ARG
 EVENTO_FIN_TS = datetime(2026, 12, 20, 17, 0, 0, tzinfo=TZ_ARG).timestamp()
