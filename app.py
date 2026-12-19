@@ -343,6 +343,65 @@ def calcular_sesion_soloq(puuid, wins_actual, losses_actual):
     except Exception:
         return ""
 
+MAPA_SV = {
+    "la1": "LAN",
+    "la2": "LAS",
+    "br1": "BR",
+    "na1": "NA",
+    "euw1": "EUW",
+}
+
+TIER_ORDEN = {
+    "IRON": 0,
+    "BRONZE": 1,
+    "SILVER": 2,
+    "GOLD": 3,
+    "PLATINUM": 4,
+    "EMERALD": 5,
+    "DIAMOND": 6,
+    "MASTER": 7,
+    "GRANDMASTER": 7,
+    "CHALLENGER": 7,
+}
+RANK_ORDEN = {"IV": 0, "III": 1, "II": 2, "I": 3}
+
+def calcular_puntaje_elo(tier_raw, rank, lp):
+    """Número único para ordenar de Hierro IV 0LP a Challenger."""
+    base = TIER_ORDEN.get(tier_raw, -1)
+    if base < 0:
+        return -1
+    if tier_raw in ("MASTER", "GRANDMASTER", "CHALLENGER"):
+        return base * 400 + lp
+    return base * 400 + RANK_ORDEN.get(rank, 0) * 100 + lp
+
+def guardar_elo_redis(puuid, tier_raw, rank, lp, wins, losses, categoria):
+    """Guarda el Elo numérico en Upstash para armar la tabla en el HTML."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return
+    info_p = PARTICIPANTES_PUUID.get(puuid, {})
+    plat = (info_p.get("plataforma") or "").lower()
+    sv = MAPA_SV.get(plat, plat.upper() or "OTRO")
+    cat = (categoria or "SIN_CAT").strip().upper()
+
+    payload = {
+        "puuid": puuid,
+        "streamer": info_p.get("streamer", ""),
+        "riot_id": info_p.get("riot_id", ""),
+        "plataforma": plat,
+        "sv": sv,
+        "categoria": cat,
+        "tier": tier_raw,
+        "rank": "" if tier_raw in ("MASTER", "GRANDMASTER", "CHALLENGER") else rank,
+        "lp": lp,
+        "wins": wins,
+        "losses": losses,
+        "score": calcular_puntaje_elo(tier_raw, rank, lp),
+        "updated_at": int(time.time()),
+    }
+    redis_cmd("HSET", "sb6:tabla_elo", puuid, json.dumps(payload))
+
+
+
 
 def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
     """Devuelve dict con categoria, elo_largo (con WR y sesión) y elo_corto (para sala)."""
@@ -395,6 +454,7 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
                         "largo": largo,
                         "corto": corto,
                     }
+                    guardar_elo_redis(puuid, tier_raw, rank, lp, wins, losses, categoria)
                     break
             CACHE_ELO[puuid] = (resultado, ahora)
     except Exception:
@@ -680,6 +740,38 @@ def check_historial():
         respuesta = respuesta[:477] + "..."
 
     return respuesta
+
+
+@app.route("/tabla_elo")
+def tabla_elo():
+    headers_cors = {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*",
+    }
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        return json.dumps({}), 200, headers_cors
+
+    raw_hash = redis_cmd("HGETALL", "sb6:tabla_elo") or []
+    grupos = {}  # { "LAN": { "HIGH": [...], "MID": [...], ... }, ... }
+
+    for i in range(1, len(raw_hash), 2):
+        try:
+            j = json.loads(raw_hash[i])
+        except Exception:
+            continue
+
+        sv = MAPA_SV.get((j.get("plataforma") or "").lower(), (j.get("plataforma") or "OTRO").upper())
+        cat = (j.get("categoria") or "SIN_CAT").strip().upper()
+        j["sv"] = sv
+        j["categoria"] = cat
+
+        grupos.setdefault(sv, {}).setdefault(cat, []).append(j)
+
+    for sv in grupos:
+        for cat in grupos[sv]:
+            grupos[sv][cat].sort(key=lambda x: x.get("score", -1), reverse=True)
+
+    return json.dumps(grupos), 200, headers_cors
 
 
 if __name__ == "__main__":
