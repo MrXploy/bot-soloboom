@@ -1466,7 +1466,6 @@
                 <button type="button" data-cat="HIGH" onclick="setStandingsCat('HIGH')" class="px-2.5 py-1 rounded text-xs font-bold text-slate-400 hover:text-white">HIGH</button>
                 <button type="button" data-cat="MID" onclick="setStandingsCat('MID')" class="px-2.5 py-1 rounded text-xs font-bold text-slate-400 hover:text-white">MID</button>
                 <button type="button" data-cat="LOW" onclick="setStandingsCat('LOW')" class="px-2.5 py-1 rounded text-xs font-bold text-slate-400 hover:text-white">LOW</button>
-                <button type="button" data-cat="MOD" onclick="setStandingsCat('MOD')" class="px-2.5 py-1 rounded text-xs font-bold text-slate-400 hover:text-white">MOD</button>
               </div>
             </div>
 
@@ -4196,6 +4195,7 @@
           if (standingsServer !== "ALL" && server.toUpperCase() !== standingsServer) return;
           if (!categories || typeof categories !== "object" || Array.isArray(categories)) return;
           Object.entries(categories).forEach(([category, players]) => {
+            if (category.toUpperCase() === "MOD") return;
             if (standingsCat !== "ALL" && category.toUpperCase() !== standingsCat) return;
             if (!Array.isArray(players)) return;
             players.forEach((player) => {
@@ -4222,6 +4222,7 @@
 
           const server = String(player.region || player.sv || "").toUpperCase();
           const category = String(player.category || player.categoria || "").toUpperCase();
+          if (category === "MOD") return;
           if (standingsServer !== "ALL" && server !== standingsServer) return;
           if (standingsCat !== "ALL" && category !== standingsCat) return;
 
