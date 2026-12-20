@@ -3,14 +3,14 @@
   "riotId": "Dantler#SB6",
   "region": "LAN",
   "category": "LOW",
-  "elo": "Esmeralda IV · 37 LP",
-  "games": 154,
+  "elo": "Esmeralda IV · 16 LP",
+  "games": 155,
   "wins": 78,
-  "losses": 76,
+  "losses": 77,
   "remakes": 5,
-  "wr": 50.6,
-  "kda": 3.4,
-  "kp": 53.4,
+  "wr": 50.3,
+  "kda": 3.39,
+  "kp": 53.5,
   "avgKda": {
     "kills": 4.9,
     "deaths": 5.2,
@@ -18,17 +18,17 @@
     "label": "4.9 / 5.2 / 12.9"
   },
   "economy": {
-    "totalCs": 17811,
-    "avgCs": 115.7,
+    "totalCs": 17855,
+    "avgCs": 115.2,
     "csPerMin": 3.7,
-    "totalGold": 1775359,
-    "avgGold": 11528,
+    "totalGold": 1782935,
+    "avgGold": 11503,
     "goldPerMin": 371
   },
   "combat": {
-    "totalDmg": 2600520,
-    "avgDmg": 16886,
-    "dpm": 544,
+    "totalDmg": 2605806,
+    "avgDmg": 16812,
+    "dpm": 542,
     "maxDmgGame": {
       "dmg": 69455,
       "dmgFormatted": "69.5k",
@@ -36,15 +36,15 @@
       "champ": "Xayah",
       "win": true
     },
-    "totalDmgTaken": 3497086,
-    "avgDmgTaken": 22708,
-    "totalMitigated": 2810078,
-    "avgMitigated": 18247,
-    "totalHeal": 412602,
-    "totalShield": 412663,
+    "totalDmgTaken": 3519251,
+    "avgDmgTaken": 22705,
+    "totalMitigated": 2832137,
+    "avgMitigated": 18272,
+    "totalHeal": 418441,
+    "totalShield": 413767,
     "soloKills": 74,
     "firstBloods": 35,
-    "fbRate": 22.7,
+    "fbRate": 22.6,
     "maxSpree": 12,
     "multikills": {
       "double": 67,
@@ -53,23 +53,23 @@
       "penta": 1
     },
     "skillshotsHit": 5448,
-    "skillshotsDodged": 4959,
+    "skillshotsDodged": 5009,
     "outnumberedKills": 123,
-    "timeDeadSec": 22910,
+    "timeDeadSec": 23029,
     "avgTimeDeadSec": 149
   },
   "visionAndObjectives": {
-    "totalVision": 9889,
-    "avgVision": 64.2,
-    "vspm": 2.07,
-    "wardsPlaced": 4329,
-    "wardsKilled": 1043,
-    "controlWards": 1082,
-    "avgControlWards": 7.0,
+    "totalVision": 9985,
+    "avgVision": 64.4,
+    "vspm": 2.08,
+    "wardsPlaced": 4372,
+    "wardsKilled": 1053,
+    "controlWards": 1093,
+    "avgControlWards": 7.1,
     "towers": 92,
     "plates": 961,
-    "objDamage": 1203906,
-    "avgObjDamage": 7818,
+    "objDamage": 1207276,
+    "avgObjDamage": 7789,
     "dragons": 25,
     "barons": 12
   },
@@ -79,9 +79,8 @@
     "maxDailyHours": 6.4,
     "maxStreak": 7,
     "maxLossStreak": 5,
-    "currentStreak": 2,
+    "currentStreak": -1,
     "recentForm": [
-      "L",
       "W",
       "W",
       "L",
@@ -90,7 +89,8 @@
       "L",
       "L",
       "W",
-      "W"
+      "W",
+      "L"
     ],
     "recentWr": 50.0,
     "nightGames": 22,
@@ -98,25 +98,25 @@
     "timeSlots": {
       "madrugada": 22,
       "manana": 0,
-      "tarde": 16,
+      "tarde": 17,
       "noche": 116
     }
   },
   "roles": [
     {
       "role": "SUP",
-      "games": 78,
+      "games": 79,
       "wins": 47,
-      "wr": 60.3,
-      "pct": 50.6,
-      "kda": 4.06
+      "wr": 59.5,
+      "pct": 51.0,
+      "kda": 4.05
     },
     {
       "role": "ADC",
       "games": 62,
       "wins": 27,
       "wr": 43.5,
-      "pct": 40.3,
+      "pct": 40.0,
       "kda": 2.78
     },
     {
@@ -148,18 +148,18 @@
     {
       "id": "Taric",
       "name": "Taric",
-      "games": 30,
+      "games": 31,
       "wins": 19,
-      "losses": 11,
-      "wr": 63.3,
-      "kda": 4.52,
-      "avgK": 2.7,
+      "losses": 12,
+      "wr": 61.3,
+      "kda": 4.45,
+      "avgK": 2.6,
       "avgD": 4.5,
-      "avgA": 17.8,
+      "avgA": 17.6,
       "csMin": 1.4,
-      "dpm": 308,
-      "gpm": 326,
-      "vspm": 3.0
+      "dpm": 304,
+      "gpm": 324,
+      "vspm": 3.01
     },
     {
       "id": "Seraphine",
@@ -621,6 +621,36 @@
   ],
   "duos": [],
   "recentMatches": [
+    {
+      "matchId": "LA1_1770677429",
+      "champId": "Taric",
+      "champName": "Taric",
+      "role": "SUP",
+      "win": false,
+      "k": 0,
+      "d": 5,
+      "a": 13,
+      "cs": 44,
+      "csMin": 1.5,
+      "dmg": 5286,
+      "dpm": 180,
+      "gold": 7576,
+      "vis": 96,
+      "kp": 59.1,
+      "items": [
+        3870,
+        3047,
+        3110,
+        3070,
+        3076,
+        3067,
+        3364
+      ],
+      "duration": "29:22 min",
+      "durationSec": 1762,
+      "date": "20/12 15:56",
+      "ts": 1797792986979
+    },
     {
       "matchId": "LA1_1770660973",
       "champId": "Taric",
@@ -1190,36 +1220,6 @@
       "durationSec": 1552,
       "date": "18/12 00:39",
       "ts": 1797565183279
-    },
-    {
-      "matchId": "LA1_1770148989",
-      "champId": "Seraphine",
-      "champName": "Seraphine",
-      "role": "SUP",
-      "win": true,
-      "k": 4,
-      "d": 3,
-      "a": 14,
-      "cs": 24,
-      "csMin": 0.8,
-      "dmg": 10942,
-      "dpm": 364,
-      "gold": 9629,
-      "vis": 74,
-      "kp": 41.9,
-      "items": [
-        3870,
-        3116,
-        4005,
-        3070,
-        3158,
-        6620,
-        3364
-      ],
-      "duration": "30:03 min",
-      "durationSec": 1803,
-      "date": "17/12 23:50",
-      "ts": 1797562222986
     }
   ],
   "wrapped": {
@@ -1253,16 +1253,16 @@
         "id": "matrix",
         "icon": "🌀",
         "title": "MODO MATRIX",
-        "detail": "32.2 dodges/part."
+        "detail": "32.3 dodges/part."
       }
     ],
     "mainRole": {
       "role": "SUP",
-      "games": 78,
+      "games": 79,
       "wins": 47,
-      "wr": 60.3,
-      "pct": 50.6,
-      "kda": 4.06
+      "wr": 59.5,
+      "pct": 51.0,
+      "kda": 4.05
     },
     "topRivals": [
       {
@@ -1288,19 +1288,19 @@
     "highlights": {
       "soloKills": 74,
       "firstBloods": 35,
-      "fbRate": 22.7,
+      "fbRate": 22.6,
       "multikills": {
         "double": 67,
         "triple": 6,
         "quadra": 3,
         "penta": 1
       },
-      "dpm": 544,
+      "dpm": 542,
       "gpm": 371,
       "csPerMin": 3.7,
-      "vspm": 2.07,
-      "controlWards": 1082,
-      "avgControlWards": 7.0
+      "vspm": 2.08,
+      "controlWards": 1093,
+      "avgControlWards": 7.1
     }
   }
 }
