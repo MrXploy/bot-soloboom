@@ -374,6 +374,33 @@ def calcular_puntaje_elo(tier_raw, rank, lp):
         return base * 400 + lp
     return base * 400 + RANK_ORDEN.get(rank, 0) * 100 + lp
 
+
+def parsear_elo_recap(elo_str):
+    """Convierte el Elo del recap a (tier, rank, lp, score)."""
+    if not elo_str or elo_str == "Unranked":
+        return "UNRANKED", "", 0, -1
+
+    mapa_es_en = {
+        "HIERRO": "IRON", "BRONCE": "BRONZE", "PLATA": "SILVER", "ORO": "GOLD",
+        "PLATINO": "PLATINUM", "ESMERALDA": "EMERALD", "DIAMANTE": "DIAMOND",
+        "MASTER": "MASTER", "GRANDMASTER": "GRANDMASTER", "CHALLENGER": "CHALLENGER",
+    }
+
+    partes = elo_str.replace("·", "").split()
+    tier_raw = mapa_es_en.get(partes[0].upper(), partes[0].upper())
+    rank = ""
+    lp = 0
+
+    for parte in partes[1:]:
+        if parte.upper() in ("I", "II", "III", "IV"):
+            rank = parte.upper()
+        elif parte.isdigit():
+            lp = int(parte)
+
+    score = calcular_puntaje_elo(tier_raw, rank, lp)
+    return tier_raw, rank, lp, score
+
+
 def guardar_elo_redis(puuid, tier_raw, rank, lp, wins, losses, categoria):
     """Guarda el Elo numérico en Upstash para armar la tabla en el HTML."""
     if not UPSTASH_URL or not UPSTASH_TOKEN:
@@ -744,26 +771,37 @@ def check_historial():
 
 @app.route("/tabla_elo")
 def tabla_elo():
-    if not UPSTASH_URL or not UPSTASH_TOKEN:
+    ruta_recap = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "recap_data.json")
+    if not os.path.exists(ruta_recap):
+        ruta_recap = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recap_data.json")
+
+    if not os.path.exists(ruta_recap):
         response = make_response(jsonify({}))
         response.headers["Access-Control-Allow-Origin"] = "*"
         return response
 
-    raw_hash = redis_cmd("HGETALL", "sb6:tabla_elo") or []
+    with open(ruta_recap, "r", encoding="utf-8") as f:
+        recap = json.load(f)
+
     grupos = {}  # { "LAN": { "HIGH": [...], "MID": [...], ... }, ... }
 
-    for i in range(1, len(raw_hash), 2):
-        try:
-            j = json.loads(raw_hash[i])
-        except Exception:
-            continue
+    for r in recap:
+        sv = (r.get("region") or "OTRO").strip().upper()
+        cat = (r.get("category") or "SIN_CAT").strip().upper()
+        tier, rank, lp, score = parsear_elo_recap(r.get("elo", ""))
 
-        sv = MAPA_SV.get((j.get("plataforma") or "").lower(), (j.get("plataforma") or "OTRO").upper())
-        cat = (j.get("categoria") or "SIN_CAT").strip().upper()
-        j["sv"] = sv
-        j["categoria"] = cat
-
-        grupos.setdefault(sv, {}).setdefault(cat, []).append(j)
+        grupos.setdefault(sv, {}).setdefault(cat, []).append({
+            "streamer": r.get("streamer", ""),
+            "riot_id": r.get("riotId", ""),
+            "sv": sv,
+            "categoria": cat,
+            "tier": tier,
+            "rank": rank,
+            "lp": lp,
+            "wins": r.get("wins", 0),
+            "losses": r.get("losses", 0),
+            "score": score,
+        })
 
     for sv in grupos:
         for cat in grupos[sv]:
