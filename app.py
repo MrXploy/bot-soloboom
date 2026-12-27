@@ -32,7 +32,7 @@ def formatear_tiempo_restante(ahora):
 app = Flask(__name__, static_folder="static", static_url_path="")
 
 
-@app.route("/recap")
+# @app.route("/recap")  # Ruta del torneo conservada para restaurarla si hace falta.
 def recap_page():
     return app.send_static_file("index.html")
 
@@ -436,7 +436,6 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
     if not forzar_fresco and puuid in CACHE_ELO:
         datos_guardados, ts = CACHE_ELO[puuid]
         if ahora - ts < TIEMPO_CACHE_ELO and isinstance(datos_guardados, dict):
-            renovar_ttl_sesion(puuid)
             return datos_guardados
 
     categoria = PARTICIPANTES_PUUID.get(puuid, {}).get("categoria", "")
@@ -445,6 +444,19 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
         "largo": "Unranked",
         "corto": "Unranked",
     }
+
+    # Caché compartida de Elo; vence después de 15 minutos.
+    clave_cache_elo = f"sb6:elo:soloq:{puuid}"
+    raw_cache_elo = redis_cmd("GET", clave_cache_elo)
+    if not forzar_fresco and raw_cache_elo:
+        try:
+            elo_cacheado = json.loads(raw_cache_elo)
+            resultado["largo"] = elo_cacheado
+            resultado["corto"] = elo_cacheado
+            CACHE_ELO[puuid] = (resultado, ahora)
+            return resultado
+        except (TypeError, ValueError):
+            pass
 
     if not API_KEY:
         return resultado
@@ -463,17 +475,18 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
                     rank = entrada.get("rank", "")
                     lp = entrada.get("leaguePoints", 0)
 
-                    wins = int(entrada.get("wins", 0))
-                    losses = int(entrada.get("losses", 0))
-                    total = wins + losses
-                    wr_texto = f" · {round((wins / total) * 100)}% WR" if total > 0 else ""
-                    sesion_texto = calcular_sesion_soloq(puuid, wins, losses)
+                    # El WR y el resumen de sesión eran formato de torneo.
+                    # wins = int(entrada.get("wins", 0))
+                    # losses = int(entrada.get("losses", 0))
+                    # total = wins + losses
+                    # wr_texto = f" · {round((wins / total) * 100)}% WR" if total > 0 else ""
+                    # sesion_texto = calcular_sesion_soloq(puuid, wins, losses)
 
                     if tier_raw in ("MASTER", "GRANDMASTER", "CHALLENGER"):
-                        largo = f"{tier} {lp} LP{wr_texto}{sesion_texto}"
+                        largo = f"{tier} {lp} LP"
                         corto = f"{tier_c} {lp}LP"
                     else:
-                        largo = f"{tier} {rank} {lp} LP{wr_texto}{sesion_texto}"
+                        largo = f"{tier} {rank} {lp} LP"
                         corto = f"{tier_c}{rank} {lp}LP"
 
                     resultado = {
@@ -481,9 +494,17 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
                         "largo": largo,
                         "corto": corto,
                     }
-                    guardar_elo_redis(puuid, tier_raw, rank, lp, wins, losses, categoria)
+                    # Esto guardaba datos para la tabla de Elo del torneo.
+                    # guardar_elo_redis(puuid, tier_raw, rank, lp, wins, losses, categoria)
                     break
             CACHE_ELO[puuid] = (resultado, ahora)
+            redis_cmd(
+                "SET",
+                clave_cache_elo,
+                json.dumps(resultado["largo"]),
+                "EX",
+                str(TIEMPO_CACHE_ELO),
+            )
     except Exception:
         pass
 
@@ -491,37 +512,38 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
 
 
 def formatear_respuesta_partida(estado, ahora, ts_guardado):
-    tag_cat = formatear_tag_categoria(estado.get("categoria"))
-    sufijo_tiempo = f" | ⏳ {formatear_tiempo_restante(ahora)}"
-    sufijo_recap = RECAP_SUFIJO if ahora >= RECAP_ACTIVACION_TS else ""
-    sufijo_final = sufijo_tiempo + sufijo_recap
-    limite = 480 - len(sufijo_final)
+    # Formato SoloQ actual. El formato de torneo queda debajo para poder restaurarlo.
+    campeon = estado.get("champ_principal", "—")
+    return f"@{estado['streamer']} | {campeon} | {estado['elo_principal']}"
 
-    if not estado["en_partida"]:
-        respuesta = f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
-    else:
-        segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
-        duracion_min = max(0, segundos_totales // 60)
-
-        respuesta = (
-            f"🟢 @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) "
-            f"jugando {estado['champ_principal']} ({duracion_min}m)."
-        )
-
-        if not estado["aliados"] and not estado["enemigos"]:
-            respuesta += " Sin otros #SB6 en sala."
-        else:
-            partes = []
-            if estado["aliados"]:
-                partes.append(f"Aliados: {', '.join(estado['aliados'])}")
-            if estado["enemigos"]:
-                partes.append(f"Vs: {', '.join(estado['enemigos'])}")
-            respuesta += " | " + " // ".join(partes)
-
-    if len(respuesta) > limite:
-        respuesta = respuesta[:limite - 3] + "..."
-
-    return respuesta + sufijo_final
+    # Formato original de torneo, conservado para restaurarlo:
+    # tag_cat = formatear_tag_categoria(estado.get("categoria"))
+    # sufijo_tiempo = f" | ⏳ {formatear_tiempo_restante(ahora)}"
+    # sufijo_recap = RECAP_SUFIJO if ahora >= RECAP_ACTIVACION_TS else ""
+    # sufijo_final = sufijo_tiempo + sufijo_recap
+    # limite = 480 - len(sufijo_final)
+    #
+    # if not estado["en_partida"]:
+    #     respuesta = f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
+    # else:
+    #     segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
+    #     duracion_min = max(0, segundos_totales // 60)
+    #     respuesta = (
+    #         f"🟢 @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) "
+    #         f"jugando {estado['champ_principal']} ({duracion_min}m)."
+    #     )
+    #     if not estado["aliados"] and not estado["enemigos"]:
+    #         respuesta += " Sin otros #SB6 en sala."
+    #     else:
+    #         partes = []
+    #         if estado["aliados"]:
+    #             partes.append(f"Aliados: {', '.join(estado['aliados'])}")
+    #         if estado["enemigos"]:
+    #             partes.append(f"Vs: {', '.join(estado['enemigos'])}")
+    #         respuesta += " | " + " // ".join(partes)
+    # if len(respuesta) > limite:
+    #     respuesta = respuesta[:limite - 3] + "..."
+    # return respuesta + sufijo_final
 
 
 # --- RUTAS FLASK ---
@@ -531,7 +553,46 @@ def home():
 
 
 @app.route("/check")
-def check_partida():
+def check_soloq():
+    if not API_KEY:
+        return "⚠️ Falta configurar RIOT_API_KEY en el servidor."
+
+    consulta = request.args.get("player", "").strip() or request.args.get("channel", "").strip()
+    if not consulta:
+        return "Uso: !queue <@Streamer o RiotID>"
+
+    query = consulta.lower()
+    puuid = ALIAS_A_PUUID.get(query) or ALIAS_A_PUUID.get(query.lstrip("@"))
+    if not puuid:
+        return f"❌ '{consulta}' no figura en la lista de participantes #SB6."
+
+    datos = PARTICIPANTES_PUUID[puuid]
+    soloq = obtener_datos_soloq(puuid, datos["plataforma"])
+    estado = {
+        "streamer": datos["streamer"],
+        "elo_principal": soloq["largo"],
+        "champ_principal": "—",
+    }
+
+    # Spectator se consulta sin procesar la sala completa ni consultar H2H.
+    url = f"https://{datos['plataforma']}.api.riotgames.com/lol/spectator/v5/active-games/by-summoner/{puuid}"
+    try:
+        res = requests.get(url, headers={"X-Riot-Token": API_KEY}, timeout=5)
+        if res.status_code == 200:
+            for participante in res.json().get("participants", []):
+                if participante.get("puuid") == puuid:
+                    estado["champ_principal"] = CAMPEONES.get(
+                        participante.get("championId"), "?"
+                    )
+                    break
+    except Exception:
+        pass
+
+    return formatear_respuesta_partida(estado, time.time(), time.time())
+
+
+# @app.route("/check")  # Flujo original de torneo conservado para restaurarlo.
+def check_partida_torneo():
     if not API_KEY:
         return "⚠️ Falta configurar RIOT_API_KEY en el servidor."
 
@@ -637,7 +698,7 @@ def check_partida():
     return formatear_respuesta_partida(estado_objetivo, ahora, ts_obj)
 
 
-@app.route("/versus")
+# @app.route("/versus")  # Historial H2H del torneo desactivado; handler conservado.
 def check_versus():
     p1_raw = request.args.get("p1", "").strip()
     p2_raw = request.args.get("p2", "").strip()
@@ -678,7 +739,7 @@ def check_versus():
     return f"⚔️ Historial #SB6: @{info1['streamer']} {cat1}({wins1}) - ({wins2}) @{info2['streamer']} {cat2}".strip()
 
 
-@app.route("/historial")
+# @app.route("/historial")  # Historial del torneo desactivado; handler conservado.
 def check_historial():
     if not UPSTASH_URL or not UPSTASH_TOKEN:
         return "⚠️ Upstash no está configurado."
@@ -769,7 +830,7 @@ def check_historial():
     return respuesta
 
 
-@app.route("/tabla_elo")
+# @app.route("/tabla_elo")  # Tabla de torneo desactivada; handler conservado.
 def tabla_elo():
     ruta_recap = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "recap_data.json")
     if not os.path.exists(ruta_recap):
