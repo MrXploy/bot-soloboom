@@ -514,7 +514,7 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
 def formatear_respuesta_partida(estado, ahora, ts_guardado):
     # Formato SoloQ actual. El formato de torneo queda debajo para poder restaurarlo.
     campeon = estado.get("champ_principal", "—")
-    return f"@{estado['streamer']} | {campeon} | {estado['elo_principal']}"
+    return f"El rango actual de @{estado['streamer']} es {estado['elo_principal']} xdd"
 
     # Formato original de torneo, conservado para restaurarlo:
     # tag_cat = formatear_tag_categoria(estado.get("categoria"))
