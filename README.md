@@ -30,9 +30,9 @@ Herramienta comunitaria pensada para **Twitch**, **Kick** y la comunidad de **So
   * Podio Top 3, filtros por división (`Todos`, `High`, `Mid`, `Low`, `Mods`) y descarga del Top 10 en PNG.
 
 ### 2. 📡 Tracker de Partidas en Vivo (Bot para Chat)
-* Muestra si el participante se encuentra en partida en vivo y los minutos transcurridos.
-* Indica el campeón elegido y su liga/LP actuales.
-* Detecta cruces en tiempo real con otros participantes del evento dentro de la misma sala (aliados o rivales).
+* Muestra si el participante se encuentra en partida en vivo.
+* Indica el campeón elegido y los campeones de otros participantes #SB6.
+* Detecta aliados y enemigos en tiempo real dentro de la misma sala.
 * Compatible con **Nightbot**, **StreamElements** y **BotRix**.
 
 ---

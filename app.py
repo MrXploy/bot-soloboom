@@ -512,38 +512,22 @@ def obtener_datos_soloq(puuid, plataforma, forzar_fresco=False):
 
 
 def formatear_respuesta_partida(estado, ahora, ts_guardado):
-    # Formato SoloQ actual. El formato de torneo queda debajo para poder restaurarlo.
-    campeon = estado.get("champ_principal", "—")
-    return f"El rango actual de @{estado['streamer']} es {estado['elo_principal']} xdd"
+    """Devuelve rango, campeón propio y campeones de aliados/enemigos en la sala."""
+    if not estado["en_partida"]:
+        return f"⚪ @{estado['streamer']} ({estado['elo_principal']}) NO está en partida ahora."
 
-    # Formato original de torneo, conservado para restaurarlo:
-    # tag_cat = formatear_tag_categoria(estado.get("categoria"))
-    # sufijo_tiempo = f" | ⏳ {formatear_tiempo_restante(ahora)}"
-    # sufijo_recap = RECAP_SUFIJO if ahora >= RECAP_ACTIVACION_TS else ""
-    # sufijo_final = sufijo_tiempo + sufijo_recap
-    # limite = 480 - len(sufijo_final)
-    #
-    # if not estado["en_partida"]:
-    #     respuesta = f"⚪ @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) NO está en partida ahora."
-    # else:
-    #     segundos_totales = estado["game_length"] + int(ahora - ts_guardado)
-    #     duracion_min = max(0, segundos_totales // 60)
-    #     respuesta = (
-    #         f"🟢 @{estado['streamer']} {tag_cat}({estado['riot_id']} | {estado['elo_principal']}) "
-    #         f"jugando {estado['champ_principal']} ({duracion_min}m)."
-    #     )
-    #     if not estado["aliados"] and not estado["enemigos"]:
-    #         respuesta += " Sin otros #SB6 en sala."
-    #     else:
-    #         partes = []
-    #         if estado["aliados"]:
-    #             partes.append(f"Aliados: {', '.join(estado['aliados'])}")
-    #         if estado["enemigos"]:
-    #             partes.append(f"Vs: {', '.join(estado['enemigos'])}")
-    #         respuesta += " | " + " // ".join(partes)
-    # if len(respuesta) > limite:
-    #     respuesta = respuesta[:limite - 3] + "..."
-    # return respuesta + sufijo_final
+    respuesta = (
+        f"🟢 @{estado['streamer']} ({estado['elo_principal']}) "
+        f"jugando {estado['champ_principal']}"
+    )
+    if estado["aliados"]:
+        respuesta += f" | aliado : {', '.join(estado['aliados'])}"
+    if estado["enemigos"]:
+        respuesta += f" | vs: {', '.join(estado['enemigos'])}"
+
+    if len(respuesta) > 480:
+        respuesta = respuesta[:477] + "..."
+    return respuesta
 
 
 # --- RUTAS FLASK ---
@@ -567,27 +551,69 @@ def check_soloq():
         return f"❌ '{consulta}' no figura en la lista de participantes #SB6."
 
     datos = PARTICIPANTES_PUUID[puuid]
-    soloq = obtener_datos_soloq(puuid, datos["plataforma"])
-    estado = {
-        "streamer": datos["streamer"],
-        "elo_principal": soloq["largo"],
-        "champ_principal": "—",
-    }
-
-    # Spectator se consulta sin procesar la sala completa ni consultar H2H.
     url = f"https://{datos['plataforma']}.api.riotgames.com/lol/spectator/v5/active-games/by-summoner/{puuid}"
     try:
         res = requests.get(url, headers={"X-Riot-Token": API_KEY}, timeout=5)
-        if res.status_code == 200:
-            for participante in res.json().get("participants", []):
-                if participante.get("puuid") == puuid:
-                    estado["champ_principal"] = CAMPEONES.get(
-                        participante.get("championId"), "?"
-                    )
-                    break
     except Exception:
-        pass
+        return "⚠️ Error de conexión con Riot Games API. Intentá de nuevo en unos segundos."
 
+    if res.status_code == 404:
+        soloq = obtener_datos_soloq(puuid, datos["plataforma"])
+        estado = {
+            "en_partida": False,
+            "streamer": datos["streamer"],
+            "elo_principal": soloq["largo"],
+            "champ_principal": "—",
+            "aliados": [],
+            "enemigos": [],
+        }
+        return formatear_respuesta_partida(estado, time.time(), time.time())
+
+    if res.status_code != 200:
+        return f"⚠️ Riot API respondió con estado {res.status_code}."
+
+    participantes = res.json().get("participants", [])
+    objetivo = next((p for p in participantes if p.get("puuid") == puuid), None)
+    if objetivo is None:
+        soloq = obtener_datos_soloq(puuid, datos["plataforma"])
+        estado = {
+            "en_partida": False,
+            "streamer": datos["streamer"],
+            "elo_principal": soloq["largo"],
+            "champ_principal": "—",
+            "aliados": [],
+            "enemigos": [],
+        }
+        return formatear_respuesta_partida(estado, time.time(), time.time())
+
+    soloq = obtener_datos_soloq(puuid, datos["plataforma"])
+    equipo_objetivo = objetivo.get("teamId")
+    champ_objetivo = CAMPEONES.get(objetivo.get("championId"), "?")
+    aliados = []
+    enemigos = []
+
+    for participante in participantes:
+        otro_puuid = participante.get("puuid")
+        if otro_puuid == puuid or otro_puuid not in PARTICIPANTES_PUUID:
+            continue
+
+        otro_datos = PARTICIPANTES_PUUID[otro_puuid]
+        otro_champ = CAMPEONES.get(participante.get("championId"), "?")
+        texto = f"{otro_datos['streamer']} ({otro_champ})"
+
+        if participante.get("teamId") == equipo_objetivo:
+            aliados.append(texto)
+        else:
+            enemigos.append(f"@{texto}")
+
+    estado = {
+        "en_partida": True,
+        "streamer": datos["streamer"],
+        "elo_principal": soloq["largo"],
+        "champ_principal": champ_objetivo,
+        "aliados": aliados,
+        "enemigos": enemigos,
+    }
     return formatear_respuesta_partida(estado, time.time(), time.time())
 
 
